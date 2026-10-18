@@ -1,0 +1,1480 @@
+#!/bin/bash
+# chapter-check.sh — measured tic/rule counts for a chapter draft.
+# GENERIC ENGINE TEMPLATE — register bundle resolves via meta.md `**Template:**`
+# → engine templates/<name>/ (shared); novel deltas in work/tools/*.local.conf.
+# Usage: ./chapter-check.sh <chapter-file>
+# Prints counts vs. caps. Anything over cap is a revision flag — the chapter
+# is NOT delivered until the report is clean or the over-cap instance is
+# explicitly justified in the compliance report.
+f="$1"
+[ -f "$f" ] || { echo "no file: $f"; exit 1; }
+
+script_dir=$(cd "$(dirname "$0")" && pwd)
+# tools_dir — where the novel-local confs live. This script's own dir when
+# deployed as a per-novel copy; a thin wrapper may export FORGE_TOOLS_DIR at a
+# novel's work/tools/ and exec this engine copy directly (one source of truth).
+tools_dir="${FORGE_TOOLS_DIR:-$script_dir}"
+command -v python3 >/dev/null 2>&1 || { echo "FAIL: python3 is required — most gates run on it"; exit 1; }
+# canonical chapter number: 'ch-NNN' — files without it map to no chapter
+chnum=$(basename "$f" | grep -oE 'ch-?[0-9]+' | head -1 | grep -oE '[0-9]+' | sed 's/^0*//')
+
+# ---------- defaults (used when checks.conf is absent) ----------
+DIALOGUE_OPEN='"'          # mark that opens a spoken line (empty = no mark check)
+DIALOGUE_CLOSE='"'
+THOUGHT_OPEN=''            # interiority mark (empty = interiority checks off)
+THOUGHT_CLOSE=''
+ASCII_QUOTES_OK=1          # 0 = ban ASCII " in the draft
+SPEAKER_TAGS=none          # paren = (Name) tags audited; none = off
+TENSE=any                  # present|past|any — narration-anchor gate
+WORD_HARD_FLOOR=1500
+WORD_FLOOR=2000
+INTERIORITY_FLOOR=0        # marked-thought floor (0 = off)
+RHETORIC_FLOOR=0           # question-mark floor (0 = off)
+BODY_DENSITY_FLOOR=0       # body words per 1k (0 = off)
+SCAFFOLD_FLOOR=0           # explainer-scaffold count floor (0 = off)
+SCAFFOLD_PER_1K=0
+EMOTION_WORD_CAP=99        # named generic emotions cap
+DIALOGUE_RUN_CAP=0         # consecutive unbroken dialogue lines (0 = off)
+CADENCE_PHRASE=''          # signature-cadence phrase to count (empty = off)
+CADENCE_EXPECT=0
+POV_FENCE='***'            # POV-block fence (empty = fence checks off)
+ABSTRACTION_BAN=1          # category/aphorism-ender patterns
+CORRUPTION_FAMILY=1        # de-contraction corruption regexes
+SUBJECT_CONTRACTIONS_BAN=0 # expand she is/I will etc. (negatives stay)
+SPEAKER_TAG_AUDIT=0        # 'I say' lines can't carry another speaker's tag
+SELF_NEGATION_AUDIT=0      # first-time claims beside prior-use words (info)
+QUANTITY_AUDIT=0           # list asserted numbers for eyeball (info)
+INTENSITY_AUDIT=0          # body-channel marker count (info)
+DOB_GATE=1                 # every character card carries Born:
+CALENDAR_GATE=1            # chapter has a dated row in calendar.md
+LOOKAHEAD_SWEEP=1          # fail on past-due lookahead rows
+WORLD_THREADS_GATE=0       # plan.md must declare world-threads
+CLAIMS_GATE=0              # history claims need a .claims-ok file
+BEATS_GATE=0               # compressed-action candidates need .beats-ok
+LOADS_GATE=0               # chapter needs a .loads-used log
+ENGINES_GATE=0             # chapter needs an engines.md scene-engine declaration (CE spec: reference-library/narrative/composition-engine.md)
+PACK_GATE=0                # chapter needs render-pack.md — or 'PACK: none (author-waived)' in loads-used (pre-drafter Step 6)
+MAIN_POV=''                # primary POV name — pronoun-attributed quotes outside *** blocks resolve to them
+REGDIFF_GATE=0             # chapter needs register-diff.md (writer Re-read 6 corpus artifact) when a corpus exists
+CORPUS_HINT='corpus|register-card'  # loads-used rows matching this count as corpus evidence (extend per-novel)
+HEADER_TAG=''              # e.g. "8:1.1|16:1.2|30:1.3" chapter→tag map; empty = off
+TICS_FILE=''               # extra tic rules: 'label ::: regex ::: cap' per line
+DOMAINS_FILE=''            # domain cross-check: file|regex per line
+VOCAB_FILE=''              # banned-register wordlist, one pattern per line
+WHITELIST_FILE=''          # capitalized-name whitelist for the first-mention audit
+SPEAKER_NAMES_FILE=''      # names legal in speaker tags (defaults to WHITELIST_FILE)
+SELF_TALK_PATTERN=''       # banned markup regex, e.g. \*'[^']*'\* (empty = off)
+DUP_WORD_AUDIT=0           # adjacent duplicated words/bigrams (advisory)
+DOUBLE_TAG_AUDIT=0         # POV-owner self-attribution inside own *** block (advisory)
+CHAIN_GATE=0               # previous chapter must carry score.md + audit/ (the scorer→director chain)
+# --- ch.7 author-notes family (2026-10-06): tension-matched prose -------
+ANTITHESIS_CAP=1           # "not X but Y" contrast family per chapter (0 = off)
+ANTITHESIS_HARD=0          # 1 = over-cap antithesis FAILs the chapter
+STACCATO_AUDIT=1           # runs of short sentences in narration (info)
+STACCATO_RUN=3             # consecutive short sentences = a run
+STACCATO_WORDS=8           # a sentence <=N words counts as short
+MONTAGE_AUDIT=1            # elapsed time told as activity-checklist (info)
+READOUT_AUDIT=1            # mechanics taught by display before discovery (info)
+# --- artifact-verification layer (added 2026-10-11) -------------------
+# Kills the fabrication/staleness class: a quoted span in an evidence
+# artifact must resolve verbatim against the draft or canon pool, and a
+# declared load path must exist on disk. Claims are re-derived, not trusted.
+CITE_GATE=0                # verify quoted spans in claims-ok/beats-ok/register-diff/engines MANIFEST
+CITE_WORDS=4               # min words in a quoted span before it is verified
+CITE_POOL_DIRS=''          # |-sep extra dirs (corpus, reference-library) added to the cite pool
+LOADS_PATH_GATE=0          # LOADED/MISSING paths in loads-used must resolve on disk
+DECL_GATE=0                # loads-used must carry the Step-0 declaration fields (PRE-LOAD/DIRECTION/PAYS/PACE/GROWTH/SHAPE/PLAN/PACK)
+DECL_REGISTER=0            # REGISTER LOAD field also required (corpus novels)
+NOTES_GATE=0               # notes.md must carry check-log + sync-stamp + reader-satisfaction markers
+REREADS_GATE=0             # six re-read passes must leave rereads.md receipts
+WINDOW_GATE=0             # prose-window.md exists, covers last shipped, fresh, carries verdict
+BRIEF_GATE=0              # director-brief.md exists; 'for ch.N' target not older than the check
+WAIVER_GATE=0             # 'author-waived' claims must cite a live W-NN row in story-bible/waivers.md
+# --- declared-late switches (previously honored via ${VAR:-default} only) ---
+SYNC_GATE=0               # sync.md must disposition every sync-set.conf member
+CAL_HEADER_GATE=0         # calendar.md 'post-ch.N' header must not lag the gated chapter
+REGISTER_AUDIT=0          # corpus-cadence metrics (em-dash/simile density, drift constructions)
+EMDASH_PER_1K=15
+SIMILE_PER_1K=10
+EMDASH_CORPUS=''          # measured corpus em-dash/1k — advisory fires above corpus+1
+CONNECTOR_PATTERN=''      # corpus pivot-fingerprint regex
+CONNECTOR_FLOOR=0
+BANG_PER_1K_FLOOR=0
+Q_PER_1K_FLOOR=0
+ELL_PER_1K_FLOOR=0
+DLG_PCT_FLOOR=0           # dialogue-share % floor (advisory)
+SENT_MEAN_FLOOR=0         # mean sentence-length floor in words (advisory)
+MODERN_VOCAB=''           # narration-only modernism watchlist regex (advisory)
+ANCHOR_AUDIT=0            # scene-opens anchor a concrete thing before evaluating
+BODY_STATE_AUDIT=0        # locomotion while tracked-seated without a rise transition
+VOICE_SPECS_AUDIT=0       # natural-attribution stats + never-word gate (never-word hits FAIL)
+PLAN_AUDIT_GATE=0         # plan.md requires a plan-self-audit.md receipt
+THOUGHT_RUN_CAP=0         # consecutive THOUGHT_OPEN paragraphs cap (advisory; 0 = off)
+THOUGHT_END_CAP=0         # THOUGHT_OPEN marks in closing ~15% cap (advisory; 0 = off)
+GRAND_AUDIT=1             # power-display beats carry scale/witness (advisory)
+DEVOTION_AUDIT=1          # worship-capable beats render ritual/voice (advisory)
+
+# ---------- style-bundle resolution (2026-10-11) ----------
+# The register bundle (checks.conf, tics.conf, style.md, _register-card.md)
+# is ENGINE-owned: novels/<slug>/story-bible/meta.md `**Template:**` names a
+# template dir under webnovel-forge/templates/<name>/ — shared, not modified
+# per-novel. Novel-local files are DELTAS ONLY: work/tools/checks.local.conf
+# layers vars on top of the template base; tics.local.conf appends tic rules.
+# If no Template: row exists the legacy local checks.conf/tics.conf still load.
+novel_root=$(cd "$tools_dir/../.." && pwd)
+engine_root="$novel_root/../../webnovel-forge"   # novels/<slug> → Projects/webnovel-forge
+# fallback: the script's own parent — covers a renamed engine dir (wrappers
+# resolve it for free) and direct engine runs.
+if [ ! -d "$engine_root/templates" ]; then
+  cand="$(cd "$script_dir/.." && pwd)"
+  [ -d "$cand/templates" ] && engine_root="$cand"
+fi
+TMPL=$(sed -n "s/^[* -]*[Tt]emplate[*]*:[[:space:]\`'*]*\([A-Za-z0-9_-]\{1,\}\).*/\1/p" "$novel_root/story-bible/meta.md" 2>/dev/null | head -1)
+case "$TMPL" in ''|none|None|NONE|tbd|TBD|-) TMPL="";; esac   # sentinel = no template → legacy mode
+TDIR="$engine_root/templates/$TMPL"
+if [ -n "$TMPL" ]; then
+  [ -f "$TDIR/checks.conf" ] || { echo "FAIL: meta.md names Template:$TMPL but $TDIR/checks.conf is missing — every gate would run disarmed"; exit 1; }
+  . "$TDIR/checks.conf"
+elif [ -f "$tools_dir/checks.conf" ]; then . "$tools_dir/checks.conf"; fi
+[ -f "$tools_dir/checks.local.conf" ] && . "$tools_dir/checks.local.conf"   # novel overrides — always last
+[ -z "$SPEAKER_NAMES_FILE" ] && SPEAKER_NAMES_FILE="$WHITELIST_FILE"
+[ -z "$SPEAKER_NAMES_FILE" ] && [ -f "$tools_dir/speaker-names.txt" ] && SPEAKER_NAMES_FILE="$tools_dir/speaker-names.txt"
+if [ -z "$TICS_FILE" ]; then
+  TICSSRC=()
+  [ -n "$TMPL" ] && [ -f "$TDIR/tics.conf" ]        && TICSSRC+=("$TDIR/tics.conf")
+  [ ${#TICSSRC[@]} -eq 0 ] && [ -f "$tools_dir/tics.conf" ] && TICSSRC+=("$tools_dir/tics.conf")
+  [ -f "$tools_dir/tics.local.conf" ]              && TICSSRC+=("$tools_dir/tics.local.conf")
+  if [ ${#TICSSRC[@]} -gt 0 ]; then
+    TICS_FILE=$(mktemp /tmp/tics.XXXXXX.conf) && cat "${TICSSRC[@]}" > "$TICS_FILE" && trap 'rm -f "$TICS_FILE"' EXIT
+  fi
+fi
+[ -z "$DOMAINS_FILE" ] && [ -f "$tools_dir/domains.conf" ]     && DOMAINS_FILE="$tools_dir/domains.conf"
+[ -z "$VOCAB_FILE" ]   && [ -f "$tools_dir/vocab-banned.txt" ] && VOCAB_FILE="$tools_dir/vocab-banned.txt"
+[ -z "$WHITELIST_FILE" ] && [ -f "$tools_dir/name-whitelist.txt" ] && WHITELIST_FILE="$tools_dir/name-whitelist.txt"
+
+count() {
+  local out rc
+  out=$(grep -oiE "$1" "$f" 2>/dev/null); rc=$?
+  # rc 2 = a broken pattern — report as a fault (fail closed), never as "0, clean"
+  if [ "$rc" -gt 1 ]; then echo "!! regex error, count forced high: $1" >&2; echo 999999; return; fi
+  printf '%s\n' "$out" | grep -c .
+}
+words=$(wc -w < "$f")
+
+# emotion-naming words (telling) — generic emotion labels only
+emotion=$(count '\b(fear|afraid|scared|terror|anger|angry|rage|sad|sadness|grief|happy|happiness|joy|worry|worried|anxious|anxiety|nervous|guilt|guilty|shame|ashamed|lonely|loneliness|jealous|envy|proud|pride|calm|relief|relieved|love|hate|hatred|disgust|dread|panic|excited|excitement|desperate|desperation|hopeful|hopeless|sorrow|misery|miserable|frustrated|frustration|irritated|irritation)\b')
+# body/visceral words (showing) — density proxy for felt prose
+body=$(count '\b(hand|hands|finger|fingers|palm|fist|jaw|teeth|tongue|throat|chest|ribs|rib|heart|heartbeat|breath|breathing|lungs?|stomach|gut|belly|shoulders?|spine|back|neck|skin|bones?|blood|pulse|muscles?|sweat|shiver|flinch|twitch|ache|aching|tight|tightened|clench|clenched|knees|legs|eyes|eyelids|brow|lips?|mouth|ears?|hair|scalp|soles|heel|wrist|knuckles?|elbow|ankle)\b')
+dens=$(( body * 1000 / (words + 1) ))
+
+echo "== HARD GATES: $(basename "$f") =="
+dq=$(count '"')
+# past-tense narration anchors (line-leading subject + past verb)
+past=$(grep -cE '^\s*(I|She|He|They|We|My|Her|His) (was|went|sat|stood|asked|walked|ran|saw|looked|turned|took|opened|closed|pulled|pushed|reached|grabbed|fell|climbed|waited|came|left|kept|held|began|started|moved|stayed|watched|listened|found|made|gave|got|slept|ate|drank|cried|laughed|smiled|nodded|sighed|whispered|shouted|screamed)\b' "$f")
+# present-tense narration anchors (line-leading subject + present verb)
+pres=$(grep -cE '^\s*(He|She|They|We|It|I${MAIN_POV:+|$MAIN_POV}) (is|are|am|goes|go|says|say|walks|walk|runs|run|sees|see|looks|look|turns|turn|takes|take|opens|open|closes|close|pulls|pull|pushes|push|reaches|reach|grabs|grab|falls|fall|climbs|climb|waits|wait|comes|come|leaves|leave|keeps|keep|holds|hold|begins|begin|starts|start|moves|move|stays|stay|watches|watch|listens|listen|finds|find|makes|make|gives|give|gets|get|knows|know|feels|feel|hears|hear|stands|stand|sits|sit|lies|lie|stares|stare|breathes|breathe|steps|step)\b' "$f")
+[ "$ASCII_QUOTES_OK" -eq 0 ] && printf "%-42s %6d %5s\n" 'ASCII " quotes (banned)' "$dq" "0"
+[ "$TENSE" = "present" ] && printf "%-42s %6d %5s\n" "past-tense narration anchors" "$past" "≤3"
+[ "$TENSE" = "past" ] && printf "%-42s %6d %5s\n" "present-tense narration anchors" "$pres" "≤3"
+if [ -n "$DIALOGUE_OPEN" ] && [ "$DIALOGUE_OPEN" != '"' ]; then
+  printf "%-42s %6d %5s\n" "$DIALOGUE_OPEN dialogue lines" "$(count "$DIALOGUE_OPEN")" "—"
+fi
+if [ "$SPEAKER_TAGS" = "paren" ]; then
+  printf "%-42s %6d %5s\n" "(Speaker) tags" "$(count '\([A-Z][a-z]+\)')" "—"
+fi
+if [ -n "$THOUGHT_OPEN" ]; then
+  printf "%-42s %6d %5s\n" "${THOUGHT_OPEN}…${THOUGHT_CLOSE} thought lines" "$(count "$THOUGHT_OPEN")" "—"
+fi
+
+# NO-ABSTRACTION hard gate — violations FAIL the chapter
+# 'the difference between' is NOT checked — RETIRED under ATG 2026-10-11: the
+# corpus's own status-comparison signature ("like the difference between the
+# clouds and mud"). Concrete-comparison usage is register now, not abstraction.
+abs3=$(count 'the shape of|the ghost of|the weight of the|a page turning|the place where true')
+abs4=$(count '(seemed|felt) like a (bad|good|strange|wrong) (sign|feeling|thing)')
+abstot=$(( abs3 + abs4 ))
+[ "$ABSTRACTION_BAN" -eq 1 ] && printf "%-42s %6d %5s\n" "abstraction patterns (category/aphorism)" "$abstot" "0"
+
+# POV fences must pair (blocks open AND close)
+if [ -n "$POV_FENCE" ]; then
+  fence_re=$(printf '%s' "$POV_FENCE" | sed 's/[].\[^$*/]/\\&/g')
+  fences=$(grep -c "^$fence_re" "$f"); parity=$(( fences % 2 ))
+  opens=$(grep -c "^$fence_re .*POV $fence_re\$" "$f"); closes=$(grep -c "^$fence_re\$" "$f")
+  printf "%-42s %6d %5s\n" "$POV_FENCE fences (open/close pairs)" "$fences" "even"
+fi
+
+# density floors
+if [ -n "$THOUGHT_OPEN" ] && [ "$INTERIORITY_FLOOR" -gt 0 ]; then
+  printf "%-42s %6d %5s\n" "$THOUGHT_OPEN interiority floor" "$(count "$THOUGHT_OPEN")" "≥$INTERIORITY_FLOOR"
+fi
+if [ "$RHETORIC_FLOOR" -gt 0 ]; then
+  rhetoric=$(grep -o '?' "$f" | wc -l)
+  printf "%-42s %6d %5s\n" "question marks (rhetoric floor)" "$rhetoric" "≥$RHETORIC_FLOOR"
+fi
+
+echo
+echo "== measured counts: $(basename "$f") =="
+printf "%-42s %6s %5s\n" "rule" "n" "cap"
+printf "%-42s %6d %5s\n" "words (floor $WORD_FLOOR)" "$words" "≥$WORD_FLOOR"
+[ -n "$CADENCE_PHRASE" ] && printf "%-42s %6d %5s\n" "cadence: $CADENCE_PHRASE" "$(count "$CADENCE_PHRASE")" "$CADENCE_EXPECT"
+printf "%-42s %6d %5s\n" "named generic emotions (no-abstraction)" "$emotion" "$EMOTION_WORD_CAP"
+[ "$BODY_DENSITY_FLOOR" -gt 0 ] && printf "%-42s %6d %5s\n" "body-word density per 1k words" "$dens" "≥$BODY_DENSITY_FLOOR"
+if [ -n "$DIALOGUE_OPEN" ] && [ "$DIALOGUE_RUN_CAP" -gt 0 ]; then
+  runs=$(awk -v m="$DIALOGUE_OPEN" '{s=$0; sub(/^[[:space:]]+/,"",s); if(index(s,m)==1){r++; if(r>max)max=r; next} r=0} END{print max+0}' "$f")
+  printf "%-42s %6d %5s\n" "longest quote-only dialogue run" "$runs" "$DIALOGUE_RUN_CAP"
+fi
+# extra tic rules from tics.conf (label|regex|cap)
+if [ -n "$TICS_FILE" ] && [ -f "$TICS_FILE" ]; then
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in ''|\#*) continue;; esac
+    label="${line%% ::: *}"; rest="${line#* ::: }"
+    regex="${rest%% ::: *}"; cap="${rest##* ::: }"
+    printf "%-42s %6d %5s\n" "$label" "$(count "$regex")" "$cap"
+  done < "$TICS_FILE"
+fi
+echo
+
+# EXPLANATION-DENSITY audit (is the why present?)
+if [ "$SCAFFOLD_FLOOR" -gt 0 ]; then
+  echo "== EXPLANATION-DENSITY audit (is the why present?) =="
+  scaf=$(count "which means|in other words|that's the|that is the|the reason|why:|turns out|meaning|as in|the trick|the catch|the part that|which is how|which is why|because|it is why|that is why|that is how|so that")
+  scafper=$(( scaf * 1000 / (words + 1) ))
+  printf "%-42s %6d %5s\n" "explainer-scaffolds (why/because/…)" "$scaf" "≥$SCAFFOLD_FLOOR"
+  printf "%-42s %6d %5s\n" "scaffolds per 1k words" "$scafper" "≥$SCAFFOLD_PER_1K"
+fi
+
+# HISTORY-CLAIM audit — asserted habits/prior-use must trace to established-facts
+claims=$(grep -cE '(a dozen|dozens of|a hundred|always |every time|used to|for years|ever since|times before|as always|never miss|first time|since I was|years of|dozens|countless)' "$f" || true)
+claimfile="${f%.txt}/claims-ok"   # sidecars live in the chapter folder
+[ "$claims" -gt 0 ] && {
+  echo "-- history claims (must trace to established-facts.md / habits log):"
+  grep -nE '(a dozen|dozens of|a hundred|always |every time|used to|for years|ever since|times before|as always|never miss|first time|since I was|years of|dozens|countless)' "$f" | sed 's/^/   ! /' || true
+}
+
+# ACTION-COMPRESSION audit — load-bearing verbs in short paragraphs
+echo "-- action-compression candidates (load-bearing verbs in short paragraphs):"
+beatout=$(python3 - "$f" <<'PY2'
+import re, sys
+verbs = re.compile(r'(climb|cross(?:ed|ing)?|fight|chase|fled|flee|vault|scal(?:e|ed|ing)|breach|dodge|sprint|snatch|grapple|combat|skirmish|struggl|attack|ambush|leap(?:t|s|ed)?|swung|stabbed|pursu|takes? me (through|over|up|down|across)|slip(?:s|ped)? through|crawl|scrambl|sneak|drop(s|ped)? (?:off|down|through)|run(?:s|ning)? (?:up|down|across|through))')
+paras = re.split(r'\n\s*\n', open(sys.argv[1]).read())
+flagged = [p for p in paras if verbs.search(p) and len(p.split()) < 100]
+for p in flagged:
+    print("   ! " + ' '.join(p.split())[:90])
+print(f"BEATS_COUNT={len(flagged)}")
+PY2
+)
+echo "$beatout" | grep '   ! ' || true
+beatcount=$(echo "$beatout" | grep -oE 'BEATS_COUNT=[0-9]+' | tail -1 | grep -oE '[0-9]+')
+if [ -z "$beatcount" ]; then
+  echo "   (FAIL: action-compression audit produced no verdict — python error above)"
+  pre_fail=1; beatcount=0
+fi
+beatsfile="${f%.txt}/beats-ok"    # sidecars live in the chapter folder
+if [ "${beatcount:-0}" -gt 0 ] && [ ! -f "$beatsfile" ]; then
+  echo "   (GATE: $beatcount compressed-action candidates unverified — reconcile each in $beatsfile)"
+fi
+
+if [ "$claims" -gt 0 ] && [ ! -f "$claimfile" ]; then
+  echo "   (GATE: $claims claims unverified — reconcile in established-facts.md, then write $claimfile)"
+fi
+
+# LOADS-USED gate — the mandatory load/usage log
+loadsfile="${f%.txt}/loads-used"  # sidecars live in the chapter folder
+enginesfile="${f%.txt}/engines.md" # scene-engine declaration (chapter-writer Step 0.9)
+if [ "$LOADS_GATE" -eq 1 ]; then
+  echo "-- loads-used log:"
+  if [ ! -f "$loadsfile" ]; then
+    echo "   MISSING: $loadsfile (mandatory — every chapter logs what it loaded+used)"
+  else
+    unver=$(grep -E "^LOADED" "$loadsfile" | grep -vcE "used-at|skipped")
+    echo "   rows: $(grep -cE '^(LOADED|MISSING)' "$loadsfile")   unverified: $unver"
+    [ "$unver" -gt 0 ] && grep -E "^LOADED" "$loadsfile" | grep -vE "used-at|skipped" | sed 's/^/   ! /'
+    if [ -n "$DOMAINS_FILE" ] && [ -f "$DOMAINS_FILE" ]; then
+      echo "   -- domain vs loads-used:"
+      python3 - "$f" "$loadsfile" "$DOMAINS_FILE" <<'PY2'
+import re, sys
+text = open(sys.argv[1]).read().lower()
+try: loads = open(sys.argv[2]).read().lower()
+except: loads = ""
+for line in open(sys.argv[3]):
+    line = line.strip()
+    if not line or line.startswith('#') or '|' not in line: continue
+    d, pat = line.split('|', 1)
+    if re.search(pat, text) and d.strip() not in loads:
+        print(f"   ! DOMAIN HIT — chapter touches {d} but no loads-used row")
+PY2
+    fi
+  fi
+fi
+
+# ================= artifact-verification layer (2026-10-11) =================
+# Doctrine: every quoted span inside an evidence artifact is an allegation —
+# it must resolve verbatim (punctuation/whitespace-normalized) against the
+# live draft or the canon pool; every declared load path must exist on disk.
+# This is the mechanical first-pass of what pipeline-integrity re-derives
+# hostile; it makes fabricated or stale citations impossible to ship unseen.
+if [ "${CITE_GATE:-0}" -eq 1 ] || [ "${LOADS_PATH_GATE:-0}" -eq 1 ]; then
+  ROOT=$(cd "$tools_dir/../.." && pwd)
+  adir="${f%.txt}"        # sidecar dir: work/chapters/ch-NNN/
+  verifyout=$(python3 - "$f" "$loadsfile" "$ROOT" "$adir" "$CITE_WORDS" "$CITE_GATE" "$LOADS_PATH_GATE" "$CITE_POOL_DIRS" "$engine_root" <<'PYV'
+import re, sys, os, glob
+
+draft, loadsfile, ROOT, chdir, minw, cite_on, loads_on, pooldirs = sys.argv[1:9]
+ENGINE = sys.argv[9] if len(sys.argv) > 9 else ''
+minw, cite_on, loads_on = int(minw), cite_on == '1', loads_on == '1'
+skel = lambda s: re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
+cite_bad = loads_bad = 0
+
+try:
+    def read(p):
+        try: return open(p, encoding='utf-8', errors='replace').read()
+        except OSError: return ''
+
+    DRAFT_ABS = os.path.abspath(draft)
+    _BCACHE = {}
+    PATHY = re.compile(r'/|\.(?:md|txt|sh|conf|json|ya?ml|csv)$')
+
+    def resolve(p):
+        p = p.strip().strip('`"\'').rstrip('.,;:')
+        p = p.replace('{', '').replace('}', '')   # brace residue from seg-split
+        if not p: return None
+        if os.path.isabs(p):
+            return p if os.path.isfile(p) else None
+        ms = re.match(r'skills?\s+([\w-]+)', p)
+        if ms:
+            proj0 = os.path.dirname(os.path.dirname(ROOT))
+            g = glob.glob(os.path.join(proj0, '*', '.devin', 'skills',
+                                       ms.group(1), 'SKILL.md')) + \
+                glob.glob(os.path.join(ROOT, '.devin', 'skills',
+                                       ms.group(1), 'SKILL.md'))
+            if g: return g[0]
+        rels = [p, p + '.md', 'story-bible/' + p, 'story-bible/' + p + '.md']
+        proj = os.path.dirname(os.path.dirname(ROOT))   # novels/<slug> → Projects
+        HOME = os.path.expanduser('~')
+        roots = [ROOT, os.path.dirname(ROOT)]
+        if proj not in ('/', HOME): roots.append(proj)
+        roots += [os.path.join(ROOT, 'work'), os.path.join(ROOT, 'work', 'chapters'), chdir]
+        # engine-side dirs (reference-library/, against the gods/, etc.) are declared
+        # relative to the engine root — the only legitimate external tree
+        # (corpus dirs, reference-library). A novel-internal path never
+        # resolves outside; an external one resolves only inside the engine.
+        if not re.match(r'(story-bible|work|exports|archive)/', p):
+            if ENGINE and os.path.isdir(ENGINE): roots.append(ENGINE)
+        for r in roots:
+            for c in rels:
+                t = os.path.join(r, c)
+                if os.path.isfile(t): return t
+                if (not re.search(r'\.\w+$', c) and os.path.isdir(t)
+                        and ('/' in p or ' ' in p)):
+                    return t
+        # basename fallback — a bare 'posy.md' resolves to characters/posy.md,
+        # '002.txt' to the corpus dir; only a truly-absent name flags.
+        base = os.path.basename(p)
+        d = os.path.dirname(p)   # declared dir context: a basename hit under a
+                                 # different dir is a different file, not this load
+        bases = [base] if re.search(r'\.\w+$', base) else [base, base + '.md', base + '.txt']
+        key = (tuple(roots), d, tuple(bases))
+        if key in _BCACHE: return _BCACHE[key]
+        hits = []
+        # basename fallback stays inside the novel + the engine — a bare name
+        # must never resolve into an unrelated sibling project's tree.
+        for r in [x for x in (ROOT, ENGINE) if x and x not in ('/', HOME)]:
+            for b in bases:
+                try:
+                    kw = {'recursive': True}
+                    try: g = glob.glob(os.path.join(r, '**', b), include_hidden=True, **kw)
+                    except TypeError: g = glob.glob(os.path.join(r, '**', b), **kw)
+                    hits += [x for x in g if 'archive' not in x and 'audit' not in x
+                             and os.path.isfile(x)
+                             and (not d or x.endswith(d + '/' + b))]
+                except OSError: pass
+        hits.sort(key=lambda x: 0 if '/story-bible/' in x else 1)
+        _BCACHE[key] = hits[0] if hits else None
+        return _BCACHE[key]
+
+    def resolve_all(seg):
+        """Resolve every path-token in a declared-load segment. Returns
+        (resolved_substrings, missed_words) — label/filler words may miss
+        silently, but a path-bearing token must resolve, and a LOADED row
+        that resolves nothing at all is a fabricated load."""
+        seg = re.sub(r'^[A-Z][A-Z -]+:', '', seg).strip()   # drop LABEL: prefix
+        seg = re.sub(r'\(.*?\)', '', seg).strip()          # drop (annotation) groups
+        words = seg.split()
+        ok, miss, i = [], [], 0
+        while i < len(words):
+            hit_at = None
+            for j in range(len(words), i, -1):
+                t = resolve(' '.join(words[i:j]))
+                if t: hit_at = j; break
+            if hit_at:
+                ok.append(' '.join(words[i:hit_at])); i = hit_at
+            else:
+                miss.append(words[i]); i += 1
+        return ok, miss
+
+    # ---- pools ----
+    draft_text = read(draft)
+    draft_skel = ' ' + skel(draft_text) + ' '
+    canon_files = []
+    for pat in (os.path.join(ROOT, 'work', 'chapters', '*.txt'),
+                os.path.join(ROOT, 'work', 'chapters', '*', '*.md'),
+                os.path.join(ROOT, 'story-bible', '**', '*.*')):
+        canon_files += [p for p in glob.glob(pat, recursive=True)
+                        if os.path.abspath(p) != DRAFT_ABS
+                        and not re.search(r'draft-v|audit-run|RAW', os.path.basename(p))]
+    for d in pooldirs.split('|'):
+        if os.path.isdir(d): canon_files += glob.glob(os.path.join(d, '**', '*.txt'), recursive=True) + \
+                                           glob.glob(os.path.join(d, '**', '*.md'), recursive=True)
+        elif os.path.isfile(d): canon_files.append(d)
+    _canon_abs = {os.path.abspath(p) for p in canon_files}
+    canon_skel = ' ' + skel('\n'.join(read(p) for p in canon_files)) + ' '
+    pool_skel = draft_skel + canon_skel
+    # the window's pool keeps ALL shipped chapters — unlike artifact pools it
+    # isn't the draft under audit, so excluding it would phantom every cite.
+    drafts_skel = ' ' + skel('\n'.join(read(p) for p in glob.glob(
+        os.path.join(ROOT, 'work', 'chapters', '*.txt')))) + ' '
+
+    def skels_for(path):
+        """The artifact under audit is excluded from its own evidence pool —
+        otherwise a fabricated quote verbatim-resolves against itself."""
+        ap = os.path.abspath(path)
+        if ap not in _canon_abs: return canon_skel, pool_skel
+        cs = ' ' + skel('\n'.join(read(p) for p in canon_files
+                        if os.path.abspath(p) != ap)) + ' '
+        return cs, draft_skel + cs
+
+    def hits(span, where, cs, ps):
+        tgt = {'draft': draft_skel, 'canon': cs}.get(where, ps)
+        for frag in re.split(r'\.{3,}|…|\[\s*\.\.\.\s*\]|\[\.\.\.\]|\s+/\s+', span):
+            frag = re.sub(r'\[[^\]]{0,40}\]', ' ', frag)  # editorial inserts
+            w = skel(frag)
+            if len(w.split()) < minw: continue
+            if ' ' + w + ' ' not in tgt: return (frag.strip()[:70], where)
+        return None
+
+    def spans_of(path):
+        # odd-indexed segments of a split on the delimiter are quoted spans;
+        # context = the label right before the quote (Corpus:/Draft:/MANIFEST).
+        # Backtick spans pair the same way — a short code span must not orphan
+        # a closing tick and turn the prose between code spans into a 'quote'.
+        txt = read(path)
+        out, bad = [], 0
+        for delim in ('"', '`'):
+            parts = txt.split(delim)
+            for i in range(1, len(parts), 2):
+                span = parts[i]
+                if len(span) >= 20:
+                    out.append((span, parts[i - 1][-140:].lower(),
+                                (parts[i + 1] if i + 1 < len(parts) else '')[:80].lower()))
+            if len(parts) % 2 == 0 and len(parts) > 2: bad += 1
+        return out, bad
+
+    # ---- CITE_GATE ----
+    if cite_on:
+        mnum = re.search(r'(\d+)', os.path.basename(draft))
+        chnum = mnum.group(1) if mnum else None
+        fail_files = [
+            (os.path.join(chdir, 'claims-ok'), 'pool'),
+            (os.path.join(chdir, 'beats-ok'), 'pool'),
+            (os.path.join(chdir, 'register-diff.md'), 'regdiff'),
+            (os.path.join(chdir, 'engines.md'), 'engines'),
+        ]
+        # plan-gate artifacts quote argumentatively (paraphrase is their
+        # genre) — scanned and printed, but non-blocking like notes.md.
+        extra = glob.glob(os.path.join(chdir, 'plan-review-*.md')) + \
+                glob.glob(os.path.join(chdir, 'plan-verify-*.md')) + \
+                glob.glob(os.path.join(chdir, 'plan-delta*-verify*.md'))
+        adv_files = [(os.path.join(chdir, 'notes.md'), 'pool')]
+        adv_files += [(p, 'pool') for p in extra]
+        if chnum:
+            summ = os.path.join(ROOT, 'story-bible', 'chapter-summaries',
+                                'ch-%03d.md' % int(chnum))
+            if os.path.isfile(summ): adv_files.append((summ, 'pool'))
+        META = re.compile(r'FALSE.POSITIVE|VERDICT[: —-]|GATE:|resolves to no file|'
+                          r'used-at|NO VOICE SPEC|LOCKED:|CITE-|LOADS-|'
+                          r'body teleported|elapsed time told|compressed-action|'
+                          r'action-compression|\bflag:|\b\w+_type:|\bthe checker\b|'
+                          r'\b[LQCSNPDT]-\d+\b|\bL\d{1,3}\b', re.I)
+        FIXCTX = re.compile(r'\b(FIXED|pre-fix|post-fix|corrected|correction|'
+                            r'removed|cut\b|pre-revision|reverted)\b', re.I)
+        PREDCTX = re.compile(r'predicted|top.comment|runner.?up', re.I)
+        def prose_ok(span):
+            s = span.strip().lstrip('*_`\'"“”‘’—–-').rstrip('*_`\'"“”‘’')
+            if not s or META.search(s) or '|' in s: return False
+            if s[0] in '(|*<—–-.,;:/': return False
+            if s[-1] in ':|': return False
+            return len(re.findall(r'[a-zA-Z]{3,}', s)) >= minw
+        for path, kind in fail_files + adv_files:
+            if not os.path.isfile(path): continue
+            adv = (path, kind) in adv_files
+            cs, ps = skels_for(path)
+            spans, nbad = spans_of(path)
+            if nbad:
+                print(f"   ! CITE-FORMAT {os.path.basename(path)}: "
+                      f"unbalanced quote delimiters (span pairing unreliable)")
+                cite_bad += 0 if adv else 1
+            for span, ctx, post in spans:
+                s = span.strip()
+                if re.search(r'\.(md|txt|sh|conf|json|ya?ml)$', s): continue  # quoted filename, not prose
+                if not prose_ok(s): continue
+                if FIXCTX.search(ctx) or PREDCTX.search(ctx): continue   # fix-records and predicted-reader voice aren't evidence claims
+                ctx2 = re.sub(r'\([^)]*\)', ' ', ctx)
+                lab = None
+                for mm in re.finditer(r'\b(corpus|draft|manifest)\b', ctx2):
+                    lab = mm.group(0)
+                where = 'pool'
+                if lab == 'corpus': where = 'canon'
+                elif lab in ('draft', 'manifest'): where = 'draft'
+                elif kind == 'engines': continue   # only MANIFEST quotes are evidence
+                miss = hits(span, where, cs, ps)
+                if not miss: continue
+                frag, _ = miss
+                # draft-side miss that resolves in canon = stale; a span whose
+                # head resolves but tail doesn't = quote diverges mid-way.
+                head = ' '.join(skel(frag).split()[:8])
+                tgt = {'draft': draft_skel, 'canon': cs}.get(where, ps)
+                if len(head.split()) >= 4 and ' ' + head + ' ' in tgt:
+                    tag = 'CITE-DIVERGES'
+                elif where == 'draft' and not hits(span, 'pool', cs, ps):
+                    tag = 'CITE-STALE'
+                else:
+                    tag = 'CITE-PHANTOM'
+                print(f"   ! {tag} {os.path.basename(path)}: \"{frag}\" — 0 hits in {where}")
+                cite_bad += 0 if adv else 1
+
+        # prose-window — the director's felt-evidence layer. Its quotes ARE the
+        # product: a fabricated cite here corrupts every downstream brief/compass
+        # prescription. Verified against the shipped-chapter pool only; a
+        # (N:LINE) post-cite must also sit on the cited line.
+        winf = os.path.join(ROOT, 'story-bible', 'prose-window.md')
+        if os.path.isfile(winf):
+            win_lines = {}
+            def win_line_skel(ch, n):
+                key = (ch, n)
+                if key not in win_lines:
+                    f = os.path.join(ROOT, 'work', 'chapters', 'ch-%03d.txt' % ch)
+                    ls = read(f).splitlines()
+                    win_lines[key] = ' ' + skel('\n'.join(
+                        ls[max(0, n - 3):n + 2])) + ' '
+                return win_lines[key]
+            wspans, wbad = spans_of(winf)
+            if wbad:
+                print('   ! CITE-FORMAT prose-window.md: unbalanced quote '
+                      'delimiters (span pairing unreliable)')
+                cite_bad += 1
+            for span, ctx, post in wspans:
+                sp = span.strip()
+                if re.search(r'\.(md|txt|sh|conf|json|ya?ml)$', sp): continue
+                if not prose_ok(sp): continue
+                if FIXCTX.search(ctx) or PREDCTX.search(ctx): continue
+                miss = None
+                for frag in re.split(r'\.{3,}|…|\[\s*\.\.\.\s*\]|\[\.\.\.\]|\s+/\s+', span):
+                    frag = re.sub(r'\[[^\]]{0,40}\]', ' ', frag)
+                    w = skel(frag)
+                    if len(w.split()) < minw: continue
+                    if ' ' + w + ' ' not in drafts_skel:
+                        miss = frag.strip()[:70]; break
+                refs = re.findall(r'\b(\d+):(\d{1,4})\b', post)
+                pre = re.findall(r'\b(\d+):(\d{1,4})\b', ctx)
+                if pre: refs.insert(0, pre[-1])   # the cite left of the quote
+                if not miss and refs:
+                    frags = [re.sub(r'\[[^\]]{0,40}\]', ' ', f)
+                             for f in re.split(r'\.{3,}|…|\[\s*\.\.\.\s*\]|\[\.\.\.\]|\s+/\s+', span)]
+                    frags = [skel(f) for f in frags if len(skel(f).split()) >= minw]
+                    hit = False
+                    for chs, lns in refs:
+                        ch, ln = int(chs), int(lns)
+                        ws = win_line_skel(ch, ln)
+                        if ws and all(' ' + f + ' ' in ws for f in frags):
+                            hit = True; break
+                    if not hit:
+                        print(f'   ! CITE-LINEMISS prose-window.md: "{span.strip()[:70]}"'
+                              f' — cites {", ".join(c+":"+l for c, l in refs[:3])} none on-line')
+                        cite_bad += 1
+                        continue
+                if miss:
+                    print(f'   ! CITE-PHANTOM prose-window.md: "{miss}"'
+                          f' — 0 hits in chapter pool')
+                    cite_bad += 1
+
+    # ---- LOADS_PATH_GATE ----
+    if loads_on and os.path.isfile(loadsfile):
+        txt = read(loadsfile)
+        cands, miss_cands = set(), set()
+        loaded_rows = []   # (kind, seg) — LOADED/MISSING rows resolve ALL path-tokens
+        def expand_braces(p):  # {a,b,c} path expansion
+            m = re.search(r'\{([^{}]+)\}', p)
+            if not m: return [p]
+            return [x for opt in m.group(1).split(',')
+                    for x in expand_braces(p[:m.start()] + opt + p[m.end():])]
+        for line in txt.splitlines():
+            s = line.strip()
+            if not s or s.startswith('#'): continue
+            if (re.match(r'[-*]?\s*(skills?|session|checker|subagent)\b', s, re.I)
+                    and '/' not in s and not re.search(r'\.(md|txt)\b', s)):
+                continue
+            m = re.match(r'(LOADED|MISSING)\s+(.+?)(?:\s+—|—|\s+-\s+|\s+used-at[: ]+|$)', s)
+            if m:
+                kind = 'miss' if m.group(1) == 'MISSING' else 'ok'
+                for part in re.split(r',(?![^{]*\})', m.group(2)):
+                    part = part.strip()
+                    if part: loaded_rows.append((kind, part))
+                continue
+            dm = re.match(r'[-*]?\s*([a-zA-Z0-9_/. -]+)/:\s*(.+)', s)
+            if dm:  # 'dir/: name, name2' compact form
+                for name in re.split(r'[,;·]', dm.group(2)):
+                    name = re.sub(r'\(.*?\)', '', name).strip().split()[0] if name.strip() else ''
+                    if not name or not re.match(r'^[a-zA-Z0-9_]', name): continue
+                    cands.add(name if '/' in name else dm.group(1) + '/' + name)
+                continue
+            for seg in re.split(r'[·;]| \+ ', s):  # PRE-LOAD: a · b · c / a + b joins
+                seg = re.sub(r'\(.*?\)', '', seg).strip().strip('-* ').rstrip('.,:')
+                if re.search(r'\.(md|txt)$', seg) and '/' in seg:
+                    cands.add(seg)
+                else:
+                    for tok in re.findall(r'[A-Za-z0-9_./ -]+?\.(?:md|txt)', seg):
+                        cands.add(tok)
+        cands = {x for p in cands for x in expand_braces(p)}
+        miss_cands = {x for p in miss_cands for x in expand_braces(p)}
+        # a declared path always carries '/' or a file extension — prose tokens
+        # captured by the parse (skill names, labels) are not load claims.
+        cands = {p for p in cands if '/' in p or re.search(r'\.(md|txt|sh|conf)$', p)}
+        miss_cands = {p for p in miss_cands if '/' in p or re.search(r'\.(md|txt|sh|conf)$', p)}
+        for p in sorted(cands | miss_cands):
+            ok, miss = resolve_all(p)
+            path_miss = [w for w in miss if PATHY.search(w)]
+            if p in miss_cands and ok:
+                print(f'   ! LOADS-FALSE-MISSING: "{p}" declared MISSING/skipped but resolves')
+                loads_bad += 1
+            elif p in cands and (not ok or path_miss):
+                bad = p if not ok else ' '.join(path_miss)
+                print(f'   ! LOADS-NOFILE: declared load "{bad}" resolves to no file on disk')
+                loads_bad += 1
+        for kind, p in loaded_rows:
+            for x in expand_braces(p):
+                ok, miss = resolve_all(x)
+                path_miss = [w for w in miss if PATHY.search(w)]
+                if kind == 'miss':
+                    if ok and not path_miss:
+                        print(f'   ! LOADS-FALSE-MISSING: "{x}" declared MISSING/skipped but resolves')
+                        loads_bad += 1
+                elif not ok or path_miss:
+                    bad = x if not ok else ' '.join(path_miss)
+                    print(f'   ! LOADS-NOFILE: declared load "{bad}" resolves to no file on disk')
+                    loads_bad += 1
+
+except Exception as e:
+    print(f'   ! VERIFY-ERROR {type(e).__name__}: {e}')
+    cite_bad = max(cite_bad, 1)
+    loads_bad = max(loads_bad, 1)
+
+print(f'CITE_BAD={cite_bad}')
+print(f'LOADS_BAD={loads_bad}')
+
+PYV
+)
+  echo "-- artifact verification (quotes verbatim-resolve · load paths on disk):"
+  echo "$verifyout" | grep '   ! ' || echo "   clean"
+  if ! echo "$verifyout" | grep -q 'CITE_BAD='; then
+    echo "FAIL: artifact-verification layer errored (no verdict emitted)"
+    pre_fail=1
+  fi
+  citebad=$(echo "$verifyout" | grep -oE 'CITE_BAD=[0-9]+' | grep -oE '[0-9]+')
+  loadsbad=$(echo "$verifyout" | grep -oE 'LOADS_BAD=[0-9]+' | grep -oE '[0-9]+')
+fi
+
+# --- director-layer gates (added 2026-10-11): the director's artifacts get
+# the same hostile treatment as the writer's. Presence is not trust —
+# coverage, freshness, and evidence-cites are re-derived.
+# WINDOW_GATE: prose-window.md must exist (once >=2 chapters shipped), cover
+# the last shipped chapter, carry a verdict, and be newer than the newest
+# draft — a stale window prescribes from a novel that no longer exists.
+if [ "${WINDOW_GATE:-0}" -eq 1 ]; then
+  winf="$tools_dir/../../story-bible/prose-window.md"
+  lastch=$(ls "$tools_dir/../chapters"/ch-*.txt 2>/dev/null | sed 's/.*ch-0*\([0-9]*\).*/\1/' | sort -n | tail -1)
+  nch=$(ls "$tools_dir/../chapters"/ch-*.txt 2>/dev/null | wc -l)
+  if [ "${nch:-0}" -ge 2 ]; then
+    if [ ! -f "$winf" ]; then
+      echo "FAIL: no story-bible/prose-window.md — the director's felt-read layer never ran ($nch chapters shipped)"
+      pre_fail=1
+    else
+      cover=$(grep -oE 'ch\.?([0-9]+)' "$winf" | grep -oE '[0-9]+' | sort -n | tail -1)
+      if [ -n "$lastch" ] && [ -n "$cover" ] && [ "$cover" -lt "$lastch" ]; then
+        echo "FAIL: prose-window.md stale — covers ch.$cover, last shipped ch.$lastch (re-run the fresh-eyes read before directing)"
+        pre_fail=1
+      fi
+      grep -qiE 'PROGRESSING|STALLING|DRIFTING' "$winf" || { echo "FAIL: prose-window.md carries no PROGRESSING/STALLING/DRIFTING verdict"; pre_fail=1; }
+      newdraft=$(ls -t "$tools_dir/../chapters"/ch-*.txt 2>/dev/null | head -1)
+      [ -n "$newdraft" ] && [ "$newdraft" -nt "$winf" ] && { echo "FAIL: prose-window.md older than the newest draft — stale by timestamp"; pre_fail=1; }
+    fi
+  fi
+fi
+
+# BRIEF_GATE: director-brief.md must exist and its 'for ch.N' target must not
+# lag the chapter under check — a brief written for ch.6 prescribing ch.7's
+# check is a stale prescription, and an absent brief = planless direction.
+if [ "${BRIEF_GATE:-0}" -eq 1 ]; then
+  brief="$tools_dir/../../story-bible/director-brief.md"
+  if [ ! -f "$brief" ]; then
+    echo "FAIL: no story-bible/director-brief.md — the director's prescription is missing (never waivable)"
+    pre_fail=1
+  else
+    bn="$chnum"
+    bt=$(grep -oE 'for ch\.?([0-9]+)' "$brief" | grep -oE '[0-9]+' | head -1)
+    if [ -n "$bn" ] && [ -n "$bt" ] && [ "$bt" -lt "$bn" ]; then
+      echo "FAIL: director-brief.md stale — filed 'for ch.$bt', checking ch.$bn (re-run story-director)"
+      pre_fail=1
+    fi
+  fi
+fi
+
+# WAIVER_GATE (added 2026-10-16): every 'author-waived' claim in loads-used /
+# plan.md must cite its W-NN row in story-bible/waivers.md — an uncited waiver
+# is an unrecorded one (AGENTS.md Waiver Discipline).
+if [ "${WAIVER_GATE:-0}" -eq 1 ]; then
+  wav="$tools_dir/../../story-bible/waivers.md"
+  claimfiles="$loadsfile ${f%.txt}/plan.md ${f%.txt}/render-pack.md ${f%.txt}/notes.md"
+  for cf in $claimfiles; do
+    [ -f "$cf" ] || continue
+    while IFS= read -r wline; do
+      wnum=$(echo "$wline" | grep -oE 'W-[0-9]+' | head -1)
+      if [ -z "$wnum" ]; then
+        echo "FAIL: uncited waiver claim in $(basename "$cf"): ${wline:0:80}"
+        pre_fail=1
+      elif [ -f "$wav" ]; then
+        grep -qE "\b$wnum\b" "$wav" || { echo "FAIL: waiver cite $wnum in $(basename "$cf") resolves to no row in waivers.md"; pre_fail=1; }
+      else
+        echo "FAIL: waiver cite $wnum in $(basename "$cf") but no story-bible/waivers.md exists"
+        pre_fail=1
+      fi
+    done < <(grep -noE '\(author-waived[^)]*\)|author-waived [0-9-]+' "$cf")
+  done
+fi
+
+# DECL gate — the Step-0 declaration fields must exist in loads-used, not
+# just the prose claims that imply them (PAYS/PACE missing = the contract
+# chain bypassed: ch-005 PI-02, ch-006 PAYS-1).
+if [ "${DECL_GATE:-0}" -eq 1 ] && [ -f "$loadsfile" ]; then
+  echo "-- Step-0 declaration fields:"
+  for fspec in "PRE-LOAD:PRE.?LOAD" "DIRECTION:DIRECTION:" "PAYS:PAYS:" "PACE:PACE:" "GROWTH:GROWTH:" "SHAPE:SHAPE:" "PLAN:PLAN:" "PACK:PACK:" "REPEAT-OFFENDERS:REPEAT.?OFFENDERS"; do
+    fname="${fspec%%:*}"; fpat="${fspec#*:}"
+    grep -qE "$fpat" "$loadsfile" || { echo "FAIL: loads-used missing $fname declaration"; pre_fail=1; }
+  done
+  [ "${DECL_REGISTER:-0}" -eq 1 ] && ! grep -qiE "REGISTER.?LOAD" "$loadsfile" && { echo "FAIL: loads-used missing REGISTER LOAD declaration (corpus novel)"; pre_fail=1; }
+fi
+
+# NOTES gate — the writer's report must carry its mandatory blocks
+# (check-log / sync-stamp / reader-satisfaction: dropped 3 chapters
+# running despite being flagged each time — ch-002, ch-003, ch-006 C-19).
+if [ "${NOTES_GATE:-0}" -eq 1 ]; then
+  notesfile="${f%.txt}/notes.md"
+  if [ ! -f "$notesfile" ]; then
+    echo "FAIL: no notes.md — the writer's reader-experience report is missing"
+    pre_fail=1
+  else
+    grep -qiE "check.?log|check output|pass 1|gate.?trail|mechanical|audit|re-read" "$notesfile" || { echo "FAIL: notes.md missing check-results block"; pre_fail=1; }
+    grep -qiE "sync.?stamp" "$notesfile" || { echo "FAIL: notes.md missing sync-stamp block"; pre_fail=1; }
+    grep -qiE "reader.?satisfaction" "$notesfile" || { echo "FAIL: notes.md missing reader-satisfaction block"; pre_fail=1; }
+  fi
+fi
+
+# REREADS gate — Step 4.5's receipts: each of the six re-read passes leaves a
+# block (findings or "clean — hunted: ..."). No file = the re-reads are a claim.
+if [ "${REREADS_GATE:-0}" -eq 1 ]; then
+  rrfile="${f%.txt}/rereads.md"; [ -f "$rrfile" ] || rrfile="${f%.txt}.rereads.md"
+  if [ ! -f "$rrfile" ]; then
+    echo "FAIL: no rereads.md — the six self-revision passes left no receipt"
+    pre_fail=1
+  else
+    rrn=$(grep -ciE "re-read|R[1-6]|pass|hunted" "$rrfile")
+    [ "$rrn" -lt 6 ] && { echo "FAIL: rereads.md thin ($rrn pass-rows <6) — receipts must cover every pass"; pre_fail=1; }
+  fi
+fi
+
+# VOCABULARY audit — banned-register wordlist (vocab-banned.txt, one regex per line)
+if [ -n "$VOCAB_FILE" ] && [ -f "$VOCAB_FILE" ]; then
+  vocabpat=$(grep -v '^#' "$VOCAB_FILE" | grep -v '^$' | paste -sd'|' -)
+  vocab=$(grep -cEi "\\b($vocabpat)\\b" "$f" 2>/dev/null); vrc=$?
+  if [ "$vrc" -gt 1 ]; then
+    echo "FAIL: $VOCAB_FILE carries an invalid regex (grep rc=$vrc) — vocabulary ceiling can't run"
+    vocab=999999
+  fi
+  echo "-- vocabulary ceiling (banned-register words):"
+  grep -inE "\\b($vocabpat)\\b" "$f" | sed 's/^/   ! /' | head -12 || true
+else
+  vocab=0
+fi
+
+# HEADER audit — chapter header tag vs configured map ("8:1.1|16:1.2|30:1.3")
+hfail=0
+if [ -n "$HEADER_TAG" ] && [ -n "$chnum" ]; then
+  hdr=$(head -1 "$f" | grep -oE '\([0-9]+\.[0-9]+\)' | tr -d '()')
+  want=""
+  IFS='|' read -ra pairs <<< "$HEADER_TAG"
+  for p in "${pairs[@]}"; do
+    lim="${p%%:*}"; tag="${p##*:}"
+    [ "$chnum" -le "$lim" ] && { want="$tag"; break; }
+  done
+  [ -z "$want" ] && want="$tag"
+  [ "$hdr" = "$want" ] || { echo "   ! header tag ($hdr) != expected ($want) for ch.$chnum"; hfail=1; }
+fi
+
+# first-mention audit — mid-sentence capitalized words not whitelisted
+if [ -n "$WHITELIST_FILE" ] && [ -f "$WHITELIST_FILE" ]; then
+  echo "-- mid-sentence capitalized words (first-mention audit):"
+  wlpat=$(grep -v '^#' "$WHITELIST_FILE" | grep -v '^$' | paste -sd'|' -)
+  base='The|A|An|It|He|She|His|Her|My|Your|If|When|But|And|Or|So|Then|That|This|Not|No|Yes|In|On|At|By|For|From|To|With|We|They|Name|Now|NEW'
+  grep -oE '[a-z,] [A-Z][a-z]+' "$f" | sed 's/^. //' | sort -u | grep -vxE "$base|$wlpat" | sed 's/^/   ? /'
+fi
+
+echo
+# SELF-NEGATION audit — first-time claims beside prior-occurrence words
+if [ "$SELF_NEGATION_AUDIT" -eq 1 ]; then
+  echo "-- same-breath negation risk (first-time claim + prior-use word in one line):"
+  grep -inE '(first time|first real(ly)? time|first proper|first.{0,20}for real).{0,160}(before|once|used to|last (time|summer|winter|night|year)|again|previously)|(before|once|used to|last (time|summer|winter|night|year))[^。]{0,160}(first time|first real|for real|that counts|that mattered|properly)' "$f" | sed 's/^/   ! /' || true
+fi
+
+# QUANTITY audit — every number asserted (verify against each other + physics)
+if [ "$QUANTITY_AUDIT" -eq 1 ]; then
+  echo "-- quantity claims (does the number fit the action? agree with itself?):"
+  grep -noE '[0-9]+[ -](count|counts|second|seconds|minute|minutes|hour|hours|day|days|week|weeks|month|months|year|years|meter|meters|kilometer|kilometers|foot|feet|mile|miles|step|steps|copper|coppers|silver|silvers|gold|golds|percent|block|blocks|floor|floors|walk|walks|stride|strides|breath|breaths|finger|fingers)|\b(dozen|dozens|couple|several|few)\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|twenty|thirty|forty|fifty|hundred|thousand)[ -](count|counts|second|seconds|minute|minutes|hour|hours|day|days|week|weeks|month|months|year|years|meter|meters|kilometer|kilometers|mile|miles|step|steps|copper|coppers|silver|silvers|gold|golds|times|story|stories|floors|walk|walks|stride|strides|breath|breaths|finger|fingers|handspan|stone|stones)\b' "$f" | sed 's/^/   ? /' | head -15 || true
+fi
+
+# REGISTER-DRIFT audit — Western-webfic constructions the reference corpus
+# never uses (style.md "Line-level engine"). Flags must be reconciled in the
+# compliance report; the compare-vs-corpus step lives there too.
+if [ "${REGISTER_AUDIT:-0}" -eq 1 ]; then
+  echo "-- register drift (vs against-the-gods corpus cadence):"
+  emd=$(grep -o '—' "$f" | wc -l); emdper=$(( emd * 1000 / (words + 1) ))
+  printf "%-42s %6d %5s\n" "em-dashes per 1k words" "$emdper" "≤${EMDASH_PER_1K:-15}"
+  sim=$(count 'like |as if|as though'); simper=$(( sim * 1000 / (words + 1) ))
+  printf "%-42s %6d %5s\n" "similes per 1k words" "$simper" "≤${SIMILE_PER_1K:-10}"
+  grep -nE 'and that (was|is|felt|seemed)|and it (was|felt|seemed) (all|worse|wrong|fine|better)' "$f" | sed 's/^/   ! VERDICT-DECLARATION: /' || true
+  grep -nE '(^|[".!?] )[Nn]ot [a-z]+ ?—|(wasn.t|weren.t|didn.t|hadn.t)[^.\n]{0,25}—' "$f" | sed 's/^/   ! WITHHOLD-FLIP: /' || true
+  grep -nE '\bwhich (was|had|felt|seemed)\b' "$f" | sed 's/^/   ! WHICH-TRAIL: /' || true
+  # corpus-delta advisories (added 2026-10-09 — optimizer P4): the cap is
+  # legal room; the corpus baseline is the register. Density above the
+  # measured baseline flags even when under cap.
+  if [ -n "${EMDASH_CORPUS:-}" ] && [ "$emdper" -gt "$(( EMDASH_CORPUS + 1 ))" ]; then
+    printf "%-42s %6d %5s\n" "! em-dash density vs corpus" "$emdper" "corpus~${EMDASH_CORPUS}/1k"
+  fi
+  if [ -n "${CONNECTOR_PATTERN:-}" ]; then
+    conn=$(grep -oiE "$CONNECTOR_PATTERN" "$f" | wc -l)
+    [ "$conn" -lt "${CONNECTOR_FLOOR:-0}" ] && printf "%-42s %6d %5s\n" "! corpus-connector fingerprint" "$conn" ">=${CONNECTOR_FLOOR} expected"
+  fi
+  # ATG-fingerprint floors (added 2026-10-11): the corpus's temperature and
+  # talkiness, measured not vibed. Advisory — scene-type variance is legal;
+  # floors sit at parley-realistic levels, not corpus averages.
+  bangper=$(( $(grep -o '!' "$f" | wc -l) * 1000 / (words + 1) ))
+  [ "$bangper" -lt "${BANG_PER_1K_FLOOR:-0}" ] && printf "%-42s %6d %5s\n" "! exclamation density (corpus ~9.6/1k)" "$bangper" ">=${BANG_PER_1K_FLOOR}/1k expected"
+  qmper=$(( $(grep -o '?' "$f" | wc -l) * 1000 / (words + 1) ))
+  [ "$qmper" -lt "${Q_PER_1K_FLOOR:-0}" ] && printf "%-42s %6d %5s\n" "! question density (corpus ~6.1/1k)" "$qmper" ">=${Q_PER_1K_FLOOR}/1k expected"
+  ellper=$(( $(grep -o '…' "$f" | wc -l) * 1000 / (words + 1) ))
+  [ "$ellper" -lt "${ELL_PER_1K_FLOOR:-0}" ] && printf "%-42s %6d %5s\n" "! ellipsis-trail density (corpus ~12.6/1k)" "$ellper" ">=${ELL_PER_1K_FLOOR}/1k expected"
+  if [ "${DLG_PCT_FLOOR:-0}" -gt 0 ]; then
+    dlg=$(python3 - "$f" <<'PYDLG'
+import re, sys
+t = open(sys.argv[1]).read()
+w = len(t.split())
+q = sum(len(m.split()) for m in re.findall(r'"[^"]*"', t))
+print(int(q * 100 / max(w, 1)))
+PYDLG
+)
+    [ "$dlg" -lt "$DLG_PCT_FLOOR" ] && printf "%-42s %6s %5s\n" "! dialogue share (corpus ~34%)" "$dlg%" ">=${DLG_PCT_FLOOR}% expected"
+  fi
+  if [ "${SENT_MEAN_FLOOR:-0}" -gt 0 ]; then
+    sm=$(python3 - "$f" <<'PYSM'
+import re, sys, statistics
+t = open(sys.argv[1]).read()
+lens = [len(s.split()) for s in re.split(r'(?<=[.!?])\s+', t) if len(s.split()) > 1]
+print(int(statistics.mean(lens)))
+PYSM
+)
+    [ "$sm" -lt "$SENT_MEAN_FLOOR" ] && printf "%-42s %6d %5s\n" "! mean sentence length (corpus ~16-20w)" "$sm" ">=${SENT_MEAN_FLOOR}w expected"
+  fi
+  if [ -n "${MODERN_VOCAB:-}" ]; then
+    python3 - "$f" "$MODERN_VOCAB" <<'PYMV'
+import re, sys
+text, pat = open(sys.argv[1]).read(), sys.argv[2]
+rx = re.compile(pat, re.I)
+for n, line in enumerate(text.split('\n'), 1):
+    narr = re.sub(r'"[^"]*"', '', line)      # quoted mutters/dialogue ride free
+    narr = re.sub(r'\[[^\]]*\]', '', narr)  # panel blocks exempt
+    m = rx.search(narr)
+    if m:
+        print(f"   ! L{n} MODERN-VOCAB in narration: {m.group(0)!r} — {line.strip()[:80]}")
+PYMV
+  fi
+fi
+
+# SCENE-ANCHOR audit — anchor-before-detail (author-locked): each scene's
+# opening paragraph must carry a concrete thing before any evaluation. A
+# one-beat reaction line (≤8 words) is allowed, then the next paragraph
+# must anchor. Proxy for the nitpicker's ordering hunt.
+if [ "${ANCHOR_AUDIT:-0}" -eq 1 ]; then
+  echo "-- scene anchors (concrete thing before evaluation, per scene-open):"
+  python3 - "$f" <<'PY4'
+import re, sys
+text = open(sys.argv[1]).read()
+blocks = re.split(r'\n\*\*\*[^\n]*\n', text)
+concrete = re.compile(r'\b(stone|walls?|floor|doors?|windows?|light|dust|grass|vines?|wood|iron|sky|tower|gate|room|bed|pillars?|hands?|fingers?|hair|eyes|face|legs?|knees?|back|breath|wind|rain|smell(?:ed|s)?|cold|warm|wet|dry|rough|smooth|sharp|blood|cloth|fire|water|earth|soil|leaves|leaf|petals?|beam|crow|table|chair|bread|seeds?|roots?|branch|bark|village|field|house|doorstep|weight|shoulder|palm)\b', re.I)
+for i, blk in enumerate(blocks):
+    paras = [p.strip() for p in blk.split('\n\n')
+             if p.strip() and not p.lstrip().startswith('Chapter') and p.strip() != '*']
+    if not paras: continue
+    head = paras[0]
+    if len(head.split()) <= 8 and len(paras) > 1:
+        head = head + ' ' + paras[1]
+    if not concrete.search(head):
+        print(f"   ! scene {i+1} opens with no concrete anchor: {' '.join(head.split())[:80]}")
+# reaction-before-perception: para 1 carries an evaluative/emotion word
+# with no concrete anchor in the same para (e.g. "…and was stunned.")
+react = re.compile(r'\b(stunned|shocked|amazed|afraid|terrified|delighted|horrified|relieved|confused|wrong|strange|impossible|odd|weird)\b', re.I)
+for i, blk in enumerate(blocks):
+    paras = [p.strip() for p in blk.split('\n\n')
+             if p.strip() and not p.lstrip().startswith('Chapter') and p.strip() != '*']
+    if not paras: continue
+    first = paras[0]
+    if react.search(first) and not concrete.search(first):
+        print(f"   ! scene {i+1} REACTION-BEFORE-PERCEPTION (evaluates before it perceives): {' '.join(first.split())[:80]}")
+PY4
+fi
+
+# BODY-STATE audit — the body can't teleport: a standing-action while the
+# tracked state is sitting/lying/kneeling flags unless a rise/move verb
+# rendered the transition first (author-locked 2026-10-02).
+if [ "${BODY_STATE_AUDIT:-0}" -eq 1 ]; then
+  echo "-- body-state chain (locomotion while seated/lying, no transition):"
+  python3 - "$f" <<'PY5'
+import re, sys
+text = open(sys.argv[1]).read()
+lines = [l for l in text.split('\n') if l.strip()]
+state = 'unknown'   # lying | sitting | kneeling | standing | unknown
+setpos = re.compile(r'\b(sat(?: down)?|was sitting|knelt|was kneeling|lay|was lying|stood|was standing|rose|got (?:up|to his feet)|pushed himself up|slid (?:down|out)|crouched|collapsed|fell|dropped|folded)\b', re.I)
+goto   = re.compile(r'\b(?:he|she|they|[A-Za-z]+ )?(?:sat (?:down|back|in|into|on|up)|knelt|lay down|dropped to|collapsed|sank (?:to|into|down))\b', re.I)
+rise   = re.compile(r'\b(stood|stood up|rose|got up|got to his feet|pushed himself up|climbed (?:out|up)|slid out|slid down off|scrambled up|jumped (?:up|back))\b', re.I)
+loco   = re.compile(r'\b(walked|crossed|strode|paced|stepped (?:forward|back|toward|through|over)|ran|rushed|headed|marched|approached|backed away|went back to|went to the)\b', re.I)
+for n, line in enumerate(lines, 1):
+    if line.strip().startswith('"') or line.strip() in ('*','***') : continue
+    lm, rm = loco.search(line), rise.search(line)
+    if lm and state in ('sitting','lying','kneeling') and not (rm and rm.start() < lm.start()):
+        print(f"   ! L{n}: locomotion while {state} — body teleported (no stand/move transition): {line.strip()[:80]}")
+    if rise.search(line): state = 'standing'
+    if goto.search(line):
+        state = 'sitting' if 'sat' in line.lower() or 'sank' in line.lower() else ('kneeling' if 'knel' in line.lower() else 'lying')
+    if re.search(r'\bknees? (?:folded|buckled|gave)\b', line, re.I): state = 'kneeling'
+    if loco.search(line): state = 'standing'
+PY5
+fi
+
+# INTENSITY audit — body-channel markers (soft; semantic gate lives in the
+# emotion checker)
+if [ "$INTENSITY_AUDIT" -eq 1 ]; then
+  echo "-- emotional intensity (body-channel markers — 0 = likely flat):"
+  intensity=$(grep -coiE 'pulse|heartbeat|heart|breath|breathing|shaking|trembl|hands? (stopped|shook|tightened|clenched|wouldn.t)|throat (worked|closed|tightened)|chest (tight|ached|seized)|blood (roared|rushed)|eyes (burn|sting|watered)|stomach (dropped|knotted|turned)|knees? (gave|buckled|weak)|goosebumps|sweat (broke|beaded)|fists? (clench|curled)|numb|flinch|flinched' "$f")
+  echo "   body-channel hits: $intensity"
+fi
+
+# SPEAKER-TAG audit — 'I say' attribution can't carry another speaker's tag
+# (names come from WHITELIST_FILE — the capitalized-name list)
+if [ "$SPEAKER_TAG_AUDIT" -eq 1 ] && [ -n "$SPEAKER_NAMES_FILE" ] && [ -f "$SPEAKER_NAMES_FILE" ] && [ -n "$DIALOGUE_CLOSE" ]; then
+  echo "-- speaker-tag contradictions (I say + alien tag):"
+  names=$(grep -v '^#' "$SPEAKER_NAMES_FILE" | grep -v '^$' | paste -sd'|' -)
+  tagf=$(grep -cE "$DIALOGUE_CLOSE\s*I (say|tell|ask|answer|call|offer|add|whisper|murmur)\b.*\(($names)\)" "$f" || true)
+  grep -inE "$DIALOGUE_CLOSE\s*I (say|tell|ask|answer|call|offer|add|whisper|murmur)\b.*\(($names)\)" "$f" | sed 's/^/   ! /' | head -6 || true
+fi
+
+# CONTRACTION audit — pronoun/auxiliary contractions banned (possessives OK)
+if [ "$SUBJECT_CONTRACTIONS_BAN" -eq 1 ]; then
+  echo "-- contractions (subject-forms expand; do not/don't etc stay contracted):"
+  contr=$(grep -cEi "\b(It|He|She|That|There|Here|What|Who|Where|When|How|Why|This|These|Those|Nobody|Anybody|Somebody|Everybody|Someone|Anyone|Everyone|Something|Anything|Everything|Nothing)['’](d|ll|re)\b|\b(It|He|She|That|There|Here|What|Who|Where|When|How|Why|This|These|Those|Nobody|Anybody|Somebody|Everybody|Someone|Anyone|Everyone|Something|Anything|Everything|Nothing)['’]s[[:space:]]+([a-z]+ing|[a-z]+ly|not|going|been|done|there|here|off|on|in|out|up|down|out|about|still|already|just|even|only|always|never|right|wrong|all|what|who|where|when|how|why|now|then|so|very|too|a good|an? )|\b(I|You|We|They)['’](m|re|ll|ve|d)\b|\b(let)['’](s)\b|\b(could|would|should|might|must)['’]ve\b" "$f" || true)
+  grep -inE "\b(It|He|She|That|There|Here|What|Who|Where|When|How|Why|This|These|Those|Nobody|Anybody|Somebody|Everybody|Someone|Anyone|Everyone|Something|Anything|Everything|Nothing)['’](s|d|ll|re)\b|\b(I|You|We|They)['’](m|re|ll|ve|d)\b|\b(let)['’](s)\b|\b(could|would|should|might|must)['’]ve\b" "$f" | sed 's/^/   ! /' | head -10 || true
+fi
+
+# VOICE-SPECS audit — natural-attribution speaker stats + never-word gate
+# + spec coverage. Quotes attribute via said-verbs: "…" Name said |
+# Name said, "…" | pronoun tags ("…," he whispered) resolve to the
+# POV-block owner (*** X's POV *** blocks; MAIN_POV config elsewhere) —
+# the mutter register lives in pronoun tags; missing them is how
+# never-word breaches escaped (ch-001 D-04). Advisory output; never-word
+# hits FAIL.
+if [ "$VOICE_SPECS_AUDIT" = "1" ]; then
+  RELDIR="$tools_dir/../../story-bible/relationships"
+  echo "-- voice-specs audit (natural attribution):"
+  python3 - "$f" "$RELDIR" "$MAIN_POV" <<'PY3'
+import re, sys, os, glob
+try:
+    draft = open(sys.argv[1]).read()
+    reldir = sys.argv[2]
+except Exception:
+    print('   (voice-spec audit skipped — unreadable input)')
+    sys.exit(9)
+main_pov = sys.argv[3] if len(sys.argv) > 3 else ''
+verbs = (r'(?:said|says|asked|asks|whispered|whispers|murmured|murmurs|called|calls|'
+         r'added|adds|offered|offers|answered|answers|replied|replies|muttered|mutters|'
+         r'snapped|growled|laughed|repeated|continued|shouted|yelled|exclaimed|'
+         r'protested|admitted|agreed|warned|urged|insisted|suggested|wondered|demanded|'
+         r'breathed|sighed|mumbled|barked|croaked|rasped|drawled|quipped|told)')
+
+# POV-block owner map: *** X's POV *** opens a block owned by X;
+# a bare *** fence closes back to the main POV (MAIN_POV config).
+bounds = [(0, main_pov)]
+for fm in re.finditer(r'(?m)^\*\*\*[^\n]*$', draft):
+    t = fm.group(0)
+    mm = re.match(r'^\*\*\*\s*(.+?)\s+POV\s+\*\*\*\s*$', t)
+    if mm:
+        nm = re.sub(r"'s$", '', mm.group(1).strip())
+        bounds.append((fm.end(), nm))
+    else:
+        bounds.append((fm.end(), main_pov))
+def owner_at(pos):
+    o = main_pov
+    for p, ow in bounds:
+        if p <= pos: o = ow
+        else: break
+    return o or '?'
+
+NONNAME = {'he','she','they','it','i','we','the','then','this','that','his','her',
+           'a','an','and','but','so','as','at','in','on','by','for','to','with','no','not'}
+name_v  = re.compile(r'\b([A-Z][a-z]+)\s+' + verbs + r'\b')       # "…" Name said | Name said, "…"
+v_name  = re.compile(r'\b' + verbs + r'\s+([A-Z][a-z]+)\b')       # "…," said Name
+pron_v  = re.compile(r'\b(?:he|she|they)\s+' + verbs + r'\b', re.I)  # "…," he whispered
+
+spk = {}
+total = 0; unattrib = 0
+for qm in re.finditer(r'"([^"\n]+)"', draft):
+    total += 1
+    q = qm.group(1)
+    aft = draft[qm.end():qm.end()+90]
+    bef = draft[max(0, qm.start()-70):qm.start()]
+    name = None
+    for m in list(name_v.finditer(aft)) + list(v_name.finditer(aft)):
+        if m.group(1).lower() not in NONNAME:
+            name = m.group(1); break
+    if name is None:
+        cand = [m for m in name_v.finditer(bef) if m.group(1).lower() not in NONNAME]
+        if cand: name = cand[-1].group(1)
+    if name is not None:
+        spk.setdefault(name, []).append(q)
+    elif pron_v.search(aft) or pron_v.search(bef):
+        spk.setdefault(owner_at(qm.start()) + ' (pronoun→owner)', []).append(q)
+    else:
+        unattrib += 1
+        spk.setdefault(owner_at(qm.start()) + ' (assumed)', []).append(q)
+
+fails = []
+for name, quotes in sorted(spk.items()):
+    base = re.sub(r' \((pronoun→owner|assumed)\)$', '', name)
+    rel = os.path.join(reldir, base.lower() + '.md')
+    spec = os.path.isfile(rel) and '## Voice Spec' in open(rel).read()
+    lens = [len(q.split()) for q in quotes]
+    print(f"   {name}: {len(quotes)} attributed quotes, avg {sum(lens)/len(lens):.1f}w, max {max(lens)}w"
+          + ('' if spec else '  — NO VOICE SPEC'))
+    if spec:
+        body = open(rel).read()
+        m = re.search(r'Never-words:\*\*([^\n]+)', body)
+        if m:
+            for w in [x.strip().strip('.') for x in m.group(1).split(',') if x.strip()]:
+                if not w or w.startswith('<'): continue
+                for q in quotes:
+                    if re.search(r'\b' + re.escape(w) + r'\b', q, re.I):
+                        print(f"   ! NEVER-WORD '{w}' in {name}'s own mouth: {q[:70]}")
+                        fails.append(1)
+print(f"   coverage: {total} quoted lines — {unattrib} carried no said-verb tag (checked vs block-owner)")
+if not spk:
+    print('   (no attributed quotes found)')
+sys.exit(1 if fails else 0)
+PY3
+  vfail=$?
+fi
+
+# ── PHENOMENON-GRAVITY audit (power-display beats w/o scale/witness — advisory)
+if [ "${GRAND_AUDIT:-1}" = "1" ]; then
+  echo "-- phenomenon-gravity (power-display beats lacking scale/witness):"
+  grep -nEi '\b(beam|pillar of|wave (came|rolled|went)|exploded|blazed|ignit|erupt)' "$f" | while read -r line; do
+    ln="${line%%:*}"
+    context=$(sed -n "$((ln>1?ln-1:1)),$((ln+1))p" "$f" | tr '\n' ' ')
+    if ! echo "$context" | grep -qiE '\b(every|whole|all of|entire|hundred|thousand|dozens|miles|kilometers|everyone|anybody|visible)\b'; then
+      echo "   ! L$ln: power-display beat with no scale/witness language — grandness may be starved"
+    fi
+  done
+fi
+
+# ── DEVOTION audit (worship-capable beats w/o ritual/voice — advisory)
+if [ "${DEVOTION_AUDIT:-1}" = "1" ]; then
+  echo "-- devotion audit (kneel/worship beats lacking ritual/voice):"
+  grep -nEi '\b(kneel|knelt|kneeling|prostrat|worship|reveren|down to (his|her|its|their|one.s) knees)' "$f" | while read -r line; do
+    ln="${line%%:*}"
+    context=$(sed -n "$((ln>2?ln-2:1)),$((ln+2))p" "$f" | tr '\n' ' ')
+    if ! echo "$context" | grep -qiE '\b(pray|prayer|sang|sing|song|chant|hymn|forehead|palms|bow|bowed|praise|altar|shrine|pilgrim|awe)\b'; then
+      echo "   ! L$ln: worship-capable beat with no ritual/voice rendered — devotion may be starved"
+    fi
+  done
+fi
+
+# MONTAGE audit — elapsed time covered by activity-enumeration
+# ("The first day he re-read… He sorted… He hauled…"). Clustered
+# lapse-markers are the proxy; enumeration without markers is the
+# nitpicker's hunt. Advisory — reconcile each in the compliance report.
+if [ "${MONTAGE_AUDIT:-0}" -eq 1 ]; then
+  echo "-- montage candidates (elapsed time told as a checklist):"
+  python3 - "$f" <<'PY6'
+import re, sys
+text = open(sys.argv[1]).read()
+paras = [p.strip() for p in re.split(r'\n\s*\n', text) if p.strip()]
+def narration(p):
+    return not (p.startswith('"') or p.startswith('[') or p.startswith('*'))
+lapse = re.compile(r'\b(the (first|next|second|third|fourth|last) (day|night|morning|evening|week)'
+                   r'|day after day|over the next|for (a |an |two |three |four |five |six |seven |ten |twelve |[0-9]+ )?(days|nights|hours|weeks)'
+                   r'|by (morning|nightfall|dawn|dusk|the (first|next|second|third|fourth|last) (day|night|morning|evening))'
+                   r'|(days|nights|weeks|hours) (passed|went by|wore on))\b', re.I)
+hits = set(i for i, p in enumerate(paras) if narration(p) and lapse.search(p))
+# continuation paras: an unmarked paragraph opening "He/She/They <verb>"
+# right after a marked one is part of the same enumeration stretch.
+cont = re.compile(r'^(He|She|They|It|I|We|And then|Then)\b[^.]{0,60}')
+for i, p in enumerate(paras):
+    if i in hits or not narration(p): continue
+    prev_marked = i > 0 and (i - 1) in hits
+    if prev_marked and cont.match(p) and len(p.split()) < 120:
+        hits.add(i)
+mark = '!' if len(hits) >= 3 else '?'
+for i in sorted(hits):
+    print(f"   {mark} para {i+1}: {' '.join(paras[i].split())[:90]}")
+if len(hits) >= 3:
+    print(f"   ({len(hits)} elapsed-time enumeration paragraphs — verify each is anchored/textured, not a to-do list)")
+PY6
+fi
+
+# STACCATO audit — runs of very short sentences inside narration.
+# Short buys impact; 3+ in a row in a quiet stretch reads jerky/
+# monotonous. Advisory — the nitpicker reads the tension they sit in.
+if [ "${STACCATO_AUDIT:-0}" -eq 1 ]; then
+  echo "-- staccato runs (>=${STACCATO_RUN:-3} consecutive sentences <=${STACCATO_WORDS:-8} words):"
+  python3 - "$f" "${STACCATO_WORDS:-8}" "${STACCATO_RUN:-3}" <<'PY7'
+import re, sys
+text, maxw, need = open(sys.argv[1]).read(), int(sys.argv[2]), int(sys.argv[3])
+for pi, para in enumerate(re.split(r'\n\s*\n', text), 1):
+    p = para.strip()
+    if not p or p.startswith('"') or p.startswith('[') or p.startswith('*'): continue
+    sents = re.split(r'(?<=[.!?])\s+', p)
+    run = []
+    for s in sents:
+        core = re.sub(r'"[^"]*"', '', s)           # quoted speech rides free
+        if 0 < len(core.split()) <= maxw: run.append(s.strip())
+        else:
+            if len(run) >= need:
+                print(f"   ! para {pi}: {len(run)} short sents — \"{' '.join(run)[:80]}…\"")
+            run = []
+    if len(run) >= need:
+        print(f"   ! para {pi}: {len(run)} short sents — \"{' '.join(run)[:80]}…\"")
+PY7
+fi
+
+# THOUGHT-RUN / THOUGHT-END caps — consecutive thought-open paragraphs, and
+# thought marks crowding the closing stretch. Advisory prints vs caps.
+if [ -n "$THOUGHT_OPEN" ] && { [ "${THOUGHT_RUN_CAP:-0}" -gt 0 ] || [ "${THOUGHT_END_CAP:-0}" -gt 0 ]; }; then
+  echo "-- thought caps (runs / closing-stretch marks):"
+  python3 - "$f" "$THOUGHT_OPEN" "${THOUGHT_RUN_CAP:-0}" "${THOUGHT_END_CAP:-0}" <<'PYTR'
+import re, sys
+text, mark, runcap, endcap = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+paras = [p.strip() for p in re.split(r'\n\s*\n', text) if p.strip()]
+run = best = 0
+for p in paras:
+    if p.startswith(mark): run += 1; best = max(best, run)
+    else: run = 0
+if runcap: print(f"   thought-para runs (longest): {best}  cap {runcap}")
+if endcap:
+    tail = paras[int(len(paras)*0.85):]
+    print(f"   thought marks in closing ~15%: {sum(p.count(mark) for p in tail)}  cap {endcap}")
+PYTR
+fi
+
+# READOUT audit — a mechanic the POV hasn't met taught by display
+# before the world showed it (info-dump wearing the system's clothes).
+# Legal order: test/observe first, display confirms/prices after.
+if [ "${READOUT_AUDIT:-0}" -eq 1 ]; then
+  echo "-- mechanic-by-readout (display teaches before the world shows):"
+  grep -nEi '\b(panel|screen|interface|display|window|manual|ledger|notice|prompt|terminal|guide|book)(.s|s)?\b[^.!?]{0,25}\b(said|told|read|showed|listed|laid|displayed|informed|explained|described|spelled|gave)\b|\b(read|learned|found|saw|checked|pulled up) (it |that |them |the [a-z]+ )?(from|on|in|off) (the |a |his |her )?(panel|screen|display|window|manual|ledger|readout|interface)\b' "$f" | sed 's/^/   ! READOUT: /' | head -10 || true
+fi
+
+# ANTITHESIS audit — the "not X but Y" family is rationed (author cap:
+# <=1/chapter). Over-cap lines rewrite to what the thing IS — or get
+# reconciled in the compliance report.
+if [ "${ANTITHESIS_CAP:-0}" -gt 0 ]; then
+  antiout=$(python3 - "$f" <<'PY8'
+import re, sys
+pats = [
+    re.compile(r"\bnot\b[^.!?\n]{0,45}\b(?:but|rather|instead)\b", re.I),
+    re.compile(r"\bn['’]t\b[^.!?\n]{0,45}\b(?:but|rather|instead)\b", re.I),
+    re.compile(r"[.!?][\"'’]?\s+(?:Not|No)\s+[a-z]+[,.]"),
+    re.compile(r"\bno\s+[a-z]+s?\s+[a-z]+ing\b", re.I),
+    re.compile(r",\s*and not\s+(?:the|a|an)\b", re.I),
+]
+hits = [(n, l.strip()) for n, l in enumerate(open(sys.argv[1]), 1)
+        if any(p.search(l) for p in pats)]
+print(len(hits))
+for n, l in hits[:10]:
+    print(f"   ! ANTITHESIS L{n}: {l[:88]}")
+PY8
+)
+  antithesis=$(echo "$antiout" | head -1)
+  printf "%-42s %6d %5s\n" "not-X-but-Y antithesis family" "$antithesis" "<=$ANTITHESIS_CAP"
+  [ "${antithesis:-0}" -gt "$ANTITHESIS_CAP" ] && echo "$antiout" | tail -n +2
+fi
+
+# DUP_WORD audit — adjacent duplicated words ("the the", "had had")
+if [ "${DUP_WORD_AUDIT:-0}" -eq 1 ]; then
+  dupw=$(grep -nEi '\b([a-zA-Z]+)[[:space:]]+\1\b' "$f" || true)
+  [ -n "$dupw" ] && { echo "-- adjacent duplicated words:"; echo "$dupw" | head -20 | sed 's/^/   ! /'; }
+fi
+
+# DOUBLE_TAG audit — the glimpse owner self-tagging inside their own
+# *** block (the owner doesn't get an attribution inside their own POV)
+if [ "${DOUBLE_TAG_AUDIT:-0}" -eq 1 ] && [ -n "$POV_FENCE" ]; then
+  python3 - "$f" <<'PY2' 2>/dev/null
+import re, sys
+lines = open(sys.argv[1]).read().split('\n')
+owner = None
+out = []
+for i, ln in enumerate(lines, 1):
+    s = ln.strip()
+    m = re.match(r"^\*\*\*\s*(.+?)(?:'s|’s)?\s*POV\s*\*\*\*\s*$", s, re.I)
+    if m:
+        owner = m.group(1).strip()
+        continue
+    if s == '***' and owner:
+        owner = None
+        continue
+    if owner:
+        parts = owner.split()
+        first = parts[-1] if parts[0].lower() in ('the','a','an') else parts[0]
+        if (re.search(r'\b' + re.escape(first) + r"\b[^\n]{0,30}(said|asked|whispered|muttered|thought|replied|sighed)", ln, re.I)
+            or re.search(r'\(' + re.escape(first) + r'\)', ln)):
+            out.append(f"{i}: {s[:80]}")
+for o in out[:20]:
+    print("   ! " + o)
+if out:
+    print(f"   (DOUBLE_TAG: {len(out)} self-attribution(s) inside own POV block)")
+PY2
+fi
+
+# === VERDICT ===
+fail=0
+[ "${pre_fail:-0}" -eq 1 ] && fail=1
+[ "${vfail:-0}" -eq 1 ] && { echo "FAIL: never-words spoken by their owner (see audit above)"; fail=1; }
+[ "${vfail:-0}" -eq 9 ] && echo "   ! advisory: voice-spec audit skipped (input error)"
+
+# banned-markup gate — e.g. italic self-talk *'…'* when 『』 is the convention
+if [ -n "$SELF_TALK_PATTERN" ]; then
+  ital_self=$(count "$SELF_TALK_PATTERN")
+  [ "$ital_self" -gt 0 ] && { echo "FAIL: banned self-talk markup ($ital_self)"; fail=1; }
+fi
+
+[ "${contr:-0}" -gt 0 ] && { echo "FAIL: $contr subject-contractions (expand: she is / I will)"; fail=1; }
+[ "${tagf:-0}" -gt 0 ] && { echo "FAIL: $tagf speaker-tag contradictions (I say + alien tag)"; fail=1; }
+[ "$ASCII_QUOTES_OK" -eq 0 ] && [ "$dq" -gt 0 ] && { echo "FAIL: ASCII quotes ($dq)"; fail=1; }
+[ "$words" -lt "$WORD_HARD_FLOOR" ] && { echo "FAIL: word count $words < $WORD_HARD_FLOOR floor"; fail=1; }
+[ "$words" -lt "$WORD_FLOOR" ] && echo "   ! advisory: $words < $WORD_FLOOR (thin chapter — verify the shape earns it)"
+
+# de-contraction corruption family — blind expansion passes produce these
+# signatures. Modal+past-participle is never grammatical.
+if [ "$CORRUPTION_FAMILY" -eq 1 ]; then
+  edstem='need|feed|seed|breed|bleed|heed|deed|speed|freed|agreed|decreed|proceed|exceed|succeed|wed|shed|shred|embed|bed'
+  corr1=$(grep -oE "\bwould [a-zA-Z]+ed\b" "$f" | grep -vcE "\bwould ($edstem)\b" || true)
+  corr2=$(grep -cE "\b(is|are|was|were) (never|ever|already|just|not) been\b" "$f" || true)
+  corr3=$(grep -cE "\bwho is (never|ever)\b" "$f" || true)
+  corr4=$(grep -cE "\b(is|are|was|were) (never|ever|already|just|not) (watched|noticed|decided|waited|looked|heard|slid|feared|read|dropped|caught|fed|thanked|mapped|climbed|tried|learned|born|seen)\b" "$f" || true)
+  [ "$corr1" -gt 0 ] && { echo "FAIL: would+V2 corruption ($corr1) — expand to true auxiliary"; fail=1; }
+  [ "$corr2" -gt 0 ] && { echo "FAIL: is/are..been corruption ($corr2)"; fail=1; }
+  [ "$corr3" -gt 0 ] && { echo "FAIL: who-is+adv corruption ($corr3)"; fail=1; }
+  [ "$corr4" -gt 0 ] && echo "   ! advisory: $corr4 possible is-adv-V2 corruption (or legal passive) — eyeball"
+  poss=$(grep -cE "\b(someone|nobody|everyone|anyone) is (a |an |the )?[a-z]+\b" "$f" || true)
+  [ "$poss" -gt 0 ] && echo "   ! advisory: $poss possible 's→is possessive corruption — eyeball"
+fi
+
+[ "$ABSTRACTION_BAN" -eq 1 ] && [ "$abstot" -gt 0 ] && { echo "FAIL: abstraction patterns ($abstot)"; fail=1; }
+if [ -n "$POV_FENCE" ]; then
+  [ "$parity" -ne 0 ] && { echo "FAIL: unbalanced $POV_FENCE fences"; fail=1; }
+  [ "$opens" != "$closes" ] && { echo "FAIL: POV-open fences ($opens) != bare closes ($closes) — every glimpse needs a named open + bare close"; fail=1; }
+fi
+if [ "$TENSE" = "present" ]; then
+  if grep -q "tense:memoir" "$f"; then
+    echo "  (memoir-exception: past-tense anchors exempt — documented)"
+  else
+    [ "$past" -gt 3 ] && { echo "FAIL: past-tense anchors ($past>3)"; fail=1; }
+  fi
+fi
+if [ "$TENSE" = "past" ]; then
+  [ "$pres" -gt 3 ] && { echo "FAIL: present-tense anchors ($pres>3) — narration is past tense"; fail=1; }
+fi
+[ "$SCAFFOLD_FLOOR" -gt 0 ] && [ "${scaf:-99}" -lt "$SCAFFOLD_FLOOR" ] && { echo "FAIL: under-explained (scaffolds $scaf<$SCAFFOLD_FLOOR)"; fail=1; }
+[ "$CLAIMS_GATE" -eq 1 ] && [ "$claims" -gt 0 ] && [ ! -f "$claimfile" ] && { echo "FAIL: $claims history claims unverified (no $claimfile)"; fail=1; }
+[ "$BEATS_GATE" -eq 1 ] && [ "${beatcount:-0}" -gt 0 ] && [ ! -f "$beatsfile" ] && { echo "FAIL: $beatcount compressed-action candidates unverified (no $beatsfile)"; fail=1; }
+[ "$LOADS_GATE" -eq 1 ] && [ ! -f "$loadsfile" ] && { echo "FAIL: no loads-used log ($loadsfile)"; fail=1; }
+[ "$LOADS_GATE" -eq 1 ] && [ "${unver:-0}" -gt 0 ] && { echo "FAIL: $unver unverified loads-used rows"; fail=1; }
+[ "${citebad:-0}" -gt 0 ] && { echo "FAIL: $citebad phantom/stale artifact quotes (evidence layer unverifiable)"; fail=1; }
+[ "${loadsbad:-0}" -gt 0 ] && { echo "FAIL: $loadsbad loads-used path faults (declared loads don't resolve)"; fail=1; }
+if [ "$ENGINES_GATE" -eq 1 ]; then
+  if [ ! -f "$enginesfile" ]; then
+    echo "FAIL: no engines.md scene-engine declaration ($enginesfile) — chapter-writer Step 0.9"; fail=1
+  else
+    grep -qE 'SCENE .+WANT|WANT:' "$enginesfile" || { echo "FAIL: engines.md missing SCENE engine cards (WANT:)"; fail=1; }
+    grep -qE 'CONSTANTS' "$enginesfile" || { echo "FAIL: engines.md missing CONSTANTS block"; fail=1; }
+    grep -qE 'TELL-POOLS' "$enginesfile" || echo "   ! engines.md missing TELL-POOLS block (advisory)"
+  fi
+fi
+if [ "${PACK_GATE:-0}" -eq 1 ]; then
+  packfile="${f%.txt}/render-pack.md" # pre-drafter Step 6 — the surface spec
+  if [ -f "$packfile" ]; then
+    grep -qiE 'touch.?manifest' "$packfile" || { echo "FAIL: render-pack.md missing Touch-Manifest"; fail=1; }
+    grep -qE 'PAINT' "$packfile" || { echo "FAIL: render-pack.md missing scene PAINT sections"; fail=1; }
+    grep -qiE 'inventions' "$packfile" || echo "   ! render-pack.md missing Inventions table (advisory)"
+  elif ! grep -qiE 'PACK: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
+    echo "FAIL: no render-pack.md ($packfile) and no PACK waiver declared in loads-used — pre-drafter Step 6"; fail=1
+  fi
+fi
+if [ "$REGDIFF_GATE" -eq 1 ]; then
+  rdfile="${f%.txt}/register-diff.md"
+  if [ ! -f "$rdfile" ]; then
+    echo "FAIL: no register-diff.md ($rdfile) — writer Re-read 6 corpus artifact"; fail=1
+  else
+    grep -qiE 'corpus files' "$rdfile" || { echo "FAIL: register-diff.md missing corpus-file list"; fail=1; }
+    rdv=$(grep -cE '^\s*VERDICT:' "$rdfile")
+    [ "$rdv" -lt 3 ] && { echo "FAIL: register-diff.md carries $rdv verdict pairs (<3 required)"; fail=1; }
+  fi
+  if [ -f "$loadsfile" ] && [ -n "$CORPUS_HINT" ]; then
+    grep -qiE "$CORPUS_HINT" "$loadsfile" || echo "   ! advisory: loads-used shows no corpus row — REGISTER LOAD not evidenced"
+  fi
+fi
+[ "${vocab:-0}" -gt 0 ] && { echo "FAIL: $vocab banned-register words (vocabulary ceiling)"; fail=1; }
+[ "$hfail" -gt 0 ] && { echo "FAIL: header tag wrong/missing"; fail=1; }
+[ "${ANTITHESIS_HARD:-0}" -eq 1 ] && [ "${antithesis:-0}" -gt "${ANTITHESIS_CAP:-0}" ] && { echo "FAIL: $antithesis antithesis-family constructions > cap $ANTITHESIS_CAP"; fail=1; }
+
+# comparison-abstraction ban
+if [ "$ABSTRACTION_BAN" -eq 1 ]; then
+  cmp_abst=$(grep -nE "just like how|like how the|like the whole|as [a-z]+ as the (whole|whole of)" "$f" | head -5)
+  [ -n "$cmp_abst" ] && { echo "FAIL: comparison-to-abstraction banned constructions:"; echo "$cmp_abst"; fail=1; }
+fi
+
+# plan self-audit receipt — a planned chapter must leave plan-self-audit.md
+# (pipeline-integrity H11 audits content; this gate audits existence)
+if [ "${PLAN_AUDIT_GATE:-0}" -eq 1 ]; then
+  if [ -f "${f%.txt}/plan.md" ] && [ ! -f "${f%.txt}/plan-self-audit.md" ]; then
+    echo "FAIL: plan.md exists but no plan-self-audit.md — the plan self-audit left no receipt"; fail=1
+  fi
+fi
+
+# world-threads declaration — plan must name its non-MC surfaces
+if [ "$WORLD_THREADS_GATE" -eq 1 ]; then
+  planf="${f%.txt}/plan.md"
+  if [ -f "$planf" ]; then
+    if ! grep -qiE '^\*\*world-threads:\*\*' "$planf"; then
+      echo "FAIL: plan.md missing **world-threads:** line (world-motion declaration)"; fail=1
+    elif grep -qiE '^\*\*world-threads:\*\*\s*$' "$planf"; then
+      echo "FAIL: world-threads declared but empty — name the surface or 'none — reason'"; fail=1
+    fi
+  else
+    echo "FAIL: plan.md missing entirely — an unplanned chapter can't be gated"; fail=1
+  fi
+fi
+
+# lookahead past-due sweep — rows whose needed-by has passed without ✅/🔶
+LA="$tools_dir/../../story-bible/lookahead.md"
+if [ "$LOOKAHEAD_SWEEP" -eq 1 ] && [ -f "$LA" ] && [ -n "$chnum" ]; then
+  overdue=$(awk -v cn="$chnum" '
+    /ch\.[0-9]+/ && ($0 ~ /❌|🟡/) {
+      i0=index($0,"ch."); rest=substr($0,i0+3)
+      match(rest,/^[0-9]+/); n=substr(rest,RSTART,RLENGTH)+0
+      if(n>0 && n<=cn) print "    " substr($0,1,88)
+    }' "$LA")
+  [ -n "$overdue" ] && { echo "FAIL: lookahead past-due rows (needed-by passed, status ❌/🟡):"; echo "$overdue" | cut -c1-90; fail=1; }
+fi
+
+# DOB hard gate — every character card must carry a Born: field; ages derive
+# from Born + calendar.md's current date, never guessed on the fly.
+CHARDIR="$tools_dir/../../story-bible/characters"
+if [ "$DOB_GATE" -eq 1 ] && [ -d "$CHARDIR" ]; then
+  missdob=$(grep -L "Born:" "$CHARDIR"/*.md 2>/dev/null | grep -v "_template")
+  [ -n "$missdob" ] && { echo "FAIL: character cards missing Born: field:"; echo "$missdob" | sed 's/.*\//g' | sed 's/^/    /'; fail=1; }
+fi
+
+# calendar-row hard gate — this chapter must have a dated row in calendar.md
+CAL="$tools_dir/../../story-bible/calendar.md"
+if [ "$CALENDAR_GATE" -eq 1 ] && [ -f "$CAL" ] && [ -n "$chnum" ]; then
+  grep -qE "^\| *${chnum}[^0-9]" "$CAL" || { echo "FAIL: no calendar.md date-log row for ch.$chnum — stamp the in-world date before delivery"; fail=1; }
+fi
+
+# calendar-header gate — the `Current in-world date` header must not lag the
+# gated chapter (a correct row under a stale header is still a stale clock).
+# Compares the newest post-ch.N stamp in the file against the gated chapter.
+if [ "${CAL_HEADER_GATE:-0}" -eq 1 ] && [ -f "$CAL" ] && [ -n "$chnum" ]; then
+  hdr=$(grep -oE "post-ch\.? *[0-9]+" "$CAL" | grep -oE "[0-9]+" | sort -n | tail -1)
+  if [ -z "$hdr" ]; then
+    echo "FAIL: calendar.md has no parseable 'post-ch.N' Current-date header (gate armed — write the header)"
+    fail=1
+  elif [ "$hdr" -lt "$chnum" ]; then
+    echo "FAIL: calendar.md Current-date header stale — newest stamp is post-ch.$hdr but gating ch.$chnum (advance the header, not just the row)"
+    fail=1
+  fi
+fi
+
+# sync-manifest gate — the post-chapter sync must close with
+# work/chapters/ch-NNN/sync.md dispositioning every member of sync-set.conf
+# (stamped / created / no-change). `stamped` entries get the ch.N mark
+# re-verified inside the bible file — nothing silently dropped; a row glued
+# to a previous line's tail fails the ^|-anchored row check by design.
+SYNCSET="$tools_dir/sync-set.conf"
+BIBLE="$tools_dir/../../story-bible"
+chpad=$(printf "%03d" "$chnum")
+syncfile="$(dirname "$f")/ch-${chpad}/sync.md"
+if [ "${SYNC_GATE:-0}" -eq 1 ] && [ -n "$chnum" ]; then
+  if [ ! -f "$syncfile" ]; then
+    echo "FAIL: no sync manifest at work/chapters/ch-${chpad}/sync.md — the post-chapter sync didn't close (or its proof wasn't written)"
+    fail=1
+  elif [ -f "$SYNCSET" ]; then
+    while IFS= read -r req || [ -n "$req" ]; do
+      req="${req%%#*}"; req="$(echo "$req" | tr -d '[:space:]')"
+      [ -z "$req" ] && continue
+      # boundary-aware match: 'ledger.md' must not match 'growth-ledger.md'
+      # lines; dir entries ('relationships/') match as path prefixes.
+      reqesc=$(printf '%s' "$req" | sed 's/[].[\*^$/]/\\&/g')
+      if [ "${req%/}" != "$req" ]; then
+        line=$(grep -E "(^|[^a-zA-Z0-9/_.-])${reqesc}" "$syncfile" | head -1)
+      else
+        line=$(grep -E "(^|[^a-zA-Z0-9/_.-])${reqesc}([^a-zA-Z0-9/_.-]|$)" "$syncfile" | head -1)
+      fi
+      if [ -z "$line" ]; then
+        echo "FAIL: sync-set member '$req' absent from sync.md — dropped sync step"
+        fail=1; continue
+      fi
+      case "$line" in *no-change*) continue ;; esac
+      case "$req" in
+        chapter-summaries*)
+          [ -f "$BIBLE/chapter-summaries/ch-${chpad}.md" ] || { echo "FAIL: chapter-summaries/ch-${chpad}.md missing"; fail=1; }
+          continue ;;
+        */) continue ;;   # directory row — manifest coverage is the check
+      esac
+      tgt="$BIBLE/$req"
+      [ -f "$tgt" ] || { echo "FAIL: sync.md stamps '$req' but $req does not exist in story-bible"; fail=1; continue; }
+      grep -qE "ch\.? *${chnum}([^0-9]|$)|ch-0*${chnum}([^0-9]|$)|^\| *${chnum}([^0-9]|$)|Chapter +${chnum}([^0-9]|$)" "$tgt" \
+        || { echo "FAIL: sync.md stamps '$req' but no ch.${chnum} mark found inside it"; fail=1; }
+    done < "$SYNCSET"
+  fi
+fi
+
+# chain-completeness gate — the previous chapter must carry its score.md +
+# audit/ dir (the scorer→director chain can't be silently skipped). Runs one
+# chapter late by design: gating ch.N verifies ch.N-1 shipped complete.
+if [ "${CHAIN_GATE:-0}" -eq 1 ] && [ -n "$chnum" ] && [ "$chnum" -gt 1 ]; then
+  prevd=$(printf "%s/ch-%03d" "$(dirname "$f")" "$((chnum - 1))")
+  [ -d "$prevd" ] || prevd=$(printf "%s/ch-%d" "$(dirname "$f")" "$((chnum - 1))")
+  if [ -d "$prevd" ]; then
+    [ -f "$prevd/score.md" ] || { echo "FAIL: ch.$((chnum-1)) has no score.md — the scorer link of the post-gate chain never ran"; fail=1; }
+    [ -f "$prevd/audit/TALLY.md" ] || { echo "FAIL: ch.$((chnum-1)) has no audit/TALLY.md — the gate ledger is missing"; fail=1; }
+    for c in consistency dialogue emotion nitpick pipeline; do
+      [ -s "$prevd/audit/$c.md" ] || echo "   ! advisory: ch.$((chnum-1)) audit/$c.md missing or empty (checker dropped from fan-out)"
+    done
+  fi
+fi
+
+if [ $fail -eq 0 ]; then echo "PASS: hard gates clean"; else exit 1; fi

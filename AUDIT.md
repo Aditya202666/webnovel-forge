@@ -1,0 +1,111 @@
+# Repo audit: webnovel-forge
+
+**What this repo does:** A fiction-writing engine for AI agents, not an app. ~56 markdown
+"skills" (20,000 lines of procedures) tell an agent how to plan, write, and check webnovel
+chapters; per-novel data lives in `../novels/`. The only executable code is
+`tools/chapter-check.sh` (1,407 lines — the mechanical gate every chapter must pass) and
+`tools/gate-diff.sh` (config-drift detector), copied into each novel at setup.
+
+**Load assumed:** one author, one chapter at a time, invoked by an AI agent. No concurrency.
+The gate is the enforcement layer for the whole system — if it quietly passes something bad,
+nothing downstream catches it.
+
+**Status:** all 15 findings fixed 2026-11-09.
+
+---
+
+## Must fix
+
+1. **The anti-fabrication gate can pass fabricated loads** (`tools/chapter-check.sh:L305-348`)
+   - **What this is:** `LOADS_PATH_GATE` (armed) verifies every file a chapter claims to have
+     loaded actually exists on disk. `resolve()` added *every directory under `~/Projects/`*
+     as a search root, then fell back to a recursive basename glob.
+   - **Problem:** Demonstrated — declaring `LOADED sources.md` in a novel with no such file
+     passed clean by resolving to `Projects/DEV/career-os/research/sources.md`.
+   - **Fix:** Basename fallback restricted to the novel root and the engine dir.
+
+2. **The gate silently disarms itself when template resolution fails** (`tools/chapter-check.sh:L94-101`)
+   - **Problem:** The `**Template:**` row required a literal leading `-`; a missing template
+     dir printed a WARN to stdout then still exited 0 → "PASS".
+   - **Fix:** named-but-missing template is now a hard FAIL (`exit 1`). `engine_root` also
+     falls back to the script's own location, so a renamed engine dir still resolves.
+
+3. **A gate the config says is armed did not exist** (`templates/*/checks.conf`)
+   - **Problem:** `PLAN_AUDIT_GATE`, `THOUGHT_RUN_CAP`, `THOUGHT_END_CAP` were set in configs
+     but never read by the script.
+   - **Fix:** all three implemented (plan-self-audit receipt check; advisory thought-run and
+     thought-end counts). Duplicate shadowed `THOUGHT_RUN_CAP` removed in the pto template.
+
+4. **Two hard gates contradicted each other on waiver format**
+   - **Problem:** `PACK_GATE` accepted `PACK: none (author-waived)` bare while `WAIVER_GATE`
+     required a `W-NN` cite; `AGENTS.md` and `_shared/load-index.md` documented the bare form.
+   - **Fix:** docs corrected to `PACK: none (author-waived, W-NN)` /
+     `PLAN: none (author-waived, W-NN)`. The W-NN ledger rule stands.
+
+5. **Tool failures failed open** (`tools/chapter-check.sh`)
+   - **Problem:** missing/crashed `python3` → beats audit reported "0 candidates" → PASS.
+     A malformed regex in `tics.conf`/`vocab-banned.txt` → count 0 → "clean".
+   - **Fix:** `command -v python3` guard at top; `count()` returns 999999 on grep errors;
+     missing `BEATS_COUNT` is a FAIL; invalid vocab regex is a FAIL.
+
+6. **No version control on the enforcement layer**
+   - **Problem:** 20k lines of skills + the gate script with no git; the only backup was a
+     month-stale `.zip`.
+   - **Fix:** `git init` + initial commit.
+
+7. **Chapter number parsed three different ways** (`tools/chapter-check.sh`)
+   - **Problem:** `head -1` in two places, `tail -1` in the lookahead sweep — `ch-009-v2.txt`
+     gated different checks against different chapters; `draft-v1.txt` mapped to ch.1.
+   - **Fix:** one canonical parse `ch-?[0-9]+` at the top; non-chapter filenames no longer
+     map to a chapter.
+
+## Should fix
+
+8. **The gate script was deployed by copy, unwatched** (`tools/gate-diff.sh`, novels)
+   - **Problem:** `gate-diff` baselined configs but not the script itself; copies had already
+     drifted (1-line diff).
+   - **Fix:** engine script accepts `FORGE_TOOLS_DIR`; each novel's `work/tools/*.sh` is now
+     a ~5-line wrapper execing the engine copy. Archived novel snapshots left frozen.
+
+9. **~15 config switches missing from the defaults block** (`tools/chapter-check.sh:L14-85`)
+   - **Problem:** `VOICE_SPECS_AUDIT`, `SYNC_GATE`, `CAL_HEADER_GATE`, `REGISTER_AUDIT`,
+     `ANCHOR_AUDIT`, `BODY_STATE_AUDIT`, `GRAND_AUDIT` (defaulted ON), `DEVOTION_AUDIT`
+     (defaulted ON), corpus floors, `MODERN_VOCAB` — honored but undeclared.
+   - **Fix:** all declared in the defaults block with their true defaults.
+
+10. **The gate had no test** (`tools/`)
+    - **Fix:** `tools/selftest/run.sh` — builds a throwaway novel and asserts: clean→PASS,
+      `would+V2` corruption→FAIL, bad tic regex→error message, fabricated load→LOADS-NOFILE.
+
+11. **`while read` dropped a last line without trailing newline**
+    - **Fix:** `|| [ -n "$line" ]` / `|| [ -n "$req" ]` on both loops.
+
+12. **Empty `chnum` produced stderr noise and a silent pass** (header audit)
+    - **Fix:** header audit guarded by `[ -n "$chnum" ]`.
+
+## Nice to have
+
+13. **Regexes require GNU grep — undocumented**
+    - **Fix:** requirement noted in TROUBLESHOOTING.md.
+
+14. **Dead weight**
+    - **Fix:** `abs1` retired-var removed; empty `Lord of the Mysteries/` dir removed;
+      `death-mage/` corpus moved into its only referrer's archive;
+      `Author comments.txt` moved to `reference-library/story-craft/`. `example.txt`
+      (an author's working chapter brief) left in place — its home is wherever the
+      author is using it.
+
+15. **README's procedure count was stale** ("42 procedures" vs 56 skill dirs)
+    - **Fix:** counts dropped from README.
+
+---
+
+**Verdict (pre-fix):** the skill layer was carefully built, but the gate failed open in four
+independent ways.
+
+**Lean realized:** ~1,400 lines per novel recovered via wrapper scripts, −2 dead dirs,
+dead config keys now either implemented or documented.
+
+**Not checked:** the ~20k lines of SKILL.md were sampled, not read line-by-line; `novels/`
+content treated as data; `reference-library/` spot-checked; `gate-diff.sh` read, not
+executed end-to-end.

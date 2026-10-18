@@ -1,0 +1,105 @@
+# checks.conf — per-novel gate configuration for chapter-check.sh
+# Sourced as bash. Copy to novels/<slug>/work/tools/checks.conf and edit.
+# Everything shown here is a DEFAULT — uncomment/change what your novel needs.
+
+# --- Markup conventions -----------------------------------------------------
+# What marks spoken dialogue and interiority in THIS novel's drafts.
+# Standard English novel:  DIALOGUE_OPEN='"'  (ASCII quotes ARE the convention)
+# CJK-style marks:         DIALOGUE_OPEN='「' DIALOGUE_CLOSE='」'
+#                          ASCII_QUOTES_OK=0   (then " in narration = FAIL)
+DIALOGUE_OPEN='"'
+DIALOGUE_CLOSE='"'
+ASCII_QUOTES_OK=1
+
+# Interiority mark (direct thought). Empty = interiority counting off.
+# THOUGHT_OPEN='*'  for *thought*, or '『' for CJK-style.
+THOUGHT_OPEN=''
+THOUGHT_CLOSE=''
+INTERIORITY_FLOOR=0        # e.g. 10 = every chapter carries ≥10 marked thoughts
+RHETORIC_FLOOR=0           # e.g. 3 = questioning-voice styles want ≥3 '?'
+
+# Speaker tags: 'paren' = (Name) attribution tags audited; 'none' = standard prose
+SPEAKER_TAGS=none
+
+# POV-block fences (glimpse/POV-switch convention). Empty = off.
+POV_FENCE='***'
+
+# --- Prose rules -------------------------------------------------------------
+TENSE=any                  # 'present' = past-tense narration anchors capped at 3
+WORD_HARD_FLOOR=1500
+WORD_FLOOR=2000
+EMOTION_WORD_CAP=99        # named-emotion labels cap (no-abstraction style: 8)
+BODY_DENSITY_FLOOR=0       # body words per 1k (felt-prose proxy; e.g. 12)
+SCAFFOLD_FLOOR=0           # why/because explainer count (e.g. 10)
+SCAFFOLD_PER_1K=0          # e.g. 4
+DIALOGUE_RUN_CAP=0         # consecutive unbroken dialogue lines (e.g. 4)
+ABSTRACTION_BAN=1          # category-nouns/aphorism-enders fail the chapter
+CORRUPTION_FAMILY=1        # de-contraction corruption regexes (would+V2 etc.)
+
+# --- Tension-matched prose audits (universal directives 11–14, 2026-10-06) ---
+# The montage-trap / readout / staccato / antithesis family — advisory `!`
+# listings reconciled in the compliance report. Engine defaults are ON;
+# set to 0 to disarm for a novel whose register legitimately differs.
+ANTITHESIS_CAP=1           # "not X but Y" contrast family budget (author cap: 1)
+ANTITHESIS_HARD=0          # 1 = over-cap antithesis is a FAIL, not advisory
+STACCATO_AUDIT=1           # runs of >=STACCATO_RUN sentences <=STACCATO_WORDS words
+STACCATO_RUN=3
+STACCATO_WORDS=8
+MONTAGE_AUDIT=1            # elapsed time told as an activity-checklist
+READOUT_AUDIT=1            # mechanics taught by display before discovery
+
+# --- Novel-signature checks ---------------------------------------------------
+# A recurring cadence/motif line you want counted (empty = off).
+# CADENCE_PHRASE="mother's voice" ; CADENCE_EXPECT=2
+CADENCE_PHRASE=''
+CADENCE_EXPECT=0
+
+# Chapter header tag map: "max-chapter:tag|next-max:tag|..." — e.g.
+# HEADER_TAG='8:1.1|16:1.2|30:1.3|50:1.4' (arc.phase convention)
+HEADER_TAG=''
+
+# --- Bible gates ---------------------------------------------------------------
+DOB_GATE=1                 # every story-bible/characters/*.md has a Born: field
+CALENDAR_GATE=1            # chapter has a dated row in calendar.md
+LOOKAHEAD_SWEEP=1          # fail when lookahead rows needed-by <= this ch are ❌/🟡
+WORLD_THREADS_GATE=0       # plan.md must declare **world-threads:**
+CLAIMS_GATE=0              # history claims need a .claims-ok reconciliation file
+BEATS_GATE=0               # compressed-action candidates need a .beats-ok file
+LOADS_GATE=0               # chapter needs a .loads-used log
+ENGINES_GATE=0             # chapter needs an engines.md scene-engine declaration (chapter-writer Step 0.9)
+
+# --- Artifact-verification layer (added 2026-10-11) -------------------------
+# Mechanically re-derives what the evidence artifacts claim: every quoted
+# span must exist verbatim in the draft or canon pool, every declared load
+# path must resolve on disk. Kills the fabrication/staleness class —
+# claims-ok quoting pre-revision text, corpus quotes that were never said,
+# declared loads that don't exist. pipeline-integrity still re-checks
+# hostile on top; these are the first-pass floor.
+CITE_GATE=1                # quoted spans in claims-ok/beats-ok/register-diff/engines MANIFEST must resolve
+CITE_WORDS=4               # min words per quoted fragment before it is verified
+CITE_POOL_DIRS=''          # |-sep absolute dirs added to the cite pool
+                         #   e.g. '/path/to/corpus novel|/path/to/reference-library'
+LOADS_PATH_GATE=1          # LOADED/MISSING paths in loads-used must exist on disk
+DECL_GATE=1                # loads-used must carry PRE-LOAD/DIRECTION/PAYS/PACE/
+                           # GROWTH/SHAPE/PLAN/REPEAT-OFFENDERS fields
+DECL_REGISTER=0            # REGISTER LOAD field also required (corpus-style novels)
+NOTES_GATE=1               # notes.md must carry check-results + sync-stamp +
+                           # reader-satisfaction markers
+REREADS_GATE=1             # six re-read passes must leave rereads.md receipts
+WINDOW_GATE=1             # prose-window.md must exist+cover last shipped+carry verdict+be fresh
+BRIEF_GATE=1              # director-brief.md must exist and its 'for ch.N' target not lag the check
+WAIVER_GATE=1             # 'author-waived' claims must cite a W-NN row in story-bible/waivers.md
+PLAN_AUDIT_GATE=1         # §5.4 plan self-audit receipts (plan-self-audit.md)
+
+# --- Sidecar files (relative to the novel's work/tools/ or absolute) -----------
+# TICS_FILE     — extra measured rules, one per line:  label ::: regex ::: cap
+#                 e.g.  the way X ::: the way ::: 6   ( ::: lets regexes hold | )
+# DOMAINS_FILE  — loads-used domain cross-check:       bible-file|content-regex
+#                 e.g.  fight-scenes.md|\bfight\b|swung|punch
+# VOCAB_FILE    — banned-register words, one regex per line
+# WHITELIST_FILE— capitalized names legal mid-sentence (characters, places,
+#                 system terms), one per line — powers the first-mention audit
+TICS_FILE=''
+DOMAINS_FILE=''
+VOCAB_FILE=''
+WHITELIST_FILE=''
