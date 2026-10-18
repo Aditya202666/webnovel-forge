@@ -50,6 +50,23 @@ printf 'LOADED def-not-real-xyz.md used-at test\n' > "$nov/work/chapters/ch-001/
 head -2 "$chap" > "$chap.tmp" && mv "$chap.tmp" "$chap"   # restore clean draft
 out=$(run_gate); rc=$?
 { [ $rc -ne 0 ] && echo "$out" | grep -q 'LOADS-NOFILE'; } && ok "fabricated load FAILs" || bad "fabricated load passed silently"
+rm -f "$nov/work/chapters/ch-001/loads-used"
+
+# 5. named-but-missing template → hard FAIL (gates can't run disarmed)
+printf -- '- **Template:** nope-xyz\n' > "$nov/story-bible/meta.md"
+out=$(run_gate); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'is missing'; } && ok "missing template FAILs closed" || bad "missing template silently disarmed"
+printf -- '- **Template:** none\n' > "$nov/story-bible/meta.md"   # restore
+
+# 6. thin-wrapper mechanism — FORGE_TOOLS_DIR through an exec'd shim
+cat > "$nov/work/tools/wrap.sh" <<EOF
+#!/bin/bash
+d="\$(cd "\$(dirname "\$0")" && pwd)"
+export FORGE_TOOLS_DIR="\$d"
+exec bash "$GATE" "\$@"
+EOF
+out=$(bash "$nov/work/tools/wrap.sh" "$chap" 2>&1); rc=$?
+[ $rc -eq 0 ] && ok "wrapper exec resolves novel-local confs" || bad "wrapper mechanism broken (rc=$rc)"
 
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]

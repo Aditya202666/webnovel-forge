@@ -109,3 +109,22 @@ dead config keys now either implemented or documented.
 **Not checked:** the ~20k lines of SKILL.md were sampled, not read line-by-line; `novels/`
 content treated as data; `reference-library/` spot-checked; `gate-diff.sh` read, not
 executed end-to-end.
+
+---
+
+## Post-review fixes (2026-11-09)
+
+A hostile review of the above found 5 more issues; all fixed:
+
+1. `PLAN_AUDIT_GATE` (armed, previously dead) newly enforced on shipped chapters —
+   ch-001..006 have `plan.md` but no `plan-self-audit.md`. Gate now honors
+   `PLAN-AUDIT: none (author-waived, W-NN)` in loads-used (same mechanism as
+   `PACK_GATE`); the retroactive waiver is ledgered as `W-01` in the novel's
+   `waivers.md` and declared in each chapter's `loads-used`.
+2. `chnum` parse tightened to `(^|[^a-zA-Z])ch-?[0-9]+` — `approach-2.txt` no
+   longer misparses as ch.2.
+3. Selftest extended to 6 assertions: adds missing-template fail-close and the
+   thin-wrapper (`FORGE_TOOLS_DIR` + exec) mechanism.
+4. Thought-cap python guards non-numeric config values.
+5. Wrappers resolve the engine by content (`Projects/*/tools/<script>`), not the
+   `webnovel-forge` dir name — a rename no longer breaks them.

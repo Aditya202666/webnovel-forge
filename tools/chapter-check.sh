@@ -15,8 +15,9 @@ script_dir=$(cd "$(dirname "$0")" && pwd)
 # novel's work/tools/ and exec this engine copy directly (one source of truth).
 tools_dir="${FORGE_TOOLS_DIR:-$script_dir}"
 command -v python3 >/dev/null 2>&1 || { echo "FAIL: python3 is required — most gates run on it"; exit 1; }
-# canonical chapter number: 'ch-NNN' — files without it map to no chapter
-chnum=$(basename "$f" | grep -oE 'ch-?[0-9]+' | head -1 | grep -oE '[0-9]+' | sed 's/^0*//')
+# canonical chapter number: 'ch-NNN' at name start or after a non-letter —
+# 'approach-2.txt' must not misparse as ch.2; files without it map to no chapter
+chnum=$(basename "$f" | grep -oE '(^|[^a-zA-Z])ch-?[0-9]+' | head -1 | grep -oE '[0-9]+' | sed 's/^0*//')
 
 # ---------- defaults (used when checks.conf is absent) ----------
 DIALOGUE_OPEN='"'          # mark that opens a spoken line (empty = no mark check)
@@ -1176,7 +1177,9 @@ if [ -n "$THOUGHT_OPEN" ] && { [ "${THOUGHT_RUN_CAP:-0}" -gt 0 ] || [ "${THOUGHT
   echo "-- thought caps (runs / closing-stretch marks):"
   python3 - "$f" "$THOUGHT_OPEN" "${THOUGHT_RUN_CAP:-0}" "${THOUGHT_END_CAP:-0}" <<'PYTR'
 import re, sys
-text, mark, runcap, endcap = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+text, mark = sys.argv[1], sys.argv[2]
+runcap = int(sys.argv[3]) if sys.argv[3].isdigit() else 0
+endcap = int(sys.argv[4]) if sys.argv[4].isdigit() else 0
 paras = [p.strip() for p in re.split(r'\n\s*\n', text) if p.strip()]
 run = best = 0
 for p in paras:
@@ -1359,7 +1362,8 @@ fi
 # plan self-audit receipt — a planned chapter must leave plan-self-audit.md
 # (pipeline-integrity H11 audits content; this gate audits existence)
 if [ "${PLAN_AUDIT_GATE:-0}" -eq 1 ]; then
-  if [ -f "${f%.txt}/plan.md" ] && [ ! -f "${f%.txt}/plan-self-audit.md" ]; then
+  if [ -f "${f%.txt}/plan.md" ] && [ ! -f "${f%.txt}/plan-self-audit.md" ] \
+     && ! grep -qiE 'PLAN-AUDIT: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
     echo "FAIL: plan.md exists but no plan-self-audit.md — the plan self-audit left no receipt"; fail=1
   fi
 fi
