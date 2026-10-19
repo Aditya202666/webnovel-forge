@@ -15,9 +15,9 @@ script_dir=$(cd "$(dirname "$0")" && pwd)
 # novel's work/tools/ and exec this engine copy directly (one source of truth).
 tools_dir="${FORGE_TOOLS_DIR:-$script_dir}"
 command -v python3 >/dev/null 2>&1 || { echo "FAIL: python3 is required — most gates run on it"; exit 1; }
-# canonical chapter number: 'ch-NNN' at name start or after a non-letter —
-# 'approach-2.txt' must not misparse as ch.2; files without it map to no chapter
-chnum=$(basename "$f" | grep -oE '(^|[^a-zA-Z])ch-?[0-9]+' | head -1 | grep -oE '[0-9]+' | sed 's/^0*//')
+# canonical chapter number: 'ch-NNN' at name start or after a non-alphanumeric —
+# 'approach-2.txt'/'v2ch-3.txt' must not misparse; files without it map to no chapter
+chnum=$(basename "$f" | grep -oE '(^|[^a-zA-Z0-9])ch-?[0-9]+' | head -1 | grep -oE '[0-9]+' | sed 's/^0*//')
 
 # ---------- defaults (used when checks.conf is absent) ----------
 DIALOGUE_OPEN='"'          # mark that opens a spoken line (empty = no mark check)
@@ -1178,8 +1178,11 @@ if [ -n "$THOUGHT_OPEN" ] && { [ "${THOUGHT_RUN_CAP:-0}" -gt 0 ] || [ "${THOUGHT
   python3 - "$f" "$THOUGHT_OPEN" "${THOUGHT_RUN_CAP:-0}" "${THOUGHT_END_CAP:-0}" <<'PYTR'
 import re, sys
 text, mark = sys.argv[1], sys.argv[2]
-runcap = int(sys.argv[3]) if sys.argv[3].isdigit() else 0
-endcap = int(sys.argv[4]) if sys.argv[4].isdigit() else 0
+def _num(x):
+    if x.isdigit(): return int(x)
+    print(f"   ! non-numeric cap {x!r} — treated as 0 (off)")
+    return 0
+runcap, endcap = _num(sys.argv[3]), _num(sys.argv[4])
 paras = [p.strip() for p in re.split(r'\n\s*\n', text) if p.strip()]
 run = best = 0
 for p in paras:

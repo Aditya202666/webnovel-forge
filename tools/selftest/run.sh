@@ -58,15 +58,26 @@ out=$(run_gate); rc=$?
 { [ $rc -ne 0 ] && echo "$out" | grep -q 'is missing'; } && ok "missing template FAILs closed" || bad "missing template silently disarmed"
 printf -- '- **Template:** none\n' > "$nov/story-bible/meta.md"   # restore
 
-# 6. thin-wrapper mechanism — FORGE_TOOLS_DIR through an exec'd shim
-cat > "$nov/work/tools/wrap.sh" <<EOF
+# 6. shipped-wrapper logic — canonical path misses (engine named 'engine-x'),
+#    glob fallback must find it; FORGE_TOOLS_DIR resolves novel-local confs.
+proj="$tmp/proj"
+slug="$proj/novels/slug"
+mkdir -p "$proj/engine-x/tools" "$slug/work/tools" "$slug/work/chapters/ch-001" "$slug/story-bible"
+printf -- '- **Template:** none\n' > "$slug/story-bible/meta.md"
+cp "$nov/work/tools/checks.conf" "$slug/work/tools/checks.conf"
+cp "$GATE" "$proj/engine-x/tools/chapter-check.sh"
+cat > "$slug/work/tools/chapter-check.sh" <<'EOF'
 #!/bin/bash
-d="\$(cd "\$(dirname "\$0")" && pwd)"
-export FORGE_TOOLS_DIR="\$d"
-exec bash "$GATE" "\$@"
+d="$(cd "$(dirname "$0")" && pwd)"
+eng="$d/../../../../webnovel-forge/tools/chapter-check.sh"
+[ -f "$eng" ] || eng=$(ls -d "$d"/../../../../*/tools/chapter-check.sh 2>/dev/null | head -1)
+[ -n "$eng" ] || { echo "chapter-check.sh not found" >&2; exit 1; }
+export FORGE_TOOLS_DIR="$d"
+exec bash "$eng" "$@"
 EOF
-out=$(bash "$nov/work/tools/wrap.sh" "$chap" 2>&1); rc=$?
-[ $rc -eq 0 ] && ok "wrapper exec resolves novel-local confs" || bad "wrapper mechanism broken (rc=$rc)"
+printf 'The wall was cold. His hand touched it.\n' > "$slug/work/chapters/ch-001.txt"
+out=$(bash "$slug/work/tools/chapter-check.sh" "$slug/work/chapters/ch-001.txt" 2>&1); rc=$?
+[ $rc -eq 0 ] && ok "wrapper glob-resolves engine + novel confs" || bad "wrapper broken (rc=$rc): $out"
 
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]

@@ -125,6 +125,9 @@ A hostile review of the above found 5 more issues; all fixed:
    longer misparses as ch.2.
 3. Selftest extended to 6 assertions: adds missing-template fail-close and the
    thin-wrapper (`FORGE_TOOLS_DIR` + exec) mechanism.
-4. Thought-cap python guards non-numeric config values.
-5. Wrappers resolve the engine by content (`Projects/*/tools/<script>`), not the
-   `webnovel-forge` dir name — a rename no longer breaks them.
+4. Thought-cap python warns on non-numeric config values (loud, not silent-off).
+5. Wrappers try the canonical `webnovel-forge` path first, glob-resolve
+   (`Projects/*/tools/<script>`) as fallback — a rename or a stray second copy
+   can't silently pick a stale engine. The selftest's wrapper fixture exercises
+   the real resolution logic. `chnum` boundary also excludes digits
+   (`v2ch-3.txt` no longer misparses).
