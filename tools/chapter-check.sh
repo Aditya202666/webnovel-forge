@@ -335,7 +335,16 @@ try:
     _BCACHE = {}
     PATHY = re.compile(r'/|\.(?:md|txt|sh|conf|json|ya?ml|csv)$')
 
-    def resolve(p):
+    # a load is only real inside the novel or the engine — '../other-novel/x.md',
+    # 'DEV/x.md', or an absolute path elsewhere must fail, not resolve.
+    ALLOWED = [os.path.realpath(ROOT)]
+    if ENGINE and os.path.isdir(ENGINE):
+        ALLOWED.append(os.path.realpath(ENGINE))
+    def in_scope(t):
+        rp = os.path.realpath(t)
+        return any(rp == a or rp.startswith(a + os.sep) for a in ALLOWED)
+
+    def _resolve_raw(p):
         p = p.strip().strip('`"\'').rstrip('.,;:')
         p = p.replace('{', '').replace('}', '')   # brace residue from seg-split
         if not p: return None
@@ -392,6 +401,10 @@ try:
         hits.sort(key=lambda x: 0 if '/story-bible/' in x else 1)
         _BCACHE[key] = hits[0] if hits else None
         return _BCACHE[key]
+
+    def resolve(p):
+        t = _resolve_raw(p)
+        return t if t and in_scope(t) else None
 
     def resolve_all(seg):
         """Resolve every path-token in a declared-load segment. Returns
@@ -601,7 +614,7 @@ try:
     # ---- LOADS_PATH_GATE ----
     if loads_on and os.path.isfile(loadsfile):
         txt = read(loadsfile)
-        cands, miss_cands = set(), set()
+        cands = set()
         loaded_rows = []   # (kind, seg) — LOADED/MISSING rows resolve ALL path-tokens
         def expand_braces(p):  # {a,b,c} path expansion
             m = re.search(r'\{([^{}]+)\}', p)
@@ -636,18 +649,13 @@ try:
                     for tok in re.findall(r'[A-Za-z0-9_./ -]+?\.(?:md|txt)', seg):
                         cands.add(tok)
         cands = {x for p in cands for x in expand_braces(p)}
-        miss_cands = {x for p in miss_cands for x in expand_braces(p)}
         # a declared path always carries '/' or a file extension — prose tokens
         # captured by the parse (skill names, labels) are not load claims.
         cands = {p for p in cands if '/' in p or re.search(r'\.(md|txt|sh|conf)$', p)}
-        miss_cands = {p for p in miss_cands if '/' in p or re.search(r'\.(md|txt|sh|conf)$', p)}
-        for p in sorted(cands | miss_cands):
+        for p in sorted(cands):
             ok, miss = resolve_all(p)
             path_miss = [w for w in miss if PATHY.search(w)]
-            if p in miss_cands and ok:
-                print(f'   ! LOADS-FALSE-MISSING: "{p}" declared MISSING/skipped but resolves')
-                loads_bad += 1
-            elif p in cands and (not ok or path_miss):
+            if not ok or path_miss:
                 bad = p if not ok else ' '.join(path_miss)
                 print(f'   ! LOADS-NOFILE: declared load "{bad}" resolves to no file on disk')
                 loads_bad += 1
@@ -689,24 +697,29 @@ fi
 # coverage, freshness, and evidence-cites are re-derived.
 # WINDOW_GATE: prose-window.md must exist (once >=2 chapters shipped), cover
 # the last shipped chapter, carry a verdict, and be newer than the newest
-# draft — a stale window prescribes from a novel that no longer exists.
+# shipped draft — a stale window prescribes from a novel that no longer exists.
 if [ "${WINDOW_GATE:-0}" -eq 1 ]; then
   winf="$tools_dir/../../story-bible/prose-window.md"
-  lastch=$(ls "$tools_dir/../chapters"/ch-*.txt 2>/dev/null | sed 's/.*ch-0*\([0-9]*\).*/\1/' | sort -n | tail -1)
-  nch=$(ls "$tools_dir/../chapters"/ch-*.txt 2>/dev/null | wc -l)
+  # the draft under check is not shipped — coverage/freshness compare against
+  # shipped chapters only (the window is refreshed post-ship, before planning)
+  lastch=$(ls "$tools_dir/../chapters"/ch-*.txt 2>/dev/null | grep -v "/$(basename "$f")$" | sed 's/.*ch-0*\([0-9]*\).*/\1/' | sort -n | tail -1)
+  nch=$(ls "$tools_dir/../chapters"/ch-*.txt 2>/dev/null | grep -vc "/$(basename "$f")$")
   if [ "${nch:-0}" -ge 2 ]; then
     if [ ! -f "$winf" ]; then
       echo "FAIL: no story-bible/prose-window.md — the director's felt-read layer never ran ($nch chapters shipped)"
       pre_fail=1
     else
-      cover=$(grep -oE 'ch\.?([0-9]+)' "$winf" | grep -oE '[0-9]+' | sort -n | tail -1)
-      if [ -n "$lastch" ] && [ -n "$cover" ] && [ "$cover" -lt "$lastch" ]; then
+      cover=$(grep -oiE '\bch[-.]?0*[0-9]+' "$winf" | grep -oE '[0-9]+' | sort -n | tail -1)
+      if [ -n "$lastch" ] && [ -z "$cover" ]; then
+        echo "FAIL: prose-window.md cites no ch.N — coverage can't be verified"
+        pre_fail=1
+      elif [ -n "$lastch" ] && [ "$cover" -lt "$lastch" ]; then
         echo "FAIL: prose-window.md stale — covers ch.$cover, last shipped ch.$lastch (re-run the fresh-eyes read before directing)"
         pre_fail=1
       fi
       grep -qiE 'PROGRESSING|STALLING|DRIFTING' "$winf" || { echo "FAIL: prose-window.md carries no PROGRESSING/STALLING/DRIFTING verdict"; pre_fail=1; }
-      newdraft=$(ls -t "$tools_dir/../chapters"/ch-*.txt 2>/dev/null | head -1)
-      [ -n "$newdraft" ] && [ "$newdraft" -nt "$winf" ] && { echo "FAIL: prose-window.md older than the newest draft — stale by timestamp"; pre_fail=1; }
+      newdraft=$(ls -t "$tools_dir/../chapters"/ch-*.txt 2>/dev/null | grep -v "/$(basename "$f")$" | head -1)
+      [ -n "$newdraft" ] && [ "$newdraft" -nt "$winf" ] && { echo "FAIL: prose-window.md older than the newest shipped chapter — stale by timestamp"; pre_fail=1; }
     fi
   fi
 fi
@@ -721,8 +734,11 @@ if [ "${BRIEF_GATE:-0}" -eq 1 ]; then
     pre_fail=1
   else
     bn="$chnum"
-    bt=$(grep -oE 'for ch\.?([0-9]+)' "$brief" | grep -oE '[0-9]+' | head -1)
-    if [ -n "$bn" ] && [ -n "$bt" ] && [ "$bt" -lt "$bn" ]; then
+    bt=$(grep -oiE 'for ch[-.]?0*[0-9]+' "$brief" | grep -oE '[0-9]+' | head -1)
+    if [ -n "$bn" ] && [ -z "$bt" ]; then
+      echo "FAIL: director-brief.md carries no 'for ch.N' target — prescription can't be verified"
+      pre_fail=1
+    elif [ -n "$bn" ] && [ "$bt" -lt "$bn" ]; then
       echo "FAIL: director-brief.md stale — filed 'for ch.$bt', checking ch.$bn (re-run story-director)"
       pre_fail=1
     fi
@@ -795,13 +811,18 @@ fi
 # VOCABULARY audit — banned-register wordlist (vocab-banned.txt, one regex per line)
 if [ -n "$VOCAB_FILE" ] && [ -f "$VOCAB_FILE" ]; then
   vocabpat=$(grep -v '^#' "$VOCAB_FILE" | grep -v '^$' | paste -sd'|' -)
-  vocab=$(grep -cEi "\\b($vocabpat)\\b" "$f" 2>/dev/null); vrc=$?
-  if [ "$vrc" -gt 1 ]; then
-    echo "FAIL: $VOCAB_FILE carries an invalid regex (grep rc=$vrc) — vocabulary ceiling can't run"
-    vocab=999999
+  if [ -z "$vocabpat" ]; then
+    echo "-- vocabulary ceiling: $VOCAB_FILE carries no usable patterns — audit skipped"
+    vocab=0
+  else
+    vocab=$(grep -cEi "\\b($vocabpat)\\b" "$f" 2>/dev/null); vrc=$?
+    if [ "$vrc" -gt 1 ]; then
+      echo "FAIL: $VOCAB_FILE carries an invalid regex (grep rc=$vrc) — vocabulary ceiling can't run"
+      vocab=999999
+    fi
+    echo "-- vocabulary ceiling (banned-register words):"
+    grep -inE "\\b($vocabpat)\\b" "$f" | sed 's/^/   ! /' | head -12 || true
   fi
-  echo "-- vocabulary ceiling (banned-register words):"
-  grep -inE "\\b($vocabpat)\\b" "$f" | sed 's/^/   ! /' | head -12 || true
 else
   vocab=0
 fi
@@ -951,9 +972,9 @@ import re, sys
 text = open(sys.argv[1]).read()
 lines = [l for l in text.split('\n') if l.strip()]
 state = 'unknown'   # lying | sitting | kneeling | standing | unknown
-setpos = re.compile(r'\b(sat(?: down)?|was sitting|knelt|was kneeling|lay|was lying|stood|was standing|rose|got (?:up|to his feet)|pushed himself up|slid (?:down|out)|crouched|collapsed|fell|dropped|folded)\b', re.I)
+setpos = re.compile(r'\b(sat(?: down)?|was sitting|knelt|was kneeling|lay|was lying|stood|was standing|rose|got (?:up|to (?:his|her|their) feet)|pushed (?:himself|herself|themselves) up|slid (?:down|out)|crouched|collapsed|fell|dropped|folded)\b', re.I)
 goto   = re.compile(r'\b(?:he|she|they|[A-Za-z]+ )?(?:sat (?:down|back|in|into|on|up)|knelt|lay down|dropped to|collapsed|sank (?:to|into|down))\b', re.I)
-rise   = re.compile(r'\b(stood|stood up|rose|got up|got to his feet|pushed himself up|climbed (?:out|up)|slid out|slid down off|scrambled up|jumped (?:up|back))\b', re.I)
+rise   = re.compile(r'\b(stood|stood up|rose|got up|got to (?:his|her|their) feet|pushed (?:himself|herself|themselves) up|climbed (?:out|up)|slid out|slid down off|scrambled up|jumped (?:up|back))\b', re.I)
 loco   = re.compile(r'\b(walked|crossed|strode|paced|stepped (?:forward|back|toward|through|over)|ran|rushed|headed|marched|approached|backed away|went back to|went to the)\b', re.I)
 for n, line in enumerate(lines, 1):
     if line.strip().startswith('"') or line.strip() in ('*','***') : continue
@@ -1389,10 +1410,15 @@ fi
 LA="$tools_dir/../../story-bible/lookahead.md"
 if [ "$LOOKAHEAD_SWEEP" -eq 1 ] && [ -f "$LA" ] && [ -n "$chnum" ]; then
   overdue=$(awk -v cn="$chnum" '
-    /ch\.[0-9]+/ && ($0 ~ /❌|🟡/) {
-      i0=index($0,"ch."); rest=substr($0,i0+3)
-      match(rest,/^[0-9]+/); n=substr(rest,RSTART,RLENGTH)+0
-      if(n>0 && n<=cn) print "    " substr($0,1,88)
+    $0 ~ /❌|🟡/ {
+      line = $0
+      sub(/^[^|]*\|[^|]*\|/, "", line)   # drop the first cell — Need text cites chapters too; the needed-by lives outside it
+      if (match(line, /ch[-.][0-9]+/)) {
+        rest = substr(line, RSTART)
+        match(rest, /[0-9]+/)
+        n = substr(rest, RSTART, RLENGTH) + 0
+        if (n > 0 && n <= cn) print "    " substr($0,1,88)
+      }
     }' "$LA")
   [ -n "$overdue" ] && { echo "FAIL: lookahead past-due rows (needed-by passed, status ❌/🟡):"; echo "$overdue" | cut -c1-90; fail=1; }
 fi
@@ -1415,7 +1441,7 @@ fi
 # gated chapter (a correct row under a stale header is still a stale clock).
 # Compares the newest post-ch.N stamp in the file against the gated chapter.
 if [ "${CAL_HEADER_GATE:-0}" -eq 1 ] && [ -f "$CAL" ] && [ -n "$chnum" ]; then
-  hdr=$(grep -oE "post-ch\.? *[0-9]+" "$CAL" | grep -oE "[0-9]+" | sort -n | tail -1)
+  hdr=$(grep -oiE "post-ch[-.]? *[0-9]+" "$CAL" | grep -oE "[0-9]+" | sort -n | tail -1)
   if [ -z "$hdr" ]; then
     echo "FAIL: calendar.md has no parseable 'post-ch.N' Current-date header (gate armed — write the header)"
     fail=1
@@ -1481,6 +1507,9 @@ if [ "${CHAIN_GATE:-0}" -eq 1 ] && [ -n "$chnum" ] && [ "$chnum" -gt 1 ]; then
     for c in consistency dialogue emotion nitpick pipeline; do
       [ -s "$prevd/audit/$c.md" ] || echo "   ! advisory: ch.$((chnum-1)) audit/$c.md missing or empty (checker dropped from fan-out)"
     done
+  else
+    echo "FAIL: ch.$((chnum-1)) has no sidecar dir (work/chapters/ch-$(printf '%03d' $((chnum-1)))/) — the post-gate chain left no artifacts"
+    fail=1
   fi
 fi
 

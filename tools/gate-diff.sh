@@ -39,7 +39,9 @@ TMPL=$(sed -n "s/^[* -]*[Tt]emplate[*]*:[[:space:]\`'*]*\([A-Za-z0-9_-]\{1,\}\).
 case "$TMPL" in ''|none|None|NONE|tbd|TBD|-) TMPL="";; esac
 TDIR="$engine_root/templates/$TMPL"
 
-WATCHED="story-bible/checker-config.md story-bible/style.md"
+# meta.md carries the **Template:** row — swapping it re-arms the whole gate
+# bundle without touching any other watched file, so it is watched too.
+WATCHED="story-bible/meta.md story-bible/checker-config.md story-bible/style.md"
 if [ -n "$TMPL" ]; then
   WATCHED="$WATCHED $TDIR/checks.conf $TDIR/tics.conf $TDIR/style.md $TDIR/_register-card.md"
 else

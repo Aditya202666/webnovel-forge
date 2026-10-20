@@ -131,3 +131,44 @@ A hostile review of the above found 5 more issues; all fixed:
    can't silently pick a stale engine. The selftest's wrapper fixture exercises
    the real resolution logic. `chnum` boundary also excludes digits
    (`v2ch-3.txt` no longer misparses).
+
+---
+
+## Second sweep (2026-11-09) — 11 findings, all fixed
+
+1. **WINDOW_GATE off-by-one (armed):** `lastch`/`newdraft` counted the draft
+   under check, but the window legitimately covers only shipped chapters —
+   every new chapter would fail as "stale" the moment its draft existed.
+   Both globs now exclude the file under check.
+2. **Load-path gate still escaped the novel:** `resolve()`'s direct-path
+   roots included `novels/` and `~/Projects/` — `LOADED ../other-novel/x.md`
+   or `DEV/x.md` resolved to real files. Resolved paths are now scope-checked:
+   anything outside the novel root or engine root fails as `LOADS-NOFILE`.
+3. **`ch.N` parsers disagreed with `ch-NNN` and failed open:** window
+   coverage, brief target, and the lookahead sweep matched only `ch.`/`chN`,
+   never `ch-N` — an absent or dash-styled marker silently skipped the gate.
+   Unified on `ch[-.]?0*N`; a cite-less window and a target-less brief now
+   FAIL (calendar already failed closed).
+4. **bible-init re-created the drift bug:** it still instructed copying the
+   full gate scripts. Now it writes the thin wrappers (verbatim, both
+   scripts) so new novels ride the engine copy.
+5. **CHAIN_GATE passed on a missing sidecar dir:** a previous chapter with
+   zero artifacts skipped every inner check. Missing dir = FAIL now.
+6. **Selftest extended 6 → 16 assertions:** fixtures for DOB, calendar rows,
+   lookahead column-parsing, out-of-novel loads, window coverage (fresh
+   draft / stale / cite-less), and chain completeness.
+7. **Lookahead sweep read the first `ch.N` anywhere in a row:** the Need-cell
+   cites chapters too — a `ch.3` callback against a `ch.15` deadline fired
+   twelve chapters early. The sweep now skips the first table cell and reads
+   the deadline outside it.
+8. **gate-diff didn't watch meta.md:** the `**Template:**` row picks the
+   whole armed bundle but was unwatched — swapping between two baselined
+   templates drifted silently. Added to WATCHED (first run after upgrade
+   reports it as a new baseline entry — expected; `--accept` once).
+9. **Body-state audit knew only male rise-verbs:** `pushed herself up` /
+   `got to her feet` flagged body-teleport. Extended to her/their.
+10. **Empty vocab-banned.txt failed every chapter:** an empty pattern
+    produced `\b()\b` → every line counted "banned". Empty pattern file now
+    skips with a warning.
+11. **Dead `miss_cands` removed:** initialized empty, never populated; the
+    MISSING-row path is handled by `loaded_rows` separately.

@@ -141,10 +141,27 @@ novels/<slug>/
 After creating the structure, write the slug to `webnovel-forge/.active-novel` so the
 forge knows which novel is active. Then scaffold the mechanical gate:
 
-1. Copy `webnovel-forge/tools/chapter-check.sh` → `novels/<slug>/work/tools/chapter-check.sh`
-   (`chmod +x` it). Also copy `webnovel-forge/tools/gate-diff.sh` →
-   `work/tools/gate-diff.sh` (the gate's config-drift memory — resolves
-   the same `**Template:**` row).
+1. Install the gate as thin wrappers — do NOT copy the scripts. The engine
+   copy is the single source of truth; a wrapper execs it so every novel
+   gets gate fixes for free (a copied script drifts silently). Write
+   `novels/<slug>/work/tools/chapter-check.sh` (`chmod +x` it):
+
+   ```bash
+   #!/bin/bash
+   # Thin wrapper — the gate lives in the engine; novels get fixes for free.
+   # FORGE_TOOLS_DIR keeps this novel's confs resolving from work/tools/.
+   # Canonical path first; a renamed engine dir still resolves via glob.
+   d="$(cd "$(dirname "$0")" && pwd)"
+   eng="$d/../../../../webnovel-forge/tools/chapter-check.sh"
+   [ -f "$eng" ] || eng=$(ls -d "$d"/../../../../*/tools/chapter-check.sh 2>/dev/null | head -1)
+   [ -n "$eng" ] || { echo "chapter-check.sh not found under Projects/*/tools/" >&2; exit 1; }
+   export FORGE_TOOLS_DIR="$d"
+   exec bash "$eng" "$@"
+   ```
+
+   Write the identical `work/tools/gate-diff.sh` wrapper (same body, script
+   name swapped — the gate's config-drift memory, resolves the same
+   `**Template:**` row) and `chmod +x` it too.
 2. EITHER adopt an engine template — set `**Template:** <name>` in `story-bible/meta.md`
    and the register bundle (checks.conf, tics.conf, style.md, `_register-card.md`)
    resolves from `webnovel-forge/templates/<name>/` (preferred; see templates/INDEX.md) —

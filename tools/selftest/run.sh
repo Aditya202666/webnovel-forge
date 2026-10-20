@@ -79,5 +79,69 @@ printf 'The wall was cold. His hand touched it.\n' > "$slug/work/chapters/ch-001
 out=$(bash "$slug/work/tools/chapter-check.sh" "$slug/work/chapters/ch-001.txt" 2>&1); rc=$?
 [ $rc -eq 0 ] && ok "wrapper glob-resolves engine + novel confs" || bad "wrapper broken (rc=$rc): $out"
 
+# --- extended: bible-gate fixtures ------------------------------------
+# arm the artifact gates (checks.local.conf layers over the fixture conf)
+cat > "$nov/work/tools/checks.local.conf" <<'EOF'
+DOB_GATE=1
+CALENDAR_GATE=1
+LOOKAHEAD_SWEEP=1
+EOF
+
+# 7. DOB gate — a character card without Born: FAILs; Born: fixes it
+printf 'name: Aldan\n' > "$nov/story-bible/characters/aldan.md"
+out=$(run_gate); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'missing Born'; } && ok "card without Born: FAILs" || bad "DOB gate passed a card missing Born:"
+printf 'name: Aldan\nBorn: ~Y.390, est.\n' > "$nov/story-bible/characters/aldan.md"
+
+# 8. calendar row — calendar.md exists but has no ch.1 row → FAIL; row → PASS
+printf '# cal\n| 2 | later |\n' > "$nov/story-bible/calendar.md"
+out=$(run_gate); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'date-log row'; } && ok "missing ch.1 calendar row FAILs" || bad "calendar gate passed with no ch.1 row"
+printf '# cal\n| 1 | Seedmonth 12 |\n| 2 | later |\n' > "$nov/story-bible/calendar.md"
+
+# 9. lookahead — a ❌ row citing ch.1 in the Need cell but due ~ch.99 must NOT
+#    fire (deadline is the For column); due ~ch.1 must fire
+printf '| Need | For | Owner | Status |\n| row planted ch.1 long ago | due ~ch.99 | x | ❌ owed |\n' > "$nov/story-bible/lookahead.md"
+out=$(run_gate); rc=$?
+[ $rc -eq 0 ] && ok "Need-cell ch.N not misread as needed-by" || bad "lookahead sweep read a Need-cell ch.N as the deadline"
+printf '| Need | For | Owner | Status |\n| row planted long ago | due ~ch.1 | x | ❌ owed |\n' > "$nov/story-bible/lookahead.md"
+out=$(run_gate); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'past-due'; } && ok "past-due lookahead row FAILs" || bad "lookahead past-due row passed"
+rm -f "$nov/story-bible/lookahead.md"
+
+# 10. out-of-novel load — a declared path escaping the novel must not resolve
+printf 'x\n' > "$tmp/escape-not-novel-xyz.md"
+printf 'LOADED ../escape-not-novel-xyz.md used-at test\n' > "$nov/work/chapters/ch-001/loads-used"
+out=$(run_gate); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'LOADS-NOFILE'; } && ok "out-of-novel load FAILs" || bad "external file satisfied the load gate"
+rm -f "$nov/work/chapters/ch-001/loads-used"
+
+# 11. window gate — gating a NEW draft: the window legitimately covers only
+#     shipped chapters (it's refreshed post-ship). ch-002 ships, ch-003 drafts.
+printf 'WINDOW_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
+printf '# cal\n| 1 | Seedmonth 12 |\n| 2 | later |\n| 3 | later still |\n' > "$nov/story-bible/calendar.md"
+printf 'line one. The wall was cold again.\n' > "$nov/work/chapters/ch-002.txt"
+printf '# window\n## Verdict: PROGRESSING\ncovers ch.2 — cites 2:1.\n' > "$nov/story-bible/prose-window.md"
+printf 'line one. The wall was cold again.\n' > "$nov/work/chapters/ch-003.txt"
+gate_ch3() { FORGE_TOOLS_DIR="$nov/work/tools" bash "$GATE" "$nov/work/chapters/ch-003.txt" 2>&1; }
+out=$(gate_ch3); rc=$?
+[ $rc -eq 0 ] && ok "window covering last shipped passes the new draft" || { bad "WINDOW_GATE false-FAIL on fresh draft"; echo "$out" | tail -6 | sed 's/^/       /'; }
+printf '# window\n## Verdict: PROGRESSING\ncovers ch.1 — cites 1:1.\n' > "$nov/story-bible/prose-window.md"
+out=$(gate_ch3); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'stale'; } && ok "stale window FAILs" || bad "stale window passed"
+printf '# window\n## Verdict: PROGRESSING\nno chapter cites here.\n' > "$nov/story-bible/prose-window.md"
+out=$(gate_ch3); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'cites no ch'; } && ok "cite-less window FAILs" || bad "window with no ch cites passed"
+printf '# window\n## Verdict: PROGRESSING\ncovers ch.2 — cites 2:1.\n' > "$nov/story-bible/prose-window.md"
+
+# 12. chain gate — previous chapter with no sidecar dir FAILs; artifacts pass
+printf 'CHAIN_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
+out=$(gate_ch3); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'sidecar dir'; } && ok "missing prev-chapter sidecar dir FAILs" || bad "chain gate passed with no prev artifacts"
+mkdir -p "$nov/work/chapters/ch-002/audit"
+touch "$nov/work/chapters/ch-002/score.md" "$nov/work/chapters/ch-002/audit/TALLY.md"
+out=$(gate_ch3); rc=$?
+[ $rc -eq 0 ] && ok "chain gate passes with score+audit" || { bad "chain gate still FAILs with artifacts"; echo "$out" | tail -6 | sed 's/^/       /'; }
+
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]
