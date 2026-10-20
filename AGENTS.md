@@ -119,7 +119,10 @@ author-locked 2026-10-06), **established-facts** (any asserted habit/prior-use t
   the checker's beats-ok file reconciles each flagged candidate), **lookahead** (statuses/deadlines),
 **calendar.md + timeline.md** (every chapter stamps its in-world date row —
   checker hard-fails without one), and write
-the chapter summary. **Create missing
+the chapter summary — then **git-commit the novel tree**
+(`git add -A && git commit -m "ch-NNN: <title> — post-gate sync"`;
+the canon lives in a git repo — any novel missing one gets inited by
+`tools/novel-git-init.sh`). **Create missing
 files — a missing tracker is a gap, not an exemption.** Row-based trackers keep
 full detail for the **last 30 chapters**; older rows compact at phase end (or
 ~150 lines) into `story-bible/archive/<tracker>.md` — archive, never delete;
@@ -158,7 +161,12 @@ against the score file's LOSS-ITEMIZATION/WATCH-FLAGS/weakest-3,
 re-verifies through the gate on touched surfaces, and re-scores until
 **≥90** (the author's bar — a redo landing 88–89 has not cleared it).
 88–89 and the sub-90 band fire the director's learning protocol;
-sub-88 is redo, not disposition. Then the **story-director**
+sub-88 is redo, not disposition. **Honesty note (2026-11-09):** the
+/100 is the engine scoring its own output — a self-assessment
+tripwire for failures, not proof of quality. The metric of record is
+the `AUTHOR-SCORE:` row on the score file (the author's own rating)
+and, once publishing, real reader signal. The floor's job is catching
+regressions, not certifying excellence. Then the **story-director**
 (`.devin/skills/story-director/SKILL.md` —
 auto-fires post-sync) reads the score into its brief and maintains
 `story-bible/director-notes.md` — its private playbook of what
@@ -842,3 +850,42 @@ coverage, author decision points, and deliverables-by-chapter.
   it as done — mark it 🔶/TBD and say so. Every designed power must be
   distinguishable from what already exists, and uncertainty gets surfaced,
   never hidden.
+
+## Gate contract (added 2026-11-09)
+
+Which "non-negotiable" rules are actually enforced, and by what. A rule not
+in this table is a **convention** — followed by procedure, spot-audited, and
+honestly labeled as such; it is NOT a silent guarantee.
+
+| Rule | Enforcement |
+|------|-------------|
+| Character `Born:` field on every card | `DOB_GATE` — `chapter-check.sh` fails |
+| Calendar date-row per chapter | `CALENDAR_GATE` |
+| `post-ch.N` header currency | `CAL_HEADER_GATE` |
+| Every sync-set member dispositioned | `SYNC_GATE` + `sync-set.conf` |
+| Prev chapter's chain artifacts (score.md + TALLY.md + sidecar dir) | `CHAIN_GATE` |
+| Render pack present or cited waiver | `PACK_GATE` + `WAIVER_GATE` |
+| `author-waived` claims cite a live W-NN row | `WAIVER_GATE` + `waivers.md` |
+| Declared loads resolve on disk (novel+engine only) | `LOADS_PATH_GATE` |
+| Quoted evidence resolves verbatim | `CITE_GATE` |
+| `used-at "quoted span"` resolves inside the loaded file | `USEDCITE_GATE` |
+| loads-used declaration fields (PRE-LOAD/SHAPE/etc.) | `DECL_GATE` |
+| notes.md blocks (check-log + sync-stamp + satisfaction) | `NOTES_GATE` |
+| rereads.md covers the six passes | `REREADS_GATE` |
+| plan.md world-threads / plan-self-audit receipt | `WORLD_THREADS_GATE` / `PLAN_AUDIT_GATE` |
+| Lookahead past-due rows | `LOOKAHEAD_SWEEP` |
+| Prose-window exists, covers last shipped, fresh | `WINDOW_GATE` |
+| Director-brief `for ch.N` current | `BRIEF_GATE` |
+| POV-glimpse cadence (rolling N chapters) | `GLIMPSE_WINDOW` |
+| Gate-arming files can't silently drift | `gate-diff.sh` baseline |
+| Chapter refs in tracked files use `ch.N`; filenames `ch-NNN` | canonical parse via `tools/_forge-lib.sh` |
+
+**Convention (enforced by procedure, not a machine):** option-wave quality,
+emotional depth, voice naturalness, scene engines, every subjective hunt the
+hostile subagents own — and every rule an author adds that doesn't declare
+a check here.
+
+**New-rule protocol (locked):** adding a gate / mandatory artifact / tracker
+requires (a) a selftest fixture that fails without it, (b) the enforcement
+mechanism named — or it files as convention, (c) a removal condition. No
+third silent layer.

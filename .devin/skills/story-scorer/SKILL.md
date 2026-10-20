@@ -227,7 +227,10 @@ removal does. Intent documents enter post-verdict only.
      declarations ("solo by design", "survey chapter") · word target
      (facts only — never beats, never intent)
      · cards of every on-page character (voice fidelity) ·
-     relationship-map.md (A5 baseline)
+     relationship-map.md (A5 baseline) ·
+     story-bible/reader-signal.md when present (reader-derived
+     signal — the scorer's only outside-voice input; absent →
+     `reader-signal: none` stamp in the file header)
    ```
    It does **not** load before the verdict: `plan.md`, `engines.md`,
    `render-pack.md`, writer `notes.md`, the audit TALLY, prior
@@ -269,7 +272,11 @@ removal does. Intent documents enter post-verdict only.
    signal (new signal is the scorer's real value); (c) **pairwise
    rank-check** — read the previous chapter's score summary and state
    plainly "ch.N is better/worse than ch.N−1" — a rank contradicting
-   the totals by >±4 is a flag; (d) **writer self-score divergence**.
+   the totals by >±4 is a flag; (d) **writer self-score divergence**;
+   (e) **author-delta** — when prior score files carry filled
+   `AUTHOR-SCORE:` rows, file `author-delta: scorer − author` for the
+   scored chapter. The scorer's only real calibration is agreement
+   with the author — anchors it co-parented are a weaker signal.
 8. **Write `work/chapters/ch-NNN/score.md`** (format below).
 
 ### Chapter score file
@@ -278,6 +285,9 @@ removal does. Intent documents enter post-verdict only.
 # SCORE — ch-NNN (story-scorer, fresh-eyes, <date>)
 
 **TOTAL: XX/100 ±4** — band: <excellent | strong | competent | weak>
+**AUTHOR-SCORE:** <author's 1–10, filled post-read — the metric of
+record; the /100 above is self-assessment, a tripwire for failures,
+not proof of quality>
 <DECISION-EDGE flag if the ±4 interval contains a ship/no-ship
 threshold (floor or bar) — mandatory second scorer, see SI-4.7>
 <SECOND-PASS flag if within ±4 of a band edge — advisory>

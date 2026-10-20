@@ -14,10 +14,12 @@ script_dir=$(cd "$(dirname "$0")" && pwd)
 # deployed as a per-novel copy; a thin wrapper may export FORGE_TOOLS_DIR at a
 # novel's work/tools/ and exec this engine copy directly (one source of truth).
 tools_dir="${FORGE_TOOLS_DIR:-$script_dir}"
+# shared resolution + ch-ref parsing (one definition, both scripts)
+source "$script_dir/_forge-lib.sh"
 command -v python3 >/dev/null 2>&1 || { echo "FAIL: python3 is required — most gates run on it"; exit 1; }
 # canonical chapter number: 'ch-NNN' at name start or after a non-alphanumeric —
 # 'approach-2.txt'/'v2ch-3.txt' must not misparse; files without it map to no chapter
-chnum=$(basename "$f" | grep -oE '(^|[^a-zA-Z0-9])ch-?[0-9]+' | head -1 | grep -oE '[0-9]+' | sed 's/^0*//')
+chnum=$(parse_chnum "$f")
 
 # ---------- defaults (used when checks.conf is absent) ----------
 DIALOGUE_OPEN='"'          # mark that opens a spoken line (empty = no mark check)
@@ -114,6 +116,8 @@ THOUGHT_RUN_CAP=0         # consecutive THOUGHT_OPEN paragraphs cap (advisory; 0
 THOUGHT_END_CAP=0         # THOUGHT_OPEN marks in closing ~15% cap (advisory; 0 = off)
 GRAND_AUDIT=1             # power-display beats carry scale/witness (advisory)
 DEVOTION_AUDIT=1          # worship-capable beats render ritual/voice (advisory)
+GLIMPSE_WINDOW=0          # rolling N-chapter window must carry a POV-glimpse fence (0 = off)
+USEDCITE_GATE=0           # 'used-at "quoted span"' rows must resolve the span inside the LOADED file
 
 # ---------- style-bundle resolution (2026-10-11) ----------
 # The register bundle (checks.conf, tics.conf, style.md, _register-card.md)
@@ -123,15 +127,8 @@ DEVOTION_AUDIT=1          # worship-capable beats render ritual/voice (advisory)
 # layers vars on top of the template base; tics.local.conf appends tic rules.
 # If no Template: row exists the legacy local checks.conf/tics.conf still load.
 novel_root=$(cd "$tools_dir/../.." && pwd)
-engine_root="$novel_root/../../webnovel-forge"   # novels/<slug> → Projects/webnovel-forge
-# fallback: the script's own parent — covers a renamed engine dir (wrappers
-# resolve it for free) and direct engine runs.
-if [ ! -d "$engine_root/templates" ]; then
-  cand="$(cd "$script_dir/.." && pwd)"
-  [ -d "$cand/templates" ] && engine_root="$cand"
-fi
-TMPL=$(sed -n "s/^[* -]*[Tt]emplate[*]*:[[:space:]\`'*]*\([A-Za-z0-9_-]\{1,\}\).*/\1/p" "$novel_root/story-bible/meta.md" 2>/dev/null | head -1)
-case "$TMPL" in ''|none|None|NONE|tbd|TBD|-) TMPL="";; esac   # sentinel = no template → legacy mode
+engine_root=$(forge_engine_root "$novel_root" "$script_dir")
+TMPL=$(forge_template "$novel_root/story-bible/meta.md")
 TDIR="$engine_root/templates/$TMPL"
 if [ -n "$TMPL" ]; then
   [ -f "$TDIR/checks.conf" ] || { echo "FAIL: meta.md names Template:$TMPL but $TDIR/checks.conf is missing — every gate would run disarmed"; exit 1; }
@@ -317,11 +314,12 @@ fi
 if [ "${CITE_GATE:-0}" -eq 1 ] || [ "${LOADS_PATH_GATE:-0}" -eq 1 ]; then
   ROOT=$(cd "$tools_dir/../.." && pwd)
   adir="${f%.txt}"        # sidecar dir: work/chapters/ch-NNN/
-  verifyout=$(python3 - "$f" "$loadsfile" "$ROOT" "$adir" "$CITE_WORDS" "$CITE_GATE" "$LOADS_PATH_GATE" "$CITE_POOL_DIRS" "$engine_root" <<'PYV'
+  verifyout=$(python3 - "$f" "$loadsfile" "$ROOT" "$adir" "$CITE_WORDS" "$CITE_GATE" "$LOADS_PATH_GATE" "$CITE_POOL_DIRS" "$engine_root" "${USEDCITE_GATE:-0}" <<'PYV'
 import re, sys, os, glob
 
 draft, loadsfile, ROOT, chdir, minw, cite_on, loads_on, pooldirs = sys.argv[1:9]
 ENGINE = sys.argv[9] if len(sys.argv) > 9 else ''
+usedcite_on = len(sys.argv) > 10 and sys.argv[10] == '1'
 minw, cite_on, loads_on = int(minw), cite_on == '1', loads_on == '1'
 skel = lambda s: re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
 cite_bad = loads_bad = 0
@@ -672,6 +670,24 @@ try:
                     print(f'   ! LOADS-NOFILE: declared load "{bad}" resolves to no file on disk')
                     loads_bad += 1
 
+        # USEDCITE: a `used-at "quoted span"` claims the file was opened —
+        # the span must resolve verbatim inside the LOADED file itself.
+        # Unquoted used-at notes ('used-at PAYS band') stay informational.
+        if usedcite_on:
+            for line in txt.splitlines():
+                s = line.strip()
+                if not s or s.startswith('#'): continue
+                m = re.match(r'LOADED\s+(.+?)\s+used-at[: ]+(.*)', s, re.I)
+                if not m: continue
+                t = resolve(m.group(1).strip().strip('`').strip())
+                if not t: continue   # missing/out-of-scope flags as LOADS-NOFILE above
+                body = ' ' + skel(read(t)) + ' '
+                for q in re.findall(r'["“](.+?)["”]', m.group(2)):
+                    w = skel(q)
+                    if len(w.split()) >= minw and ' ' + w + ' ' not in body:
+                        print(f'   ! USEDCITE-PHANTOM: used-at quote on "{m.group(1)}" not found inside the loaded file')
+                        loads_bad += 1
+
 except Exception as e:
     print(f'   ! VERIFY-ERROR {type(e).__name__}: {e}')
     cite_bad = max(cite_bad, 1)
@@ -743,6 +759,22 @@ if [ "${BRIEF_GATE:-0}" -eq 1 ]; then
       pre_fail=1
     fi
   fi
+fi
+
+# GLIMPSE_WINDOW: the life-glimpse cadence (a POV fence every 2-3 chapters)
+# was convention — here it is a rolling hard gate: the last N chapters,
+# including the one under check, must carry at least one '*** X's POV ***'
+# open. A silent N-chapter stretch means the world stopped breathing.
+if [ "${GLIMPSE_WINDOW:-0}" -gt 0 ] && [ -n "$chnum" ] && [ "$chnum" -ge "$GLIMPSE_WINDOW" ]; then
+  glimpses=0
+  for n in $(seq $((chnum - GLIMPSE_WINDOW + 1)) "$chnum"); do
+    cf="$tools_dir/../chapters/ch-$(printf '%03d' "$n").txt"
+    [ "$n" -eq "$chnum" ] && cf="$f"
+    [ -f "$cf" ] || continue
+    g=$(grep -cE '^\*\*\* .+POV \*\*\*' "$cf" 2>/dev/null)
+    glimpses=$((glimpses + g))
+  done
+  [ "$glimpses" -eq 0 ] && { echo "FAIL: no POV-glimpse fence in the last $GLIMPSE_WINDOW chapters — the world stopped breathing around the MC"; pre_fail=1; }
 fi
 
 # WAIVER_GATE (added 2026-10-16): every 'author-waived' claim in loads-used /

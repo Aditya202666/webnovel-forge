@@ -20,6 +20,9 @@ set -u
 # wrapper exports FORGE_TOOLS_DIR at the novel's work/tools/ and execs the
 # engine copy directly (one source of truth, same as chapter-check.sh).
 tools_dir="${FORGE_TOOLS_DIR:-$(cd "$(dirname "$0")" && pwd)}"
+script_dir="$(cd "$(dirname "$0")" && pwd)"
+# shared resolution + ch-ref parsing (one definition, both scripts)
+source "$script_dir/_forge-lib.sh"
 cd "$tools_dir/../.." || exit 1
 
 BASELINE_DIR="story-bible/.gate-baseline"
@@ -30,13 +33,8 @@ BASELINE_DIR="story-bible/.gate-baseline"
 # (checks.local.conf / tics.local.conf / the pointer-stub style.md)
 # are watched locally.
 novel_root="$(pwd)"
-engine_root="$novel_root/../../webnovel-forge"
-if [ ! -d "$engine_root/templates" ]; then
-  cand="$(cd "$(dirname "$0")/.." && pwd)"
-  [ -d "$cand/templates" ] && engine_root="$cand"
-fi
-TMPL=$(sed -n "s/^[* -]*[Tt]emplate[*]*:[[:space:]\`'*]*\([A-Za-z0-9_-]\{1,\}\).*/\1/p" story-bible/meta.md 2>/dev/null | head -1)
-case "$TMPL" in ''|none|None|NONE|tbd|TBD|-) TMPL="";; esac
+engine_root=$(forge_engine_root "$novel_root" "$script_dir")
+TMPL=$(forge_template story-bible/meta.md)
 TDIR="$engine_root/templates/$TMPL"
 
 # meta.md carries the **Template:** row — swapping it re-arms the whole gate

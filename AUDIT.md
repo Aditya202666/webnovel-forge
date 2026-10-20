@@ -172,3 +172,44 @@ A hostile review of the above found 5 more issues; all fixed:
     skips with a warning.
 11. **Dead `miss_cands` removed:** initialized empty, never populated; the
     MISSING-row path is handled by `loaded_rows` separately.
+
+---
+
+## Megaplan implementation (2026-11-09) — instrument + foundations
+
+1. **Novels under version control:** both novels git-init'd with baseline
+   commits; `tools/novel-git-init.sh` inits any future one (idempotent);
+   post-chapter sync now ends with a `git add -A && commit` step.
+2. **`tools/_forge-lib.sh`:** one shared definition for `CHREF`
+   (`ch[-.]?0*N`), `parse_chnum`, `forge_engine_root`, `forge_template` —
+   sourced by chapter-check.sh + gate-diff.sh; the duplicated parsers
+   that drifted apart are gone.
+3. **Advisory-ROIC demotion:** the advisory audit family (READOUT,
+   GRAND, DEVOTION, MONTAGE, QUANTITY, SELF_NEGATION, INTENSITY,
+   DUP_WORD, DOUBLE_TAG) demoted to 0 in all templates — evidence:
+   0 real FIXEDs across 7 shipped chapters' mechanical dispositions.
+4. **Two enforcement upgrades (armed in atg template):**
+   `GLIMPSE_WINDOW=3` — the rolling life-glimpse cadence becomes a hard
+   gate; `USEDCITE_GATE=1` — a `used-at "quoted span"` must resolve
+   inside the LOADED file itself (proves the load was opened).
+5. **Selftest 16 → 23 assertions:** POV parity, uncited/cited waivers,
+   glimpse cadence, usedcite phantom/real — plus a real bug found by the
+   fixtures (`fail` vs `pre_fail` accumulator wipe).
+6. **arc-completion stub deleted** (router already bypassed it);
+   `meta.md` added to gate-diff's WATCHED (earlier round).
+7. **AGENTS.md gate contract:** every non-negotiable mapped to its
+   enforcement; unenforced rules honestly labeled convention; new-rule
+   protocol requires a failing fixture + named mechanism + removal
+   condition.
+8. **Honest scoring:** `AUTHOR-SCORE:` row = metric of record in
+   score.md; scorer files `author-delta` and must load reader-signal.md
+   when present; the 88 floor relabeled self-assessment tripwire.
+9. **The benchmark:** `optimization/skill-scorecard.md` (per-checker
+   FIXED rates — consistency 35 / nitpick 30 / refiner 22 / PI 19 /
+   emotion 13 / dialogue 10 / health 5 / advisories 0) +
+   `optimization/architecture.md` (tier map + ranked surgery list —
+   next: prose-integrity merge, forge god-file, health→phase-only).
+
+**Still open (directed sessions):** prose-integrity merge, forge
+god-file split, story-health→phase-boundary, session-logger fold —
+all scorecard-ranked, each with the contract/fixture verification.

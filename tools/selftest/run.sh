@@ -143,5 +143,47 @@ touch "$nov/work/chapters/ch-002/score.md" "$nov/work/chapters/ch-002/audit/TALL
 out=$(gate_ch3); rc=$?
 [ $rc -eq 0 ] && ok "chain gate passes with score+audit" || { bad "chain gate still FAILs with artifacts"; echo "$out" | tail -6 | sed 's/^/       /'; }
 
+# 13. POV fence parity — an unclosed *** X's POV *** open FAILs
+printf 'line one. The wall was cold again.\n*** Ivo'"'"'s POV ***\nsecond line, never closed.\n' > "$chap"
+out=$(run_gate); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'POV-open fences'; } && ok "unclosed POV fence FAILs" || { bad "unclosed POV fence passed"; echo "$out" | tail -6 | sed 's/^/       /'; }
+printf 'line one. The wall was cold again.\n' > "$chap"
+
+# 14. waiver gate — an 'author-waived' claim with no W-NN row FAILs
+# (gate ch-003 from here on: ch-002/003 exist, so ch-001 would read as stale)
+printf 'WAIVER_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
+mkdir -p "$nov/work/chapters/ch-003"
+printf 'PACK: none (author-waived)\n' > "$nov/work/chapters/ch-003/loads-used"
+out=$(gate_ch3); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'waiver'; } && ok "uncited waiver FAILs" || bad "uncited author-waived passed"
+printf '# waivers\nW-01: pack skip ruled 2026-11-09\n' > "$nov/story-bible/waivers.md"
+printf 'PACK: none (author-waived, W-01)\n' > "$nov/work/chapters/ch-003/loads-used"
+touch "$nov/story-bible/prose-window.md"   # shipped-file writes above made the window stale-by-mtime
+out=$(gate_ch3); rc=$?
+[ $rc -eq 0 ] && ok "cited W-NN waiver passes" || { bad "cited waiver still FAILs"; echo "$out" | tail -8 | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/loads-used"
+
+# 15. glimpse cadence — rolling window with no POV fence FAILs
+printf 'GLIMPSE_WINDOW=3\n' >> "$nov/work/tools/checks.local.conf"
+out=$(gate_ch3); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'POV-glimpse'; } && ok "glimpse-less window FAILs" || bad "glimpse cadence passed with no fences"
+printf '*** Ivo'"'"'s POV ***\nline one. The wall was cold again.\n***\n' > "$nov/work/chapters/ch-001.txt"
+touch "$nov/story-bible/prose-window.md"   # shipped-file writes above made the window stale-by-mtime
+out=$(gate_ch3); rc=$?
+[ $rc -eq 0 ] && ok "glimpse fence in window passes" || { bad "glimpse fence still FAILs"; echo "$out" | tail -8 | sed 's/^/       /'; }
+# keep the fence: GLIMPSE_WINDOW stays armed for the remaining tests
+
+# 16. usedcite — a quoted used-at span must resolve inside the LOADED file
+printf 'USEDCITE_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
+printf 'real phrase that exists\n' > "$nov/story-bible/contract.md"
+printf 'LOADED story-bible/contract.md used-at "this span was never written anywhere"\n' > "$nov/work/chapters/ch-003/loads-used"
+out=$(gate_ch3); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'USEDCITE-PHANTOM'; } && ok "phantom used-at quote FAILs" || bad "phantom used-at quote passed"
+printf 'LOADED story-bible/contract.md used-at "real phrase that exists"\n' > "$nov/work/chapters/ch-003/loads-used"
+touch "$nov/story-bible/prose-window.md"   # shipped-file writes above made the window stale-by-mtime
+out=$(gate_ch3); rc=$?
+[ $rc -eq 0 ] && ok "resolving used-at quote passes" || { bad "real used-at quote FAILs"; echo "$out" | tail -6 | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/loads-used" "$nov/story-bible/contract.md" "$nov/story-bible/waivers.md"
+
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]
