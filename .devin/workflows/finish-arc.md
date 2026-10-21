@@ -41,6 +41,6 @@ Run this sequence inside `/forge` — each step chains to the next automatically
 
 - Don't skip the ledger reconciliation — orphaned threads accumulate into
   plot holes, and unreconciled lookahead rows are silent failures.
-- The story health check catches what arc-completion misses (pacing,
+- The story health check catches what the closure gate misses (pacing,
   character neglect) — run it after the ledgers reconcile, not before.
 - If the arc has critical issues, fix them before starting the next arc.

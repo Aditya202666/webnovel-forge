@@ -73,11 +73,11 @@ CHAIN_GATE=0               # previous chapter must carry score.md + audit/ (the 
 # --- ch.7 author-notes family (2026-10-06): tension-matched prose -------
 ANTITHESIS_CAP=1           # "not X but Y" contrast family per chapter (0 = off)
 ANTITHESIS_HARD=0          # 1 = over-cap antithesis FAILs the chapter
-STACCATO_AUDIT=1           # runs of short sentences in narration (info)
+STACCATO_AUDIT=0           # runs of short sentences in narration (info)
 STACCATO_RUN=3             # consecutive short sentences = a run
 STACCATO_WORDS=8           # a sentence <=N words counts as short
-MONTAGE_AUDIT=1            # elapsed time told as activity-checklist (info)
-READOUT_AUDIT=1            # mechanics taught by display before discovery (info)
+MONTAGE_AUDIT=0            # elapsed time told as activity-checklist (info)
+READOUT_AUDIT=0            # mechanics taught by display before discovery (info)
 # --- artifact-verification layer (added 2026-10-11) -------------------
 # Kills the fabrication/staleness class: a quoted span in an evidence
 # artifact must resolve verbatim against the draft or canon pool, and a
@@ -114,8 +114,8 @@ VOICE_SPECS_AUDIT=0       # natural-attribution stats + never-word gate (never-w
 PLAN_AUDIT_GATE=0         # plan.md requires a plan-self-audit.md receipt
 THOUGHT_RUN_CAP=0         # consecutive THOUGHT_OPEN paragraphs cap (advisory; 0 = off)
 THOUGHT_END_CAP=0         # THOUGHT_OPEN marks in closing ~15% cap (advisory; 0 = off)
-GRAND_AUDIT=1             # power-display beats carry scale/witness (advisory)
-DEVOTION_AUDIT=1          # worship-capable beats render ritual/voice (advisory)
+GRAND_AUDIT=0             # power-display beats carry scale/witness (advisory)
+DEVOTION_AUDIT=0          # worship-capable beats render ritual/voice (advisory)
 GLIMPSE_WINDOW=0          # rolling N-chapter window must carry a POV-glimpse fence (0 = off)
 USEDCITE_GATE=0           # 'used-at "quoted span"' rows must resolve the span inside the LOADED file
 

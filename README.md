@@ -57,60 +57,88 @@ feedback analysis, self-optimization
 ## Architecture
 
 `/forge` is the single entry point. It routes to internal procedures — the core forges are
-inline in the main skill file; specialized procedures live in sibling skill files that the
-forge reads on demand. The author never interacts with the sub-skills directly.
+routed through `.devin/skills/forge/SKILL.md` — the router reads intent and
+points at the owning skill file. All forges and checkers live in their own
+skill dirs. The author never interacts with the sub-skills directly.
 
 ```
 .devin/skills/
-  forge/SKILL.md              — the router + 10 core forges (character, location, power, scene,
-                               plot hook, dialogue, emotional arc, world, naming, chapter)
+  forge/SKILL.md              — the router + shared machinery (routing table,
+                               novel root, bible structure, context budget,
+                               reference library, chaining, output rules)
 
-  Specialized forges (loaded by forge on demand):
+  Creation forges (loaded by forge on demand):
+  character-forge/SKILL.md    — wave-driven character creation (extracted
+                               from forge §3)
   antagonist-forge/SKILL.md   — villain creation
   relationship-forge/SKILL.md — character dynamics
   backstory-forge/SKILL.md    — character histories
+  personality-forge/SKILL.md  — the psyche layer
+  voice-forge/SKILL.md        — voice fingerprints
   item-forge/SKILL.md         — significant objects
   org-forge/SKILL.md          — factions and groups
   creature-forge/SKILL.md     — monsters and beasts
   theme-forge/SKILL.md        — thematic core
   action-forge/SKILL.md       — battle/action sequences
-                               (subplots: arc-planner §2.6 — merged)
-                               (reveals: chapter-planner Reveals wave +
-                                chapter-writer reveal module — merged)
-  blurb-forge/SKILL.md        — the novel's pitch + story promise
-  chapter-writer/SKILL.md     — full chapter drafting + scene modules (flashback,
-                               timeskip, death, opening hooks)
+  world-forge/SKILL.md        — macro-frame world design
+  power-system-forge/SKILL.md — the power/magic system itself
+  ability-forge/SKILL.md      — skills, spells, powered structures (spawners, wards)
+  tech-forge/SKILL.md         — technology trees
+  location-forge/SKILL.md     — rooms → buildings → outposts
+  city-planner/SKILL.md       — settlements
   map-forge/SKILL.md          — world grid, city maps, building layouts
+  blurb-forge/SKILL.md        — the novel's pitch + story promise
 
-  Writing & editing:
-  arc-planner/SKILL.md        — arc → chapter breakdown
+  Writing & planning:
+  chapter-writer/SKILL.md     — full chapter drafting + scene modules
+  arc-planner/SKILL.md        — arc → chapter breakdown (owns the closure
+                               gate — absorbed arc-completion)
   phase-planner/SKILL.md      — arc → sequential locked phases
+  series-planner/SKILL.md     — multi-volume planning
   chapter-planner/SKILL.md    — chapter options → locked plan
   character-planner/SKILL.md  — character baseline → locked first-appearance snapshot
-  ability-forge/SKILL.md      — skills, spells, powered structures (spawners, wards)
   chapter-editor/SKILL.md     — draft revision
   chapter-summarizer/SKILL.md — chapter summaries
+  renderer/SKILL.md           — plan → scene-surface render pack
+
+  Verification (inside chapter-gate):
+  chapter-gate/SKILL.md       — single entry point for all checks
   consistency-check/SKILL.md  — bible cross-reference
-                               (POV: chapter-planner §POV&knowledge wave +
-                                chapter-writer §POV discipline — merged)
+  prose-integrity/SKILL.md    — the consolidated close-prose auditor
+                               (nitpicker → dialogue → emotion passes,
+                               three ledgers)
+  nitpicker/SKILL.md          — canonical hunt spec (inside prose-integrity;
+                               also standalone-callable)
+  dialogue-check/SKILL.md     — canonical hunt spec (ditto)
+  emotion-check/SKILL.md      — canonical hunt spec (ditto)
+  pipeline-integrity/SKILL.md — artifact/process verification
+  refiner/SKILL.md            — trigger-fired second pass
+  story-health/SKILL.md       — holistic pass (boundary-gated: phase-close/
+                               halfway/author-ask)
+  bible-audit/SKILL.md        — reverse audit at phase close
   publish-prep/SKILL.md       — platform formatting
 
-  Setup & maintenance:
-  bible-init/SKILL.md         — story bible setup
-  style-builder/SKILL.md      — style fingerprint
-  session-logger/SKILL.md     — session data collection
-  novel-import/SKILL.md       — existing novel import
-  feedback-analyzer/SKILL.md  — reader feedback analysis
-  forge-optimizer/SKILL.md    — self-improvement engine
-  story-health/SKILL.md       — overall story assessment
-  arc-completion/SKILL.md     — arc completion check
-  series-planner/SKILL.md     — multi-volume planning
+  Trackers & continuity:
+  lookahead/SKILL.md          — 1–2 phases ahead radar
+  calendar-forge/SKILL.md     — in-world clock
   relationship-tracker/SKILL.md — who feels what toward whom, per chapter
   progression-tracker/SKILL.md — power levels, abilities, advancement pacing
   state-tracker/SKILL.md      — locations, conditions, possessions, knowledge
   org-tracker/SKILL.md        — faction membership, resources, territory, operations
   character-arc-tracker/SKILL.md — lie, wound, truth, transformation stage per character
+  story-director/SKILL.md     — showrunner: brief → plan → growth prescriptions
+  story-scorer/SKILL.md       — shipped-chapter scoring (self-assessment;
+                               AUTHOR-SCORE is the metric of record)
+  feedback-analyzer/SKILL.md  — reader feedback analysis
+
+  Setup & maintenance:
+  bible-init/SKILL.md         — story bible setup
   onboarding/SKILL.md         — guided first-time setup
+  style-builder/SKILL.md      — style fingerprint
+  session-logger/SKILL.md     — session log format
+  novel-import/SKILL.md       — existing novel import
+  forge-optimizer/SKILL.md    — self-improvement engine
+  design-gate/SKILL.md        — premise-level hostile gate
 ```
 
 ## Project Structure

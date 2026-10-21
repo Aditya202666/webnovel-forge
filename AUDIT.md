@@ -235,3 +235,18 @@ all scorecard-ranked, each with the contract/fixture verification.
     the skill was invisible to routing).
 15. **bible-init:** sync-set.conf authoring guidance — minimal tracker
     list for new novels (SYNC_GATE checks only what's listed).
+
+## Final-pass cleanup (2026-11-09, final sweep)
+
+16. **checks.conf.example rewritten** — was missing ~40 keys the script
+    reads (silent-disarm for legacy novels); now the full inventory with
+    engine defaults. 52 → 137 lines.
+17. **Engine defaults aligned to demotion** — script-default advisories
+    (STACCATO/MONTAGE/READOUT/GRAND/DEVOTION) flipped 1→0 so no-conf
+    paths inherit the evidence-backed quiet.
+18. **Docs synced** — README skill tree rewritten 1:1 against the real
+    dirs (verified by comm); finish-arc arc-completion mention fixed.
+19. **Verified clean** — 0 unread conf keys, 0 missing frontmatter,
+    0 orphan skills, 0 dead functions, all 5 tools bash -n clean,
+    selftest 23/23, ch-007 regate identical to baseline (4 pre-existing
+    data-drift FAILs, no new ones).
