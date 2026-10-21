@@ -114,12 +114,15 @@ line is a finding that must be dispositioned (verified-clean rows get
 `KEEP — traced to <file>` with the trace written). A hard-gate FAIL
 short-circuits to the fix phase — no subagents until the gates pass.
 
-## Step 2 — Fan-out (all checkers in parallel, independent)
+## Step 2 — Fan-out (independent hostile subagents)
 
-Spawn one subagent per checker. They run in parallel and **never see
-each other's findings** — disagreement between checkers is signal, not
-noise (a line one checker flags and another deliberately keeps gets
-arbitrated, not averaged).
+Spawn one subagent per checker **role** — consistency-check,
+prose-integrity, pipeline-integrity. They run in parallel and **never
+see each other's findings** — disagreement between checkers is signal,
+not noise (a line one flags and another deliberately keeps gets
+arbitrated, not averaged). prose-integrity internally runs three
+ordered passes (nitpick→dialogue→emotion — consolidated 2026-11-09);
+its three ledgers keep the per-hunt granularity the TALLY consumes.
 
 Checker subagents (each gets: the chapter path, the bible file list,
 checker-config + checks.conf, and the hostile mandate — and **NOT** the
@@ -128,14 +131,12 @@ gate-runner's suspicions or other checkers' output):
 | Checker | Finds-file | Hunts |
 |---------|-----------|-------|
 | consistency-check | `audit/consistency.md` | bible/tracker/claims-vs-page, clocks, quantities, registry-name leaks, knowledge limits, corpus register drift — **re-derive, don't trust**: open the corpus itself and set ≥3 draft lines beside it; the writer's register-diff.md is an allegation to spot-check, not evidence (CE-1/2/3/7/12/14 engine-fidelity — prose vs engines.md); **edge-state legality when a named edge-event runs** (RT-§ — bond promoted without credit, repaired edge missing its scar/flag, a betrayal species firing outside its preconditions) |
-| dialogue-check | `audit/dialogue.md` | voice fingerprints, never-words, subtext, agenda collision, unsaid edges, delivery beats, register/class; **humor-lane + unit legality when comic dialogue runs** (CM-§ — the joke from the wrong lane, tsukkomi-boke circuit severed, wrong-foot lines that reveal nothing, talking-past coherence) |
-| emotion-check | `audit/emotion.md` | depth/goal/age/POV-register/variety/restraint/glimpse axes, intensity floor, body-channel sourcing, concern-register fidelity (weight assigned matches the POV's own filing), **landing audit (CE-5/8/15)**; **edge-event landing rules when a named event fires** (RT-§ — reset-button fights, absorb-flat reveals, unearned secrets, underwritten forgiveness-decision, the confrontation's two-ledgers rule) |
-| nitpicker | `audit/nitpick.md` | line-level: unclear referents, reader-model grounding (reference-before-gloss), list-frame membership, hard words, prop consistency, awkward mechanics, tics, clock crumbs, **composition faults (CE-4/6/9/10/11/13/16)**, **craft-file hunts (LC/PC/SC §-classes: filters, purge list, echoes, monotone, on-the-nose, status-flatness, talking-heads, scene-boundaries, description economy)**, **the comedy failure index when the chapter runs comic beats** (CM-§ joke-mechanics §D.6: explained-joke, early-punchline, over-returned gag, register-collapse, distance-dial slip, serial amnesia) — **report-only in gate mode** (no inline fixes under the gate) |
+| prose-integrity | `audit/nitpick.md` + `audit/dialogue.md` + `audit/emotion.md` | ONE hostile close-reader running the nitpicker → dialogue-check → emotion-check passes in order (`.devin/skills/prose-integrity/SKILL.md`; the three checker SKILL.mds remain the canonical hunt specs): line-level faults + CE-4/6/9/10/11/13/16 + LC/PC/SC/CM hunts · voice fingerprints/never-words/subtext/agenda-collision/unsaid/delivery/humor-lane · depth/goal/age/POV-register/variety/restraint axes + intensity floor + body-channel sourcing + CE-5/8/15 landing + edge-event landing rules. **Report-only in gate mode** — files all three ledgers (merged 2026-11-09: 53 combined FIXEDs in 7 chapters prove the hunts; three contexts did not add protection — checker independence vs the *writer* is what matters) |
 | pipeline-integrity | `audit/pipeline.md` | procedure: `.devin/skills/pipeline-integrity/SKILL.md` — loads-used vs claimed loads (incl. **corpus rows — a REGISTER LOAD claim with no corpus file in loads-used = the load never ran**; **director-brief + PLAN line present**), claims-ok completeness (every mechanical history-claim row present, every quote verbatim-real — C-10's phantom-quote fault), beats-ok existence, **engines.md presence + MANIFEST coverage + CONSTANTS block declared, register-diff.md presence + ≥3 verdict pairs**, sync-stamp rows actually in trackers, **audit-dir completeness (all mandatory checker files exist + non-empty), battery-status of every entity card the chapter touches** |
 
 Conditional subagents:
 - **refiner** — `audit/refiner.md` — when triggers fire: any checker found-and-fixed this chapter, phase-boundary chapter, every-4th-chapter standing sample, or author asks. Full fresh-eyes claim re-verification.
-- **story-health** — `audit/health.md` — holistic pass after the ledger settles: relationship/plot/thread/emotional/foreshadow/pacing/world status + top-3 priorities. **Drift-gate trigger (mandatory check):** if the shipped chapter number equals the active phase doc's `**Halfway chapter:**` field (phase located via `chapter-pipeline.md`'s chapter→phase mapping), the story-health subagent ALSO runs drift-gate mode (`story-health/SKILL.md` §2h) — the trigger is the gate's job; nobody has to remember it.
+- **story-health** — `audit/health.md` — **boundary-gated (2026-11-09):** no longer a routine every-chapter tail — the routine holistic pass produced ~0.7 FIXEDs/chapter while a holistic read costs a full context. It fires ONLY on triggers: (a) the shipped chapter is the active phase's LAST chapter (same mapping bible-audit uses — fires together), (b) the shipped chapter number equals the phase doc's `**Halfway chapter:**` field → drift-gate mode (`story-health/SKILL.md` §2h), (c) the author asks. On a triggered run it files the holistic pass plus top-3 priorities.
 - **bible-audit** — `story-bible/health-reports/bible-audit-<phaseNN>.md` — **phase-close trigger (mandatory check, added 2026-10-16):** if the shipped chapter is the active phase's LAST chapter (same chapter→phase mapping — the phase doc's chapter range end), spawn `bible-audit/SKILL.md` as an additional subagent: the reverse audit — living trackers re-derived against the shipped span's prose, tracker-side corrections dispositioned. Ledger rot is invisible to the forward checkers; this is the sweep that catches it before compaction bakes it. Its one-line summary lands in TALLY like the other checkers' (`bible-audit: N drift rows — <worst>`); the report itself lives in health-reports/, not audit/ — it's a bible artifact, not a chapter artifact.
 
 Prompt contract for every checker subagent (state all of it):

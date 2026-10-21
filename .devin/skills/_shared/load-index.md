@@ -275,7 +275,12 @@ via `chapter-pipeline.md`).
 
 Then fans each checker out with its OWN row below.
 
-### `consistency-check` / `dialogue-check` / `emotion-check` / `nitpicker` — checker rows
+### `consistency-check` / `dialogue-check` / `emotion-check` / `nitpicker` / `prose-integrity` — checker rows
+
+(`prose-integrity` — the consolidated gate fan-out reader — takes the
+shared stack + the union of the three per-checker adds below; one
+context pays the load cost once. The three standalone skills' own rows
+still bind their standalone runs.)
 
 Shared checker stack (ALWAYS): `contract.md` (the register/contract
 half it polices — warm tone, no stat-soup, soft LitRPG) ·

@@ -146,25 +146,26 @@ words — interpret it and route accordingly):
 
 ### Routing Table
 
-Each option maps to a procedure. Core forges are inline in this file; specialized procedures
-are in sibling skill files — **read the referenced file and follow its procedure**:
+Each option maps to a procedure. All forges live in sibling skill files
+(the inline forge bodies were superseded/extracted 2026-11-09) —
+**read the referenced file and follow its procedure**:
 
 | Option | Route |
 |---|---|
-| Character | Section 3 (this file) |
+| Character | `.devin/skills/character-forge/SKILL.md` |
 | Location / Place (room → outpost → site) | `.devin/skills/location-forge/SKILL.md` |
-| Power System | Section 5 (this file) |
+| Power System | `.devin/skills/power-system-forge/SKILL.md` |
 | Ability / Structure | `.devin/skills/ability-forge/SKILL.md` |
 | Power system (the system itself — source/economy/ladder/counterplay/MC's-edge) | `.devin/skills/power-system-forge/SKILL.md` |
-| Scene | Section 6 (this file) |
-| Plot Hook | Section 7 (this file) |
-| Dialogue | Section 8 (this file) |
-| Emotional Arc | Section 9 (this file) |
+| Scene | `.devin/skills/chapter-planner/SKILL.md` (scene design lives there) |
+| Plot Hook | `.devin/skills/arc-planner/SKILL.md` + `.devin/skills/chapter-planner/SKILL.md` (hooks are designed inside the planners) |
+| Dialogue | `.devin/skills/chapter-writer/SKILL.md` (the dialogue engine) — audit via `.devin/skills/dialogue-check/SKILL.md` |
+| Emotional Arc | `.devin/skills/chapter-planner/SKILL.md` (chapter-level wave) + `.devin/skills/arc-planner/SKILL.md` Pass A (arc-level) |
 | World Element (macro-frame) | `.devin/skills/world-forge/SKILL.md` |
-| World detail (single element) | Section 10 (this file) |
+| World detail (single element) | `.devin/skills/world-forge/SKILL.md` |
 | Tech Tree | `.devin/skills/tech-forge/SKILL.md` |
 | Calendar | `.devin/skills/calendar-forge/SKILL.md` |
-| Name | Section 11 (this file) |
+| Name | the owning forge's name wave (each creation skill owns it) |
 | Chapter (write) | `.devin/skills/chapter-writer/SKILL.md` |
 | Antagonist | `.devin/skills/antagonist-forge/SKILL.md` |
 | Relationship | `.devin/skills/relationship-forge/SKILL.md` |
@@ -587,7 +588,7 @@ Category map (which skills lean on which shelves):
 | characters/, emotions/, culture/, language/ | character-planner, personality-forge, relationship-forge, voice-forge, style-builder, chapter-writer, dialogue-check, renderer (channels/tells) |
 | world-mechanics/ | calendar-forge, map-forge, tech-forge, chapter-writer (timeskip module) |
 | sensory/, food/, alchemy/ | chapter-writer, location-forge, nitpicker, **renderer** (the pack's primary texture source) |
-| lore/ | theme-forge, world-building (§10) |
+| lore/ | theme-forge, world-forge |
 | narrative/ | chapter-planner, chapter-writer, arc-planner, phase-planner, series-planner, story-health, consistency-check (the mechanics shelf — scene/sequel, PITQ, promise-ledger, psychic distance) |
 | prose-craft/ | chapter-writer, nitpicker, refiner, style-builder (line-level readability rules) |
 | relationships/ | relationship-forge, personality-forge, chapter-planner (relational-planning wave), chapter-writer |
@@ -603,353 +604,16 @@ for world-agnostic material.
 
 ## 3. Character Forge
 
-### Wave 1: Concept
-
-Generate **3 character concepts**. Each is a 2-3 sentence pitch covering: who they are, their role
-in the story, and their core internal conflict. The author picks one or asks for more.
-
-For each concept, include:
-- Role in story (protagonist, rival, mentor, antagonist, ally, love interest, foil, wildcard)
-- Core conflict (what they want vs. what they need vs. what they fear)
-- A "hook" — the one thing that makes them interesting to read about
-
-### Wave 2: Core Dimensions
-
-For the chosen concept, generate options for each dimension. Present 3 options per dimension
-unless noted.
-
-**Identity & Background**
-- Name (3 options, with in-world meaning/origin)
-- Age range
-- Cultural/ethnic origin (within the world's established cultures)
-- Social class / upbringing
-- Occupation / role in the world
-- Key life event that shaped them (3 options — this is their "wound")
-
-**Temperament (pick one or blend two)**
-- Sanguine — optimistic, social, easily distracted, warm
-- Choleric — driven, leader, impatient, aggressive
-- Melancholic — analytical, deep, pessimistic, loyal
-- Phlegmatic — calm, reliable, conflict-avoidant, passive
-- Custom blend: "60% choleric, 40% melancholic" — generate how the blend manifests
-
-**Personality Traits (generate 5-8 from different buckets)**
-- Positive: brave, compassionate, witty, loyal, patient, resourceful, humble, curious, generous
-- Negative: arrogant, impulsive, secretive, cynical, stubborn, manipulative, cowardly, jealous, petty
-- Quirky: obsessive about cleanliness, talks to animals, collects strange things, always late, hums when thinking, counts steps
-- Contradictions (the most interesting): brave but terrified of water, arrogant but secretly insecure, cold to strangers but melts for children, brilliant but self-sabotaging
-
-**Desire & Fear Engine (this is the character's motor)**
-- Surface desire (what they say they want)
-- Deep desire (what they actually need — often they don't know)
-- Surface fear (what they admit scares them)
-- Deep fear (the real wound — often drives everything)
-- The deep fear must block the deep desire. This conflict generates story.
-
-**Moral Alignment**
-- Lawful / Neutral / Chaotic × Good / Neutral / Evil
-- Pragmatic vs. idealistic, selfish vs. selfless, forgiving vs. vengeful
-- Lines they won't cross: "I'll lie, I'll steal, but I won't kill a child"
-- Lines they *will* cross that surprise the reader (generates tension)
-
-**Secrets (generate 3)**
-- The secret they keep from others — what would change how people see them
-- The secret they keep from themselves — what they can't admit (the real wound)
-- The secret that will come out — the thing that will be revealed in the story (and when)
-
-**Coping Mechanisms (generate 3)**
-- How they deal with stress: exercise, work, substances, isolation, humor, violence, control
-- How they deal with grief: numbness, rage, collapse, busyness, spiritual seeking, denial
-- How they deal with fear: confront, avoid, rationalize, deflect, freeze, overprepare
-- Their unhealthy coping mechanism (the one that costs them)
-- Their healthy coping mechanism (the one that saves them — if they have one)
-
-**Daily Habits (generate 3-5)**
-- Morning routine (what they do first — reveals priorities)
-- A small ritual (something they do without thinking — reveals personality)
-- A habit they're trying to break (or should be)
-- A habit they don't know they have (revealed through others' eyes)
-- What they do when they think no one's watching (the most revealing habit)
-
-**Ultimate Stakes (generate 3)**
-- What they'd die for — the thing that matters more than survival
-- What they'd kill for — the line they'd cross if pushed far enough
-- What they'd sacrifice everything for — the thing they'd give up everything else to protect
-- What they'd never sacrifice — the thing they won't give up no matter what
-- The gap between what they say they'd die for and what they'd actually die for (often different)
-
-### Wave 3: Detail Dimensions
-
-**Speech Style (generate 3 options)**
-- Formality: formal / informal / slang-heavy / archaic / minimalist / verbose / poetic / blunt
-- Sentence length: short-clipped, medium-varied, long-flowing
-- Vocabulary level: simple, educated, scholarly, street
-- Catchphrases or verbal tics (e.g., "Look here...", "Tch.", "Well, that's that.")
-- Accent/dialect markers (if the world has them)
-- How they address others: formal titles, nicknames, first names, coldly by last name
-- How they address the POV character specifically (if different)
-
-**Emotional Response Matrix**
-
-For each emotion below, generate **2-3 options** for how this character expresses it. This becomes
-their emotional fingerprint and feeds dialogue + scene writing.
-
-| Emotion | Options to generate |
-|---|---|
-| Anger | Cold silence / explosive shouting / sarcastic biting / physical violence / withdrawal / controlled menace |
-| Joy | Loud laughter / quiet smile / becomes generous / hyper-talkative / downplays it / physical affection |
-| Sadness | Tears openly / stoic silence / becomes irritable / seeks solitude / throws into work / self-destructive |
-| Fear | Freezes / fights / deflects with humor / becomes hyper-rational / panics / masks with anger |
-| Love | Acts of service / words of affirmation / physical touch / quality time / gifts / becomes vulnerable |
-| Embarrassment | Blushes and stammers / gets aggressive / laughs it off / pretends it didn't happen / retreats |
-| Grief | Numbness / rage / collapse / obsessive busyness / spiritual seeking / denial |
-| Betrayal | Confronts directly / plots revenge / cuts them off silently / self-blame / tests loyalty of others |
-| Guilt | Confesses / deflects / overcompensates / spirals / hides it / punishes self |
-| Loneliness | Seeks company / embraces solitude / becomes clingy / acts out / goes quiet / fills time with tasks |
-
-**Likes & Dislikes (generate 3-5 each)**
-- Likes: food, activities, weather, people-types, music, places, habits, small comforts
-- Dislikes: same categories
-- Pet peeves (specific, revealing): people who chew loudly, being called by full name, liars who smile
-
-**Physical Description (generate 3 options)**
-- Build, height, distinguishing features (scars, tattoos, birthmarks)
-- Eyes, hair, skin tone
-- Clothing style: practical / flamboyant / minimalist / military / cultural / sloppy / meticulous
-- Posture and body language: slouched, rigid, fluid, restless, coiled, open, closed
-- How others perceive them vs. how they see themselves (the gap is story)
-
-**Relationship Tendencies**
-- How they make friends: slowly / quickly / never truly / only through shared hardship
-- How they show trust: shares secrets / lets guard down / asks for help / shares food / stops performing
-- How they handle conflict: confronts / avoids / mediates / escalates / manipulates
-- Attachment style: secure / anxious / avoidant / fearful
-- How they behave when they care about someone (often different from how they say they do)
-
-### Wave 4: Growth Arc
-
-Generate **3 arc options** from different types:
-- **Redemption** — flawed character becomes better
-- **Corruption** — good character becomes worse
-- **Tragedy** — character's flaw destroys them
-- **Growth** — character overcomes their wound
-- **Stagnation** — character refuses to change (the world moves around them)
-- **Transformation** — character becomes something entirely new
-
-For each arc option:
-- Where they start (flaw/wound)
-- What breaks them open (the catalyst)
-- What they must learn (the lesson)
-- Where they end (transformed, failed, or somewhere in between)
-- The key moment the reader will remember them by
-
-### Genre-Specific Dimensions
-
-Load based on genre selection:
-
-**Fantasy**
-- Magic type (innate / learned / granted / cursed / bloodline)
-- Magical cost (what using magic takes from them)
-- Relationship to magic (fear, reverence, ambition, resentment)
-- Familiar / bond / magical companion (if applicable)
-
-**LitRPG / Progression**
-- Class / archetype (generate 3 options)
-- Starting stats (generate a stat block)
-- Key skills (generate 3-5 starting abilities)
-- Party role (tank, DPS, support, healer, scout, crafter, summoner)
-- Unique trait / cheat ability (the thing that makes them the protagonist)
-
-**Cultivation**
-- Starting realm (and the realm progression ladder)
-- Technique affinity (sword, body, soul, elemental, dao, array, alchemy)
-- Sect affiliation (or independent / rogue)
-- Dao/insight direction (what they're trying to comprehend)
-- Bottleneck type (what's holding them back)
-
-**Romance**
-- Love language (acts of service / words / touch / time / gifts)
-- Attachment style (secure / anxious / avoidant / fearful)
-- Emotional availability (open / guarded / broken / unaware)
-- Romantic history (none / one great love / serial heartbreak / cynical)
-- Dealbreakers (what would make them walk away from love)
-- How they flirt (generate 3 options: subtle, direct, clumsy, intellectual, physical, through acts of service)
-
-### Character Card Template (for the bible)
-
-```markdown
-# Character: [Name]
-
-**Card status:** canon-pending — [date] (flips to LOCKED when the
-director's creation audit passes — an unaudited card is pending)
-**Detail level:** [low | medium | full]
-**Battery:** [PASS <date> — character-design.md §9 · or the
-FAIL→re-waved record]
-**Waves run:** [manifest — which waves ran / which canon pinned]
-**Library refs:** [reference-library entries consulted — files +
-sections — or `none stocked for <class>`]
-
-## Identity
-- Aliases:
-- Born: [in-world year — the DOB hard gate fails without it; ages
-  on-page derive from Born: + calendar.md, never from vibes]
-- Origin:
-- Occupation:
-- First appearance: Chapter X
-- Status: alive / dead / missing / unknown
-
-## Render block (Blueprint Bar — the drawable spec)
-- Height + build · exact colors (eyes/skin/hair) · distinguishing
-  features (scars, marks, posture, gait) · clothing condition ·
-  gesture inventory · the body-detail people remember
-- Design pins (micro-detail.md — each typed [PINNED] / [RANGED:
-  bounds] / [FREE]): iconic break · kinesthetic tag · speech tag ·
-  stress-leak · wear-mark (damage w/ implied event) · the small mercy
-  or cruelty · alias set (insider/outsider/enemy)
-
-## Core
-- Temperament:
-- Surface desire:
-- Deep desire:
-- Surface fear:
-- Deep fear:
-- Moral line:
-- Surprise line (will cross):
-
-## Personality
-- Traits:
-- Contradictions:
-- Likes:
-- Dislikes:
-- Pet peeves:
-
-## Speech Style
-- Formality:
-- Sentence length:
-- Vocabulary:
-- Catchphrases:
-- How they address others:
-
-## Emotional Response Matrix
-- Anger:
-- Joy:
-- Sadness:
-- Fear:
-- Love:
-- Embarrassment:
-- Grief:
-- Betrayal:
-- Guilt:
-- Loneliness:
-
-## Physical
-- Build:
-- Distinguishing features:
-- Clothing style:
-- Body language:
-- Self-perception vs. others' perception:
-
-## Relationships
-- How they make friends:
-- How they show trust:
-- Conflict style:
-- Attachment style:
-
-## Growth Arc
-- Arc type:
-- Starting wound:
-- Catalyst:
-- Lesson:
-- Ending:
-- Key moment:
-
-## Genre-Specific
-- [loaded from genre dimensions]
-
-## Changelog
-- [Ch.X] created
-```
-
----
+> **Use `.devin/skills/character-forge/SKILL.md`** — extracted
+> 2026-11-09 (god-file split): the wave-driven character creation
+> procedure (concept → core/detail dimensions → growth arc → card
+> template) lives in its own skill now, same as every other forge.
 
 ## 4. Location Forge — SUPERSEDED
 
 > **Use `.devin/skills/location-forge/SKILL.md` instead** — the wave-based,
 > depth-gated, scale-aware version. The material below is kept as reference
 > for large-location dimension ideas only.
-
-### Wave 1: Concept
-
-Generate **3 location concepts**, each a 2-3 sentence pitch covering: what it is, its dominant mood,
-and why the story needs it. The author picks one or asks for more.
-
-### Wave 2: Core Dimensions
-
-**Geography**
-- Terrain (plains, mountains, forest, desert, coast, underground, floating, pocket dimension)
-- Climate and how it affects daily life
-- Natural resources / dangers
-- Size: village, town, city, kingdom, continent, pocket dimension
-
-**Atmosphere & Mood (generate 3 options)**
-- Oppressive, welcoming, mysterious, chaotic, serene, melancholic, dangerous, nostalgic, surreal
-- Sensory profile: dominant sounds, smells, textures, colors, tastes
-- Day vs. night feel (many locations transform — generate both)
-
-**Culture**
-- Governance: monarchy, council, meritocracy, theocracy, anarchy, corporate, tribal, military
-- Economy: what they trade, what's valuable, who's poor
-- Religion/faith: dominant belief, how it affects laws and daily life, festivals
-- Attitude toward outsiders: welcoming, suspicious, hostile, exploitative, indifferent
-- Social taboos / customs (generate 3 — these create story friction)
-
-**Visual Landmarks (generate 3)**
-- Each with: name, visual description, brief history, what people feel about it
-- At least one should be a gathering place (market, square, temple, tavern) where scenes can happen
-
-**Conflict Seeds (generate 3)**
-- Resource dispute, political tension, hidden threat, cultural clash, old grudge, external pressure
-- Each should be plantable as a plot hook
-
-### Wave 3: Immersion Layer
-
-**Sensory Details (critical for reader experience)**
-- What you hear at dawn / noon / night
-- What you smell in the market / the temple / the slums / the wealthy district
-- What the air feels like (humid, dry, cold, electric, heavy, thin)
-- What the streets look like after rain / during a festival / in a crisis / at dawn
-- What food tastes like here (generate 2-3 local dishes)
-
-**Micro-Details (the specificity that creates belief)**
-- How do people greet each other here? (gesture, words, distance)
-- What's the local superstition?
-- What's the sound that defines this place? (a bell, a wind, a chant, machinery)
-- What does a stranger notice first? What does a local notice that a stranger misses?
-
-### Genre-Specific Dimensions
-
-**Fantasy**
-- Magical properties (ley lines, ambient magic, magical creatures, cursed ground)
-- Relationship to the magic system (source, neutral, suppressed, wild)
-
-**LitRPG / Progression**
-- Dungeon? (if yes: layout philosophy, boss type, reward structure, danger rating)
-- Safe zone? (respawn point, shop, rest area, NPC hub)
-- System integration (system messages, quests, notifications tied to this place)
-
-**Cultivation**
-- Spiritual density / qi concentration
-- Natural treasures / herbs that grow here
-- Sect headquarters? (if yes: hierarchy, entrance requirements, famous alumni)
-
-**Romance**
-- Romantic potential (places for intimate moments: a garden, a rooftop, a hidden cove)
-- Social constraints (what makes romance difficult here — class, customs, surveillance)
-
-### Location Card Template
-
-```markdown
-# Location: [Name]
 
 ## Geography
 - Terrain:
@@ -1007,74 +671,6 @@ and why the story needs it. The author picks one or asks for more.
 > **Use `.devin/skills/power-system-forge/SKILL.md` instead.** The
 > material below is kept as reference for dimension ideas only.
 
-### Wave 1: System Type
-
-Generate **3 system concepts**, each covering: type, source, cost, and feel.
-
-**System Types:**
-- Hard magic (defined rules, costs, limits — reader can understand and predict)
-- Soft magic (mysterious, undefined, wonder-inducing — reader shouldn't be able to predict)
-- Hybrid (some rules known, some not — creates mystery within structure)
-- Progression-based (cultivation, leveling, skill trees — reader tracks growth)
-
-### Wave 2: Core Dimensions
-
-**Power Source (generate 3 options)**
-- Innate (born with it) / granted (given by entity) / learned (study/training) / stolen / environmental / contractual / bloodline / divine
-
-**Cost of Using Power (generate 3 options — this creates tension)**
-- Physical exhaustion, lifespan, sanity, resources, moral corruption, social consequences, pain, memory loss, soul degradation
-- The cost should escalate with power level
-
-**Progression Structure (generate 5-10 tiers)**
-- Tier name, what changes at this tier (power scale, perception, lifespan, social status)
-- Breakthrough requirements (insight, resource, combat, time, risk, revelation)
-- Bottlenecks (where people get stuck and why — this creates story)
-- Time to progress (realistic estimate — affects pacing)
-
-**Abilities (generate a menu of 5-10 per tier)**
-- Categories: offensive / defensive / utility / passive / ultimate / social / crafting
-- Each ability: name, description, cost, limitation, visual effect, cooldown or limitation
-- Generate enough variety that characters feel distinct even at the same tier
-
-### Wave 3: Limitations & Tension
-
-**Limitations (generate 5 — these are more important than powers)**
-- Hard counter (X beats Y — creates rock-paper-scissors dynamics)
-- Environmental dependency (needs fire, water, moonlight, specific location)
-- Emotional trigger (only works when angry, fails when afraid, needs calm)
-- Physical toll (damages the user over time — cumulative)
-- Social cost (using it marks you as outcast, criminal, or dangerous)
-- Time limit (can only sustain for X seconds/minutes)
-- Range limit (must touch, must see, must be within X meters)
-- Knowledge limit (must understand the target / the technique / the principle)
-
-**Weaknesses (generate 3 per major character archetype)**
-- What can defeat this power system's users?
-- What are they vulnerable to that they can't defend against?
-- What happens when they overextend?
-
-### Genre-Specific Dimensions
-
-**LitRPG / Progression**
-- System notification format (generate the exact template — consistency matters)
-- Stat system (STR, DEX, INT, etc. or custom)
-- Skill tree structure (generate a visual tree description)
-- Level-up moment description (what the character experiences)
-- Party synergy (how different classes complement each other)
-
-**Cultivation**
-- Realm ladder (generate 7-10 realms with names, descriptions, and what changes)
-- Dao/insight system (what cultivators comprehend and how it affects their power)
-- Tribulation (what happens at breakthroughs — lightning, inner demons, karmic tests)
-- Lifespan per realm (how longevity changes — affects worldbuilding)
-- Sect structure (outer disciple → inner disciple → core → elder → patriarch)
-
-### Power System Template
-
-```markdown
-# Power System: [Name]
-
 ## Type
 - System type:
 - Source:
@@ -1114,134 +710,6 @@ Generate **3 system concepts**, each covering: type, source, cost, and feel.
 > (the beat chain + scene-engine cards) with doctrine in
 > `reference-library/narrative/scene-craft.md`. The material below is
 > kept as reference for dimension ideas only.
-
-A scene is the atomic unit of story. Each scene should do **2-3 things simultaneously**:
-reveal character, advance plot, build world, create tension, provide relief, plant foreshadowing,
-or show relationship change.
-
-### Wave 1: Scene Purpose
-
-Generate **3 scene purpose options** (the author picks one or combines):
-
-- Reveal character (show who someone is through action)
-- Advance plot (move the story forward)
-- Build world (show how the world works through living in it)
-- Create tension (raise stakes or danger)
-- Provide relief (let the reader breathe after intensity)
-- Plant foreshadowing (set up a future payoff)
-- Show relationship change (two characters' dynamic shifts)
-- Deliver payoff (resolve a planted setup)
-- Create mystery (open a question the reader must know the answer to)
-
-### Wave 2: Scene Structure
-
-Generate **3 structure options**:
-
-- **Goal → Conflict → Disaster** (classic scene — character wants something, doesn't get it, things get worse)
-- **Goal → Conflict → Decision** (sequel/bridge — character processes and decides what to do next)
-- **Cold open → Escalation → Twist → Cliffhanger** (high-energy scene)
-- **Quiet moment → Intrusion → Reaction → New status quo** (disruption scene)
-- **Confrontation → Revelation → Aftermath** (key dramatic scene)
-- **Parallel action** (two things happening simultaneously — tension through cutting between them)
-
-### Wave 3: Emotional Arc (Scene-Level)
-
-Every scene is an emotional journey. Generate **3 emotional arc options**:
-
-For each option, define:
-- **Opening emotion:** what the reader feels at the start
-- **Emotional beats (3-5):** each beat is a moment where the emotion shifts, triggered by a specific event
-- **The turn:** the pivotal moment where the emotional direction changes (usually the most memorable moment)
-- **Closing emotion:** what the reader feels at the end (becomes the opening of the next scene)
-- **Transition method:** how the reader gets from one emotion to the next (contrast, gradation, irony, revelation)
-
-**Emotional transition techniques:**
-- **Contrast** — sudden shift (calm to chaos, joy to grief) — most dramatic, use sparingly
-- **Gradation** — slow build (unease to dread to terror) — most immersive
-- **Irony** — the opposite of what's expected (laughter at a funeral, peace in battle)
-- **Revelation** — new information changes everything (the letter was a lie, the ally is the enemy)
-- **Action** — emotion shifts through what characters do, not what they say
-
-### Wave 4: Information Reveal Plan
-
-For this scene, define:
-
-**What the reader gains:**
-- New information revealed (and how much: full / partial / misleading / implied)
-- Questions opened (new mysteries for the reader)
-- Questions answered (paying off earlier setups)
-
-**Reveal technique (generate 3 options):**
-- Through dialogue (a character says it)
-- Through action (a character does something that reveals it)
-- Through environmental storytelling (the setting shows it)
-- Through internal monologue (the POV character thinks it)
-- Through discovery (a character finds evidence)
-- Through contrast (juxtaposition reveals the truth)
-- Through reaction (how others react reveals what happened)
-
-**Information asymmetry:**
-- What does the POV character know that the reader doesn't? (creates suspense)
-- What does the reader know that the POV character doesn't? (creates dramatic irony)
-- What does no one know yet? (creates mystery)
-
-**Withholding strategy:**
-- What is deliberately held back in this scene? (log in foreshadowing ledger)
-- When will it be revealed? (target chapter or arc)
-
-### Wave 5: Immersion Details
-
-**Sensory Focus (generate 3 options)**
-- Primary sense: sight / sound / smell / touch / taste
-- Secondary sense: (different from primary)
-- Why these senses for this scene? (connect to mood and action)
-- Specific sensory anchors (count per the novel's texture density where pinned; not generic — "the iron tang of blood" not "the smell of blood")
-
-**Micro-Details (generate 3-5)**
-- Character micro-actions: fidgeting, posture shifts, eye movements, small habits under stress
-- Environmental micro-changes: weather shifts, light changes, background sounds appearing/vanishing
-- Relationship micro-moments: how characters position themselves relative to each other, who looks away first, who touches whom
-- Time markers: how time passes within the scene (slow motion in crisis, fast-forward in routine)
-- Object focus: one specific object that grounds the scene (a cup, a weapon, a letter, a door)
-
-**Scene Transition (generate 3 options)**
-- How to enter the scene: cut (abrupt), fade (gradual), match (parallel image), contrast (opposite of previous), in-media-res (mid-action)
-- How to exit the scene: same options — the exit should set up the next scene's entry
-- Transition signal: how the reader knows the scene has changed (location, time, POV, mood shift)
-
-**Background Activity (generate 3 options)**
-- What's happening in the world while the scene plays out (other characters, events, weather, time passing)
-- What the reader should notice in the background (the detail that adds depth without distracting)
-- What the characters notice in the background (the detail that affects their behavior or mood)
-
-**Weather/Lighting as Emotional Mirror (generate 3 options)**
-- How the environment reflects the scene's emotional state (storm for conflict, calm for peace, darkness for dread)
-- How the environment contrasts the scene's emotional state (sunshine during grief, rain during joy — irony)
-- How the environment changes during the scene (weather shifts as the emotional state shifts)
-
-**Prop Interaction (generate 3 options)**
-- An object a character interacts with that reveals character (how they handle it, what they do with it)
-- An object that advances the plot (a letter, a key, a weapon, a tool)
-- An object that carries symbolic weight (a gift, a heirloom, a trophy, a burden)
-
-### Wave 6: Tension & Pacing
-
-**Tension level (pick one):**
-- 1-3: Low (breathing room, character moments, world-building)
-- 4-6: Medium (building, developing, simmering conflict)
-- 7-9: High (confrontation, danger, revelation, crisis)
-- 10: Peak (climax of an arc — use rarely)
-
-**Pacing within the scene:**
-- Fast sections: action, dialogue-heavy, short sentences, minimal description
-- Slow sections: introspection, description, long sentences, emotional depth
-- Generate a rhythm: "open slow, accelerate through the conflict, slow for the turn, fast for the cliffhanger"
-- Target ratio: 60-70% forward motion, 30-40% breathing room
-
-### Scene Outline Template
-
-```markdown
-# Scene: [Title or description]
 
 ## Purpose
 - Primary: [what this scene accomplishes]
@@ -1311,96 +779,12 @@ For this scene, define:
 > in `reference-library/narrative/serial-craft.md`. Kept below as
 > reference for hook types only.
 
-### Hook Types (generate 3-5 options per type)
-
-**Inciting Incident** — the event that kicks off a plot or arc
-- Generate 3 variations: subtle (a small thing that grows), moderate (a clear disruption), dramatic (everything changes now)
-- What the reader feels: curiosity, dread, excitement, sympathy, suspicion
-- What it sets up for later (foreshadowing potential)
-
-**Mystery** — a question the reader must know the answer to
-- Generate 3 mystery hooks with different reveal timelines (next chapter, next arc, end of story)
-- What makes the reader need to know: personal stakes, emotional connection, contradiction with known facts
-
-**Dilemma** — a choice with no good option
-- Generate 3 dilemmas with different weight: personal (affects one person), relational (affects a bond), moral (affects identity), strategic (affects the world)
-- Both options must have real costs. No fake dilemmas where one choice is obviously right.
-
-**Reversal** — the reader's expectation is flipped
-- Generate 3 reversals: ally is enemy, enemy is ally, weakness is strength, strength is weakness, the goal was wrong
-- The reversal must be earned — planted earlier, even if the reader didn't notice
-
-**Ticking Clock** — a deadline creates urgency
-- Generate 3 clocks with different scales: hours (immediate crisis), days (arc pressure), months (story pressure)
-- What happens if the clock runs out? (must be real and consequential)
-
-**Promise** — a character makes a vow that will define the arc
-- Generate 3 promises: to self, to another, to the dead, to the reader (implicit)
-- When will this promise be tested? (generate the testing moment)
-
-### Hook Strength Rating
-
-For each generated hook, rate:
-- **Curiosity index** (1-10): How much does the reader need to know what happens next?
-- **Emotional investment** (1-10): How much does the reader care about the outcome?
-- **Foreshadowing potential** (1-10): How many future story moments does this enable?
-- **Surprise potential** (1-10): How unexpected is this, given what the reader knows?
-- **Integration ease** (1-10): How naturally does this fit the existing story?
-
----
-
 ## 8. Dialogue Forge — SUPERSEDED
 
 > **Dialogue is written inside `.devin/skills/chapter-writer/SKILL.md`**
 > (the dialogue engine) and audited by `dialogue-check/SKILL.md`, with
 > doctrine in `reference-library/narrative/people-craft.md`. Kept below
 > as reference for conversation types only.
-
-### Wave 1: Conversation Type
-
-Generate **3 conversation type options:**
-- Conflict / negotiation / confession / interrogation / banter / revelation / comfort / deception / confrontation / teaching / seduction / farewell / reunion / first meeting / breaking bad news
-
-### Wave 2: Subtext Layer
-
-For each conversation, generate:
-- **What they say** (surface text)
-- **What they mean** (subtext — often the opposite)
-- **What they're hiding** (the secret)
-- **What they want from this conversation** (their goal — often different from what they say)
-- **What the other character wants** (conflicting goals create tension)
-- **What the reader knows that the characters don't** (dramatic irony — if applicable)
-
-### Wave 3: Dialogue Rhythm
-
-Generate a **beat sheet** for the conversation:
-- **Opening beat:** how the conversation starts (who speaks first, what tone)
-- **Action beats:** what characters do while talking (pours tea, cleans weapon, looks away, grips the table)
-- **Silence/pause moments:** when not speaking is more powerful (generate 1-2)
-- **Interruption points:** where one character cuts another off (and why — what couldn't they let finish)
-- **Misdirection:** where a character answers a different question than asked
-- **Escalation point:** where the conversation's intensity shifts up
-- **Closing beat:** how the conversation ends (agreement, standoff, revelation, walk-away, cliffhanger)
-
-### Wave 4: Character Voice
-
-For each speaking character, load their voice profile from the story bible and:
-- Generate dialogue that matches their speech style, vocabulary, emotional patterns
-- Generate **3 versions of key lines** in different tones (cold, warm, sarcastic, desperate, controlled)
-- Ensure their emotional response matches their matrix (e.g., if they express anger through "cold silence," don't make them shout)
-- Include their verbal tics and catchphrases naturally (not forced)
-
-### Wave 5: Reader Experience
-
-- **What the reader should feel** during this conversation (tension, warmth, dread, amusement, heartbreak)
-- **What the reader should notice** (the gap between what's said and what's meant)
-- **What the reader should wonder** after this conversation (the question that makes them keep reading)
-- **The memorable line** — generate 3 options for the one line from this conversation the reader will remember
-
-### Dialogue Template
-
-```markdown
-# Dialogue: [Description]
 
 ## Setup
 - Characters: [who's talking]
@@ -1445,93 +829,6 @@ For each speaking character, load their voice profile from the story bible and:
 > emotional-arc wave (chapter-level) and arc-planner Pass A (arc-level).
 > Kept below as reference for the two-level model only.
 
-This forge operates at two levels: **chapter-level** (micro) and **arc-level** (macro).
-
-### Chapter-Level Emotional Arc
-
-Every chapter is an emotional journey. If a chapter doesn't make the reader feel something
-specific, it's not doing its job.
-
-**Step 1: Opening State**
-- What emotion does the reader carry from the previous chapter? (read the previous chapter's closing emotion)
-- What is the emotional temperature at the start? (calm, tense, hopeful, dreading, grieving, excited)
-
-**Step 2: Emotional Beats (generate 3-7 per chapter)**
-Each beat is a moment where the emotional state shifts. Generate options for:
-- Beat 1: [emotion] — triggered by [event/action/revelation]
-- Beat 2: [emotion] — triggered by [event/action/revelation]
-- ...
-- Each beat should **escalate or transform**, not repeat the same emotion
-- At least one beat should surprise the reader (not the character — the reader)
-
-**Step 3: The Turn**
-- The pivotal moment where the chapter's emotional direction changes
-- This is usually the most memorable moment of the chapter
-- It must be **earned** — built to, not arbitrary
-- Generate 3 options for what the turn is and when it happens
-
-**Step 4: Closing State**
-- What emotion does the reader end with?
-- This becomes the opening state of the next chapter
-- The closing emotion should create **tension or curiosity** (the page-turner)
-- Generate 3 options for closing emotions with different intensities
-
-**Step 5: Reader Emotional Journey Map**
-
-Generate a visual map:
-```
-Chapter [X]:
-  Start: [emotion] (carried from ch [X-1])
-  Beat 1: [emotion] — [trigger]
-  Beat 2: [emotion] — [trigger]
-  Beat 3: [emotion] — [trigger]
-  Turn: [emotion shift] — [trigger]
-  Beat 4: [emotion] — [trigger]
-  End: [emotion] → carries to ch [X+1]
-```
-
-**Step 6: Emotional Transition Plan**
-- How does the reader get from one emotion to the next?
-- Generate the transition technique for each shift (contrast, gradation, irony, revelation, action)
-- Flag any transition that feels jarring and suggest a bridge
-
-### Arc-Level Emotional Arc
-
-**Arc Types (generate 3-5 options)**
-- **Rise:** things get progressively better, then a fall at the end
-- **Fall:** things get progressively worse, then hope at the end
-- **Zigzag:** alternating highs and lows (most common in webnovels)
-- **Slow burn:** gradual build to a single explosive peak
-- **Spiral:** each cycle is more intense than the last
-- **Plateau-shatter:** calm for a long time, then sudden disruption
-- **Inversion:** starts happy, ends devastating (or vice versa)
-
-**Beat Sheet (generate per arc)**
-- Emotional beat 1: [emotion] — [trigger event] — [chapter range]
-- Emotional beat 2: [emotion] — [trigger event] — [chapter range]
-- ...
-- Each beat should escalate or transform, not repeat
-
-**Tension Management**
-- Tension should rise and fall, not stay constant (constant tension causes reader fatigue)
-- Generate a tension curve for the arc
-- Identify **rest points** (reader needs to breathe — usually after a climax)
-- Identify the **peak** (climax — the highest tension in the arc)
-- Identify the **resolution** (tension releases — but not fully; seed the next arc)
-- Rule: never have more than 3 consecutive high-tension chapters without a rest point
-- Rule: never have more than 2 consecutive low-tension chapters without a hook
-
-**Reader Fatigue Management**
-- Track emotional intensity across the last 10 chapters
-- If intensity has been consistently high, the next chapter should be a breather
-- If intensity has been consistently low, the next chapter should raise stakes
-- Generate a "fatigue warning" if the arc is pushing too hard for too long
-
-### Emotional Arc Template
-
-```markdown
-# Emotional Arc: [Chapter/Arc name]
-
 ## Level: Chapter / Arc
 
 ## Chapter-Level
@@ -1570,105 +867,11 @@ Chapter [X]:
 > waves delegate depth to city/org/tech/map forges. Kept below as
 > reference for world dimensions only.
 
-### Wave 1: World Concept
-
-Generate **3 world concepts**, each covering: the core premise, what makes it different from
-our world, and what makes it interesting to read about.
-
-### Wave 2: Core Dimensions
-
-**History (generate 3 key events)**
-- Each event: what happened, when (relative to story start), who was involved, what changed, how it's
-  remembered now (myth vs. truth — the gap is story potential)
-
-**Factions (generate 3-5)**
-- Name, ideology, leader, territory, resources, goals, methods
-- Faction conflict map: who hates whom, who's allied, who's secretly dealing
-- Each faction should have a **reasonable point** — no cartoon villains
-
-**Economics**
-- Currency, trade routes, scarcity, black market
-- What's valuable and why (generate 3 resources and their significance)
-- Who's rich, who's poor, and why (inequality creates story friction)
-
-**Religion & Belief Systems (generate 2-3)**
-- Core tenet, rituals, taboos, afterlife concept, priesthood structure
-- How they interact: tolerant, competitive, at war, secretly the same
-- What happens when someone loses faith? (generate 3 character implications)
-
-**Daily Life (generate for 3 social classes)**
-- What does a normal person's day look like?
-- Food, work, entertainment, family structure, education
-- What do they worry about? (not the plot — their daily concerns)
-
-### Wave 3: Immersion Layer
-
-**The "Lived-In" Details (generate 5-10)**
-- What's the local slang? (3-5 phrases with meanings)
-- What's the local sport or game?
-- What's the local superstition that everyone follows but no one remembers why?
-- What's the weather pattern that defines the region?
-- What's the food that everyone eats but visitors find strange?
-- What's the holiday everyone looks forward to?
-- What's the law everyone breaks?
-- What's the story parents tell children to make them behave?
-- What's the thing you can buy on any street corner?
-- What's the sound that means "morning" in this world?
-
-### Genre-Specific Dimensions
-
-**Fantasy**
-- Magical ecology (how magic affects nature, creatures, weather)
-- Magical society (how magic shapes politics, class, law)
-- Magical history (what magic was like before, what changed)
-
-**LitRPG / Progression**
-- System origin (who made it, why, what's its goal)
-- System rules (what it allows, what it forbids, what it rewards)
-- System secrets (what the system isn't telling the users)
-
-**Cultivation**
-- Spiritual geography (where qi is dense, where it's thin, why)
-- Sect ecosystem (how sects compete, cooperate, and war)
-- Dao of the world (what the world's fundamental nature is — affects high-level cultivation)
-
-**Romance**
-- Social structures around romance (arranged marriages, courtship rituals, taboos)
-- What makes romance difficult in this world (class, duty, magic, war, custom)
-- What makes romance powerful in this world (love as rebellion, love as healing, love as weakness)
-
----
-
 ## 11. Naming Forge — SUPERSEDED
 
 > **Naming rides each owning forge** — every creation skill's name
 > wave (insider/outsider/enemy alias sets, micro-detail.md) owns it.
 > Kept below as reference for naming conventions only.
-
-### Character Names (generate 5-10 per request)
-- By culture/region in the world (read the story bible for established naming patterns)
-- With in-world meaning and etymology
-- Variations and nicknames
-- Surname if applicable
-- How it sounds when spoken (important for audiobook readers — avoid tongue-twisters)
-- Naming convention: does this culture use patronymics, matronymics, clan names, titles, single names?
-
-### Place Names (generate 5-10)
-- Following the world's linguistic patterns
-- With in-world history (named after a person, event, or geographic feature)
-- What locals call it vs. what outsiders call it (the gap reveals history)
-
-### Term/Concept Names (generate 5)
-- For magic techniques, items, organizations, titles, ranks
-- Should feel consistent with existing terminology in the glossary
-- Generate with: name, pronunciation, meaning, who uses it, who avoids using it
-
-### Naming Consistency Rules
-- Check against the glossary for phonetic conflicts (two names too similar)
-- Check for cultural consistency (names from the same culture should share patterns)
-- Flag any name that sounds like a real-world brand, celebrity, or slur
-
----
 
 ## 12. Chapter Forge — SUPERSEDED
 
@@ -1678,8 +881,6 @@ our world, and what makes it interesting to read about.
 > the draft, **three mandatory self-revision re-reads** (Step 4.5), the
 > reader-experience checks, and the nitpicker pass. The routing table sends
 > every "write chapter" request there.
-
----
 
 ## 13. Reading Experience Layer
 

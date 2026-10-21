@@ -138,10 +138,12 @@ author says go** (pipeline parts, below) — the **chapter-gate**
 (`.devin/skills/chapter-gate/SKILL.md` — author-locked 2026-10-04): the
 single entry point for ALL verification. It runs
 `work/tools/chapter-check.sh` (the mechanical gate, armed per the
-novel's `checks.conf`), then fans **consistency-check, dialogue-check,
-emotion-check, nitpicker, and pipeline-integrity** out to independent
-hostile fresh-eyes subagents (+ **refiner** on trigger, +
-**story-health** as the holistic tail) — each writing its findings to
+novel's `checks.conf`), then fans **consistency-check, prose-integrity
+(one hostile close-reader running the nitpicker → dialogue → emotion
+passes — files all three ledgers), and pipeline-integrity** out to
+independent hostile fresh-eyes subagents (+ **refiner** on trigger, +
+**story-health** + **bible-audit** on phase-boundary/halfway triggers
+only) — each writing its findings to
 `work/chapters/ch-NNN/audit/<checker>.md`. Every finding resolves to
 FIXED / KEEP-with-reason / FALSE-POSITIVE-with-evidence — **nothing is
 flag-only; "minor" is not a disposition** — and a recheck pass by an

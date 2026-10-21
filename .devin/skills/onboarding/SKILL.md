@@ -48,7 +48,7 @@ When triggered, ask:
 ### Step 3: Create the Protagonist
 - Route to Character Planner — lock the baseline first (face, body, skills, habits —
   the first-appearance snapshot growth is measured against)
-- Then forge §3's card template + antagonist-forge fill the full card around the locked baseline
+- Then character-forge's card template + antagonist-forge fill the full card around the locked baseline
 - Generate core dimensions → author picks
 - Generate detail dimensions → author picks
 - Generate growth arc → author picks

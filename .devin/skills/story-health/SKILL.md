@@ -18,6 +18,12 @@ description: >
 
 ## Execution contract (chapter-gate — author-locked 2026-10-04)
 
+**Trigger-gated (2026-11-09):** no longer a routine every-chapter tail —
+a routine holistic pass produced ~0.7 FIXEDs/chapter for a full context's
+cost. Inside the gate it fires only on (a) phase-close (with bible-audit),
+(b) the phase doc's `**Halfway chapter:**` field → drift-gate mode §2h,
+(c) explicit author ask. Author-invoked standalone runs are unchanged.
+
 When run as part of a chapter audit, this checker executes as a
 **hostile fresh-eyes subagent** spawned by `.devin/skills/chapter-gate/SKILL.md`:
 

@@ -213,3 +213,25 @@ A hostile review of the above found 5 more issues; all fixed:
 **Still open (directed sessions):** prose-integrity merge, forge
 god-file split, story-health→phase-boundary, session-logger fold —
 all scorecard-ranked, each with the contract/fixture verification.
+
+## Phase-3 surgery (2026-11-09, same commit cycle)
+
+10. **prose-integrity merge:** nitpicker + dialogue-check + emotion-check
+    consolidated into one hostile close-reader for gate fan-out (three
+    ordered passes, three ledgers unchanged — fan-out 5→3 contexts).
+    The standalone skills remain the canonical hunt specs + stay
+    standalone-callable. chapter-gate, chapter-writer, AGENTS.md,
+    load-index updated.
+11. **story-health boundary-gated:** routine every-chapter tail retired
+    (0.7 FIXEDs/chapter for a full context) → fires at phase-close /
+    halfway-drift / author-ask only.
+12. **forge god-file split:** 2,091 → 1,286 lines. ~800 lines of
+    SUPERSEDED bodies (§4–§12) deleted; §3 Character Forge extracted to
+    character-forge/SKILL.md; router rows repointed; onboarding +
+    character-planner refs updated.
+13. **session-logger verdict reversed:** 141-line format spec, kept —
+    folding would fatten the router by exactly its length.
+14. **voice-forge frontmatter added** (registry description was empty —
+    the skill was invisible to routing).
+15. **bible-init:** sync-set.conf authoring guidance — minimal tracker
+    list for new novels (SYNC_GATE checks only what's listed).

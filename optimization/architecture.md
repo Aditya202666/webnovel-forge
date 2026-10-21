@@ -17,15 +17,19 @@ session, verified by the selftest + canary recall + the scorecard.
 ## Known right-size fixes (the cannon/knife list)
 
 **Cannon-for-chicken (over-tooled):**
-- `forge/SKILL.md` 2,091 lines — router + 10 inline forge procedures in
-  one file. Target: routing table only; forges live in their own dirs.
-- Three separate close-prose subagents (nitpicker + dialogue + emotion)
-  reading the same draft with overlapping goggles → one
-  `prose-integrity` reader filing the same three ledgers.
-- `session-logger` — a logging step wearing a skill directory.
+- ~~`forge/SKILL.md` 2,091 lines~~ → 1,286 (2026-11-09): ~800 lines of
+  SUPERSEDED bodies deleted; §3 extracted to `character-forge`. All
+  forges now live in their own skill dirs; forge is routing + shared
+  machinery only.
+- ~~Three separate close-prose subagents~~ → `prose-integrity` (one
+  reader, nitpicker→dialogue→emotion passes, three ledgers — 2026-11-09).
+- `session-logger` — reviewed and KEPT (2026-11-09): a 141-line format
+  spec; folding it into forge would fatten the router by its length.
 - ~~advisory audit family~~ — demoted 2026-11-09.
 - ~~arc-completion stub~~ — deleted 2026-11-09.
-- `story-health` every chapter → phase-boundary.
+- ~~story-health every chapter~~ → boundary-gated (2026-11-09).
+- `voice-forge` — empty description in the skill registry; likely a
+  dead or unwritten dir. Review next session.
 
 **Knife-for-rock (under-tooled):**
 - ~~Novels unprotected~~ → git repos + post-sync auto-commit (2026-11-09).

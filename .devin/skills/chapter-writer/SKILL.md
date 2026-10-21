@@ -1589,10 +1589,12 @@ six re-reads (4.5), the earned-page audit (4.7), and the three
 reader-experience passes (5.1–5.3). All further verification hands off
 to **`.devin/skills/chapter-gate/SKILL.md`**,
 the master check: it arms the gates from checker-config + checks.conf,
-runs the mechanical tool, fans consistency / dialogue / emotion /
-nitpicker / pipeline-integrity out to independent hostile fresh-eyes
-subagents (+ refiner when its triggers fire, + story-health as the
-holistic tail), tallies every finding into `work/chapters/ch-NNN/audit/`,
+runs the mechanical tool, fans consistency / prose-integrity (one
+reader running the nitpicker → dialogue → emotion passes — all three
+ledgers filed) / pipeline-integrity out to independent hostile
+fresh-eyes subagents (+ refiner when its triggers fire; story-health +
+bible-audit on phase-boundary/halfway triggers only), tallies every
+finding into `work/chapters/ch-NNN/audit/`,
 applies fixes, and runs the mandatory recheck loop until a full pass
 comes back with zero new findings and zero regressions.
 

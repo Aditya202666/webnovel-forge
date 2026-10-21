@@ -173,7 +173,12 @@ forge knows which novel is active. Then scaffold the mechanical gate:
    skills load: dialogue/thought marks, speaker-tag style, POV + tense + narration
    mode, voice-fingerprint sources (habits-and-tells.md), register rules, and which
    gates are armed. Start from the defaults; tighten as the author locks rules.
-4. Scaffold `story-bible/index/` — write `index/INDEX.md` (master
+5. Author `work/tools/sync-set.conf` **minimal** — list only the tracker
+   files this novel actually carries (a no-power-system novel does not
+   list `mechanics-ledger.md`; no orgs → no `org-board.md`). SYNC_GATE
+   checks only what you list — a fat sync-set is a cannon aimed at a
+   chicken. Rows can be added when a tracker is genuinely created.
+6. Scaffold `story-bible/index/` — write `index/INDEX.md` (master
    table listing each index + the standing rules from AGENTS.md §The
    Index Layer: every card gets a row at creation, statuses stay true,
    skills consume never re-list, new dir → new index + INDEX row) + an

@@ -49,21 +49,24 @@ but never loaded is ceremony; a loaded one earns.
 | story-scorer | 3 | per-chapter + phase |
 | story-health | 1 | matches phase-boundary usage |
 
-## Surgery ranking (evidence-ordered)
+## Surgery ranking (evidence-ordered) — status 2026-11-09
 
-1. **nitpicker + dialogue-check + emotion-check → prose-integrity** —
-   one hostile close-reader, three ledgers. Combined 53 FIXEDs prove the
-   hunts pay; the merge cuts 2 contexts, not the hunts.
-2. **forge/SKILL.md (2,091 lines)** — router + inline forges god-file;
-   biggest single maintainability cost.
-3. **story-health → phase-boundary only** — 5 FIXEDs in 7 chapters, all
-   holistic-class; every-chapter runs don't earn.
-4. **session-logger → fold into forge output rules** — a logging step
-   wearing a skill dir (0 authored invocations beyond auto).
-5. ~~arc-completion stub~~ — **done 2026-11-09** (deleted; router already
-   bypassed).
-6. ~~advisory audit family~~ — **done 2026-11-09** (demoted to 0 in all
-   templates; 0 real FIXEDs in evidence).
+1. ~~nitpicker + dialogue-check + emotion-check → prose-integrity~~ —
+   **done.** One close-reader, three ordered passes, three ledgers
+   (fan-out 5→3 contexts; the standalone skills remain the hunt specs
+   and stay standalone-callable).
+2. ~~forge/SKILL.md god-file~~ — **done.** 2,091 → 1,286 lines: ~800
+   lines of SUPERSEDED bodies deleted (§4–§12 were all dead), §3
+   Character Forge extracted to `character-forge/SKILL.md` (289 lines),
+   router repointed, `onboarding`/`character-planner` refs updated.
+3. ~~story-health → phase-boundary only~~ — **done.** Boundary-gated:
+   phase-close / halfway-drift / author-ask triggers only.
+4. ~~session-logger fold~~ — **verdict reversed on inspection:** it's a
+   141-line format spec, not a procedure. Folding it into forge would
+   fatten the router by exactly its length. Keep.
+5. ~~arc-completion stub~~ — **done** (deleted; router already bypassed).
+6. ~~advisory audit family~~ — **done** (demoted to 0 in all templates;
+   0 real FIXEDs in evidence).
 7. **pipeline-integrity** — evidence says KEEP every-chapter (19 FIXEDs).
    Its mechanical checklist keeps migrating into gates instead.
 

@@ -62,7 +62,7 @@ Load context (genre, world, role, author's seed)
   → author picks / mixes / modifies each wave; next wave builds on prior picks
   → assemble the full baseline in chat → confirm → lock
   → write story-bible/characters/<slug>.md with the frozen Baseline section
-  → hand off: forge §3 (Character) / antagonist-forge fills the full card around it
+  → hand off: character-forge (Character) / antagonist-forge fills the full card around it
 ```
 
 ## 1. Inputs
@@ -246,7 +246,7 @@ professional"; for stat-carrying characters, the 7-stat line
 ## Growth Direction
 [build lane, arc type, what changes first]
 
-[...rest of card filled by forge §3 (Character) / antagonist-forge...]
+[...rest of card filled by character-forge (Character) / antagonist-forge...]
 ```
 
 **The Baseline section is frozen.** Later chapters change the character — the
@@ -255,7 +255,7 @@ as the reference point. Trackers diff against it.
 
 ## 5. Handoff
 
-- Route to **forge §3 (Character)** (or **antagonist-forge** for villains) — the full card
+- Route to **character-forge (Character)** (or **antagonist-forge** for villains) — the full card
   is built around the locked baseline: temperament, emotional matrix, relationships,
   speech style fill in behind the snapshot
 - Seed `state-board.md` — the baseline's where/condition/carrying/knows becomes the
