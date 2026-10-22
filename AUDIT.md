@@ -250,3 +250,22 @@ all scorecard-ranked, each with the contract/fixture verification.
     0 orphan skills, 0 dead functions, all 5 tools bash -n clean,
     selftest 23/23, ch-007 regate identical to baseline (4 pre-existing
     data-drift FAILs, no new ones).
+
+## Live-load sweep + perf pass (2026-11-09)
+
+20. **Load-path resolution hot loop fixed** — the basename fallback ran
+    a full recursive `**` glob of the novel+engine trees PER candidate
+    (hundreds of tree walks per chapter). Replaced with a single
+    os.walk into FILESET/BINDEX indexes — resolve() and the basename
+    fallback are now O(1) set/dict lookups. ch-002 gate: 11.9s → 4.7s,
+    byte-identical output (diff-verified); ch-005/007 ~7s (the
+    cite-span pool scan remains — a real inverted index was rejected:
+    150MB+ of RAM and matching-semantics risk for ~4s on a per-chapter
+    tool; residual documented).
+21. **Live sweep of all 7 shipped chapters** — every FAIL classified:
+    all are retroactive-arming artifacts (DECL fields, PACK, cite
+    drift, sync.md on pre-contract chapters); zero FAILs originate from
+    the newly armed GLIMPSE/USEDCITE gates (the 4 real quoted used-at
+    spans are <4 words — correctly skipped; canary covers the phantom
+    class), and zero from my changes. Advisory demotion confirmed on
+    real output (0 noise sections).

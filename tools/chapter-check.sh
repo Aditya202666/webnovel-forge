@@ -333,6 +333,19 @@ try:
     _BCACHE = {}
     PATHY = re.compile(r'/|\.(?:md|txt|sh|conf|json|ya?ml|csv)$')
 
+    # resolvable-file index — one os.walk per allowed tree replaces the
+    # per-candidate stat checks and, far worse, the per-basename recursive
+    # globs (~6.9s of every ~11s run was whole-tree glob scans; the set
+    # makes membership O(1)). Archive/audit files stay in: root×rel
+    # resolution never excluded them, so neither does the index.
+    FILESET, BINDEX = set(), {}
+    for _base in [x for x in (ROOT, ENGINE) if x and os.path.isdir(x)]:
+        for _dp, _dns, _fns in os.walk(_base):
+            for _fn in _fns:
+                _ap = os.path.abspath(os.path.join(_dp, _fn))
+                FILESET.add(_ap)
+                BINDEX.setdefault(_fn, []).append(_ap)
+
     # a load is only real inside the novel or the engine — '../other-novel/x.md',
     # 'DEV/x.md', or an absolute path elsewhere must fail, not resolve.
     ALLOWED = [os.path.realpath(ROOT)]
@@ -370,8 +383,8 @@ try:
             if ENGINE and os.path.isdir(ENGINE): roots.append(ENGINE)
         for r in roots:
             for c in rels:
-                t = os.path.join(r, c)
-                if os.path.isfile(t): return t
+                t = os.path.normpath(os.path.join(r, c))
+                if t in FILESET: return t
                 if (not re.search(r'\.\w+$', c) and os.path.isdir(t)
                         and ('/' in p or ' ' in p)):
                     return t
@@ -386,16 +399,11 @@ try:
         hits = []
         # basename fallback stays inside the novel + the engine — a bare name
         # must never resolve into an unrelated sibling project's tree.
-        for r in [x for x in (ROOT, ENGINE) if x and x not in ('/', HOME)]:
-            for b in bases:
-                try:
-                    kw = {'recursive': True}
-                    try: g = glob.glob(os.path.join(r, '**', b), include_hidden=True, **kw)
-                    except TypeError: g = glob.glob(os.path.join(r, '**', b), **kw)
-                    hits += [x for x in g if 'archive' not in x and 'audit' not in x
-                             and os.path.isfile(x)
-                             and (not d or x.endswith(d + '/' + b))]
-                except OSError: pass
+        for b in bases:
+            for x in BINDEX.get(b, []):
+                if 'archive' not in x and 'audit' not in x \
+                        and (not d or x.endswith(d + '/' + b)):
+                    hits.append(x)
         hits.sort(key=lambda x: 0 if '/story-bible/' in x else 1)
         _BCACHE[key] = hits[0] if hits else None
         return _BCACHE[key]
