@@ -38,8 +38,8 @@ Run this sequence inside `/forge` — each step chains to the next automatically
    locks, decisions — never discovered at drafting time).
 
 10. **Write the first chapter** — `/forge` → "Chapter plan" → "Chapter" — the
-    draft runs the full gate chain (chapter-check.sh + consistency + dialogue +
-    emotion + nitpicker) before delivery.
+    draft runs the full gate chain (chapter-check.sh + consistency +
+    prose-integrity + pipeline-integrity) before delivery.
 
 ## Notes
 
