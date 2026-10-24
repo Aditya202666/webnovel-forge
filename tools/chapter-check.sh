@@ -1097,7 +1097,8 @@ def owner_at(pos):
     return o or '?'
 
 NONNAME = {'he','she','they','it','i','we','the','then','this','that','his','her',
-           'a','an','and','but','so','as','at','in','on','by','for','to','with','no','not'}
+           'a','an','and','but','so','as','at','in','on','by','for','to','with','no','not',
+           'nobody','somebody','everybody','anybody','someone','anyone','everyone'}
 name_v  = re.compile(r'\b([A-Z][a-z]+)\s+' + verbs + r'\b')       # "…" Name said | Name said, "…"
 v_name  = re.compile(r'\b' + verbs + r'\s+([A-Z][a-z]+)\b')       # "…," said Name
 pron_v  = re.compile(r'\b(?:he|she|they)\s+' + verbs + r'\b', re.I)  # "…," he whispered
@@ -1125,10 +1126,20 @@ for qm in re.finditer(r'"([^"\n]+)"', draft):
         spk.setdefault(owner_at(qm.start()) + ' (assumed)', []).append(q)
 
 fails = []
+relspec = {}
+if os.path.isdir(reldir):
+    for _rf in os.listdir(reldir):
+        if _rf.endswith('.md'):
+            _rb = open(os.path.join(reldir, _rf)).read()
+            if '## Voice Spec' in _rb:
+                for _nm in re.findall(r'[A-Z][a-z]+', _rb.split('## Voice Spec')[1][:400]):
+                    relspec.setdefault(_nm.lower(), os.path.join(reldir, _rf))
 for name, quotes in sorted(spk.items()):
     base = re.sub(r' \((pronoun→owner|assumed)\)$', '', name)
     rel = os.path.join(reldir, base.lower() + '.md')
     spec = os.path.isfile(rel) and '## Voice Spec' in open(rel).read()
+    if not spec and base.lower() in relspec:
+        rel = relspec[base.lower()]; spec = True
     lens = [len(q.split()) for q in quotes]
     print(f"   {name}: {len(quotes)} attributed quotes, avg {sum(lens)/len(lens):.1f}w, max {max(lens)}w"
           + ('' if spec else '  — NO VOICE SPEC'))
