@@ -6,9 +6,9 @@ description: >-
   and constants (Step 0.5), declares each scene's engine — want, friction,
   turn, cost, question, beat-manifest (Step 0.9) — drafts one engine at a
   time at full effective density — an attention hierarchy, not a flat
-  mandate (Step 0.75), then self-revises through six receipted
+  mandate (Step 0.75), then self-revises through four receipted
   re-reads (Step 4.5 — rereads.md is the evidence) before the
-  reader-experience checks and the chapter-gate handoff. Use for "write chapter",
+  self-audit and the chapter-gate handoff. Use for "write chapter",
   "draft ch.N", "write the chapter", "chapter writer".
 ---
 
@@ -26,8 +26,8 @@ description: >-
 > mechanics + description economy — Re-read 2's enrich rules),
 > `narrative/people-craft.md` (dialogue engine §5 / emotion channels
 > §6 / relationship bids §7 — the people rules in Step 0.75),
-> `prose-craft/line-craft.md` (the ordered line sweep — Re-read 3's
-> pass list),
+> `prose-craft/line-craft.md` (the ordered line sweep — the
+> nitpicker's pass list inside the gate),
 > `story-craft/pace-craft.md` §P-5 (the render grammar — `[P+]`/`[P]`/
 > `[T]` rendering instructions + grain levers; every run a PACE
 > declaration is made, which is every run).
@@ -59,34 +59,27 @@ line of canon — STOP and ask the author, even mid-draft or mid-revision.
 Asking is a mandatory step, not an interruption; a guessed detail is a future
 contradiction. Never invent what a question would pin.
 
-- **Chapter number**
-- **POV character** (load their voice profile and emotional matrix from the bible)
-- **Location** (load the location card for sensory details)
-- **Plot beats** (what happens — from `work/chapters/ch-NNN/plan.md` if a locked chapter
-  plan exists (chapter-planner), else from the arc/phase outline)
-- **Emotional arc** (from the locked plan's `## Emotional Arc` section — opening, beats, turn, closing)
-- **Information reveal plan** (what the reader learns, what's withheld)
-- **Target word count** (the novel's `work/tools/checks.conf` —
-  template-resolved: `templates/<name>/checks.conf` + `checks.local.conf`
-  overlay when meta.md carries `**Template:**` —
-  `WORD_FLOOR`/`WORD_HARD_FLOOR` + style.md length rule + the plan's
-  `Target length` are the sources — there is no engine default; if
-  none are set, ask the author before drafting)
-- **Style reference** (load style.md — tense, person, sentence patterns, dialogue
-  style — **and the numbered rules**: the bible's numbered style rules are hard
-  gates, checked in the compliance report at delivery)
-- **Previous chapter's closing emotion** (for continuity)
-- **Cliffhanger type + hook** (from the plan's `## Ending` — locked at
-  plan time; planless drafting picks it in Step 4)
-- **Chapter title** (generate 3 options — descriptive, evocative)
-- **Recap line** (for serialized novels — a subtle reminder of where we left off, woven into the opening)
-- **POV transition** (if switching POV from last chapter — how to signal it: name in first sentence, scene break, distinctive voice)
-- **Time marker** (how much time has passed since the last chapter — establish early, clearly)
-- **Chapter type** (default: standard. Also: **interlude** — a side POV, in-world document,
-  letter, report, or "meanwhile" chapter. Interludes still need a hook and a turn, but they
-  serve the main plot from an angle: showing what the antagonist is doing, dramatizing
-  consequences the MC hasn't seen, or delivering world-building through a document.
-  Don't overuse — one interlude per ~10 chapters max, and never two in a row.)
+- **Chapter number · POV character · Location** — voice profile,
+  emotional matrix, location card load from the bible.
+- **Plot beats · Emotional arc · Reveal plan · Cliffhanger/hook ·
+  Opening** — all from `work/chapters/ch-NNN/plan.md` when a locked
+  plan exists (chapter-planner); planless drafting picks them in
+  Steps 1/4.
+- **Target word count** — `WORD_FLOOR`/`WORD_HARD_FLOOR` from the
+  template-resolved `checks.conf` + style.md's length rule + the
+  plan's `Target length`; no engine default — ask if none are set.
+- **Style reference** — style.md incl. the numbered rules (hard gates,
+  checked at delivery) + the REGISTER LOAD corpus when cited.
+- **Previous chapter's closing emotion** — the opening continues,
+  contrasts, or transforms it.
+- **Chapter title** — 3 options.
+- **Recap line · POV transition · Time marker** — re-anchor fast:
+  where we left off, whose head (name in sentence one if switching),
+  how much time passed.
+- **Chapter type** — default standard; **interlude** (side POV /
+  in-world document / meanwhile) needs a hook and a turn, serves the
+  main plot from an angle, max ~1 per 10 chapters and never two
+  running.
 
 ## Step 0: Pre-Chapter Load (mandatory — before any prose is written)
 
@@ -183,161 +176,109 @@ just the presence.
 Load the current state of everything the chapter will touch. The chapter must be
 consistent with established state — this load is what makes that possible:
 
-- **render-pack.md** (the renderer's surface spec — mandatory when it
-  exists, i.e. the render part ran): the draft renders its declared
-  PAINT / ENTITIES / BLOCKING / CHANNELS / DISPLAYS / STATES rows — it
-  composes the surfaces, it never re-invents them. A pack row cut
-  consciously is dispositioned in notes.md; a surface invented over the
-  pack is drift. Pack-vs-plan conflicts escalate, never silently resolve.
-- **state-board.md** — for every character appearing: where they are, their condition
-  (active injuries and limitations), what they're carrying, what they know and don't know.
-  A character can't use an item they don't have, ignore an injury that's still healing,
-  or act on knowledge they never learned. Also load: **Residue** (the last chapter's
-  emotional carryover — the next chapter's opening weather; it must be acknowledged
-  on-page), **Off-screen** paragraphs for returning NPCs (they moved while
-  away — the scene must carry it), and **Resources** (purse/kit/org assets
-  — spend only what's logged).
-- **callbacks.md** (if it exists) — echo-able moments/lines/objects; 0–2 per chapter,
-  best inverted (same line, changed context); mark paid echoes in sync.
-- **ledger.md** (if it exists) — the purse + world prices: can't spend what
-  isn't logged; meaningful purchases are beats, not lines.
-- **b-plots.md** (if it exists) — the secondary storylines: which are due a
-  touch (per cadence), and the two surfacing instruments — **ripples** (the
-  plot's motion reaching the POV as evidence — usable anywhere) and
-  **cutaways** (a `***`-fenced scene in the novel's narration register —
-  person/tense per checker-config, ≥half-chapter, placed in the
-  POV's low-load stretches — transit/waiting/routine, never mid-tension;
-  it opens on the other character's ground with their agenda running;
-  max 1–2 per chapter; must feed the main plot or reader understanding).
-- **relationship-map.md** — current feelings between every pair of characters in the
-  chapter. Their interactions must match their established feelings (or the change must
-  be shown). **Numeric edges:** each direction carries a value (−100…+100) and an
-  emotion palette — scenes draw only from that edge's emotions, rendered at that
-  edge's intensity (the Emotion × Intensity matrix lives in
-  emotional-map.md; style.md's relationship-render rules bind). Every
-  interaction moves a number — deltas are logged in sync.
-  **Per-character files:** for each named character in the chapter also load
-  `relationships/<name>.md` — their voice fingerprint, personal agenda,
-  per-person agendas, unsaid topics, touch register, interiority, and
-  soft-side pairings; dialogue and behavior must honor them.
-  Soft-side scenes run unhurried — full interior access, more dialogue and
-  interiority; that's where the reader learns how the character thinks.
-  **Rendering floor:** a soft beat must land at paragraph scale — ≥1 full
-  paragraph of expression/interiority or a real dialogue exchange; a passing
-  gesture is texture, not the beat.
-- **emotional-map.md** — cast emotional registers (shown face / real weather /
-  signature tell), expression banks, and body channels: the concrete vocabulary
-  emotions render through. Characters must leak through their own signature —
-  same emotion, same intensity, different hands.
-- **progression-log.md** — the POV character's current abilities, limits, and resources.
-  They can't use an ability they haven't unlocked or spend resources they don't have.
-- **Knowledge matrix** (in state-board.md) — what each character knows. The POV character
-  can only think/act on what's in their Knows list.
-- **reveal-plan.md** — what this chapter is allowed to reveal, what must stay hidden,
-  and what's due for payoff.
-- **chapter-pipeline.md** — what this chapter owes: planned beats, open threads due for
-  attention, standing rules. The chapter must deliver its owed beats or consciously
-  defer them (and say why).
-- **pending-ledger.md** — the per-chapter owed-items ledger: open threads awaiting
-  payoff (F-ids), chapter-specific pendings, decisions the author flagged. Read it
-  before drafting to know what this chapter's *allowed* to carry; mark items paid/
-  opened in the post-chapter sync.
-- **lookahead.md** — the far-horizon radar: what's approaching (phase needs, reveals,
-  builds), what must be seeded *now*, open decisions with deadlines. Read alongside
-  the pipeline — it shapes what this chapter plants, not just what it delivers.
-- **growth-ledger.md (author-locked 2026-10-06)** — the running micro-growth
-  record: read it to know what the MC already grew (growth is resumable, never
-  re-earned or unearned silently); the chapter's GROWTH declaration serves this
-  phase's row; post-sync appends the chapter's growth rows.
-- **calendar.md + timeline.md (mandatory, author-locked 2026-09-29)** — the
-  in-world clock. The chapter's date sits inside the log's chronology; every
-  scene agrees with it; on-page ages derive from card `Born:` + current date.
-  Every pipeline role (planner/writer/editor/refiner/checker) keeps both
-  files current — a chapter without a dated calendar row fails the hard gate.
-- **reference-library INDEX check (mandatory, per-chapter):** grep
-  `reference-library/INDEX.md` for the chapter's domains (market/economy,
-  tradecraft, sensory banks, weapons/kits, flora) BEFORE drafting. Lift stocked
-  detail — lightly renamed — instead of inventing texture from air. Log the
-  shelves used in the chapter plan.
-- **Event-bank render loads (conditional, added 2026-10-11):** when the
-  locked plan or the brief names a typed supply, its bank entry is the
-  render spec — the beat-shape is the spine to execute, the failure
-  modes are constraints the draft must not commit. Conflict-type →
-  `power-systems/conflict-taxonomy/` + domain file. Edge-event (reveal/
-  test/separation/betrayal/repair/romance beat) → `relationships/
-  relationship-taxonomy/` + domain file — incl. its named rules (one
-  said-thing per fight, the reveal's gap-beat, sacrifice residue).
-  Comedic type or humor register → `story-craft/comedy/` — the scene-
-  type entry PLUS `joke-mechanics.md` for the units and the character's
-  humor lane (a joke from the wrong lane = an out-of-character fault);
-  the stakes-preservation law binds every comic beat inside a tension
-  scene (quip tax, dignity budget, tonal handoff). Org type or
-  org-event (founding, audit, succession beat, trade-war move, muster,
-  infiltration reveal) → `org-craft/` + the domain file (added
-  2026-10-11) — the scale ladder and organ systems are render
-  constraints (a 6-person band has no bureaucracy to leak through;
-  a great sect's master is an arbiter not a teacher), the
-  subversion verbs localize per domain, and the failure modes
-  (insta-loyal court, frictionless scaling, walls that never
-  matter) are draft-faults the gate hunts.
+- **render-pack.md** (mandatory when it exists) — the renderer's surface
+  spec: the draft renders its declared rows, never re-invents them. A
+  pack row cut consciously is dispositioned in notes.md; a surface
+  invented over the pack is drift. Pack-vs-plan conflicts escalate.
+- **state-board.md** — per appearing character: position, condition
+  (active injuries/limits), carrying, knows/doesn't-know. Plus
+  **Residue** (last chapter's emotional carryover — acknowledged
+  on-page), **Off-screen** paragraphs for returning NPCs (they moved
+  while away), **Resources** (spend only what's logged).
+- **callbacks.md** (if it exists) — echo-able moments/lines/objects;
+  0–2 per chapter, best inverted; mark paid echoes in sync.
+- **ledger.md** (if it exists) — purse + world prices: can't spend
+  what isn't logged; meaningful purchases are beats, not lines.
+- **b-plots.md** (if it exists) — secondary storylines due a touch,
+  surfaced via **ripples** (the plot's motion as evidence — anywhere)
+  or **cutaways** (`***`-fenced scene in the novel's narration
+  register — person/tense per checker-config, ≥half-chapter, in the
+  POV's low-load stretches never mid-tension, opens on the other
+  character's ground with their agenda running, max 1–2, must feed
+  the main plot).
+- **relationship-map.md** — current feelings per pair; interactions
+  match them or the change is shown. **Numeric edges:** −100…+100 per
+  direction + emotion palette — scenes draw only from that edge's
+  emotions at that intensity (matrix in emotional-map.md); every
+  interaction moves a number, deltas logged in sync.
+  **Per-character files:** `relationships/<name>.md` per named
+  character — voice fingerprint, agendas, unsaid, touch register,
+  soft-side pairings. Soft-side scenes run unhurried; a soft beat
+  lands at paragraph scale (≥1 full paragraph or real exchange).
+- **emotional-map.md** — cast emotional registers (shown face / real
+  weather / signature tell) + body channels: same emotion, same
+  intensity, different hands.
+- **progression-log.md** — current abilities, limits, resources; no
+  unlock-unused, no spend-unlogged.
+- **Knowledge matrix** (in state-board.md) — the POV thinks/acts only
+  on its Knows list.
+- **reveal-plan.md** — what may be revealed, what stays hidden, what's
+  due for payoff.
+- **chapter-pipeline.md** — what this chapter owes: beats, open
+  threads, standing rules — deliver or consciously defer (and say why).
+- **pending-ledger.md** — owed items (F-ids), chapter pendings,
+  flagged decisions: what the chapter's *allowed* to carry; mark
+  paid/opened in sync.
+- **lookahead.md** — the far-horizon radar: what must be seeded *now*,
+  deadlines; shapes what the chapter plants, not just delivers.
+- **growth-ledger.md (author-locked 2026-10-06)** — the running
+  micro-growth record: growth is resumable, never re-earned or
+  unearned silently; GROWTH declaration serves this phase's row;
+  post-sync appends.
+- **calendar.md + timeline.md (mandatory, author-locked 2026-09-29)** —
+  the in-world clock: the chapter's date sits inside the chronology;
+  ages derive from `Born:` + current date; a chapter without a dated
+  calendar row fails the hard gate.
+- **reference-library INDEX check (mandatory):** grep
+  `reference-library/INDEX.md` for the chapter's domains BEFORE
+  drafting — lift stocked detail, lightly renamed; log shelves used.
+- **Event-bank render loads (conditional, added 2026-10-11):** a typed
+  supply in the plan/brief renders per its bank entry — beat-shape is
+  the spine, failure modes are constraints: conflict →
+  `power-systems/conflict-taxonomy/`; edge-event →
+  `relationships/relationship-taxonomy/` (one said-thing per fight,
+  the gap-beat, sacrifice residue); comedic → `story-craft/comedy/` +
+  `joke-mechanics.md` (wrong-lane joke = out-of-character fault;
+  stakes-preservation law binds comic beats in tension scenes);
+  org type/event → `org-craft/` (scale ladder + organ systems as
+  render constraints; insta-loyal court, frictionless scaling, walls
+  that never matter are draft-faults).
 - **Register corpus load (mandatory where style.md cites a reference
-  text — author-locked 2026-10-08, after the ch-001 register miss):**
-  open the corpus chapters AND `_register-card.md` named in style.md's
-  reference-copy line BEFORE any prose is written — not at revision
-  time. Register is a generation-time input: the draft's sentences are
-  produced beside the source's sentences, and a corpus first met at
-  audit time finds nothing but its own drift (the same hand that wrote
-  the lyric line will judge it fine). The corpus rows land in
-  loads-used like every other load — a register claim without a corpus
-  row is an unverified claim.
-- **Recurring-entity card gate (author-locked 2026-09-26 — HARD STOP):**
-  before drafting, list every named/recurring entity the chapter touches.
-  If ANY lacks a card or sits below needed depth: STOP. Do not draft.
-  Flag it, build the card through the owning skill FIRST, then draft.
-  Depth rule: build ONE TIER deeper than the chapter's need (low need →
-  med card, med → full). Never write an entity card by hand — the
-  owning skill's waves own it.
+  text — author-locked 2026-10-08):** open the corpus chapters AND
+  `_register-card.md` BEFORE any prose — register is a
+  generation-time input; a corpus first met at audit time finds only
+  its own drift. Corpus rows land in loads-used — a register claim
+  without a corpus row is unverified.
+- **Recurring-entity card gate (author-locked 2026-09-26 — HARD
+  STOP):** every named/recurring entity carded at ≥ needed depth
+  (low→med, med→full — build ONE TIER deeper) or STOP — flag and
+  forge the card first; never write entity cards by hand.
 - **Backstory sourcing (mandatory, author-locked 2026-09-26):** any
-  backstory surfacing on-page — flashback, memory-beat, reveal,
-  told-past — pulls its TYPE from
-  `reference-library/characters/backstories-and-interiority.md` (200 emotion-oriented
-  types), re-skinned to the character. Cards' backstories get
-  chapter-sourced too — never invented flat. Internal-thought lines
-  from cards may echo in marked interiority (the mark pinned in
-  checker-config.md) when the wound speaks.
-- **Emotion sourcing (mandatory, author-locked 2026-09-26):** every emotional
-  beat pulls from `emotions/emotion-types/*` (800 renders) — 2–3 channels max
-  per beat, varied across chapters. For the primary POV, apply the register
-  style.md + checker-config.md pin (e.g. a teen register: hot/immediate
-  emotions, naive judgments allowed, impulse beats the discipline corrects
-  after, un-named feelings as pressure/location/direction). Emotional
-  uniformity across chapters = a flag.
-- **themes.md** — the thematic threads + their prose cues (if present): each
-  chapter must echo ≥1 thread through image/choice (never stated), and
-  dark-mirror beats are rendered uncomfortable, not explained.
-- **maps/** — if the chapter involves travel or a new location: the relevant map cells,
-  exits, and travel times.
-- **org-board.md** (if organizations are involved) — current org state, membership,
-  resources, active operations.
-- **world/tech-tree.md** (if it exists — tech-forge output; and if the
-  chapter touches technology, craft methods, or
-  infrastructure the tree tracks) — what exists, at what tier, built by whom.
-- **characters/habits-and-tells.md** (if it exists) — the POV character's recurring
-  habits and tells, with their reasons. Habits must appear consistently.
-- **established-facts.md** (if it exists) — the non-character history claims
-  ledger: world-facts, lore, prior-event claims. If the draft plans to assert
-  any prior history ("a dozen times," "always," "used to"), it must trace to
-  a row here or in the character's habits section BEFORE drafting —
+  backstory on-page pulls its TYPE from
+  `reference-library/characters/backstories-and-interiority.md`,
+  re-skinned — never invented flat; card internal-thought lines may
+  echo in marked interiority when the wound speaks.
+- **Emotion sourcing (mandatory, author-locked 2026-09-26):** every
+  emotional beat pulls from `emotions/emotion-types/*` — 2–3 channels
+  max per beat, varied across chapters; the POV applies the
+  style.md/checker-config register pin. Uniformity = flag.
+- **themes.md** — each chapter echoes ≥1 thread through image/choice
+  (never stated); dark-mirror beats render uncomfortable.
+- **maps/** — travel/new location: the relevant cells, exits, times.
+- **org-board.md** — if orgs involved: state, membership, resources,
+  operations.
+- **world/tech-tree.md** — if tech touched: what exists, tier, builder.
+- **characters/habits-and-tells.md** — recurring habits appear
+  consistently, with their logged reasons.
+- **established-facts.md** — asserted prior history ("a dozen times,"
+  "always," "used to") must trace to a row BEFORE drafting —
   unplanted history can't be claimed.
-- **Voice + Personality Specs (mandatory, author-locked 2026-09-30):** for
-  every character with speaking lines or a `***` block in the chapter —
-  load `relationships/<name>.md ## Voice Spec` (speech band, never-words,
-  moves, canonical lines) and `characters/<name>.md ## Personality Spec`
-  (engine, chains) where they exist. A character speaking with no spec
-  loads their card + fingerprint line and the gap is flagged in the
-  load-declaration — the flesh check (Step 0.5) then decides if the role
-  demands the forge before drafting.
-
+- **Voice + Personality Specs (mandatory, author-locked 2026-09-30):**
+  every character with speaking lines or a `***` block loads
+  `relationships/<name>.md ## Voice Spec` + `characters/<name>.md ##
+  Personality Spec` where they exist; a spec-less speaker loads their
+  card + fingerprint and the gap is flagged — the flesh check decides
+  if the role demands the forge first.
 If any required state file doesn't exist yet (early chapters), note it and proceed —
 the post-chapter sync will create it. If a file exists but is stale (doesn't match the
 last chapter's events), flag it and update before writing.
@@ -370,6 +311,28 @@ writing a single line:
   mid-scene. A number that isn't derivable from a card is a flesh-check
   flag, not a guess — inventing it is how "ten paces" becomes "twenty"
   three pages later.
+- **Convention lock (added 2026-11-09 — the ch-008 escape set):** the
+  conventions the draft will apply are DECLARED before prose, to
+  `work/chapters/ch-NNN/conventions-ok` — the registry naming map
+  (every named entity → the pinned narration-form it carries this
+  chapter + carrier state), the custody map (which copy/party holds
+  which version of a record or object when copies disagree), the
+  named-interior count vs the config floor, per-speaker never-words,
+  and the tic-counts the config caps. NAMING_GATE mechanically
+  enforces the naming map; the checkers diff the rest — a receipt
+  that asserts what the draft never applied is a fabricated claim
+  (pipeline-integrity's hunt). Format:
+
+  ```
+  # conventions-ok — ch-NNN (writer convention lock)
+  naming-map:
+    <entity> → <pinned form used> — landed | metonym | lands-this-chapter
+  custody:
+    <record/object> → held by <who>; the other copy holds <state>
+  interior: <N named interior states> (config floor: <M or unpinned>)
+  never-words: <speaker> clean | <N hits — disposition>
+  tics: <capped family> x<N> (cap <M>)
+  ```
 - **Number-landing rule (promoted 2026-10-09 — verified ×2 in
   director-notes, scorer-cited):** a number that matters doesn't just
   appear — it lands spoken, derived, or priced. The model is the
@@ -432,341 +395,144 @@ writing a single line:
   allegations to spot-verify, not evidence (hostile posture).
 
 ## Step 0.75: Prose Craft Rules (apply through the whole draft)
-
 **Config sovereignty (added 2026-10-11 — read first):** every craft
-rule in this step and in the Pass checklists below is a DEFAULT. The
-novel's `style.md` + `checker-config.md` own the register — banned
-constructions, required constructions, caps, marks, tags, cadence,
-named-vs-shown policy, vocabulary ceiling, ending rule — and may
-waive a rule or INVERT it (a register requiring told interiors,
-ornate delivery tags, echo-texture, or a floored connector family
-turns the matching default off or flips it). The doctrine files cited
-(`line-craft.md`, `people-craft.md`, `composition-engine.md`) are
-craft theory, not law — their rows apply only as scoped by the
-novel's config. Where anything below conflicts with the novel's
-pinned register, the config wins. Structural mechanics (engine cards,
-causal chain, load discipline, canon fidelity) are not style and are
-not waivable.
+rule in this step is a DEFAULT. The novel's `style.md` +
+`checker-config.md` own the register — banned/required constructions,
+caps, marks, tags, cadence, named-vs-shown policy, vocabulary ceiling,
+ending rule — and may waive a rule or INVERT it. The doctrine files
+cited are craft theory scoped by the config; where anything below
+conflicts with the pinned register, **the config wins**. Structural
+mechanics (engine cards, causal chain, load discipline, canon
+fidelity) are not style and are not waivable.
 
-- **Descriptive density — the attention hierarchy (amended 2026-09-30;
-  reconciled 2026-10-08):** render the world, bodies, weather, light,
-  objects, and action in concrete physical detail — but density is an
-  **attention hierarchy**, not a flat mandate. Choose what the chapter
-  lavishes (the turn, the spike, the thing the POV can't look away from —
-  those paragraphs may carry one more specific) and what it sketches
-  (transit, routine, background). A chapter rendered at maximum detail
-  everywhere reads uniform — the reader needs to feel where the
-  narrator is *looking*. Density means *facts and events per paragraph*,
-  never imagery per sentence — and where style.md cites a reference
-  corpus, detail past the corpus's own texture is drift, not craft.
-  Never summarize what can be shown; not everything deserves the same
-  showing.
-- **Entity trait-quota (author-locked 2026-09-27 — hard gate):** every named
-  entity on-page — a person, place, prop, plant, creature — gets **concrete
-  traits, not a name**: appearance, texture, scale, wear, smell, the
-  distinguishing mark. A character introduced and never physically rendered
-  = FAIL. "Over-detailed" is the job: a door is wood-and-iron-and-a-warp,
-  not "the door." *(Scope: the quota is concreteness — physical facts a
-  reader could draw from — not ornament. A lyric simile is not a trait.)*
-- **The distance dial (author-locked 2026-10-07 — Gardner's ladder,
-  `narrative/pov-and-distance.md`):** every paragraph sits on the
-  psychic-distance continuum, from remote-objective (PD1: "It was winter
-  of the year 1853…") down to inside-the-head (PD5: "Snow. Under your
-  collar…"). The dial IS the craft: show-vs-tell, voice, and interiority
-  are all the same question — *how far in or out are we here?*
-  - **Spikes live at PD4–5** (free-indirect → pure interiority) — that's
-    where the emotion lands; transit and routine sit at PD2–3.
-  - **Slide, don't jump** — distance-shifts stage through levels; a
-    1→5 dive inside a paragraph is a seam the reader feels (and the
-    snap-back-out is worse).
-  - **At PD4–5 the narration's words are the character's** — their idiom
-    domain, their lexicon (voice-matrix applied to *narration*, not just
-    dialogue). At PD1–2 the narrator can exceed the character's knowledge;
-    at 4–5 it can't — a knowledge-leak is a distance violation.
-  - **Filter-verbs are distance-insertion** — "he saw a crow land" puts
-    the perceiver between reader and event; "a crow landed" is closer.
-    Filters are the tool for *when the perceiving is the point* (watching,
-    searching, noticing) — elsewhere they tax the reader's immersion.
-- **Scene/sequel rendering (author-locked 2026-10-07 — Swain mechanics,
-  `narrative/scene-and-tension.md`):** the plan types each beat;
-  the draft renders it true:
-  - *Scene-units* escalate the opposition to a turn — a single obstacle
-    answered once is a task, not a conflict; the disaster lands as
-    yes-but or no-and, never clean.
-  - *Sequel-units* give the reaction its space — the disaster's
-    metabolization is where interiority lives; don't amputate it to
-    reach the next action (an unmatabolized disaster = stakes the
-    reader stops believing).
-  - **In late, out early** — scenes enter at the last possible moment
-    and exit before resolution settles (the walk-to-the-door that
-    opens a scene is tax; the wrap-up after the turn is sag).
+### Locked rules (native — full text is the law)
+
+- **Entity trait-quota (author-locked 2026-09-27 — hard gate):** every
+  named entity on-page gets **concrete traits, not a name** — appearance,
+  texture, scale, wear, smell, the distinguishing mark. A character
+  introduced and never physically rendered = FAIL. *(Scope: concreteness
+  — physical facts a reader could draw from — not ornament.)*
 - **POV discipline (merged from pov-manager 2026-10-07 — hard rules):**
-  - **One head per block.** The narration lives inside the POV named at
-    plan time; a `***` glimpse block is its own head with its own
-    interiority register (per the owner's card). No drifting — a sentence
-    that reports another head's interiority without a fence is head-hopping.
-  - **Knowledge-leak guard:** the POV may only reference what they've
-    learned on-page or per their card — check the beat against
-    state-board's knowledge matrix + pov-map.md's rows. A POV citing
-    unlearned canon = flag.
-  - **Transition signaling:** the reader must know whose head within the
-    first paragraph — fence + first-para anchor (name/voice-tell/
-    place-detail) for any switch; mid-scene switches are forbidden unless
-    deliberately marked.
-  - **Identifiability test:** read a block nameless — if the narrator
-    can't be told from another cast member's voice spec, the interiority
-    shape (voice-forge) isn't rendering.
+  one head per block (a `***` glimpse is its own head with its own
+  register); the POV references only what it learned on-page or per
+  card (knowledge matrix + pov-map.md); transitions signal whose head
+  within the first paragraph; the identifiability test — a block read
+  nameless must still sound like its owner.
 - **No comparison-abstraction (author-locked 2026-09-27 — hard ban,
-  novel-scoped):** where the novel's checker-config arms it, describing
-  a thing by comparing it to a generic category is banned — no "he was
-  x just like how the gutter is x" constructions; the thing renders
-  itself. (Mechanical where armed: `just like how`, `like how`, `like
-  the whole`, `as X as the` — checker FAILs on the pattern; nitpicker
-  hunts the soft cases.) A register that legitimately runs
-  category-comparison (a didactic narrator's set-piece analogies)
-  follows the config's own comparison rules instead.
-- **Register ceiling on the POV's lexicon (added 2026-10-09 — the
-  "genre-brain" family's third strike):** at PD4–5 the narration borrows
-  the character's lexicon — but only inside the corpus register
-  ceiling. A term the register wouldn't produce (the POV's
-  modern-world or genre vocabulary — "download," "genre-brain") lives
-  inside marked speech/mutter or gets translated into register, never
-  free narration. The character may think it; the narrator may not say
-  it plain. This family was flagged in ch-001 AND ch-002 — a third
-  recurrence is a pipeline-level failure, not a line fault.
-- **New-element context (webnovel exposition):** when something new appears
-  on-page — a creature, a mechanic, a place, an institution, a rank — give it
-  the standard webnovel introduction: what it is, how it works, how it feels
-  to the POV character, and why it matters *to him*. Deliver through his
-  perception and decisions, in 1-3 sentences inside the action — never a
-  lecture block, never unexplained either. The reader must never meet a
-  named thing without understanding its shape and stakes.
-- **Why-on-page (author-locked 2026-10-01):** whenever a line would make a
-  reader ask "how/why is this so?" — surviving stores, an intact room, a
-  strange mechanism, a world rule — answer it in one plain sentence at
-  first touch, before or beside the detail ("Sealed-grade, the records
-  called it — wax in every seam"). A why left unspoken reads as a plot
-  hole; a why told early reads as worldbuilding. The same discipline
-  anchors every new object: **object → position → details** — say what
-  it is and where it sits before describing how it looks, and gloss
-  jargon visually on first touch ("a ring of iron fittings the records
-  called the cradle-marks").
-- **Tone register:** the baseline register is whatever the novel's
-  style.md pins — never assumed. Whatever the baseline, dark/compressed
-  rendering is spent on the beats the register says earn it (sad, spy,
-  danger — per the novel's own register notes): the contrast is the
-  instrument.
-- **Recovery gradient (default — a register that runs cold-open
-  contrast or snap-cut recovery follows its own pacing):** after
-  depressing/dark scenes, return to the novel's baseline **gradually**
-  — weather easing, light returning, small human details — never
-  snap back. Dark → grey → baseline is a slope, not a switch.
-- **Weather & landscape as instruments:** weather carries scene charge
-  per the novel's register (bright weather for light scenes, dark/grey
-  for heavy — where the register uses the instrument). Beautiful scenes
-  and landscapes are load-bearing — use them deliberately for rest
-  beats, transitions, and contrast.
-- **Descriptive over abstract (novel-scoped — reconciled
-  2026-10-08):** render the concrete thing, not the category — bodies,
-  textures, distances, weather, objects doing work; judgments arrive
-  through physical detail and decision. Where the novel's style.md
-  pins a **named-interior quota**, named tells are REQUIRED at its
-  floor — the surviving ban is *bare* naming (a label with no
-  body-beat and no consequence); where the novel bans naming, feelings
-  render through the physical channel alone. Read the novel's scope
-  before applying.
-- **Dialogue carries the register's delivery texture:** exchanges carry
-  delivery per the novel's checker-config markup rules — how a line is
-  said, what's done while saying it, the pause before an answer, the
-  look that answers instead, and whatever delivery-tag idiom the corpus
-  runs (plain or ornate). The exchange's pacing matches the situation
-  (clipped under pressure, loose at rest, loaded silences when
-  someone's hiding something). Naked volley policy is the config's —
-  where the register runs bare exchanges or speechless beats, they're
-  texture, not faults.
-- **Pacing is an instrument, matched to the scene's emotion:** normal/daily
-  scenes run slow-to-normal (rendered in full, attention carries momentum);
-  mystery runs slow-burn with compression at the reveal; action/danger runs
-  fast (short sentences, quick intra-scene cuts, no dwelling); sad/spy/tension
-  runs stretched silence (sparse detail, held beats, dark register); wonder/awe
-  earns the rare long sentence. Never hold one pace through a whole chapter —
-  the rhythm itself must tell the reader how to feel.
-- **Render the declared dial (added 2026-10-11 — pace-craft.md §P-5):**
-  the plan's `[P+]`/`[P]`/`[T]` marks are rendering instructions, not
-  labels. `[P+]` gets the full scene at felt size — real-time or
-  stretch, the moment earns its length; `[P]` gets tight grain — short
-  S-V-O, white space, dialogue-forward, filter-verbs cut (saw/heard/
-  felt/noticed/realized), enter late and leave on the flip; `[T]` gets
-  languid license — sequels expanded, interiority, description — BUT
-  every T-beat renders its declared live pull on-page or the passage
-  is a dead zone the draft built. Grain matches declared tempo by
-  class — staccato under a stretch beat or subordination inside a
-  fast beat is a mismatch the scorer files against D2. Contrast is
-  the instrument: uniform shortness reads choppy, not fast; the one
-  long sentence inside the staccato is the dynamic. **Self-audit in
-  Step 4.5:** count the draft's own P-events vs the declared budget;
-  walk the T-runs — any >~1.5-beat T-run without a rendered pull is
-  a dead zone; page-test — every page carries a pull or is a marked
-  rest.
+  novel-scoped):** where checker-config arms it, no describing a thing
+  by comparing it to a generic category ("he was x just like how the
+  gutter is x") — the thing renders itself. Mechanical where armed;
+  nitpicker hunts soft cases.
+- **Register ceiling on the POV's lexicon (added 2026-10-09 — third
+  strike):** at PD4–5 narration borrows the character's lexicon inside
+  the corpus ceiling — a term the register wouldn't produce lives in
+  marked speech/mutter or gets translated, never free narration. The
+  character may think it; the narrator may not say it plain.
+- **New-element context (webnovel exposition):** a new thing gets the
+  standard introduction — what it is, how it works, how it feels to
+  the POV, why it matters to him — in 1–3 sentences inside the action.
+- **Why-on-page (author-locked 2026-10-01):** a line that would make
+  the reader ask "how/why is this so?" gets answered in one plain
+  sentence at first touch. Every new object: **object → position →
+  details** — what it is + where it sits before how it looks; gloss
+  jargon visually on first touch.
+- **Descriptive over abstract (novel-scoped):** render the concrete
+  thing, not the category; judgments arrive through physical detail
+  and decision. Where style.md pins a named-interior quota, named
+  tells are REQUIRED at its floor — the ban is on *bare* naming; where
+  naming is banned, the physical channel carries it.
 - **Time-passage renders as scene or texture, never checklist
-  (author-locked 2026-10-06):** when the chapter must cover hours or
-  days, the passage is either anchored in a scene or compressed around
-  one running thread of texture — weather, body, place, what the POV
-  keeps doing while waiting. A stretch that enumerates activities one
-  line each ("The first day he re-read… He sorted… He hauled…") is a
-  montage-trap flag: it reads as a to-do list and drains the momentum
-  the previous chapter built.
+  (author-locked 2026-10-06):** hours/days get an anchored scene or a
+  running texture thread — a stretch enumerating activities one line
+  each is a montage-trap flag.
 - **Mechanics arrive experientially (author-locked 2026-10-06):** a
   mechanic the POV hasn't met is discovered through the body — test,
-  observe, feel the effect — and a display/panel/book confirms or
-  prices it *after*; the system text never teaches first ("watch the
-  shoot break soil in seconds, then `[T1 Growth x20]`," never "the
-  panel laid it out flat"). And every mechanics beat carries its felt
-  stake: the cost, the want, the face it lands on — a mechanic toured
-  without motive reads as a patch note (the felt stake is the novel's
-  author directives where pinned).
-- **One breath, one fact (added 2026-10-09 — novel-scoped):** a
-  sentence carrying 3+ distinct new facts is a packing fault under a
-  tight-parse register — a braided register tolerates more per braid;
-  the config's density rules set the bar — split it or dramatize it
-  (ch-002's basics-brief packed four facts into one breath). And
-  knowledge the POV *inherits* — a download, a briefing, a card's
-  basics — arrives through a rendered test or use, never a summary
-  brief. Discover-first applies to knowing, not only to mechanics:
-  the compressed just-knowing block is the one stretch where
-  information floats free of the want.
+  observe, feel — and a display/panel/book confirms AFTER; every
+  mechanics beat carries its felt stake (cost, want, the face it
+  lands on).
+- **One breath, one fact (added 2026-10-09 — novel-scoped):** 3+
+  distinct new facts in a sentence = a packing fault under a
+  tight-parse register — split or dramatize. Inherited knowledge
+  arrives through a rendered test or use, never a summary brief.
 - **Character-lock guard for system chapters (author-locked
   2026-10-06):** in waiting/farming/economy/system stretches the
-  System provides the plot and the character's flaws and fears
-  provide the story — apply the novel's Author Directives for these
-  stretches (checker-config.md's directive block + AGENTS.md's [core]
-  rows own the specifics: the felt-stake rule, the collective-stakes
-  anchor, the role-performance cost, the power-up price). A POV who
-  only optimizes reads as a project manager; one who performs their
-  role unmarked calcifies.
-- **Sentence rhythm matches tension (author-locked 2026-10-06 —
-  novel-scoped):** short sentences buy urgency — where the novel's
-  checker-config zones them; the banned shape and its zones are the
-  config's (one novel flags clipped runs only in low-tension
-  stretches; another flags them in narration outright). Where armed:
-  combine inside the pinned zones — clauses joined with
-  and/but/as/while, participial phrases, varied length. Ultra-short
-  spends where the register says it hits.
+  System provides plot and the character's flaws/fears provide story
+  — the novel's Author Directives own the specifics. A POV who only
+  optimizes reads as a project manager.
 - **Antithesis is a rationed device (author-locked 2026-10-06 —
-  novel-scoped):** "not X but Y" contrasts, "Not A, not B" fragments,
-  "no <noun> verbing" litanies, self-canceling images ("awake in a
-  body already awake") — capped at whatever checker-config pins
-  (e.g. ≤1 per chapter where capped; unpinned = no cap). Where a cap
-  applies, the default construction says what the thing IS; a narrator
-  who keeps telling you what things aren't reads as an author
-  correcting himself.
-- **The dialogue engine (added 2026-10-09 — `narrative/people-craft.md`
-  §5, novel-scoped):** every spoken line performs a verb on the
-  listener — threaten, test, deflect, recruit, soothe, retreat. How
-  directly a line may serve the reader is the novel's checker-config
-  call: where the register runs oblique answers, "inform" lines get
-  re-aimed or cut and straight answers land only as surrender or pivot;
-  where the register is didactic (characters state, explain, answer —
-  per the config's explanation-density rules), spoken exposition is
-  texture, not a fault. Each speaker's **unsaid inventory** is likewise
-  config-scoped — a register that names what loaded beats mean still
-  wants collision, not evasion. Track the **status arrows** (each line
-  raises or lowers a speaker) — flat arrows = flat scene regardless of
-  content. Volleys escalate, never restate; silence is a move
-  (can't-answer vs. won't-answer vs. lying-by-silence render
-  differently). Both parties able to win simultaneously = no engine.
-  Bodies anchor the talk — a conversation that could happen in a void
-  is a white-room flag.
-- **Emotion renders in channels (added 2026-10-09 —
-  `narrative/people-craft.md` §6, novel-scoped):** the channel
-  hierarchy, rations, and peak recipe are DEFAULTS — the novel's
-  checker-config/style.md emotion rules own them (one novel rations
-  visceral ≤2/scene and routes through hands; another lingers on
-  faces/bodies at peaks and requires plain named interior states at
-  its floor — enforce the novel's pinned channels, never the canned
-  hierarchy). Defaults where the config is silent: physical signals >
-  mental responses > visceral; at peak intensity, **sensory
-  displacement** (fixating on irrelevant concrete) IS the emotion;
-  **character-feel ≠ reader-feel** — the character may stay calm
-  while the reader breaks, provoke via what the reader knows. Peak
-  recipe per the config's named-vs-shown + intensity rules — where the
-  novel requires named emotion or peak-expansion, suppression and
-  restraint-at-peak are OFF.
-- **Relationships run on bids (added 2026-10-09 —
-  `narrative/people-craft.md` §7):** every small reach — a joke, a
-  shown thing, "pass the salt" — is a bid; each response is
-  turn-toward, turn-away, or turn-against, and a relationship's health
-  is legible as its turn-ratio. Care renders as action (the replaced
-  bulb, the remembered order), never declaration. Every two-hander
-  needs **colliding objectives** — a page of agreement is paste. Every
-  relationship beat moves the pair closer↔distant; a beat that moves
-  neither was summary.
-- **Line discipline (added 2026-10-09 — `prose-craft/line-craft.md`,
-  novel-scoped):** the file's purge lists apply at draft time ONLY as
-  armed by the novel's checker-config/style.md — each purge is a
-  default the config may waive or invert (a corpus that floors a
-  connector family, runs ornate delivery tags, or narrates on
-  thought-verbs turns the matching purge off). Where armed, the
-  defaults: filter-verbs and thought-verbs convert to rendered
-  evidence unless perceiving is the point; zombie nouns and light-verb
-  burials re-verb; wan intensifiers cut; paired modifiers keep the
-  winner (1+1=½). The sentence's last words are the stress position —
-  the important thing lands there; a paragraph ends on its kicker,
-  never on trailing logistics. Sentence-length variety follows the
-  corpus fingerprint, not a fixed window — uniform cadence is drift
-  against whatever the register pins. When a re-read flags a
-  line-level fault, the file's §9 ordered sweep is the pass list.
+  novel-scoped):** "not X but Y" family — capped at whatever
+  checker-config pins; over-budget instances rewrite to what the
+  thing IS.
+- **Sentence rhythm matches tension (author-locked 2026-10-06 —
+  novel-scoped):** where checker-config zones it, combine inside the
+  pinned zones (and/but/as/while, participial phrases, varied length);
+  ultra-short spends where the register says it hits.
+- **Emotional phrasing order:** body sensation + concrete image +
+  consequence + the named state where the config requires it —
+  corpus order, not a canned recipe.
 
-**The composition engine (added 2026-10-08 — the generative layer,
-full doctrine in `narrative/composition-engine.md`).** The rules above
-govern what lines may not do; the engine governs what the draft *does* —
-the difference between prose that ticks gates and prose that pulls.
-Draft against the CE-# rows:
+### Doctrine-sourced rules (locked — the file carries the full text)
 
-- **Draft engine-by-engine, never chapter-as-one-pour.** Each scene
-  renders its declared engine (Step 0.9): the want is measurably
-  pursued, the friction opposes on ≥2 axes for load-bearing scenes,
-  the escalation raises before the turn, the turn flips yes-but/no-and,
-  the cost is nameable on the page. A scene where the charged value
-  ends where it opened is a non-event — re-engine or fold, don't polish.
-- **The causal chain — but/therefore, never and-then.** Every beat
-  connects to the one before it by cause or collision. A beat that
-  only accepts "and then" is an unpowered joint: re-cause it or fold
-  it. This is also the drafting-side knowledge guard — a POV acting
-  *because* of the last beat can't reach for facts the chain hasn't
-  delivered.
-- **MRU ordering — stimulus → reflex → thought → action/speech.**
-  The body votes before the mind. Never a reaction before its
-  stimulus; at load-bearing beats never skip the visceral middle —
-  that skip is the "lands unfelt" the audits keep filing.
-- **The micro-tension line — no dead zones.** Every ~250-word window
-  carries ≥1 live pull: an open micro-question, a conflicted want,
-  dialogue friction (someone not-quite-answering), an off-detail, or
-  a clock. A window the reader has nothing to predict in is a window
-  they skim.
-- **The landing rule — intel is delivered; weight is rendered.** Every
-  intel/reveal/threat beat lands in three parts: the perception → the
-  cost on the body → the behavior it changes. The third part is the
-  one drafts skip; information that changes no behavior was filed,
-  not landed — and the reader learns information here is free.
-- **Tell-pools — voices differentiate at generation, not at audit.**
-  Each speaking character's state renders from their own card's
-  signature channels (hands / gaze / verbal texture / stress-shape).
-  No render-block serves two people; no render-shape serves one
-  person's two different states.
-- **Double-duty detail.** Every rendered detail does ≥2 jobs
-  (worldbuild / characterize / mood / plant / clock-spatial). Three
-  consecutive single-duty sentences is wallpaper — re-aim the same
-  detail through the POV's need before reaching for the delete.
-- **Perception is characterization.** At close distance the narration
-  notices what THIS person notices first, misreads through their
-  misbelief, and renders their daily-surroundings lightly. Generic
-  attention is voiceless narration — render the room through their
-  attention-pattern and the voice appears.
-- **Mode-mix.** Dialogue, action, description, interiority, summary —
-  no single mode runs 3+ paragraphs unbroken; mode-shifts mark
-  meaning. Summary is legal at tissue scale, never for beats that earn.
+- **Descriptive density — the attention hierarchy** →
+  `narrative/scene-craft.md` §4: lavish the turn/spike, sketch transit;
+  density = facts-per-paragraph, never imagery-per-sentence; corpus
+  texture is the ceiling. Enrich by the discriminating detail, ≥1
+  non-visual sense per scene, human comparators.
+- **The distance dial (author-locked 2026-10-07)** →
+  `narrative/pov-and-distance.md`: spikes live at PD4–5; slide, don't
+  jump; at PD4–5 the narration's words are the character's (knowledge-
+  leak = distance violation); filter-verbs insert distance — legal
+  only when perceiving is the point.
+- **Scene/sequel rendering (author-locked 2026-10-07)** →
+  `narrative/scene-and-tension.md`: scene-units escalate to a
+  yes-but/no-and turn; sequel-units metabolize the disaster — never
+  amputate the reaction; in late, out early.
+- **Render the declared dial (added 2026-10-11)** →
+  `story-craft/pace-craft.md` §P-5: `[P+]` full scene at felt size,
+  `[P]` tight grain (short S-V-O, dialogue-forward, filters cut,
+  enter late), `[T]` languid license + a rendered live pull or it's
+  a dead zone. Grain matches declared tempo by class.
+- **The dialogue engine (added 2026-10-09)** → `narrative/people-craft.md`
+  §5: every line performs a verb on the listener; directness is the
+  config's call; status arrows per line; volleys escalate; silence is
+  a move; bodies anchor the talk (white-room flag).
+- **Emotion renders in channels (added 2026-10-09)** →
+  `narrative/people-craft.md` §6: the config's pinned channels own
+  hierarchy + rations; defaults: physical > mental > visceral, peak =
+  sensory displacement, character-feel ≠ reader-feel.
+- **Relationships run on bids (added 2026-10-09)** →
+  `narrative/people-craft.md` §7: every small reach is a bid —
+  turn-toward/away/against; care renders as action; every two-hander
+  needs colliding objectives; a beat that moves neither closer nor
+  distant was summary.
+- **Line discipline (added 2026-10-09)** → `prose-craft/line-craft.md`:
+  purge lists apply ONLY as armed by config; stress lands on the last
+  words; paragraph ends on its kicker; cadence follows the corpus
+  fingerprint. §9's ordered sweep is the re-read pass list.
+- **The composition engine (added 2026-10-08)** →
+  `narrative/composition-engine.md` — the generative layer the draft
+  runs on: engine-by-engine (want pursued, friction ≥2 axes on
+  load-bearing scenes, yes-but/no-and turn, cost nameable); causal
+  chain therefore/but never and-then; MRU ordering; the ~250-word
+  micro-tension line; the landing rule (intel = perception → body-
+  cost → changed behavior); tell-pools; double-duty detail;
+  perception-is-characterization; mode-mix. Constants cite the block.
 
+### Register-local texture (defaults — config owns)
+
+- **Tone register:** baseline is whatever style.md pins; dark/compressed
+  rendering is spent only on beats the register says earn it.
+- **Recovery gradient:** after dark scenes, baseline returns gradually
+  — dark → grey → baseline is a slope, not a switch.
+- **Weather & landscape as instruments** where the register uses them —
+  deliberate instruments for rest, transition, contrast.
+- **Dialogue delivery texture:** how a line is said, what's done while
+  saying it, the pause, the look that answers — per the config's
+  markup rules + the corpus's tag idiom. Naked-volley policy is the
+  config's.
+- **Pacing is an instrument:** scene-emotion matched (mystery slow-burn,
+  action fast, tension stretched silence, awe the rare long sentence);
+  never one pace through a chapter.
 ## Step 0.9: Scene-Engine Declaration (mandatory — before prose, added 2026-10-08)
 
 The plan decides what beats exist; the engine decides how they pull.
@@ -841,88 +607,54 @@ the tail — derive it before the line ships, not at the gate.
 
 ### Step 1: Chapter Opening
 
-When a locked plan exists, its `SHAPE opens=` + anchor wave already chose
-the opening — render it. When drafting planless, generate 3 options picked
-from `narrative/serial-craft.md` §2's openings taxonomy (in-medias-res /
-voice-first / question / contradiction / dialogue / quiet-contrast /
-flash-forward — each with its works-when/cheap-when conditions).
+A locked plan's `SHAPE opens=` already chose the opening — render it.
+Planless: 3 options from `narrative/serial-craft.md` §2's taxonomy,
+honoring works-when/cheap-when.
 
-The opening must hook the reader within the first paragraph.
-
-The opening must connect to the previous chapter's closing emotion — either continue it,
-contrast it, or transform it.
-
-**The Debt Doctrine (added 2026-10-09 — `narrative/serial-craft.md`
-§2):** the first line's one job is a debt only sentence two pays —
-motion debt (something's happening), voice debt (this narrator sees
-differently), or question debt (an answer exists). Orientation ≠
-exposition: within 3 paragraphs the reader knows who is in the scene
-and what is physically happening, even while the question dangles —
-intrigued, never lost. For chapters 2+: re-anchor POV/place/time in
-≤2 sentences and be in motion by paragraph 2 — resume-in-motion, not
-re-summary. The opening's register is a promise: its intensity and
-tone must match the chapter that follows.
+**The Debt Doctrine (added 2026-10-09 — serial-craft §2):** the first
+line's one job is a debt only sentence two pays — motion / voice /
+question. Orientation ≠ exposition: within 3 paragraphs the reader
+knows who's in the scene and what's physically happening. Chapters 2+:
+re-anchor POV/place/time in ≤2 sentences, be in motion by paragraph 2.
+The opening's register is a promise — it must match the chapter.
+The opening continues, contrasts, or transforms the previous closing
+emotion.
 
 ### Step 2: Scene Execution
 
-For each scene in the chapter:
-- Load the scene's plan-beats and its declared engine card (plan.md / engines.md)
-- Write the scene following its emotional arc, information reveal plan, and sensory focus
-- Use the POV character's voice profile for all internal monologue and dialogue
-- Include micro-details (character actions, environmental shifts, relationship positioning)
-- Maintain the pacing rhythm (fast/slow sections as planned)
-- Hit the emotional beats in order — don't skip or rush
+Per scene: render its plan-beats through its declared engine card
+(plan.md / engines.md) — hit emotional beats in order, carry the
+POV's voice profile in monologue + dialogue, micro-details per the
+pack, pacing per the declared dial. Engines draft one at a time to
+their turns — the chapter is the chain of engines, never one pour.
 
 ### Step 3: The Turn
 
-The chapter's turn (pivotal emotional moment) must be:
-- Built to, not sprung (unless it's a deliberate shock — and even then, plant seeds)
-- The most memorable moment of the chapter
-- Emotionally earned — the reader must feel it was inevitable, not arbitrary
-- Written with maximum specificity (this is where you slow down and let the details breathe)
+Built to, not sprung (seeds planted if shock); the chapter's most
+memorable moment; earned — inevitable, not arbitrary; written at
+maximum specificity (slow down, let details breathe).
 
 ### Step 4: Chapter Ending
 
-When a locked plan exists, its Ending wave already picked the type + hook —
-render it. When drafting planless, generate 3 options picked from
-`narrative/serial-craft.md` §3's endings taxonomy (action-cut / reveal /
-reversal / question / decision / arrival / information-bomb / emotional-
-devastation / threat-seen-only-by-reader / resolved-but-changed), honoring
-its works-when/reads-cheap columns.
+A locked plan's Ending wave picked type + hook — render it. Planless:
+3 options from serial-craft §3's taxonomy. The ending makes the reader
+want the next chapter; the closing emotion is the last thing felt and
+carries forward.
 
-The ending must make the reader want the next chapter.
+**Cliffhanger variety check:** against the last 3–5 chapters' ending
+types — no consecutive repeats unless deliberate escalation.
 
-The closing emotion must be the last thing the reader feels. It carries into the next chapter.
-
-**Cliffhanger variety check:** look at the last 3-5 chapters' ending types (from
-chapter-summaries or emotional-map). Don't repeat the same type consecutively — three
-danger cliffhangers in a row numbs the reader. Vary the rhythm: danger → quiet hook →
-revelation → emotional. If the planned ending repeats the last chapter's type, generate
-an alternative type unless repetition is deliberate (escalating a single threat).
-
-**Kicker-selection rule (added 2026-10-09 — the ch-002 B5 lesson,
-novel-scoped):** the last line is *chosen*, not arrived at. Before
-locking the ending, name the 2–3 candidate closing lines/images the
-final stretch already holds and pick the one the novel's ending rule
-(checker-config/style.md) favors — where the config pins a
-pointing-concrete close, that means the most concrete-charged (a head
-lifting at the mass's edge, a light guttering, the flat counted line)
-over a named-feeling duplex; a register that pins verdict/didactic
-closes follows its own rule. Wherever the close lands, the file's
-most abstract sentence should not sit on the chapter's largest beat
+**Kicker-selection rule (added 2026-10-09 — novel-scoped):** the last
+line is *chosen* — name the 2–3 candidate closing lines/images and
+pick per the config's ending rule (pointing-concrete where pinned).
+The file's most abstract sentence never sits on the largest beat
 unless the register intends it.
 
-**Cut before release + anti-landing (added 2026-10-09 —
-`narrative/serial-craft.md` §3):** the ending pauses at maximum
-imbalance — "he raised the gun and she froze," not "he fired and
-missed." And scenes *inside* the chapter end holding charge, not
-releasing it — the LLM reflex is landing the plane (summation lines,
-wise acceptance, tea gone cold); a settled scene-exit under a hooked
-chapter-end is a costume over resolved beats. Diagnostic per
-scene-exit: does the last paragraph release the charge or hold it?
-Release = rewrite it charged. The full hook taxonomy, rotation rules,
-debt windows, and the five-phase tempo curve live in serial-craft —
-load it when the ending wave needs its shape.
+**Cut before release + anti-landing (added 2026-10-09 — serial-craft
+§3):** the ending pauses at maximum imbalance; scenes *inside* end
+holding charge, not releasing it (the landing-the-plane reflex is the
+fault). Diagnostic per scene-exit: does the last paragraph release or
+hold? Release = rewrite charged.
 
 ### Special Scene Modules (apply when the chapter contains one)
 
@@ -1071,15 +803,24 @@ forbidden-opening list, and openings taxonomy this module enforces.)
   ch.1? Voice distinct in the first page? Question raised? Ch.3 delivers the
   core pleasure? Zero forbidden violations?
 
-### Step 4.5: Self-Revision — Six Re-Reads (mandatory)
+### Step 4.5: Self-Revision — Four Re-Reads (mandatory)
 
 A chapter written in one pass **will** miss things — skipped beats, thin
 description, dropped threads, awkward transitions the drafting eye couldn't
 see while it was writing. Before any check runs, the writer re-reads the
-**entire chapter six times**, top to bottom, each pass under a
-different lens, fixing as it goes. Six is the count — a sixth pass still
+**entire chapter four times**, top to bottom, each pass under a
+different lens, fixing as it goes. Four is the count — a fourth pass still
 producing real fixes means the draft wasn't ready: fix, then stop and
 say so in the report rather than silently looping.
+
+*(Restructured 2026-11-09 — six → four. The deleted passes — flow-&-polish
+and restraint — hunted the same line-level classes the gate's nitpicker
+hunts with fresh eyes; the author's own eye demonstrably misses them
+(ch-008 shipped 13× "the way" + 7× antithesis through its own restraint
+pass). The surviving four are the passes only the writer can run: canon
+truth, completeness, whole-chapter design, and the register-diff artifact
+the gate verifies. Receipt numbering R1/R2/R4/R6 is kept — shipped
+rereads.md files cite the old numbers.)*
 
 - **Re-read 1 — Story & completeness.** Read as an editor who only has the
   plan and the page: does every planned beat actually land? Is anything
@@ -1115,21 +856,6 @@ say so in the report rather than silently looping.
   scale through a human comparator, never the adjective; surfaces that
   show who uses the place. Filling thinness with inventory is the
   failure this pass exists to prevent.
-- **Re-read 3 — Flow & polish.** Read aloud in your head for rhythm: sentence
-  variety, paragraph shape, voice consistency, repeated constructions,
-  anything that makes a reader stumble or re-read. Match the sentence
-  rhythm to the scene's charge — flag clipped/staccato runs only where
-  checker-config zones them (the shape and zones are the config's) and
-  the antithesis-family over the cap it pins (e.g. ≤1 per chapter where
-  capped; over-budget instances rewrite to what the thing IS).
-  **Line-sweep pass (added 2026-10-09):** when
-  this read keeps finding the same family of faults, run the ordered
-  sweep from `prose-craft/line-craft.md` §9 — skeleton → zombie nouns →
-  filters/hedges → modifiers → clichés → specificity → passives →
-  repetition → shape → paragraph architecture → aloud → function →
-  readability. Single-focus passes catch what combined passes miss;
-  the sweep flags and fixes, it never flattens (uniform length is the
-  MTL drone, not readability). Tighten and smooth.
 - **Re-read 4 — Whole-chapter review (added 2026-10-03 — the design
   audit; mirrors the chapter-planner's whole-plan review).** Step back
   and grade the draft as a *chapter*, not a checklist — the same hunt
@@ -1163,25 +889,6 @@ say so in the report rather than silently looping.
   Deliver a verdict (**ships / adjust-first**) + the named weaknesses;
   apply fixes before the next read. A draft that survives unchanged
   still gets the review reported — the point is the hunt.
-- **Re-read 5 — Restraint (added 2026-09-30 — the over-explain audit).**
-  **Scope first:** mark-based rows (interiority marks, thought-stacks,
-  closing-mark caps, uninterpreted-beats quotas) apply only where the
-  novel's checker-config still pins an interiority mark and style.md
-  still carries the quota — in a mutter/free-indirect register or a
-  novel that waived the quotas, this re-read audits *declared meaning*
-  alone (plain-telling registers still cheapen a rendered beat by
-  explaining its meaning — the image stands). Then, where armed: every
-  beat whose *meaning* gets stated
-  after it is rendered; every interiority mark (per checker-config —
-  e.g. '…') that concludes-by-aphorism (reckoning
-  — count/price/plan/question — is legal, verdicts are not); every
-  consecutive interiority stack (two thought-blocks need a paragraph of world
-  between them — where the config pins a mark + spacing rule; a
-  braided-monologue register has no stack cap); the motif-lexicon count
-  (pet terms capped per tics.conf/checker-config); the closing stretch
-  ends per the config's ending rule. Cut the interpretation, keep the image —
-  where the register requires annotation, the inversion applies instead.
-
 - **Re-read 6 — Register & anchor (added 2026-10-02 — corpus-fidelity
   audit; artifact-locked 2026-10-08 — the ch-001 miss ran only the
   anchor half and never opened the corpus).** Two halves, both
@@ -1263,11 +970,11 @@ Rules for the re-reads:
   densities) is re-counted at write-time — a count that was true three
   edits ago is an allegation, not evidence.
 - **Re-reads are the writer's own improvement pass** — they come BEFORE the
-  reader-experience checks (Step 5) and the chapter-gate (Step 5.4). A draft
+  self-audit (Step 5) and the chapter-gate (Step 5.4). A draft
   delivered straight from one writing pass is unfinished.
-- Report with the delivery: `Self-revision: 6 re-reads — N fixed (R1 story:
-  a, R2 description: b, R3 polish: c, R4 whole-chapter: d, R5 restraint: e,
-  R6 register: f — register-diff.md: X pass / Y flagged-fixed)`. The R6
+- Report with the delivery: `Self-revision: 4 re-reads — N fixed (R1 story:
+  a, R2 description: b, R4 whole-chapter: d, R6 register: f —
+  register-diff.md: X pass / Y flagged-fixed)`. The R6
   number is read off the artifact, never recalled.
 - **Every pass leaves a receipt (added 2026-10-11 — an unrecorded check
   is an unrun check):** write `work/chapters/ch-NNN/rereads.md` — one
@@ -1276,7 +983,7 @@ Rules for the re-reads:
   run>` when nothing surfaced. `Self-revision: N fixed` is only true
   if the file shows N fixes. pipeline-integrity reads it the way it
   reads claims-ok — a report with no file is a claim, not evidence.
-  Six is the count, not a loop: a sixth pass still producing real
+  Four is the count, not a loop: a fourth pass still producing real
   fixes means the draft wasn't ready — fix, then stop and say so in
   the report rather than silently looping.
 - **The same file receipts the other self-review passes (added
@@ -1313,188 +1020,70 @@ draft itself:
    reader has to decode twice is cut, not defended. When torn:
    simpler, more literal, more sincere.
 
-### Step 5: Reader Experience Check — Multi-Pass
+### Step 5: Self-Audit — the writer-only checks (mandatory)
 
-Run all three passes (Steps 5.1–5.3) in order. Fix issues found in each
-pass before moving to the next.
-A chapter that fails the macro check shouldn't be line-edited yet — fix the structure first.
+*(Restructured 2026-11-09: the three-pass checklist this section used
+to run — macro / line-level / style-consistency, ~140 rows — duplicated
+the checkers' hunts. The gate runs those with fresh eyes and catches
+what the author's eye provably misses; a paraphrased copy inside the
+writer was drift bait. What remains is the check surface only the
+writer can verify — declared in the delivery report's **check output**
+block. The line-level and style hunts are gate-owned now — see
+nitpicker/consistency/prose-integrity.)*
 
-### Step 5.1 — Pass 1: Macro Check (Story-Level)
-
-Does the chapter work as a piece of storytelling?
-
-- [ ] Does the chapter make the reader feel the planned emotions? (check against the emotional arc)
-- [ ] Does the opening hook within the first paragraph?
-- [ ] Is the opening line strong? (the first sentence is the most important — it must earn the second)
-- [ ] Does the ending make the reader want the next chapter?
-- [ ] Is the closing line strong? (the last sentence must linger — the reader carries it into the next chapter)
-- [ ] Is the information reveal plan followed (nothing given too early or too late)?
-- [ ] Do scenes carry the sensory-anchor density the register pins (default ~2-3 where unpinned)?
-- [ ] Is the POV character's voice consistent with their profile?
-- [ ] Does the POV character only know what they should know? (no knowledge leaks — check against reveal plan)
-- [ ] Does the narration stay in the POV character's head? (no head-hopping without a scene break)
-- [ ] Is the pacing varied (not all fast, not all slow)?
-- [ ] **Intensity floor (author-locked 2026-09-27 — novel-scoped):**
-  does the chapter run at the intensity the novel's
-  style.md/checker-config pins (hot-as-norm, measured, or mixed)? If
-  it runs calmer than the floor, is it the phase's *declared*
-  breath-point? Unjustified under-floor = rewrite before checks.
-- [ ] **Payoff density**: does the chapter deliver at least one payoff before the ending — a win, reveal, advancement, or set-piece matching the plan's payoff beats? A chapter that only pays at the hook reads thin no matter the prose; flag and fix by strengthening a mid-chapter beat.
-- [ ] Is the turn earned and memorable?
-- [ ] **Scene engines (added 2026-10-08):** does every scene carry its declared engine — want opposed, escalation raised, turn flipped, cost landed — or a marked texture + open question? Friction-free and postcard scenes = rewrite, not polish (CE-1/CE-2/CE-7).
-- [ ] **Micro-tension (added 2026-10-08):** is there any ~250-word dead zone with no open question, conflicted want, dialogue friction, off-detail, or clock? Open a loop (CE-6).
-- [ ] **Landing rule (added 2026-10-08):** does every intel/reveal/threat beat end in changed behavior? Filed-not-landed = rewrite (CE-8).
-- [ ] **Tell-pools (added 2026-10-08):** does every character's state render from their own card's channels — no render-block serving two people, no render-shape serving two different states? (CE-9)
-- [ ] **Causal chain (added 2026-10-08):** do beats connect therefore/but — any and-then joints re-caused or folded? (CE-3)
-- [ ] **Constants (added 2026-10-08):** do all on-page numbers match the CONSTANTS block? (CE-12)
-- [ ] **Kicker rule (added 2026-10-09 — novel-scoped):** does the chapter's last line satisfy the novel's ending rule in checker-config/style.md? Where the config pins a pointing-concrete close: a named emotion may ride one clause but never the whole landing; if the closing sentence is the file's most abstract while a concrete beat sits a paragraph up, swap the order (CE-16).
-- [ ] Are there any info-dumps (long exposition without action or dialogue)? Flag and fix.
-- [ ] Is elapsed time rendered (anchored scene or textured compression) — no activity-checklist montage ("He did X. He did Y.") covering hours or days? Flag and anchor/weave.
-- [ ] **Same-class bands (added 2026-10-09):** any run of ≥3 consecutive beats of one content class (survey-slice, panel readout, inventory item, frame-enumeration)? Vary the class inside the run or compress — legal-per-beat is not legal-per-run.
-- [ ] Do mechanics arrive experientially — test → observe → display/books/knowledge confirms — with no rule taught by a panel/book before the world showed it? Does every mechanics beat carry its felt stake? Flag and fix.
-- [ ] Does the chapter feel like a complete unit (a scene or beat that resolves while teasing the next)?
-- [ ] Does every scene serve a purpose (reveal character, advance plot, build world, create tension, provide relief, plant foreshadowing, or show relationship change)? Cut or merge scenes that don't.
-- [ ] Is there at least one moment the reader will remember after finishing the chapter?
-- [ ] Are scene transitions smooth? (the reader knows where they are when a new scene starts — no disorientation)
-- [ ] **Spatial anchoring**: does every scene open with a physical anchor — where the POV character is, what's around them, the exits/landmarks? The reader should be able to say "where we are" within the first paragraph of each scene.
-- [ ] **Camera rule**: does the narration follow the POV character's gaze? Shifts of focus are mediated (eyes lift, follow, drop, slide) — the camera pans through space rather than teleporting between distant details. A wide view must be *reached* by the character's eyes, not cut to.
-- [ ] **Connective tissue**: are location changes traveled, not cut? Every move between places gets a transit beat (movement + time/place marker). Never arrive somewhere new without crossing the distance.
-- [ ] **New-place rule**: does every newly named place get a position + one visual detail? (The reader should be able to put it on the mental map.)
-- [ ] **Focus-order rule**: when focus shifts to a new subject, do the following lines stay on it? Commentary about the previous subject belongs in the previous paragraph — never trail old commentary after a shift.
-- [ ] **Establishing shot**: after every transition, is there a general outlook before details — space (width/type), crowd (density, kind, dress), light? The reader needs the establishing shot to imagine the scene.
-- [ ] **Named-things rule**: is every proper name load-bearing? Only name what recurs or matters — named things get detail and a bible entry; no throwaway names.
-- [ ] **Character-purpose rule**: does every roled character serve a story purpose (warden, clerk, vendor)? Cut or justify — a character who does a job must matter to plot, world, or the POV's interiority.
-- [ ] **Character-appearance rule**: is the POV character's physical tag (age, build, face, hair, marks) established on-page by the end of chapter 1 and logged in their character sheet? Recurring characters get one visual tag on first appearance.
-- [ ] **Motive rule**: is every action purposeful from the doer's perspective — stated or evident? Habits carry their reason; actions that fail the "why did they do that" test get cut.
-- [ ] **Reaction-paired sensory**: does every significant sensory reveal arrive with the POV character's personal-level response? Show the world *through* what it does to him.
-- [ ] **Emotional phrasing**: do emotional beats render through the channels the novel's checker-config/style.md pins (e.g. body sensation + concrete image + consequence + the named interior state where the config requires it — corpus order, not a canned recipe)?
-- [ ] **Sense-authority**: is every revealed fact something the POV character (or the character speaking) could actually know? Never narrate a non-POV character's knowledge as fact — reveal through the POV's own read or behavior.
-- [ ] Is the timeline consistent? (references to past events match the established chronology — check timeline.md)
-- [ ] Is the dialogue-to-narration ratio appropriate for the genre and scene type? (action scenes need more dialogue; introspection needs more narration)
-- [ ] Is the time marker clear? (the reader knows how much time has passed since the last chapter)
-- [ ] If switching POV, is the transition signaled clearly? (name in first sentence, scene break, or distinctive voice)
-
-### Step 5.2 — Pass 2: Line-Level Check (Prose Quality)
-
-Does the prose read smoothly? Check every paragraph for:
-
-**Grammar & Mechanics**
-- [ ] No grammatical errors (subject-verb agreement, tense shifts within a sentence, pronoun clarity)
-- [ ] No spelling errors or typos
-- [ ] No punctuation errors (misplaced commas, missing periods, incorrect dialogue punctuation)
-- [ ] Dialogue tags are correct: `"Hello," she said.` not `"Hello." she said.`
-- [ ] Paragraph breaks are logical (new speaker = new paragraph, new topic = new paragraph)
-
-**Sentence Flow & Rhythm**
-- [ ] Sentence lengths track the novel's cadence fingerprint (style.md/checker-config — mean, spread, braid-vs-clip policy), not a universal mix
-- [ ] No clipped/staccato runs where checker-config zones them (the banned shape + zones are the config's — e.g. low-tension stretches only, or narration outright)
-- [ ] No run-on sentences that lose the reader
-- [ ] No sentence fragments that confuse (intentional fragments for effect are fine — flag if unclear)
-- [ ] Transitions between sentences are smooth — no jarring jumps in topic or tone
-- [ ] The first sentence of each paragraph connects to the last sentence of the previous paragraph
-- [ ] No awkward phrasing that makes the reader re-read a sentence to understand it
-
-**Readability** *(each row applies only as armed by the novel's
-checker-config/style.md — the config owns what counts as complex,
-purple, clichéd, or over-ceiling; an inverted register waives the row)*
-- [ ] No overly complex sentences where the register's simpler shape would work
-- [ ] No prose past the register's ornament ceiling (per checker-config — "purple" is defined by the corpus, not by this list)
-- [ ] No dead clichés per the register's own stock-phrase rules (checker-config may name its banned set; hesitation-trails/echo-texture the corpus keeps are not clichés)
-- [ ] Filter-words per the config's distance/interiority rules ("she saw," "he felt" — cut where the register bans them; legal where perceiving is the point OR where the register narrates on them)
-- [ ] Adverbs per the register's tag/connector economy (checker-config owns it — a corpus running "coldly replied"/"Suddenly," has adverbs as required texture, not waste)
-- [ ] Verb strength per the register — no canned "weak verb" swap ("said loudly" → "shouted" strips texture where ornate tags are corpus idiom)
-- [ ] **Vocabulary ceiling** — flag any word above the ceiling checker-config/style.md pins for the POV (the config owns the ceiling + its offender list; fixes use the config's own idiom — plain descriptive words under a plain ceiling, taught glosses where it allows)
-
-**Repetition & Redundancy**
-- [ ] No repeated words within the same paragraph (unless deliberate for rhythm/emphasis or corpus texture per checker-config — echo-replies/ritual phrasing the register keeps are exempt)
-- [ ] No repeated sentence structures (three sentences in a row starting with "She" or "He" — unless the register runs litany/parallelism as texture)
-- [ ] No repeated information (telling the reader something they already know)
-- [ ] No redundant phrases ("nodded her head" → "nodded," "shrugged his shoulders" → "shrugged")
-- [ ] No echo words per the register's repetition rules (corpus-kept echoes exempt per checker-config)
-
-**Clarity**
-- [ ] Every sentence is clear on first read — no ambiguity about who is doing what
-- [ ] Pronouns have clear antecedents (the reader knows who "he" or "she" refers to)
-- [ ] Action sequences are easy to follow (the reader can visualize what's happening)
-- [ ] Dialogue attribution is clear (the reader knows who's speaking without counting lines)
-- [ ] No metaphors or similes that require the reader to stop and parse — legibility stands; *which* comparison pools are legal is the register's (checker-config)
-- [ ] No words with misleading in-world double meanings (e.g., "bare hands" where "bare" could read as *unmarked* vs. *ungloved* — if a word collides with a world rule, disambiguate it)
-- [ ] Vocabulary level matches style.md — if the fingerprint says plain English, flag ornate words; names should follow the style's naming convention (functional/self-explanatory vs. ornate)
-- [ ] No confusing spatial/direction words that imply geography that doesn't exist (e.g., "uphill/downhill" in a flat city, "north" without established orientation)
-- [ ] No internal contradictions within the scene — details that fight the established scene state (e.g., "hood up against weather that didn't exist" while it's raining and the POV is hooded)
-- [ ] Similes and idioms parse on first read per the register's comparison rules (checker-config owns concrete-only vs. lyric-legal)
-- [ ] Lists use commas for pacing, not stacked "and" (except deliberate triads for rhythm)
-- [ ] **Physical plausibility**: objects and bodies behave the way they physically can — a boy can't hide between roof tiles (use the roof's edge), a hand can't reach what geometry forbids. If a mechanism wouldn't work in the real world, rewrite it with something that would.
-- [ ] **Skill provenance**: does every skill/habit have a plausible source? (A researcher mother doesn't teach roof-work; a gutter orphan's street skills are self-taught.) Check habits-and-tells.md's source rule.
-- [ ] **Rename sweep**: after any rename or change, are ALL references updated — including dialogue, earlier scenes, and bible files? Stale names survive edits; grep for the old term before calling a revision done.
-
-**Named-vs-Shown (line-level — the novel's config owns the split)**
-- [ ] Emotions render per checker-config/style.md's interior rules — where a named-interior quota is pinned, named tells are REQUIRED at its floor (a bare label alone still fails); where naming is banned, the physical channel carries it
-- [ ] Character traits land per the register's stated-vs-shown rules (a didactic corpus may state-and-confirm; a restraint corpus demonstrates only)
-- [ ] Relationships render through interaction — the degree of explicit naming is the register's (didactic registers name what loaded beats meant)
-- [ ] The setting is experienced through the character's senses, not described from a distance
-
-- [ ] **In-POV naming**: narration uses the POV character's own names for people and things (their own word — not the card's registry label; the guild — not its formal name). Bible labels are for the bible; the page speaks the character's language.
-- [ ] **Markup**: dialogue/interiority marks + speaker-tag convention per `story-bible/checker-config.md` — never mixed; the config's ASCII-quote rule enforced.
-- [ ] **Tic check**: flag any construction used past the cap checker-config/tics.conf pins (default 3+ in a chapter where unpinned — "the way X did," "as if," "like a," dash inserts; corpus-kept ritual texture exempt). A repeated construction past the config's cap is a tic, not a style. **Semantic devices count toward the same budget (added 2026-10-09):** a deferral catchphrase, ritual phrase, or repeated gambit accrues the tic even when the syntax varies — the accumulation is the tic, not the construction. Count semantic family members, not regex hits. Antithesis-family budget is whatever checker-config pins (e.g. ≤1 per chapter where capped); over-budget instances rewrite to what the thing IS.
-- [ ] Habits match `story-bible/characters/habits-and-tells.md` — recurring behaviors appear consistently and carry their logged reasons; new habits get logged after the chapter.
-
-### Step 5.3 — Pass 3: Style Consistency Check
-
-- Load style.md and compare:
-  - Tense (past/present) — consistent throughout
-  - Person (1st/3rd) — consistent throughout
-  - Sentence length distribution — matches the style fingerprint
-  - Dialogue-to-narration ratio — matches the style fingerprint
-  - Vocabulary level — matches the style fingerprint
-  - Paragraph length — matches the style fingerprint
-  - Chapter structure — matches established patterns (cold open? flashback? in-media-res?)
-- Flag any deviations and fix
+- [ ] **Engines fired** — every scene ran its declared engine (want
+  opposed → escalation → turn → cost) or its marked texture beat;
+  every MANIFEST row ticked in engines.md.
+- [ ] **Canon walls held** — POV knowledge, custody, dates, counts,
+  and named-vs-metonym forms consistent with the loaded state; every
+  conventions-ok declaration is TRUE of the shipped text (naming-map,
+  custody, interior count, never-words, tics).
+- [ ] **Plan-vs-page** — every locked beat landed or dispositioned in
+  notes.md; the draft is the chapter the plan specified (shape, open,
+  close); deviations logged.
+- [ ] **Clock & resources** — scene times/weather/light agree with the
+  chapter's clock and the calendar's season; every spend has a ledger
+  row and every gain will get one at sync (the 5.4 spot-check's two
+  lines: `scene-clock: PASS` / `resources: PASS`).
+- [ ] **Surface compliance** — the config-armed rows the draft must
+  satisfy BEFORE the gate sees it (the DRAFT-BOUNDARY tail, walked
+  once against the finished text): subject-contractions where banned,
+  banned-register vocabulary, interiority marks + fence conventions,
+  markup/quote conventions, vocabulary ceiling.
+- [ ] **Emotional phrasing** — beats render through the config's
+  pinned channels (body + image + consequence + the named state where
+  required); the named-interior count meets the floor.
+- [ ] **The kicker** — the last line satisfies the novel's ending
+  rule (pointing-concrete where pinned).
+- [ ] **Reader-satisfaction floor** — the mandatory score block below
+  is filed; <80 revises before delivery.
 
 ## Check Output
 
-After all three passes, generate a report:
+After the self-audit, generate a report:
 
 ```markdown
-# Chapter [X] — Reader Experience Check
+# Chapter [X] — Writer Self-Audit (check output)
 
-## Pass 1: Macro
-- [ ] Emotions match plan: [pass/fail — details]
-- [ ] Opening hook: [pass/fail]
-- [ ] Ending hook: [pass/fail]
-- [ ] Info reveal: [pass/fail]
-- [ ] Sensory anchors: [pass/fail — count per scene]
-- [ ] Voice consistency: [pass/fail]
-- [ ] Pacing variety: [pass/fail]
-- [ ] Payoff density: [pass/fail — mid-chapter payoff beat(s) named]
-- [ ] Turn earned: [pass/fail]
-- [ ] Composition engines: [pass/fail — engines fired, dead zones, unfelt landings, and-then joints]
-- [ ] Info-dumps: [none found / found at paragraph X — fixed]
-- [ ] Complete unit: [pass/fail]
-- [ ] Memorable moment: [yes/no — what it is]
+## Writer-verifiable surface
+- [ ] Engines fired: [pass/fail — MANIFEST coverage]
+- [ ] Canon walls held: [pass/fail — conventions-ok rows all true]
+- [ ] Plan-vs-page: [pass/fail — deviations logged]
+- [ ] Clock & resources: [scene-clock: PASS / resources: PASS]
+- [ ] Surface compliance: [pass/fail — DRAFT-BOUNDARY walked]
+- [ ] Emotional phrasing: [pass/fail — named-interior N vs floor M]
+- [ ] The kicker: [pass/fail]
+- [ ] Reader satisfaction: [see the mandatory block — /100]
 
-## Pass 2: Line-Level
-- Grammar errors found: [N] — [fixed/flagged]
-- Flow issues found: [N] — [fixed/flagged]
-- Readability issues found: [N] — [fixed/flagged]
-- Repetition issues found: [N] — [fixed/flagged]
-- Clarity issues found: [N] — [fixed/flagged]
-- Named-vs-shown violations (per checker-config's pinned convention): [N] — [fixed/flagged]
-
-## Pass 3: Style
-- Tense: [consistent / deviation at paragraph X]
-- Person: [consistent / deviation at paragraph X]
-- Sentence length: [matches / deviation]
-- Dialogue ratio: [matches / deviation]
-- Vocabulary: [matches / deviation]
-- Paragraph length: [matches / deviation]
+## Gate-owned hunts (not re-run here)
+- Line-level polish, restraint, register density, naming, canon
+  semantics → nitpicker / consistency / prose-integrity inside the
+  chapter-gate; findings land in audit/.
 
 ## Overall
 - Status: [ready / needs revision / needs rewrite]
 - Issues fixed: [N]
 - Issues flagged for author review: [N]
-- Reader experience score: [see the mandatory READER SATISFACTION
-  block — /100, evidence-cited]
 ```
 
 ## Reader Satisfaction Score (author-locked 2026-09-27 — MANDATORY; self-estimate only — amended 2026-10-08)
@@ -1563,6 +1152,8 @@ work/chapters/ch-X/      — EVERYTHING else lives here (author-locked
   render-pack.md  — the renderer's surface spec (present when the
                     render part ran — added 2026-10-14)
   loads-used      — the mandatory load log (PRE-LOAD rows + used-at/skipped)
+  conventions-ok  — the Step 0.5 convention-lock receipt (naming map /
+                    custody / quotas — added 2026-11-09)
   claims-ok       — history-claim reconciliation (each flagged claim traced)
   beats-ok        — action-compression reconciliation (each flag's verdict)
   summary.md      — 3-5 sentence chapter summary (for long-range context)
@@ -1585,8 +1176,8 @@ instead of full chapters.
 ### Step 5.4: Chapter-gate (mandatory — author-locked 2026-10-04)
 
 The writer never checks its own draft beyond the steps above — the
-six re-reads (4.5), the earned-page audit (4.7), and the three
-reader-experience passes (5.1–5.3). All further verification hands off
+four re-reads (4.5), the earned-page audit (4.7), and the
+writer-only self-audit (5). All further verification hands off
 to **`.devin/skills/chapter-gate/SKILL.md`**,
 the master check: it arms the gates from checker-config + checks.conf,
 runs the mechanical tool, fans consistency / prose-integrity (one
@@ -1763,48 +1354,28 @@ only spends days is a rewrite, not a draft.
 A sentence may not assert a claim and rewire it with a qualifier in
 the same breath unless the qualifier carries the *concrete
 difference*. Scalar qualifiers (*for real, really, properly, that
-counts, that mattered, actually* — illustrative family, not a banned
-list; the novel's checker-config owns any word-level ban) after a
-stated claim read as the prose contradicting itself — "first time it
-was for real" following
-"used it once before" makes both halves false to the reader. The
-fix is always the same: name the difference. Stakes changed, object
-changed, who's watching changed — put the fact on the page, not the
-volume knob. "I used it once for scraps; tonight it carries
-something hunted" — the reader feels the escalation because the
-*facts* escalated.
+counts, that mattered, actually* — the config owns any word-level
+ban) after a stated claim read as the prose contradicting itself.
+The fix: name the difference — stakes, object, who's watching — put
+the fact on the page, not the volume knob.
 
 ## Emotional intensity floor (author-locked 2026-09-26 — hard gate, novel-scoped)
 Emotions render at their felt size — never muted, never merely
 referenced — at whatever intensity floor the novel's
-style.md/checker-config pins (a hot register pins ≥1 spike per
-chapter — the feeling overloading the body; a measured register pins
-its own bar; unpinned = felt-size only). Intensity is not shouting —
-a quiet emotion carries full weight when its stakes are felt at
-actual size. ALL characters reach scene-voltage when their moment
-warrants it: NPC weather burns under flat faces,
-glimpses run at full emotional voltage. **Every character's emotion
-must also render in the register their card pins — age × experience ×
-goals × current state.** A child emotes unmediated and immediate; an
-adult prices and delays; a survivor reads danger into everything. An
-emotion rendered off-age or off-experience for its owner = a rewrite,
-same as a muted one. If the POV's register carries a
-mask, it must cost AND sometimes crack — a mask that never slips is
-armor, not a person.
-Peaks need floors: one-two peaks against a quiet floor, never a
-monotone scream; and big emotions leave residue (shaking hands,
-wrong laughter, sleep that won't take) — an emotion that vanishes
-at the scene-break was performed, not felt. **High emotion demands
-explanation proportionate to its size per the novel's interiority
-rules** — the stakes, the history, the cost (the config owns whether
-that accounting renders as marked interiority, braided monologue, or
-physical channel). An unexplained spike is noise; an explained
-one is experience. **Peak-proportionality (added 2026-10-09):** the
-chapter's highest-stakes beat renders at or above the concrete-density
-of its quiet beats — the largest moment may not carry the vaguest
-sentence. Where a quieter beat got the file's sharpest image, the
-peak's render is under-spent: re-render the peak, don't demote the
-quiet line. Chapters under the novel's pinned floor do not ship.
+style.md/checker-config pins. Intensity is not shouting: a quiet
+emotion carries full weight at actual size. **Every character's
+emotion renders in the register their card pins — age × experience ×
+goals × current state** — an emotion rendered off-age or
+off-experience = a rewrite, same as a muted one. A mask must cost
+AND sometimes crack.
+Peaks need floors (one-two peaks on a quiet floor, never monotone);
+big emotions leave residue — an emotion that vanishes at the
+scene-break was performed, not felt. **High emotion demands
+explanation proportionate to its size** per the config's interiority
+rules. **Peak-proportionality (added 2026-10-09):** the highest-stakes
+beat renders at or above the concrete-density of quiet beats — the
+largest moment may not carry the vaguest sentence. Chapters under
+the pinned floor do not ship.
 
 ## No-abstraction rule (author-locked 2026-09-26 — hard gate)
 Every line renders the concrete: bodies, textures, distances, objects

@@ -118,6 +118,8 @@ GRAND_AUDIT=0             # power-display beats carry scale/witness (advisory)
 DEVOTION_AUDIT=0          # worship-capable beats render ritual/voice (advisory)
 GLIMPSE_WINDOW=0          # rolling N-chapter window must carry a POV-glimpse fence (0 = off)
 USEDCITE_GATE=0           # 'used-at "quoted span"' rows must resolve the span inside the LOADED file
+NAMING_GATE=0             # narration-names.md registry enforced: unlanded canon-names, dialogue-only nouns, bible-terms banned in narration
+CONV_GATE=0               # chapter needs a conventions-ok receipt (the writer's naming/custody/quota lock)
 
 # ---------- style-bundle resolution (2026-10-11) ----------
 # The register bundle (checks.conf, tics.conf, style.md, _register-card.md)
@@ -244,6 +246,7 @@ fi
 # HISTORY-CLAIM audit — asserted habits/prior-use must trace to established-facts
 claims=$(grep -cE '(a dozen|dozens of|a hundred|always |every time|used to|for years|ever since|times before|as always|never miss|first time|since I was|years of|dozens|countless)' "$f" || true)
 claimfile="${f%.txt}/claims-ok"   # sidecars live in the chapter folder
+convfile="${f%.txt}/conventions-ok"   # writer's applied-conventions receipt (Step 0.5 convention lock)
 [ "$claims" -gt 0 ] && {
   echo "-- history claims (must trace to established-facts.md / habits log):"
   grep -nE '(a dozen|dozens of|a hundred|always |every time|used to|for years|ever since|times before|as always|never miss|first time|since I was|years of|dozens|countless)' "$f" | sed 's/^/   ! /' || true
@@ -311,18 +314,19 @@ fi
 # live draft or the canon pool; every declared load path must exist on disk.
 # This is the mechanical first-pass of what pipeline-integrity re-derives
 # hostile; it makes fabricated or stale citations impossible to ship unseen.
-if [ "${CITE_GATE:-0}" -eq 1 ] || [ "${LOADS_PATH_GATE:-0}" -eq 1 ]; then
+if [ "${CITE_GATE:-0}" -eq 1 ] || [ "${LOADS_PATH_GATE:-0}" -eq 1 ] || [ "${NAMING_GATE:-0}" -eq 1 ]; then
   ROOT=$(cd "$tools_dir/../.." && pwd)
   adir="${f%.txt}"        # sidecar dir: work/chapters/ch-NNN/
-  verifyout=$(python3 - "$f" "$loadsfile" "$ROOT" "$adir" "$CITE_WORDS" "$CITE_GATE" "$LOADS_PATH_GATE" "$CITE_POOL_DIRS" "$engine_root" "${USEDCITE_GATE:-0}" <<'PYV'
+  verifyout=$(python3 - "$f" "$loadsfile" "$ROOT" "$adir" "$CITE_WORDS" "$CITE_GATE" "$LOADS_PATH_GATE" "$CITE_POOL_DIRS" "$engine_root" "${USEDCITE_GATE:-0}" "${NAMING_GATE:-0}" <<'PYV'
 import re, sys, os, glob
 
 draft, loadsfile, ROOT, chdir, minw, cite_on, loads_on, pooldirs = sys.argv[1:9]
 ENGINE = sys.argv[9] if len(sys.argv) > 9 else ''
 usedcite_on = len(sys.argv) > 10 and sys.argv[10] == '1'
+naming_on = len(sys.argv) > 11 and sys.argv[11] == '1'
 minw, cite_on, loads_on = int(minw), cite_on == '1', loads_on == '1'
 skel = lambda s: re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
-cite_bad = loads_bad = 0
+cite_bad = loads_bad = name_bad = 0
 
 try:
     def read(p):
@@ -696,24 +700,112 @@ try:
                         print(f'   ! USEDCITE-PHANTOM: used-at quote on "{m.group(1)}" not found inside the loaded file')
                         loads_bad += 1
 
+    # ---- NAMING_GATE ---- the narration-names registry is data: rows whose
+    # pinned form is a metonym (not the name) mean the canon-name is narration-
+    # banned until a carrier lands it — a shipped quote or a `*** X's POV ***`
+    # fence-header (the ruling: fence-headers carry the name on debut; inside
+    # a glimpse the owner knows their own name, so `***` blocks are exempt).
+    # dialogue-only role-nouns ban in narration; bible-terms ban everywhere.
+    # A draft whose own dialogue carries the name is the landing beat — the
+    # narration-use is advisory, not fail (order can't be checked positionally).
+    if naming_on:
+        regf = os.path.join(ROOT, 'story-bible', 'narration-names.md')
+        if not os.path.isfile(regf):
+            print('   ! NAMING-NOREG: story-bible/narration-names.md absent — gate unarmed')
+        else:
+            reg = read(regf)
+            # scope: the primary-POV section (rows under `## X (primary POV)`
+            # to the next `## ` heading — glimpse sections' vocab is the
+            # owner's, not the POV's)
+            pm = re.search(r'^##\s.*\(primary POV\).*$', reg, re.M)
+            sec = reg[pm.start():] if pm else reg
+            nxt = re.search(r'^##\s', sec[1:], re.M)
+            sec = sec[:nxt.start()+1] if nxt else sec
+            unlanded, roleonly, bannedall = {}, [], []
+            # `**form**` inside `***` fence-cites in row rationale is not a
+            # pinned form — require the bold not sit inside a fence markup
+            FORMS = r'(?<!\*)\*\*([^*\n]+)\*\*(?!\*)'
+            for m in re.finditer(r'^\s*-\s+(.+?)\s*→\s*(.+?)(?=\n\s*-|\n##|\Z)', sec, re.M | re.S):
+                left, right = m.group(1).strip(), m.group(2)
+                lname = re.sub(r'\(.*?\)', '', left).strip()
+                toks = [t for t in re.findall(r"[A-Z][a-zA-Z']+", lname) if len(t) >= 3]
+                if re.search(r'dialogue-only', right):
+                    for t in re.findall(r"[a-z][a-z'-]+", left):
+                        if t not in ('role', 'nouns', 'noun') and len(t) > 3:
+                            roleonly.append(t)
+                    continue
+                if re.search(r'never on-page|bible-term', right):
+                    bannedall.extend(toks)
+                    bannedall.extend(re.findall(r'"([A-Z][a-zA-Z\'-]+)"', left + ' ' + right))
+                    continue
+                if not toks:
+                    continue
+                if re.search(r'lawful since', right):
+                    continue          # landed by the registry's own ruling
+                forms = ' '.join(re.findall(FORMS, right))
+                if any(t in forms for t in toks) and not re.search(
+                        r'until|once\b.*\b(lands|names|speaks|arrives)|arrives via|waits for|unsurfaced|unlanded|never names|becomes legal|not yet', right):
+                    continue          # name-form pinned unconditionally
+                unlanded[lname] = toks   # metonym/conditional → carrier-scan
+            # landed evidence = shipped dialogue quotes (the spoken-carrier
+            # ruling: fence-headers debut a name on-page but only a spoken
+            # carrier lands narration/dialogue rights — Nan ruling 2026-10-11)
+            carry = ''
+            for ch in glob.glob(os.path.join(ROOT, 'work', 'chapters', 'ch-*.txt')):
+                if os.path.abspath(ch) == DRAFT_ABS:
+                    continue
+                carry += ' '.join(re.findall(r'"[^"\n]{0,500}"', read(ch)))
+            still = {}
+            for lname, toks in unlanded.items():
+                live = [t for t in toks if not re.search(r'\b' + re.escape(t) + r'\b', carry)]
+                if live: still[lname] = live
+            # primary-POV narration = the draft minus `***` glimpse blocks
+            # (open-fence line → body → close-fence line, one pass — stripping
+            # fence lines first would orphan the bodies), then quoted spans
+            dtxt = read(draft)
+            dquotes = ' '.join(re.findall(r'"[^"\n]{0,500}"', dtxt))
+            dtxt = re.sub(r'(?sm)^\s*\*\*\*[^\n]*\*\*\*\s*\n.*?^\s*\*\*\*\s*$', '', dtxt)
+            dtxt = re.sub(r'(?m)^\s*\*\*\*.*$', '', dtxt)
+            narr = re.sub(r'"[^"\n]{0,500}"', ' ', dtxt)
+            for lname, toks in sorted(still.items()):
+                for t in toks:
+                    if re.search(r'\b' + re.escape(t) + r'\b', narr):
+                        if re.search(r'\b' + re.escape(t) + r'\b', dquotes):
+                            print(f'   ! NAMING-LANDS: "{t}" lands inside this draft\'s dialogue — verify the carrier precedes narration-use')
+                        else:
+                            print(f'   FAIL-NAMING: "{t}" (unlanded canon-name for {lname}) used in narration — registry pins the metonym until a carrier speaks it')
+                            name_bad += 1
+            for t in sorted(set(roleonly)):
+                if re.search(r'\b' + re.escape(t) + r'\b', narr, re.I):
+                    print(f'   FAIL-NAMING: "{t}" is a dialogue-only role-noun — narration keeps the POV\'s word, not the register\'s')
+                    name_bad += 1
+            body_all = ' ' + read(draft) + ' '
+            for t in sorted(set(bannedall)):
+                if re.search(r'\b' + re.escape(t) + r'\b', body_all, re.I):
+                    print(f'   FAIL-NAMING: "{t}" is a bible-term — never on-page')
+                    name_bad += 1
+
 except Exception as e:
     print(f'   ! VERIFY-ERROR {type(e).__name__}: {e}')
     cite_bad = max(cite_bad, 1)
     loads_bad = max(loads_bad, 1)
+    name_bad = max(name_bad, 1)
 
 print(f'CITE_BAD={cite_bad}')
 print(f'LOADS_BAD={loads_bad}')
+print(f'NAME_BAD={name_bad}')
 
 PYV
 )
   echo "-- artifact verification (quotes verbatim-resolve · load paths on disk):"
-  echo "$verifyout" | grep '   ! ' || echo "   clean"
+  echo "$verifyout" | grep -E '   ! |   FAIL-' || echo "   clean"
   if ! echo "$verifyout" | grep -q 'CITE_BAD='; then
     echo "FAIL: artifact-verification layer errored (no verdict emitted)"
     pre_fail=1
   fi
   citebad=$(echo "$verifyout" | grep -oE 'CITE_BAD=[0-9]+' | grep -oE '[0-9]+')
   loadsbad=$(echo "$verifyout" | grep -oE 'LOADS_BAD=[0-9]+' | grep -oE '[0-9]+')
+  namebad=$(echo "$verifyout" | grep -oE 'NAME_BAD=[0-9]+' | grep -oE '[0-9]+')
 fi
 
 # --- director-layer gates (added 2026-10-11): the director's artifacts get
@@ -835,12 +927,14 @@ if [ "${NOTES_GATE:-0}" -eq 1 ]; then
   fi
 fi
 
-# REREADS gate — Step 4.5's receipts: each of the six re-read passes leaves a
-# block (findings or "clean — hunted: ..."). No file = the re-reads are a claim.
+# REREADS gate — Step 4.5's receipts: each of the four re-read passes leaves a
+# block (findings or "clean — hunted: ...") + the 4.7/5.4 audit blocks. No file
+# = the re-reads are a claim. (Six->four 2026-11-09: the >=6 count still binds —
+# four pass-blocks + the two appended audit blocks.)
 if [ "${REREADS_GATE:-0}" -eq 1 ]; then
   rrfile="${f%.txt}/rereads.md"; [ -f "$rrfile" ] || rrfile="${f%.txt}.rereads.md"
   if [ ! -f "$rrfile" ]; then
-    echo "FAIL: no rereads.md — the six self-revision passes left no receipt"
+    echo "FAIL: no rereads.md — the self-revision passes left no receipt"
     pre_fail=1
   else
     rrn=$(grep -ciE "re-read|R[1-6]|pass|hunted" "$rrfile")
@@ -1387,11 +1481,13 @@ if [ "$TENSE" = "past" ]; then
 fi
 [ "$SCAFFOLD_FLOOR" -gt 0 ] && [ "${scaf:-99}" -lt "$SCAFFOLD_FLOOR" ] && { echo "FAIL: under-explained (scaffolds $scaf<$SCAFFOLD_FLOOR)"; fail=1; }
 [ "$CLAIMS_GATE" -eq 1 ] && [ "$claims" -gt 0 ] && [ ! -f "$claimfile" ] && { echo "FAIL: $claims history claims unverified (no $claimfile)"; fail=1; }
+[ "${CONV_GATE:-0}" -eq 1 ] && [ ! -f "$convfile" ] && { echo "FAIL: no conventions-ok — the writer's convention lock (naming map / custody / quotas) left no receipt"; fail=1; }
 [ "$BEATS_GATE" -eq 1 ] && [ "${beatcount:-0}" -gt 0 ] && [ ! -f "$beatsfile" ] && { echo "FAIL: $beatcount compressed-action candidates unverified (no $beatsfile)"; fail=1; }
 [ "$LOADS_GATE" -eq 1 ] && [ ! -f "$loadsfile" ] && { echo "FAIL: no loads-used log ($loadsfile)"; fail=1; }
 [ "$LOADS_GATE" -eq 1 ] && [ "${unver:-0}" -gt 0 ] && { echo "FAIL: $unver unverified loads-used rows"; fail=1; }
 [ "${citebad:-0}" -gt 0 ] && { echo "FAIL: $citebad phantom/stale artifact quotes (evidence layer unverifiable)"; fail=1; }
 [ "${loadsbad:-0}" -gt 0 ] && { echo "FAIL: $loadsbad loads-used path faults (declared loads don't resolve)"; fail=1; }
+[ "${namebad:-0}" -gt 0 ] && { echo "FAIL: $namebad narration-names violations (unlanded canon-name / dialogue-only noun / bible-term in narration)"; fail=1; }
 if [ "$ENGINES_GATE" -eq 1 ]; then
   if [ ! -f "$enginesfile" ]; then
     echo "FAIL: no engines.md scene-engine declaration ($enginesfile) — chapter-writer Step 0.9"; fail=1

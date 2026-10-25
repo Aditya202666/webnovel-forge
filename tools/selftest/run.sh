@@ -185,5 +185,44 @@ out=$(gate_ch3); rc=$?
 [ $rc -eq 0 ] && ok "resolving used-at quote passes" || { bad "real used-at quote FAILs"; echo "$out" | tail -6 | sed 's/^/       /'; }
 rm -f "$nov/work/chapters/ch-003/loads-used" "$nov/story-bible/contract.md" "$nov/story-bible/waivers.md"
 
+# 17. naming gate — the registry is enforced: unlanded canon-names, dialogue-
+#     only role-nouns, and bible-terms in narration FAIL; a spoken-carrier
+#     landing and a quote-contained name pass.
+printf 'NAMING_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
+cat > "$nov/story-bible/narration-names.md" <<'EOF'
+## Rowan (primary POV)
+- Aldous Vern → **the doorway that didn't kneel** — narration keeps the
+  metonym until someone names him on-page
+- Osric → **the big one** until he self-names, then **Osric**
+- the lv2 attunement's channel → **the plant-feel** — "Attunement" stays
+  a bible-term — never on-page
+- steward / keeper role-nouns → **dialogue-only** — narration keeps
+  "kept the tower," never the role-word
+EOF
+printf 'line one. "Osric Brannson'"'"'s the whole of it," the big one said.\n' > "$nov/work/chapters/ch-002.txt"   # Osric landed by a spoken carrier
+printf 'line one. Vern crossed the lane. The keeper watched. His attunement hummed. Osric waved.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(gate_ch3); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'FAIL-NAMING: "Vern"' \
+             && echo "$out" | grep -q 'FAIL-NAMING: "keeper"' \
+             && echo "$out" | grep -q 'FAIL-NAMING: "Attunement"'; } \
+  && ok "unlanded name + role-noun + bible-term FAIL" \
+  || { bad "naming gate missed violations"; echo "$out" | tail -8 | sed 's/^/       /'; }
+echo "$out" | grep -q 'FAIL-NAMING: "Osric"' \
+  && bad "carrier-landed name false-flagged" || ok "spoken-carrier name passes"
+printf 'line one. The wall was cold again.\n' > "$nov/work/chapters/ch-003.txt"
+touch "$nov/story-bible/prose-window.md"
+out=$(gate_ch3); rc=$?
+[ $rc -eq 0 ] && ok "clean narration passes naming gate" || { bad "clean narration FAILs"; echo "$out" | tail -8 | sed 's/^/       /'; }
+
+# 18. conventions gate — the writer's convention lock must leave a receipt
+printf 'CONV_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
+out=$(gate_ch3); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'conventions-ok'; } && ok "missing conventions-ok FAILs" || bad "absent convention receipt passed"
+mkdir -p "$nov/work/chapters/ch-003"
+printf '# conventions-ok\nnaming-map: x\n' > "$nov/work/chapters/ch-003/conventions-ok"
+touch "$nov/story-bible/prose-window.md"
+out=$(gate_ch3); rc=$?
+[ $rc -eq 0 ] && ok "conventions-ok receipt passes" || { bad "filed receipt FAILs"; echo "$out" | tail -6 | sed 's/^/       /'; }
+
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]

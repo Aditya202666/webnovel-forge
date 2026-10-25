@@ -877,10 +877,10 @@ for world-agnostic material.
 
 > **Use `.devin/skills/chapter-writer/SKILL.md` instead** — the standalone
 > chapter-writing skill and the forge's most important step: pre-chapter load,
-> asset & mechanic lock, prose craft rules with mandatory descriptive density,
-> the draft, **three mandatory self-revision re-reads** (Step 4.5), the
-> reader-experience checks, and the nitpicker pass. The routing table sends
-> every "write chapter" request there.
+> asset & mechanic & convention lock, prose craft rules with mandatory
+> descriptive density, the draft, **four mandatory self-revision re-reads**
+> (Step 4.5), the writer-only self-audit, and the chapter-gate handoff.
+> The routing table sends every "write chapter" request there.
 
 ## 13. Reading Experience Layer
 
@@ -1189,7 +1189,7 @@ Maintain `story-bible/emotional-map.md` to track the reader's emotional journey 
 5. **Always log foreshadowing** when a setup is planted.
 6. **Always update the reveal plan** when information is revealed or withheld.
 7. **Always update the emotional map** after a chapter is written.
-8. **Always run the reader experience check** after a chapter is written.
+8. **Always run the writer self-audit** after a chapter is written (chapter-writer Step 5).
 9. **Always run the style consistency check** after a chapter is written.
 10. **Never proceed if required inputs are missing** — ask for them first.
 11. **Always log the session** after any forge procedure completes — write a session log to

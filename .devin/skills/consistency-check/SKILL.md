@@ -139,9 +139,9 @@ marks). Canonical text: `.devin/skills/chapter-writer/SKILL.md`.
 | **Step 0.9 engines** | See the engine-fidelity audit below — this checker's own audit |
 | **Steps 1–4 drafting** | Plan beats rendered (MANIFEST); opening/ending per plan — or planless-waiver recorded + serial-craft taxonomy used |
 | **Special modules** | Where a scene type fired (death/flashback/reveal/opening/bridge/system) its module conventions were followed |
-| **Step 4.5 re-reads** | notes.md carries `Self-revision: 6 re-reads` |
+| **Step 4.5 re-reads** | notes.md carries `Self-revision: 4 re-reads` (R1/R2/R4/R6 — numbering kept from the six-pass layout) |
 | **Step 4.7 earned-page** | The audit ran; violations fixed or dispositioned |
-| **Steps 5.1–5.3 passes** | The check report exists; passes ran in order; every finding dispositioned |
+| **Step 5 self-audit** | The check-output block exists — the writer-verifiable rows all verdicted (engines/canon/plan/clock/surface/emotion/kicker/score) |
 | **Satisfaction score** | `READER SATISFACTION — ch.NN: XX/100` block sits in notes.md with per-dimension evidence cites |
 | **Sync stamp** | One line per tracker in notes.md; `unchanged (why)` rows plausible (pipeline-integrity re-derives them) |
 | **Manifest** | Every artifact on the writer's Chapter Output list exists in `work/chapters/ch-NNN/` |
@@ -202,6 +202,13 @@ These hunts are this checker's own — not mirrored from the writer:
   reveals stay withheld.
 - **Registry-name leaks** — narration using a card's registry label where
   the POV's own name belongs (the guild, not its formal name).
+  *(Scope note 2026-11-09: where the novel's checks.conf arms
+  `NAMING_GATE`, the mechanical layer already hard-fails unlanded
+  canon-names + dialogue-only role-nouns + bible-terms in narration —
+  don't re-file those rows. Hunt the semantic cases it can't see: a
+  legal-but-wrong form for the moment, a carrier that spoke the name
+  to the WRONG listener, a glimpse-owner using the primary POV's
+  metonym instead of their own vocabulary.)*
 - **POV significance (author-locked 2026-09-27)** — every POV block,
   main scenes AND each glimpse, must deliver something significant
   (felt emotion, decision, consequential action, advanced mystery).

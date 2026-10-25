@@ -93,6 +93,7 @@ CITE_POOL_DIRS=''          # |-sep absolute dirs added to the cite pool
 #                          e.g. '/path/to/corpus novel|/path/to/reference-library'
 LOADS_PATH_GATE=1          # LOADED/MISSING paths in loads-used must exist on disk
 USEDCITE_GATE=0            # quoted 'used-at "..."' spans must resolve inside the LOADED file
+NAMING_GATE=0              # narration-names.md registry enforced — unlanded canon-names, dialogue-only role-nouns, never-on-page terms banned in narration (0 = off)
 DECL_GATE=1                # loads-used must carry PRE-LOAD/DIRECTION/PAYS/PACE/
 #                          GROWTH/SHAPE/PLAN/REPEAT-OFFENDERS fields
 DECL_REGISTER=0            # REGISTER LOAD field also required (corpus-style novels)
@@ -135,3 +136,4 @@ DOMAINS_FILE=''
 VOCAB_FILE=''
 WHITELIST_FILE=''
 SPEAKER_NAMES_FILE=''
+CONV_GATE=0                # conventions-ok receipt required — writer's naming/custody/quota lock (0 = off)

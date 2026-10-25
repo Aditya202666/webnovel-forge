@@ -108,7 +108,7 @@ When triggered, ask:
 - Route to chapter-planner → renderer → chapter-writer (the parts
   ask at each boundary — "Render?" / "Write?")
 - Write the chapter following the plan + render-pack
-- Run the 3-pass reader experience check
+- Run the writer self-audit + four re-reads (chapter-writer Steps 4.5/5)
 - Save to `work/chapters/ch-1/`
 
 ### Completion
