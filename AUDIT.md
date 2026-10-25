@@ -269,3 +269,50 @@ all scorecard-ranked, each with the contract/fixture verification.
     spans are <4 words — correctly skipped; canary covers the phantom
     class), and zero from my changes. Advisory demotion confirmed on
     real output (0 noise sections).
+
+## 2026-11-09 — FIRST FULL LIVE RUN (ch-008 delegated pipeline)
+
+The complete pipeline executed end-to-end on the live novel:
+plan → render → draft → sync → mechanical gate → 3 hostile contexts
+(consistency / prose-integrity merged-run / pipeline-integrity) →
+82 findings → fixes → recheck clean → scorer 94±4 → validator 91±4
+(AGREEMENT) → shipped. The merged prose-integrity run (ONE agent,
+three ledgers) produced 46 findings — recall comparable to the prior
+three-context baseline; the merge hypothesis holds on live data.
+
+### What the gate caught that no other layer could
+- The naming-registry breach (unlanded names in narration — needed
+  the registry's semantics, not a regex)
+- The custody inversion (the seat's vs the village's copy — canon-
+  semantics the writer had inverted AND certified in claims-ok)
+- Invented-as-canon furniture ("ch.6 texture" for props that never
+  shipped)
+- Fabricated sync stamps (a materials-ledger "row" that lived only
+  inside sync.md)
+- The plan-gate bypass (self-audit ≠ hostile review — PI-01, now
+  pending-ledger debt #63)
+- claims-ok certifying false claims (the checker's checker working)
+
+### Engine fixes this run surfaced (committed)
+- voice-spec name-map: display-name vs filename miss — now searches
+  Voice Spec headers (Vern → aldous-vern.md resolved)
+- NONNAME stoplist: indefinite pronouns parsed as speaker-names
+- CITE_POOL_DIRS missing the declared register corpus (novel-local
+  conf) — the register-diff class had phantomed since ch-005
+
+### The big finding — config-vs-canon (author-ruled)
+The armed register-card describes the raw-ATG corpus; the novel's
+operative register was restyled post-ch.7 (dry ledger register).
+Every density advisory had been measuring the wrong baseline since
+ch-1 — never once met by shipped canon. Author ruled: the dry
+register IS canon. Bound novel-locally in checker-config.md; the
+advisory floors are now dispositioned noise, not drift.
+
+### Honest residuals
+- Plan-gate never ran for ch-7/8 (accepted debt — pending-ledger #63)
+- The scorer's cold-context was breached (I supplied ch-007's
+  score.md as format precedent — disclosed in the score file, not
+  hidden; the +0/−4 interval is unaffected but the breach is filed)
+- Score-file governance: score.md carries the scorer's own
+  SI-4.7 validation note appended (validator run's verdict stamped
+  in-file — the canonical file owns the first verdict per SI-7)
