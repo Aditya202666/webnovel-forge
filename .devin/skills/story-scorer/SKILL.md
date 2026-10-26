@@ -230,7 +230,10 @@ removal does. Intent documents enter post-verdict only.
      relationship-map.md (A5 baseline) ·
      story-bible/reader-signal.md when present (reader-derived
      signal — the scorer's only outside-voice input; absent →
-     `reader-signal: none` stamp in the file header)
+     `reader-signal: none` stamp in the file header). *Population is
+     author-owned: real reader comments/analytics get pasted there
+     verbatim (platform, date, quote) — nothing auto-generates it;
+     an unpublished novel ships with `reader-signal: none` honestly.*
    ```
    It does **not** load before the verdict: `plan.md`, `engines.md`,
    `render-pack.md`, writer `notes.md`, the audit TALLY, prior

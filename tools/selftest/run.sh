@@ -139,7 +139,7 @@ printf 'CHAIN_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
 out=$(gate_ch3); rc=$?
 { [ $rc -ne 0 ] && echo "$out" | grep -q 'sidecar dir'; } && ok "missing prev-chapter sidecar dir FAILs" || bad "chain gate passed with no prev artifacts"
 mkdir -p "$nov/work/chapters/ch-002/audit"
-touch "$nov/work/chapters/ch-002/score.md" "$nov/work/chapters/ch-002/audit/TALLY.md"
+printf '# score\n**BLIND: unanchored**\n' > "$nov/work/chapters/ch-002/score.md"; touch "$nov/work/chapters/ch-002/audit/TALLY.md"
 out=$(gate_ch3); rc=$?
 [ $rc -eq 0 ] && ok "chain gate passes with score+audit" || { bad "chain gate still FAILs with artifacts"; echo "$out" | tail -6 | sed 's/^/       /'; }
 
@@ -223,6 +223,30 @@ printf '# conventions-ok\nnaming-map: x\n' > "$nov/work/chapters/ch-003/conventi
 touch "$nov/story-bible/prose-window.md"
 out=$(gate_ch3); rc=$?
 [ $rc -eq 0 ] && ok "conventions-ok receipt passes" || { bad "filed receipt FAILs"; echo "$out" | tail -6 | sed 's/^/       /'; }
+
+# 19. hostile plan-review receipt — a locked plan must carry the §5.5
+#     fresh-eyes artifact (self-audit is not the gate; legacy
+#     plan-verify-* names are the same evidence class)
+printf 'PLAN_HOSTILE_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
+printf '# plan\nbeats here\n' > "$nov/work/chapters/ch-003/plan.md"
+printf '# self-audit\n§5.4 hunt receipts\n' > "$nov/work/chapters/ch-003/plan-self-audit.md"
+out=$(gate_ch3); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'hostile plan-review'; } \
+  && ok "missing hostile plan-review FAILs" \
+  || { bad "absent hostile review passed"; echo "$out" | tail -6 | sed 's/^/       /'; }
+printf '# review\nno findings, no verdict, empty pass\n' > "$nov/work/chapters/ch-003/plan-review-R1.md"
+out=$(gate_ch3); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'ceremonial'; } \
+  && ok "verdict-less review FAILs as ceremonial" \
+  || { bad "stub review passed"; echo "$out" | tail -6 | sed 's/^/       /'; }
+printf '# review\n## F-1 — FLAG — a finding\n## Verdict\nships\n' > "$nov/work/chapters/ch-003/plan-review-R1.md"
+out=$(gate_ch3); rc=$?
+[ $rc -eq 0 ] && ok "real plan-review passes" || { bad "real review FAILs"; echo "$out" | tail -6 | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/plan-review-R1.md"
+printf '# verify\n## F-1 — FLAG — a finding\n## Verdict\nadjust-first\n' > "$nov/work/chapters/ch-003/plan-verify-R1.md"
+out=$(gate_ch3); rc=$?
+[ $rc -eq 0 ] && ok "legacy plan-verify name accepted" || { bad "legacy verify FAILs"; echo "$out" | tail -6 | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/plan-verify-R1.md" "$nov/work/chapters/ch-003/plan.md" "$nov/work/chapters/ch-003/plan-self-audit.md"
 
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]

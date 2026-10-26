@@ -112,6 +112,7 @@ ANCHOR_AUDIT=0            # scene-opens anchor a concrete thing before evaluatin
 BODY_STATE_AUDIT=0        # locomotion while tracked-seated without a rise transition
 VOICE_SPECS_AUDIT=0       # natural-attribution stats + never-word gate (never-word hits FAIL)
 PLAN_AUDIT_GATE=0         # plan.md requires a plan-self-audit.md receipt
+PLAN_HOSTILE_GATE=0       # plan.md requires a hostile plan-review-/plan-verify- receipt (the §5.5 fresh-eyes pass; self-audit is not the gate)
 THOUGHT_RUN_CAP=0         # consecutive THOUGHT_OPEN paragraphs cap (advisory; 0 = off)
 THOUGHT_END_CAP=0         # THOUGHT_OPEN marks in closing ~15% cap (advisory; 0 = off)
 GRAND_AUDIT=0             # power-display beats carry scale/witness (advisory)
@@ -1539,6 +1540,24 @@ if [ "${PLAN_AUDIT_GATE:-0}" -eq 1 ]; then
   fi
 fi
 
+# hostile plan-review receipt — the §5.5 fresh-eyes pass must leave
+# plan-review-R*/plan-verify-R*/plan-delta*verify* evidence (the legacy
+# names are the same evidence class — self-audit is not the gate).
+# Content check: a review carrying no finding/verdict marker is ceremonial.
+if [ "${PLAN_HOSTILE_GATE:-0}" -eq 1 ]; then
+  if [ -f "${f%.txt}/plan.md" ] \
+     && ! grep -qiE 'PLAN-AUDIT: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
+    revf=$(ls "${f%.txt}"/plan-review-*.md "${f%.txt}"/plan-verify-*.md "${f%.txt}"/plan-delta*-verify*.md 2>/dev/null | head -1)
+    if [ -z "$revf" ]; then
+      echo "FAIL: plan.md exists but no hostile plan-review/verify receipt — the §5.5 fresh-eyes pass never ran (self-audit is not the gate)"; fail=1
+    elif [ "$(grep -cE 'F-[0-9]+|F[0-9]+–|NEW-[0-9]+|/10|[Vv][Ee][Rr][Dd][Ii][Cc][Tt]:|^#+ *[Vv]erdict' "$revf" 2>/dev/null)" -lt 1 ]; then
+      echo "FAIL: $revf carries no finding/verdict marker — a ceremonial plan-review"; fail=1
+    else
+      grep -qiE 'LOADED|load-set|files read' "$revf" || echo "   ! advisory: $(basename "$revf") omits the §5.5 load-set declaration — the checker's hunt re-derives it"
+    fi
+  fi
+fi
+
 # world-threads declaration — plan must name its non-MC surfaces
 if [ "$WORLD_THREADS_GATE" -eq 1 ]; then
   planf="${f%.txt}/plan.md"
@@ -1650,6 +1669,7 @@ if [ "${CHAIN_GATE:-0}" -eq 1 ] && [ -n "$chnum" ] && [ "$chnum" -gt 1 ]; then
   [ -d "$prevd" ] || prevd=$(printf "%s/ch-%d" "$(dirname "$f")" "$((chnum - 1))")
   if [ -d "$prevd" ]; then
     [ -f "$prevd/score.md" ] || { echo "FAIL: ch.$((chnum-1)) has no score.md — the scorer link of the post-gate chain never ran"; fail=1; }
+    [ -f "$prevd/score.md" ] && ! grep -q 'BLIND:' "$prevd/score.md" && { echo "FAIL: ch.$((chnum-1)) score.md carries no BLIND: verdict — the blind-pairs prep/reveal chain (SI-10) left no evidence"; fail=1; }
     [ -f "$prevd/audit/TALLY.md" ] || { echo "FAIL: ch.$((chnum-1)) has no audit/TALLY.md — the gate ledger is missing"; fail=1; }
     for c in consistency dialogue emotion nitpick pipeline; do
       [ -s "$prevd/audit/$c.md" ] || echo "   ! advisory: ch.$((chnum-1)) audit/$c.md missing or empty (checker dropped from fan-out)"

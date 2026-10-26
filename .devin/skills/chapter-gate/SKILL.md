@@ -287,6 +287,13 @@ class as a missing sync-stamp). A missing score, second-verdict,
 ledger row, or a stale brief = the chain didn't run — fire it, don't
 hand off without it.
 
+**The author's own read (added 2026-11-09 — the metric of record):**
+with the score filed, the chain asks the author for their own 1–10 —
+it fills the score file's `AUTHOR-SCORE:` row, the only rating that
+isn't self-assessment. Left blank, the /100 stays an engine's
+tripwire; the author's number is the floor. The ask rides the same
+breath as the next-part handoff — one question, not a new part.
+
 **The chain ends at the filed brief (author-locked 2026-10-14 —
 pipeline parts):** gate → scorer → director is ONE automatic part
 (Closeout); what follows it — chapter-planner — is a *new* part that

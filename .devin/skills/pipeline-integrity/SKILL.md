@@ -65,6 +65,12 @@ with nothing inside). Special rows:
   plan-gate-clean — `plan-review-*.md`/`plan-verify-*.md` present) or
   `none (author-waived <date>)`. Any other state = the director→
   plan-gate chain was bypassed silently.
+  *(Scope note 2026-11-09: where `PLAN_HOSTILE_GATE` is armed, the
+  mechanical layer owns the receipt's existence + verdict-marker —
+  don't re-file missing/ceremonial-receipt rows. Hunt the semantic
+  cases it can't see: findings fabricated against the real plan,
+  the review filed AFTER drafting (a retro receipt), a load-set
+  that skips files the plan depends on.)*
 - **`used-at`/`skipped` columns** — a file listed but never cited
   used-at is a ceremonial load, not a real one; flag rows that load
   canon nothing in the chapter could have used.
@@ -86,9 +92,10 @@ verdict (rendered-at-length / compressed-with-reason), not a blanket
 block is declared; each card's engine fields are filled (an empty
 friction-axis is an unfilled card, not a stylistic choice).
 
-### H4.2 — rereads.md (added 2026-10-11)
-`rereads.md` exists; ≥6 pass-blocks (R1–R6 or equivalent lenses); each
-block carries either real findings (`before→after` at line) or
+### H4.2 — rereads.md (added 2026-10-11; count updated 2026-11-09 — four passes R1/R2/R4/R6 + the 4.7/5.4 audit blocks)
+`rereads.md` exists; ≥6 pass-blocks (the four re-reads + the 4.7
+earned-page and 5.4 spot-check blocks); each block carries either
+real findings (`before→after` at line) or
 `clean — hunted: <checks>` naming what actually ran. A file of
 bare "clean" rows with no hunt-names is a receipt of nothing —
 `Self-revision: N fixed` in the delivery report must reconcile to

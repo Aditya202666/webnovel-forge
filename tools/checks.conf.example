@@ -137,3 +137,4 @@ VOCAB_FILE=''
 WHITELIST_FILE=''
 SPEAKER_NAMES_FILE=''
 CONV_GATE=0                # conventions-ok receipt required — writer's naming/custody/quota lock (0 = off)
+PLAN_HOSTILE_GATE=0        # hostile plan-review receipt required (0 = off; accepts plan-review-*\/plan-verify-*\/plan-delta*verify*)
