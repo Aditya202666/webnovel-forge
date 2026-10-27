@@ -294,6 +294,11 @@ to lookahead with deadlines). Findings disposition FIXED/KEEP/FP before the next
 phase's waves open; the phase doc carries `SPAN-GATE: clean after N round(s)` —
 a phase without the line shipped ungated.
 
+**Receipt (added 2026-11-09):** the check's rows land in
+`arcs/<arc>/phase-NN-self-audit.md` beside the phase doc — one row
+per check (the span gate's Step-1 receipt; a check that lived only
+in chat is a check the reviewer assumes never ran).
+
 **Consistency check** — verify against everything already locked:
 - **Entry = prior exit** — the locked phase's entry state matches the previous
   phase's exit state exactly; flag any drift. Entry/exit states are written
@@ -330,6 +335,12 @@ a phase without the line shipped ungated.
   remembers it." A phase that locks competent-but-dead (no collision,
   no closing door, no question it answers with force) gets flagged
   back to the director's phase review — not polished into place.
+- **Template pins (added 2026-11-09 — deterministic; a grep convicts
+  these before the hostile pass does):** `**Halfway chapter:**`
+  populated and inside the declared chapter range · doc ≥500 words ·
+  `## World in Motion` carries ≥2 threads · no bare `#NN` refs (cite
+  `ch-NNN` / `phase-NN` / `ledger-#NN` — the plan-check namespace rule
+  at phase scale).
 
 **Recommended direction** — then give one recommendation for the NEXT phase:
 the journey focus, the must-hit beats, and the threads that most need

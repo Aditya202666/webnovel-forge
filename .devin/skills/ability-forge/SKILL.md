@@ -229,6 +229,13 @@ signature / headroom / first-law) · or the FAIL→re-waved record]
 sections — or `none stocked for <class>`]
 **Scope:** [ability / structure]
 **System fit:** [Path / tier / source]
+**Discovery path:** [how the mechanism is learned on-page — the
+pattern + wrong-first-model + iteration cost, or
+`pre-known (established)`]
+**Bank source:** [domain file + entry · or `designed new — appended
+to <domain>.md` · structures: `n/a`]
+**Bank rarity:** [C/U/R/E/L + the stat-floor flag where rarity
+demands one · structures: `n/a`]
 
 ## Mechanics
 [exactly what it does — step by step]
@@ -270,8 +277,27 @@ sections — or `none stocked for <class>`]
 Update `glossary.md` with the name. If it's a holder's ability, add it to their
 character card and progression-log baseline.
 
+**Mechanical lock-check (mandatory — greps, not vibes):**
+- **Name-collision** — grep the locked name + aliases against
+  `index/powers.md`, `narration-names.md`, and `glossary.md`. A hit is
+  a rename decision in chat, never a silent ship.
+- **Required fields filled** — Status / Detail level / Battery /
+  Waves run / Library refs / Scope / System fit / Discovery path /
+  (ability cards) Bank source + Bank rarity — present with real
+  values, not template brackets. A missing `Bank source:` row on an
+  ability card fails the bank-backfill rule on arrival.
+- **Index row landed** — `index/powers.md` carries the card's row
+  (`| powers/<abilities|structures>/<slug>.md | <name> | canon-pending
+  | <class/scope> |`) before the lock is reported.
+- **System-fit receipt** — the card's cost + counterplay lines cite
+  the locked-system rule they conform to (a `powers/` system card or
+  mechanics-ledger row). A cost model asserted without a cite is
+  unverified — flag it, don't file it.
+
 ## 5. Handoff
 
+- **Creation audit** → offer "Send the card to the director's creation
+  audit?" — the LOCKED flip; the card sits `canon-pending` until it runs
 - **Holder integration** → add to the character's card + progression-log; if it's
   a copied/learned ability, log the provenance
 - **Structure placement** → location card + map entry if it's a place

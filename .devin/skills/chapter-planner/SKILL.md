@@ -822,9 +822,23 @@ a plan that "looked right" to the context that built it shipping a
 load-fault, a knowledge leak, or an unflagged forge-debt into the
 draft.
 
+### Step 0 — Mechanical pre-pass (added 2026-11-09)
+
+Before any subagent spawns, run `tools/plan-check.sh work/chapters/ch-NNN/plan.md`
+— its rows are the mechanical-registry classes the review shouldn't
+spend context on (never-on-page bible-terms, bare `#NN` refs, PRE-LOAD
+gaps vs the writer's Step-0 list, missing risk-register). Every row
+resolves FIXED or dispositioned **before the review spawns** — the
+review file cites `plan-check: <N rows cleared>` as given context and
+hunts semantics only.
+
 ### Step 1 — Review subagent (hostile, fresh eyes)
 
 Spawn a **read-only subagent that never saw the planning session**.
+**The `plan-self-audit.md` must be filed BEFORE this spawn** — the
+review audits "the plan + its self-audit"; a review that cites a
+not-yet-filed self-audit is a flag (the audit's content ran but its
+receipt landed late — same class as ch-008's substitution, milder).
 It reads `plan.md` + **the full load-set the draft will use** —
 the writer's pre-chapter load scoped to what this chapter touches:
 state-board, phase plan, last chapter's summary + draft tail,

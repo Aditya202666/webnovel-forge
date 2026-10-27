@@ -191,6 +191,12 @@ one row per check, evidence named — the span gate's Step 1):
 - [ ] **Reader retention** — does each volume end with a reason to continue? (not just a cliffhanger — a reason to care)
 - [ ] **Destination** — does the series plan name where the book ends, and does every volume's delta move toward it?
 - [ ] **Premise fit** — does the plan still serve the design-gate's verdict (a series drifting off its locked premise = the plan or the premise is wrong; say which)
+- [ ] **Mechanical rows (added 2026-11-09 — deterministic; a grep
+  convicts these before the span gate does):** every Pays/Reforwards
+  cite resolves to a real `reveal-plan.md` / `foreshadowing.md` /
+  promise-board row · every named entity resolves through `index/` or
+  carries a delegation line · volume `Chapters:` ranges don't overlap
+  · no bare `#NN` refs (cite `vol-NN` / `arc-NN` / `ledger-#NN`).
 
 ## Step 5: The Span Gate (mandatory — author-locked 2026-10-16)
 

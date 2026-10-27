@@ -22,13 +22,23 @@ change:
 1. **Self-audit first** — the producing skill convicts its own
    artifact before the hostile pass (the planner's own hunts written
    to a receipt file — `plan-self-audit.md` at chapter scale; the
-   span equivalent lives beside the artifact).
+   span equivalent lives beside the artifact). **The deterministic
+   pre-pass runs first (added 2026-11-09):** where the tier's
+   mechanical check exists (`tools/plan-check.sh` at chapter scale —
+   bible-terms, bare `#NN` refs, PRE-LOAD completeness, risk-register
+   presence), it runs before the prose hunts — a fault a grep can
+   convict never costs a subagent round (~10 of ch-009's 22 review
+   findings were mechanical classes; a span-tier analog is owed).
 2. **Hostile review subagent** — fresh eyes, cold context, no shared
    memory with the producer. Standing mandate: assume ≥1 fault exists;
    a clean pass must name the hunts that failed to break it. The
    reviewer gets the artifact + the load set the producer declared +
    the trackers the artifact cites — and NOT the producer's own
-   self-assessment beyond the receipt file's existence.
+   self-assessment beyond the receipt file's existence. **The review
+   file names the receipt file it audited (added 2026-11-09):** a
+   review filed before the self-audit receipt exists is a flag —
+   self-audit-first is checkable by file timestamps, not posture
+   (ch-009's receipt landed after its R1 review).
 3. **Findings + dispositions** — every row resolves to FIXED /
    KEEP-with-reason / FALSE-POSITIVE-with-evidence. Nothing flag-only;
    "minor" is not a disposition. Findings write to a review file

@@ -248,5 +248,28 @@ out=$(gate_ch3); rc=$?
 [ $rc -eq 0 ] && ok "legacy plan-verify name accepted" || { bad "legacy verify FAILs"; echo "$out" | tail -6 | sed 's/^/       /'; }
 rm -f "$nov/work/chapters/ch-003/plan-verify-R1.md" "$nov/work/chapters/ch-003/plan.md" "$nov/work/chapters/ch-003/plan-self-audit.md"
 
+# 20. plan-check.sh — mechanical pre-pass over a locked plan (bible-terms /
+#     bare #NN / PRE-LOAD gaps vs load-index / missing risk-register)
+printf '# plan\n**PRE-LOAD:** contract.md state-board.md narration-names.md\nAttunement grows the bond.\nThe (#61 row moves.\n' > "$nov/work/chapters/ch-003/plan.md"
+out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/plan.md" 2>&1); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'bible-term "Attunement"'; } \
+  && ok "plan-check catches a bible-term" \
+  || { bad "bible-term passed"; echo "$out" | sed 's/^/       /'; }
+{ echo "$out" | grep -q 'bare #NN'; } \
+  && ok "plan-check catches a bare #NN ref" \
+  || { bad "bare #NN passed"; echo "$out" | sed 's/^/       /'; }
+{ echo "$out" | grep -q 'PRE-LOAD omits'; } \
+  && ok "plan-check catches PRE-LOAD gaps" \
+  || { bad "thin PRE-LOAD passed"; echo "$out" | sed 's/^/       /'; }
+{ echo "$out" | grep -q 'risk-register'; } \
+  && ok "plan-check catches missing risk-register" \
+  || { bad "missing risk-register passed"; echo "$out" | sed 's/^/       /'; }
+printf '# plan\n**PRE-LOAD:** contract.md state-board.md direction-ledger.md pending-ledger.md established-facts.md lookahead.md calendar.md timeline.md director-brief.md narration-names.md plan.md render-pack.md checker-config.md style.md chapter-shapes.md TALLY.md score.md relationship-map.md progression-log.md reveal-plan.md chapter-pipeline.md character-arcs.md habits-and-tells.md pov-map.md emotional-map.md foreshadowing.md b-plots.md callbacks.md org-board.md glossary.md ledger.md materials-ledger.md chapter-summaries\n## Risk register\n- rows\npending-#61 paid.\n' > "$nov/work/chapters/ch-003/plan.md"
+out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/plan.md" 2>&1); rc=$?
+{ [ $rc -eq 0 ] && echo "$out" | grep -q 'PLAN-CHECK: clean'; } \
+  && ok "plan-check passes a complete plan" \
+  || { bad "complete plan FAILs"; echo "$out" | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/plan.md"
+
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]

@@ -291,14 +291,33 @@ knowledge/emotion/character-direction wave asks how each phase
 
 ### → PASS BOUNDARY — phase-planner runs here (mandatory)
 
-Pass A is done — but before phases divide it, the skeleton runs the
-**span gate** (`_shared/span-gate.md`, added 2026-10-16 — hostile
-fresh-eyes review of the arc outline: spine threads load-bearing,
-promise-loop declared and priced, grafts named, contract accounting,
-sibling fit against the trajectory's rungs). Findings disposition
-FIXED/KEEP/FP; the outline carries `SPAN-GATE: clean after N round(s)`.
-An ungated skeleton fed to phase-planner multiplies its faults by
-every phase that inherits it.
+Pass A is done — but before phases divide it, the skeleton convicts
+itself, then runs the **span gate**.
+
+**Skeleton self-audit (added 2026-11-09 — the span gate's Step-1
+receipt, which no Pass-A step produced until now):** run the hunts
+and write one row per hunt to
+`story-bible/arcs/<arc>/arc-skeleton-audit.md` — an unrecorded check
+is an unrun check. Hunts: promise-loop declared + priced (little-p,
+pay point, re-aimed capital-P, finale cost) · every spine thread
+load-bearing (re-derives at phase scale — a thread that can't fill
+a phase is a decoration) · compass accounting (the arc-compass's
+spine/escalation/cast rows visibly answered or deferred-with-reason
+— the hard-constraint diff at arc scale) · ≥2 world-motion threads
+fleshed to the four-point bar · every major POV's growth row named
+(knowledge / emotion / character-direction) · grafts named + priced ·
+**the mechanical rows (a grep convicts before the subagent does):**
+every named entity resolves through `index/` or carries a
+lookahead/forge row · every cited tracker row exists · no bare `#NN`
+refs (cite `ch-NNN` / `phase-NN` / `ledger-#NN`).
+
+Then the **span gate** (`_shared/span-gate.md`, added 2026-10-16 —
+hostile fresh-eyes review of the arc outline: spine threads
+load-bearing, promise-loop declared and priced, grafts named,
+contract accounting, sibling fit against the trajectory's rungs).
+Findings disposition FIXED/KEEP/FP; the outline carries `SPAN-GATE:
+clean after N round(s)`. An ungated skeleton fed to phase-planner
+multiplies its faults by every phase that inherits it.
 
 Then run **phase-planner**: it divides the locked skeleton
 (+ world-motion, subplots, growth projection — the Pass A artifacts
@@ -347,8 +366,18 @@ chapter-planning (rescoped away 2026-09-27).
 
 ### Step 3 (Pass B): Arc-Level Checks
 
-After generating the skeleton, verify:
+After generating the movement breakdown + output files, verify —
+**each check's result lands in `story-bible/arcs/<arc>/arc-checks.md`**
+(one row per check, added 2026-11-09 — the Pass-B receipt; an
+unrecorded check is an unrun check):
 
+- [ ] **The mechanical rows (added 2026-11-09 — deterministic; a grep
+  convicts these before any prose hunt or hostile pass):** all eight
+  output files land · movement `Ch.X–Y` ranges are contiguous and
+  non-overlapping inside each locked phase's span · every "Phase
+  obligations delivered" cite resolves to a real `phase-NN` row ·
+  every named-but-uncarded entity carries a lookahead row · no bare
+  `#NN` refs.
 - [ ] **Tension curve (intensity doctrine):** per-chapter spikes are the
   default (calm is rare and justified); peaks obey phase-close rules —
   each phase's last chapter is its most intense; consecutive closers

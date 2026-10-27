@@ -12,6 +12,42 @@ description: >
 
 # Character Forge
 
+> **Design doctrine (restored 2026-11-09 — the god-file split dropped
+> the sibling-forge header block):** load
+> `reference-library/design/character-design.md` (silhouette, drive
+> stack, character web — §9's battery is the assembly gate) and
+> `reference-library/design/micro-detail.md` (the design pins — iconic
+> break, kinesthetic/speech tags, stress-leak, wear-mark, alias set)
+> before Wave 1.
+> **Directive gate:** before Wave 1, read
+> `story-bible/director-brief.md` for this entity's CARD-SPEC /
+> card-implications row — a commissioned forge without its filed
+> directive is off-process (escalate to story-director). The card
+> writes `canon-pending` at lock; the director's creation audit flips
+> it to LOCKED.
+> **Reference library:** check `reference-library/INDEX.md` for ideas and
+> details before inventing anything — stocked entries are copy-ready.
+> Relevant here: `characters/, emotions/tells, relationships/`.
+
+> **The image test (author-locked 2026-10-13 — hard bar, no silent
+> waivers):** every entity description must be granular enough that
+> EVERY reader pictures the same image: signature visual + exact spec
+> + quality-tells. Below-bar = FAIL at any gate. Canon:
+> `.devin/skills/_shared/image-test.md`.
+
+> **Novel root:** all `story-bible/`, `work/`, and `exports/` paths are
+> relative to the active novel in `novels/<slug>/` (pointer:
+> `webnovel-forge/.active-novel`).
+> **Load (canonical):** `.devin/skills/_shared/load-index.md` §forges —
+> director-brief directive + meta + `index/characters.md` (sibling cards
+> for texture + no name-collision) + `narration-names.md` + `calendar.md`
+> (the `Born:` math) + the registries this skill seeds at lock
+> (`characters/habits-and-tells.md`, `checker-config.md`).
+> **Index row at lock (mandatory):** the card appends
+> `| characters/<slug>.md | <name> | <status> | <role> |` to
+> `index/characters.md` — the creation audit verifies the row exists
+> before any LOCKED flip.
+
 Wave-driven character creation — author picks per wave, locks build the
 card. Baseline card assembly remains
 `.devin/skills/character-planner/SKILL.md` (the planner's card format);
@@ -34,8 +70,12 @@ For the chosen concept, generate options for each dimension. Present 3 options p
 unless noted.
 
 **Identity & Background**
-- Name (3 options, with in-world meaning/origin)
-- Age range
+- Name (3 options, with in-world meaning/origin — each option is
+  grep-checked against `index/characters.md` + `narration-names.md` +
+  `glossary.md` *before* presentation; a colliding option never ships)
+- Age range (pin an age, not just a band — at lock, `Born:` =
+  calendar.md's current in-world year − age; the DOB hard gate
+  consumes the derived year, never the range)
 - Cultural/ethnic origin (within the world's established cultures)
 - Social class / upbringing
 - Occupation / role in the world
@@ -286,4 +326,42 @@ sections — or `none stocked for <class>`]
 ```
 
 ---
+
+## Assemble → Lock
+
+1. **Assemble in chat** — merge every wave pick into the full card
+   block; the author confirms or adjusts. Run the
+   **designed-vs-assembled battery** (`design/character-design.md` §9
+   — swap-test, causality, silhouette, regret test) on the assembled
+   card; a FAIL re-waves the dimension, never footnotes it. Record the
+   verdict on the card's `**Battery:**` line.
+2. **Mechanical lock-check (mandatory — every row is a grep, never a
+   vibe):**
+   - **Name-collision** — grep the locked name + every alias against
+     `index/characters.md`, `characters/`, `narration-names.md`, and
+     `glossary.md`. A hit is a rename/alias decision made in chat,
+     never a silent ship.
+   - **`Born:` filled** — the card's `Born:` line carries a real
+     in-world year (`calendar.md` current year − picked age — show the
+     arithmetic). `DOB_GATE` greps the *string*; this check verifies
+     the *value* — `Born: [in-world year…]` is a FAIL.
+   - **Template fields present** — `Card status`, `Detail level`,
+     `Battery`, `Waves run`, `Library refs`, and every `##` section of
+     the card template exist and are filled (`unknown` where a wave
+     legitimately skipped is allowed; an absent line is not).
+   - **Index row landed** — `index/characters.md` carries
+     `| characters/<slug>.md | <name> | canon-pending | <role> |`
+     before the write is reported done.
+3. **Write** `story-bible/characters/<slug>.md` — around the planner's
+   locked Baseline where one exists (fills append under it; the
+   Baseline section itself is never overwritten) + changelog line.
+4. **Seed the registries** (skip rows the planner's handoff already
+   seeded) — `characters/habits-and-tells.md` rows for the picked
+   habits/tells · `checker-config.md` voice-fingerprint index line ·
+   `glossary.md` for coined terms.
+5. **Handoff** — offer, in order: (a) "Send the card to the director's
+   **creation audit**?" — the LOCKED flip; nothing else flips it, and
+   an unaudited card stays `canon-pending` · (b) the med+ chain —
+   backstory-forge → personality-forge → voice-forge →
+   relationship-forge · (c) the on-page debut → chapter-planner.
 

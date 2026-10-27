@@ -206,6 +206,25 @@ locking**:
 Lock to `story-bible/organizations/<slug>.md`, link from org-board.md and the
 host city's card, and add a changelog line.
 
+**Mechanical lock-check (mandatory — greps, not vibes):**
+- **Name-collision** — grep the org's name + insider name + abbreviations
+  against `index/organizations.md`, `narration-names.md`, and
+  `glossary.md`. A hit is a rename decision in chat, never a silent ship.
+- **Sub-entity links resolve** — every named person/place/structure on
+  the card links a real card file, or an explicit `lookahead.md` row
+  with owner + needed-by. "No orphan references" is verified by
+  resolving the links, not asserted.
+- **Required fields filled** — Card status / Detail level / Battery /
+  Waves run / Library refs present with real values, not template
+  brackets.
+- **Index row landed** — `index/organizations.md` carries the card's
+  row before the lock is reported.
+- **Host-city link landed** — the host city's card links back; a host
+  with no card gets flagged in chat, not silently skipped.
+
+Then offer: "Send the card to the director's **creation audit**?" —
+the LOCKED flip; an unaudited card stays `canon-pending`.
+
 ## Card Template
 
 ```markdown

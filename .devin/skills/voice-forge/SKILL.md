@@ -168,7 +168,13 @@ recognizable without standing up the full spec.
    not apostrophes.
 5. Write `## Voice Spec — <Name> (LOCKED <date>)` into
    `relationships/<name>.md` — create the file if missing (agenda and
-   edges may stay minimal; the spec is the payload)
+   edges may stay minimal; the spec is the payload) — **then grep the
+   landed block (mandatory mechanical check):** every `- **<field>:**`
+   row of the spec template is present and filled · **Canonical lines**
+   carries ≥5 quoted samples in this novel's markup · **Never-words**
+   lists greppable words (tokens a checker can hard-row, not
+   descriptions) · **Closest-voice guard** names a cast member + the
+   separator. A missing row is a dropped wave — fix it, don't ship it.
 6. Update the card's `**Voice:**` line to a one-liner index of the spec
 7. Update `checker-config.md`'s voice-fingerprint index line
 8. Changelog line in the relationships file (`[date] voice spec locked`)

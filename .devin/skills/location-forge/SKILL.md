@@ -110,6 +110,33 @@ options + a recommendation + the why.
   here** (place-design.md: one detail carrying place + history +
   feeling — the third stair that shrieks) and the wear-mark.
 
+## Assemble → Lock
+
+Assemble the full card in chat → confirm → **run the place-design
+battery (`design/place-design.md` §10 — the header doctrine makes it
+the assembly gate):** each item PASS/FAIL against the assembled card;
+a FAIL re-waves the dimension, never footnotes it. Record the verdict
+on the card's `**Battery:**` line.
+
+**Mechanical lock-check (mandatory — greps, not vibes):**
+- **Name-collision** — grep the place name + insider name against
+  `index/locations.md`, `narration-names.md`, and `glossary.md`. A hit
+  is a rename decision in chat, never a silent ship.
+- **Who-holds-it resolves** — every named owner/keeper/staff/regular
+  (Wave 8) links a real card or a `lookahead.md` row with owner +
+  needed-by — the no-orphans rule, verified.
+- **Required fields filled** — Card status / Knowledge depth / Battery /
+  Waves run / Library refs present with real values; every `##` section
+  of the card shape present (a room may answer a section in one line —
+  it never omits it).
+- **Index row landed** — `index/locations.md` carries the card's row
+  before the lock is reported.
+
+Write `story-bible/locations/<slug>.md` + changelog line; link from the
+parent district/city card and `maps/` where mappable. Then offer:
+"Send the card to the director's **creation audit**?" — the LOCKED
+flip; an unaudited card stays `canon-pending`.
+
 ## Rules
 
 - **Concrete over complete.** Three placed props beat ten vague impressions.
