@@ -736,6 +736,12 @@ checker-config.md/style.md]
 
 ## Owed Beats Delivered
 [pipeline obligations fulfilled — or deferred, with reason]
+
+## Risk Register
+[the top 2–3 ways this plan fails at draft time — each a named
+failure-mode + its mitigation or an accepted-risk reason. Required:
+`tools/plan-check.sh` and the §5.5 review both read this section; a
+plan without it is a plan that never priced its own fragility.]
 ```
 
 ## 5.4. The pre-gate self-audit (mandatory — added 2026-10-09)
@@ -795,11 +801,11 @@ is one the reviewer assumes never ran.
    template field present in plan.md: the header rows (world-threads ·
    SPEC · PRE-LOAD · Premise · POV · Tension · Target length · SHAPE ·
    DIRECTION · PAYS · PACE · GROWTH) and the `##` sections (Anchor ·
-   Beat Chain incl. unit-typing + PITQ + [P]/[T] + connectors ·
+   Beat Chain incl. unit-typing + PITQ + [P]/[T] + Result + connectors ·
    Scene Engines · Constants · Inventions register · Deviations vs
    brief · Interactions incl. edge/palette/agenda · Reveals & Setups ·
    Payoffs · New Elements · Emotional Arc · Withhold · Ending · Owed
-   Beats Delivered). Sections the template itself marks conditional
+   Beats Delivered · Risk Register). Sections the template itself marks conditional
    (Displays — "(omit section if none)") may be absent with the
    template's own reason. Any other dropped section is a finding,
    not a style choice — ch-006's plan drifted ~10 sections under

@@ -44,8 +44,10 @@ for m in re.finditer(r'^\s*-\s+(.+?)\s*→\s*(.+?)(?=\n\s*-|\n##|\Z)', sec, re.M
     banned += [t for t in re.findall(r"[A-Z][a-zA-Z']+", re.sub(r'\(.*?\)', '', left)) if len(t) >= 3]
     banned += re.findall(r'"([A-Z][a-zA-Z\'-]+)"', left + ' ' + right)
 for t in sorted(set(banned)):
+    # case-insensitive + compound-aware — "attunement-read"/"an Attunement"
+    # are the same banned term; the registry pins the capitalized form
     hits = [i+1 for i, l in enumerate(plan.splitlines())
-            if re.search(r'\b' + re.escape(t) + r'\b', l)]
+            if re.search(r'\b' + re.escape(t) + r'[-\w]*\b', l, re.I)]
     if hits:
         print(f'PLAN-CHECK: bible-term "{t}" in plan narration-text at lines {hits[:5]} — never-on-page vocabulary')
         sys.exit(1)

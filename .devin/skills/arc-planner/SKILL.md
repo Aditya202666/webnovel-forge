@@ -372,8 +372,10 @@ After generating the movement breakdown + output files, verify —
 unrecorded check is an unrun check):
 
 - [ ] **The mechanical rows (added 2026-11-09 — deterministic; a grep
-  convicts these before any prose hunt or hostile pass):** all eight
-  output files land · movement `Ch.X–Y` ranges are contiguous and
+  convicts these before any prose hunt or hostile pass):** every §4
+  output file lands (arc-outline · chapter-plan · emotional-arc ·
+  reveal-schedule · tension-map · foreshadowing · reader-projection ·
+  character-growth · world-motion) · movement `Ch.X–Y` ranges are contiguous and
   non-overlapping inside each locked phase's span · every "Phase
   obligations delivered" cite resolves to a real `phase-NN` row ·
   every named-but-uncarded entity carries a lookahead row · no bare

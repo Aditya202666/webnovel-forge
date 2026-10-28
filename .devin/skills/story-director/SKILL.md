@@ -1183,7 +1183,16 @@ No entity card is created without the director — before AND after:
   consult and fails the audit), **index row** (the card
   carries its row in `story-bible/index/<category>.md` — file + name
   + status + scope; a card locking without the row fails the audit —
-  AGENTS.md §The Index Layer). **A card is canon-pending
+  AGENTS.md §The Index Layer), **mechanical sweep (added
+  2026-11-09 — the grep layer the audit owns):** name + aliases grep
+  clean against `index/<category>.md` + `narration-names.md` +
+  `glossary.md` (a silent collision fails); `characters/` cards carry
+  `Born:` **filled** — a real in-world year, not the template bracket
+  (`DOB_GATE` greps the string; the audit checks the value); the card
+  template's required fields all present with real values (incl.
+  ability cards' `Bank source:` / `Bank rarity:` / `Discovery path:`);
+  power-adjacent cards' cost/counterplay lines resolve against
+  `mechanics-ledger.md` or the system card they cite. **A card is canon-pending
   until its audit passes** — the audit flips `**Status:**` /
   `**Card status:**` to LOCKED **and stamps the index row's status
   cell to match**. Failures route back through CARD-SPEC

@@ -149,6 +149,16 @@ marks). Canonical text: `.devin/skills/chapter-writer/SKILL.md`.
 A declared artifact that is missing, empty, or ceremonial = finding,
 dispositioned like any other.
 
+*(Scope note 2026-11-09 — presence vs content: existence of the
+receipt-class artifacts — engines.md, render-pack.md, register-diff.md,
+rereads.md, plan-self-audit.md, sync.md, notes.md, loads-used,
+conventions-ok — is already hard-gated where the matching conf key is
+armed (`ENGINES_/PACK_/REGDIFF_/REREADS_/PLAN_AUDIT_/SYNC_/NOTES_/
+LOADS_/CONV_GATE`), and advisory rows catch the thin/ceremonial edge.
+Don't re-file missing-file rows the mechanical layer emits; an existing
+file is where your audit starts — verify the content is real, not
+ceremonial.)*
+
 ## Step 0.9: Scene-Engine Declaration (verify — engines.md vs prose)
 
 The writer's Step 0.9 declares one engine card per scene plus chapter

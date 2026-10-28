@@ -511,6 +511,10 @@ try:
                 glob.glob(os.path.join(chdir, 'plan-delta*-verify*.md'))
         adv_files = [(os.path.join(chdir, 'notes.md'), 'pool')]
         adv_files += [(p, 'pool') for p in extra]
+        # blind-pairs.md — the gate-runner writes it, nobody re-derives it:
+        # its draft passage must resolve (draft pool) and its corpus passage
+        # must be real canon (pool) — a fabricated pair poisons SI-10.
+        adv_files.append((os.path.join(chdir, 'blind-pairs.md'), 'pool'))
         if chnum:
             summ = os.path.join(ROOT, 'story-bible', 'chapter-summaries',
                                 'ch-%03d.md' % int(chnum))
@@ -876,6 +880,24 @@ if [ "${GLIMPSE_WINDOW:-0}" -gt 0 ] && [ -n "$chnum" ] && [ "$chnum" -ge "$GLIMP
     glimpses=$((glimpses + g))
   done
   [ "$glimpses" -eq 0 ] && { echo "FAIL: no POV-glimpse fence in the last $GLIMPSE_WINDOW chapters — the world stopped breathing around the MC"; pre_fail=1; }
+fi
+
+# GLIMPSE-LENGTH advisory — the life-glimpse floor is 3–4 paragraphs of
+# the owner's own moment (author-locked 2026-09-26). emotion-check §3
+# owns the quality reads (fence-name = narrator, own-weather, anchor);
+# the paragraph count is arithmetic nobody should have to eye.
+if [ -n "$POV_FENCE" ]; then
+  python3 - "$f" "$POV_FENCE" <<'PYG'
+import re, sys
+text, fence = open(sys.argv[1]).read(), re.escape(sys.argv[2])
+blocks = re.findall(r'(?sm)^\s*' + fence + r'[^\n]*POV[^\n]*' + fence
+                    + r'\s*\n(.*?)^\s*' + fence + r'\s*$', text)
+for i, b in enumerate(blocks, 1):
+    paras = [p for p in re.split(r'\n\s*\n', b) if p.strip()]
+    if len(paras) < 3:
+        print(f"   ! GLIMPSE-THIN block {i}: {len(paras)} paragraph(s) <3 — "
+              f"the life-glimpse floor is 3-4 paragraphs of the owner's own moment")
+PYG
 fi
 
 # WAIVER_GATE (added 2026-10-16): every 'author-waived' claim in loads-used /
@@ -1483,6 +1505,13 @@ fi
 [ "$SCAFFOLD_FLOOR" -gt 0 ] && [ "${scaf:-99}" -lt "$SCAFFOLD_FLOOR" ] && { echo "FAIL: under-explained (scaffolds $scaf<$SCAFFOLD_FLOOR)"; fail=1; }
 [ "$CLAIMS_GATE" -eq 1 ] && [ "$claims" -gt 0 ] && [ ! -f "$claimfile" ] && { echo "FAIL: $claims history claims unverified (no $claimfile)"; fail=1; }
 [ "${CONV_GATE:-0}" -eq 1 ] && [ ! -f "$convfile" ] && { echo "FAIL: no conventions-ok — the writer's convention lock (naming map / custody / quotas) left no receipt"; fail=1; }
+# a present-but-empty receipt is the same skip wearing a file's clothes —
+# CONV_GATE owns existence; the content audit is pipeline-integrity's, but
+# a <3-row receipt is arithmetic nobody should have to read to catch.
+if [ "${CONV_GATE:-0}" -eq 1 ] && [ -f "$convfile" ]; then
+  convrows=$(grep -cvE '^\s*(#|$)' "$convfile")
+  [ "$convrows" -lt 3 ] && echo "   ! advisory: conventions-ok carries $convrows content rows — a ceremonial receipt is no lock (naming-map / custody / quotas must be real)"
+fi
 [ "$BEATS_GATE" -eq 1 ] && [ "${beatcount:-0}" -gt 0 ] && [ ! -f "$beatsfile" ] && { echo "FAIL: $beatcount compressed-action candidates unverified (no $beatsfile)"; fail=1; }
 [ "$LOADS_GATE" -eq 1 ] && [ ! -f "$loadsfile" ] && { echo "FAIL: no loads-used log ($loadsfile)"; fail=1; }
 [ "$LOADS_GATE" -eq 1 ] && [ "${unver:-0}" -gt 0 ] && { echo "FAIL: $unver unverified loads-used rows"; fail=1; }
@@ -1591,10 +1620,14 @@ fi
 
 # DOB hard gate — every character card must carry a Born: field; ages derive
 # from Born + calendar.md's current date, never guessed on the fly.
+# The check requires a DIGIT on the Born: line — a template bracket
+# (`Born: [in-world year…]`) or `Born: unknown` is missing, not filled.
+# `Born: n/a` is a declared non-card opt-out (ensemble/tracker files like
+# habits-and-tells.md) — not a missing field.
 CHARDIR="$tools_dir/../../story-bible/characters"
 if [ "$DOB_GATE" -eq 1 ] && [ -d "$CHARDIR" ]; then
-  missdob=$(grep -L "Born:" "$CHARDIR"/*.md 2>/dev/null | grep -v "_template")
-  [ -n "$missdob" ] && { echo "FAIL: character cards missing Born: field:"; echo "$missdob" | sed 's/.*\//g' | sed 's/^/    /'; fail=1; }
+  missdob=$(grep -LiE "born:.*([0-9]|n/a)" "$CHARDIR"/*.md 2>/dev/null | grep -v "_template")
+  [ -n "$missdob" ] && { echo "FAIL: character cards missing Born: field (or Born: unfilled — needs a real in-world year, not a placeholder):"; echo "$missdob" | sed 's/.*\///' | sed 's/^/    /'; fail=1; }
 fi
 
 # calendar-row hard gate — this chapter must have a dated row in calendar.md
@@ -1672,12 +1705,109 @@ if [ "${CHAIN_GATE:-0}" -eq 1 ] && [ -n "$chnum" ] && [ "$chnum" -gt 1 ]; then
     [ -f "$prevd/score.md" ] && ! grep -q 'BLIND:' "$prevd/score.md" && { echo "FAIL: ch.$((chnum-1)) score.md carries no BLIND: verdict — the blind-pairs prep/reveal chain (SI-10) left no evidence"; fail=1; }
     [ -f "$prevd/audit/TALLY.md" ] || { echo "FAIL: ch.$((chnum-1)) has no audit/TALLY.md — the gate ledger is missing"; fail=1; }
     for c in consistency dialogue emotion nitpick pipeline; do
-      [ -s "$prevd/audit/$c.md" ] || echo "   ! advisory: ch.$((chnum-1)) audit/$c.md missing or empty (checker dropped from fan-out)"
+      cf=$(ls "$prevd/audit/$c.md" "$prevd/audit/$c"-integrity.md 2>/dev/null | head -1)
+      { [ -z "$cf" ] || [ ! -s "$cf" ]; } && echo "   ! advisory: ch.$((chnum-1)) audit/$c*.md missing or empty (checker dropped from fan-out)"
     done
+    if [ -f "$prevd/score.md" ]; then
+      # score arithmetic — the dim table's raws must sum to the filed TOTAL
+      # (pipeline-integrity H10 owns verdict-vs-content; the sum is arithmetic)
+      dimsum=$(awk -F'|' '/^\|[[:space:]]*[A-E][0-9]+[[:space:]]*\|/ {v=$3; gsub(/[^0-9]/,"",v); t+=v} END{print t+0}' "$prevd/score.md" 2>/dev/null)
+      filedtot=$(grep -oE 'TOTAL: *[0-9]+' "$prevd/score.md" | grep -oE '[0-9]+' | head -1)
+      [ -n "$filedtot" ] && [ "${dimsum:-0}" -gt 0 ] && [ "$dimsum" != "$filedtot" ] && \
+        echo "   ! advisory: ch.$((chnum-1)) score.md dim-table sums to $dimsum but files TOTAL $filedtot — the verdict doesn't carry its own arithmetic"
+      # AUTHOR-SCORE — the metric of record must be filled, not templated or absent
+      if ! grep -q 'AUTHOR-SCORE' "$prevd/score.md"; then
+        echo "   ! advisory: ch.$((chnum-1)) score.md carries no AUTHOR-SCORE row — the metric of record is absent"
+      elif grep -qE 'AUTHOR-SCORE:\*\*[[:space:]]*<' "$prevd/score.md"; then
+        echo "   ! advisory: ch.$((chnum-1)) score.md AUTHOR-SCORE still carries the unfilled placeholder — the author's number never landed"
+      fi
+    fi
+    # first-pass-log row — the survivorship ledger must carry the prev chapter
+    fpl="$tools_dir/../../story-bible/scores/first-pass-log.md"
+    [ -f "$fpl" ] && ! grep -qE "^[[:space:]]*\|?[[:space:]]*[0-9-]+[[:space:]]*\|[[:space:]]*0*$((chnum-1))[[:space:]]*\|" "$fpl" && \
+      echo "   ! advisory: ch.$((chnum-1)) absent from first-pass-log.md — the survivorship ledger dropped a row"
   else
     echo "FAIL: ch.$((chnum-1)) has no sidecar dir (work/chapters/ch-$(printf '%03d' $((chnum-1)))/) — the post-gate chain left no artifacts"
     fail=1
   fi
+fi
+
+# === registry + trigger advisories (2026-11-09 — the scope-gap sweep) ===
+# The checks below are pure parse — they print `!` rows the gate converts
+# to ledger entries (Step 1). None of them reads prose for meaning.
+
+# conditional-subagent trigger audit — the fan-out's conditional members
+# fire on declared triggers; a trigger nobody prints can drop silently
+# (same fault-class as H7's dropped checker files). Phase-close →
+# bible-audit (+ story-health); declared halfway → story-health
+# drift-gate; every-4th → refiner standing-sample.
+if [ -n "$chnum" ]; then
+  for ph in "$tools_dir"/../../story-bible/arcs/*/phase-*.md; do
+    [ -f "$ph" ] || continue
+    hi=$(head -1 "$ph" | grep -oE 'ch\.?[[:space:]]*[0-9]+[[:space:]]*[–-][[:space:]]*[0-9]+' | grep -oE '[0-9]+$')
+    [ -n "$hi" ] && [ "$chnum" -eq "$hi" ] && \
+      echo "   ! advisory: ch.$chnum closes a phase per $(basename "$ph") — bible-audit + story-health + refiner phase-boundary triggers fire (chapter-gate conditional fan-out)"
+    hw=$(grep -oE 'Halfway chapter:\*\*[[:space:]]*ch\.?[[:space:]]*[0-9]+' "$ph" | grep -oE '[0-9]+$')
+    [ -n "$hw" ] && [ "$chnum" -eq "$hw" ] && \
+      echo "   ! advisory: ch.$chnum is the phase's declared halfway chapter per $(basename "$ph") — story-health drift-gate fires"
+  done
+  [ "$((chnum % 4))" -eq 0 ] && \
+    echo "   ! advisory: ch.$chnum is a 4th-chapter — the refiner standing-sample trigger fires (chapter-gate conditional fan-out)"
+fi
+
+# blind-pairs presence — corpus novels owe ch-NNN/blind-pairs.md (SI-10;
+# the scorer files 'BLIND: unanchored' honestly so absence never fails —
+# an unanchored sit-test is a skipped prep, not a clean one)
+if [ -n "$CORPUS_HINT" ] && [ -f "$loadsfile" ] && grep -qiE "$CORPUS_HINT" "$loadsfile" \
+   && [ ! -f "${f%.txt}/blind-pairs.md" ]; then
+  echo "   ! advisory: corpus loads declared but no blind-pairs.md — the SI-10 sit-test prep was skipped (chapter-gate Step 1)"
+fi
+
+# INDEX audit — the card registry is data, not prose: every index row's
+# file cell must resolve, and every card file under an indexed dir must
+# carry a row. pipeline-integrity owns the third direction (a card the
+# chapter cites having no row) — these two are a parse, not a read.
+IDXROOT="$tools_dir/../../story-bible"
+if [ -d "$IDXROOT/index" ]; then
+  python3 - "$IDXROOT" <<'PYX'
+import re, sys, os, glob
+root = sys.argv[1]
+idxfiles = glob.glob(os.path.join(root, 'index', '*.md'))
+for f in idxfiles:
+    for m in re.finditer(r'(?m)^\s*\|\s*`([^`\n]+\.md)`', open(f).read()):
+        if not os.path.isfile(os.path.join(root, m.group(1))):
+            print(f"   ! INDEX-DEAD-ROW {os.path.basename(f)}: `{m.group(1)}` resolves to no file")
+idxtext = '\n'.join(open(f).read() for f in idxfiles)
+for f in glob.glob(os.path.join(root, '*', '*.md')):
+    d, b = os.path.basename(os.path.dirname(f)), os.path.basename(f)
+    if b.startswith('_') or d in ('index', 'audit', 'archive'):
+        continue
+    if os.path.isfile(os.path.join(root, 'index', d + '.md')) and b not in idxtext:
+        print(f"   ! INDEX-UNROWED {d}/{b} — card file carries no index row")
+PYX
+fi
+
+# GROWTH-hold streak — growth-ledger.md declares its own cadence law
+# ('—' rows = declared holds; three consecutive = check fails). The
+# emotion checker's §1.7 cadence audit owns the lane call; the streak
+# count is a parse. Armed only where the ledger itself declares the rule.
+GLF="$IDXROOT/growth-ledger.md"
+if [ -f "$GLF" ] && grep -qE 'consecutive.{0,10}—|—.{0,10}hold' "$GLF"; then
+  python3 - "$GLF" <<'PYL'
+import re, sys
+streak = {}
+for line in open(sys.argv[1]):
+    m = re.match(r'\s*\|\s*[0-9]+\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|', line)
+    if not m: continue
+    who, lane = m.group(1).strip(), m.group(2).strip()
+    if lane.startswith('—'):
+        streak[who] = streak.get(who, 0) + 1
+    else:
+        streak[who] = 0
+for who, n in streak.items():
+    if n >= 3:
+        print(f"   ! GROWTH-HOLD {who}: {n} consecutive '—' hold rows — the ledger's own cadence law (max 2) fails")
+PYL
 fi
 
 if [ $fail -eq 0 ]; then echo "PASS: hard gates clean"; else exit 1; fi

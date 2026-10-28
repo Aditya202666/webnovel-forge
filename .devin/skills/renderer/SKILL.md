@@ -316,7 +316,9 @@ escalate it.
 ## Step 5 — The pack audit (mandatory, before delivery)
 
 The renderer convicts its own pack — same doctrine as the plan's
-pre-gate self-audit:
+pre-gate self-audit. Its verdicts land in the pack's `## Pack Audit`
+block (Step 6) — one row per check; an audit that leaves no rows is
+the audit that never ran:
 
 1. **Coverage** — every manifest entity render-lined; every scene
    PAINTed; every speaker CHANNEL'd; every DISPLAY rendered. A
@@ -334,6 +336,38 @@ pre-gate self-audit:
    not cadence (the plan-prose rule applies here).
 6. **Zero contradictions** — no pack detail contradicts a locked
    card, an established fact, or a prior on-page render.
+7. **Mechanical floor (added 2026-11-09 — the registry classes a
+   diff settles before the hostile layer ever sees them):**
+   - **Naming-map diff** — every manifest entity's CHANNELS
+     name-row carries `narration-names.md`'s pinned form verbatim +
+     its carrier state (landed / metonym / lands-this-chapter). The
+     NAMING_GATE parse is the rule: a metonym the registry never
+     pinned, or a name-form pinned where the registry still holds a
+     metonym, is the same fault-class as a canon-name leak — caught
+     at pack price, not draft price.
+   - **Sweep-evidence anchors** — every `ch-NNN:` cite in the
+     Consistency Sweep carries a verbatim-quoted span, not a bare
+     line-number (the CITE_GATE discipline: an anchored cite is
+     grep-verifiable stale in one pass; a number dies on every
+     revision). A cite that resolves nowhere is a fabricated sweep
+     row.
+   - **PRE-LOAD honesty** — every path the pack's `**PRE-LOAD:**`
+     row names resolves on disk, and the row covers the
+     `load-index.md` §`renderer` ALWAYS-FULL set (the loads-used
+     contract binds this declaration too — a phantom file or a
+     skipped mandatory load is the same dropped-step class
+     LOADS_PATH_GATE/DECL_GATE fail downstream).
+   - **Age derivations** — every person render-line asserting an
+     age derives it from the card's `Born:` + calendar.md's current
+     in-world date (the DOB_GATE rule at pack level — the line names
+     its source row, never a vibe).
+   - **Custody hand-off** — a prop's holder at a scene's entry
+     equals the holder the previous scene's STATES row logged at
+     exit (a prop that teleports between scene-packs is the
+     custody-inversion class — diffable inside the pack's own rows).
+   - **Forge-flag closure** — every `NEW` manifest row at
+     needed-depth ≥ medium lands in Forge-Flags with a status or has
+     its card — a manifest-vs-flags membership diff, not a hunt.
 
 ## Step 6 — Write `work/chapters/ch-NNN/render-pack.md`
 
@@ -370,6 +404,11 @@ SCENE <n> — <where> (<chars>)
 
 ## Forge-Flags
 <entities routed to owning skills — status: built / deferred (author)>
+
+## Pack Audit
+<the Step 5 verdicts — one row per check: `check | hunted | verdict`;
+"clean" rows name what was hunted (the rereads.md receipt doctrine —
+the audit that leaves no rows is the audit that never ran)>
 
 ## Open Questions
 <what only the author could pin — asked and answered, or carried as

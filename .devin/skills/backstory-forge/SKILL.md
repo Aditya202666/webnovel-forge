@@ -113,6 +113,16 @@ the wound + one key event, enough to place them in their era.
 4. **Handoff note:** if a Personality Spec exists, verify the new
    history feeds its wound's-rule — if they diverge, flag the mismatch
    openly (the spec may need re-running).
+5. **Mechanical lock-check (mandatory — greps, not vibes):** the landed
+   `## Backstory` block carries every template field (wound event →
+   cluster → rule → fragment · formative people · key events ·
+   self-story shape · present map · secrets) — a missing row is a
+   dropped wave. **Era math:** every "key event @ age" implies a year
+   (card `Born:` + age) — check the implied years sit inside
+   `timeline.md`/`calendar.md`'s established chronology (no
+   wound-event dated after story-open; no collision with shipped
+   canon dates). Collisions surface in chat, never ship silent.
+   Append the `index/backstories.md` row for the landed block.
 
 ### The block that lands
 

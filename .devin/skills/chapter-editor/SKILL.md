@@ -28,7 +28,12 @@ the story is told. The reader experience check identifies what's wrong; you fix 
 §`chapter-editor` — the index row binds; cards resolve through
 `story-bible/index/`. **Plus, always:** `story-bible/style.md`
 (template-resolved — under `Template:` follow the stub to
-`templates/<name>/style.md`) + `story-bible/checker-config.md`.
+`templates/<name>/style.md`) + `story-bible/checker-config.md` +
+`story-bible/narration-names.md` + the chapter's
+`work/chapters/ch-NNN/conventions-ok` + `render-pack.md` (when they
+exist — the naming/custody/surface registries an edit must keep
+true; an edit that quietly swaps a pinned name-form or moves a
+custody holder is a registry fault, not prose polish).
 
 **Config sovereignty (added 2026-10-11):** no edit may impose a style
 the novel didn't pin. Every line-level purge/rhythm/polish rule below
@@ -138,7 +143,20 @@ Run these passes in order. Each pass is focused — don't try to fix everything 
   position through every scene — no locomotion while last-seen seated
   without a rendered stand/move transition. The checker's body-state
   audit flags the literal cases; implied positions are the editor's eye.
-- Cross-reference against the story bible
+- **Registry diff (added 2026-11-09 — deterministic, not a prose
+  hunt):** every name-form the edit touched still matches
+  `narration-names.md`'s pinned form + carrier state (the NAMING_GATE
+  rule — a metonym the registry never pinned, or a canon-name swapped
+  in as a "fix," is a registry fault); every conventions-ok-declared
+  surface the edit touched (naming-map rows, custody holders, quota
+  counts) still holds — an edit that moves one updates the receipt in
+  the same pass (the writer's Step 5.5 evidence-artifact sweep applies
+  to editor deltas too).
+- Cross-reference the surfaces the edit TOUCHED against the story
+  bible — the entities, claims, and tracker rows inside the edited
+  regions. Scoped, not whole-bible: the full-set reload is the
+  chapter-gate's job; an edit's consistency scope is its delta plus
+  the registries above.
 - Fix any contradictions flagged by the consistency checker
 - Ensure character voices match their profiles
 - Ensure terminology matches the glossary
@@ -177,7 +195,15 @@ gates still pass:
 
 - **Re-run the flagging gate** — whichever check raised the issue
   re-runs on the edited text (the fix must actually fix).
-- **Re-run chapter-check.sh** — hard gates re-verify clean.
+- **Fix-region re-hunt (added 2026-11-09 — the adjacency class):** the
+  edited stretch ±1 paragraph re-runs the check families the delta can
+  interact with (never-words, register shapes, POV/knowledge walls,
+  canon nouns — the writer's fix-region rule, same class). A clean
+  re-run of only the flagging check misses collisions the edit itself
+  introduced.
+- **Re-run chapter-check.sh** — hard gates re-verify clean (the
+  NAMING_GATE layer is inside it — a name-registry break is
+  mechanical where armed).
 - **Re-sync rule:** if the edit changed a *stated fact* (a coin spent,
   a name, a location, a wound, a time-of-day), the affected tracker
   rows get re-verified/updated — prose edits can orphan ledger rows
@@ -192,6 +218,11 @@ gates still pass:
   armed PACK_GATE.
 - **notes.md check-log updated** — the fix + re-check results append
   to the chapter's audit trail.
+- **Gates receipt in edit-report.md (added 2026-11-09):** the report's
+  `## Post-edit gates` block carries the results verbatim — flagging-
+  gate re-run, chapter-check.sh verdict, registries re-verified,
+  trackers re-checked, receipts updated. A gate with no row is a gate
+  that never ran (the rereads.md doctrine).
 
 If the author asks you to change any of these, confirm explicitly: "This changes the plot/emotional arc/reveal plan. Are you sure?"
 
@@ -254,6 +285,13 @@ work/chapters/ch-X/
 - Before: [N] words
 - After: [N] words
 - Change: [+/-N] ([+/-X]%)
+
+## Post-edit gates
+- flagging-gate re-run: [check re-run — verdict]
+- chapter-check.sh: [PASS / FAIL — summary]
+- registries re-verified: [narration-names forms / conventions-ok rows / render-pack surfaces touched]
+- trackers re-checked: [list — or "none touched"]
+- receipts updated: [conventions-ok / engines.md / render-pack.md — or "none touched"]
 
 ## Remaining Issues
 - [Issues that couldn't be fixed without changing plot — flag for author]

@@ -44,6 +44,18 @@ When run as part of a chapter audit, this checker executes as a
 
 ## Hunts (all mandatory, every chapter)
 
+*(Scope note 2026-11-09 — existence vs content: where the novel's
+`checks.conf` arms the matching key, the mechanical layer already
+hard-fails missing or malformed artifacts — `ENGINES_GATE`,
+`PACK_GATE`, `REGDIFF_GATE`, `REREADS_GATE`, `PLAN_AUDIT_GATE`,
+`PLAN_HOSTILE_GATE`, `CLAIMS_GATE`, `BEATS_GATE`, `CONV_GATE`,
+`SYNC_GATE`, `NOTES_GATE`, `WAIVER_GATE` (cite + row existence),
+`LOADS/DECL/LOADS_PATH/USEDCITE_GATES` (load claims + paths +
+used-at quotes). Don't re-file the absence/missing-marker rows the
+tool already emitted — an existing file is where your audit starts.
+Your findings begin where its parse stops: content, coverage, and
+claims that resolve-but-lie.)*
+
 ### H1 — Loads vs. claimed loads
 Read `work/chapters/ch-NNN/loads-used`. Every PRE-LOAD row must name a
 real file that exists and was plausibly opened (not a directory glob
@@ -162,6 +174,14 @@ there (a `ch-NN` row, a dated entry, a flipped status). A stamp row
 that says `updated` against a tracker with no ch.N trace = finding.
 `unchanged (why)` rows get spot-checked too — a tracker the chapter
 obviously moved can't be "unchanged."
+*(Scope note 2026-11-09: where `SYNC_GATE` is armed, sync.md's
+per-member disposition and the ch.N mark inside each stamped file
+are already machine-verified — the notes.md stamp's line-presence is
+that gate's floor, don't re-file it. This hunt owns what the parse
+can't see: a `stamped` row whose mark is technically present but
+semantically wrong (the row sits in the wrong section, the tracker
+moved without an entry), and `unchanged (why)` rows covering
+trackers the chapter obviously moved.)*
 
 ### H7 — Audit-dir completeness
 `audit/` must carry a non-empty file per mandatory checker:

@@ -339,7 +339,13 @@ ALWAYS: `style.md` · `checker-config.md` · `calendar.md` + `timeline.md`
 
 ALWAYS: `style.md` · `chapter-pipeline.md` · `calendar.md` +
 `timeline.md` · `characters/habits-and-tells.md` ·
-`established-facts.md` · `pending-ledger.md` · `edit-report.md`
+`established-facts.md` · `pending-ledger.md` · `narration-names.md`
+(the registry the edit must not break — a swapped name-form is a
+registry fault the next gate misattributes to the draft) ·
+`work/chapters/ch-NNN/conventions-ok` + `render-pack.md` (when they
+exist — the writer's naming/custody lock + the renderer's surface
+spec; an edit that changes a declared surface re-verifies or updates
+the receipt in the same pass) · `edit-report.md`
 
 ### `story-health` — the holistic tail
 
@@ -483,7 +489,8 @@ than a backdrop (added 2026-10-11)
 
 ### The forges — card-context loads
 
-`ability-forge` / `creature-forge` / `item-forge` / `location-forge` /
+`ability-forge` / `character-forge` / `creature-forge` / `item-forge` /
+`location-forge` /
 `org-forge` / `power-system-forge` / `personality-forge` /
 `backstory-forge` / `voice-forge` / `relationship-forge` /
 `antagonist-forge` / `map-forge` / `tech-forge` / `theme-forge` /
@@ -493,7 +500,10 @@ ALWAYS: `director-brief.md` (the creation directive — never forge
 without it) · `contract.md` (the story contract — every card should
 pay toward it) · `meta.md` (voice/register) · the owning-category index
 row (`index/powers.md`, `index/creatures.md` … — sibling cards for
-texture + no name-collision) · the parent-system card if the card
+texture + no name-collision) · `narration-names.md` + `glossary.md`
+(the on-page name registries — a minted name colliding with a live
+term or a POV-side label is a collision the category index can't see;
+added 2026-11-09) · the parent-system card if the card
 lives inside a lane (`index/` carries the tree)
 
 RESOLVE `LIBRARY` (author-locked 2026-10-15 — always fires for
@@ -511,6 +521,12 @@ conventions) · `calendar.md` (age-band = Born: + current date) ·
 `index/characters.md` (the Personality Spec lives in
 `characters/<name>.md`) · shipped `work/chapters/*.txt` (the
 on-page-evidence wave reads real prose, not trackers)
+
+`character-forge` adds (added 2026-11-09 — its row was dropped in the
+god-file split): `calendar.md` (`Born:` = current in-world year −
+picked age — the DOB math happens at lock) ·
+`characters/habits-and-tells.md` + `checker-config.md` (the seed
+targets the lock updates)
 
 `org-forge` adds (added 2026-10-11): `reference-library/org-craft/
 INDEX.md` always (the design checklist §D + lifecycle stage are
