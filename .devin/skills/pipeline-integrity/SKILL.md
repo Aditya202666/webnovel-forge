@@ -32,8 +32,11 @@ When run as part of a chapter audit, this checker executes as a
 - **Cold context** — no shared memory with the writer or other
   checkers; writer notes and prior PASSes are allegations, never
   evidence.
-- **Findings file mandatory** — `work/chapters/ch-NNN/audit/pipeline.md`,
-  schema `id | line# | verbatim quote | rule | fix-direction`, rows
+- **Findings file mandatory** — `work/chapters/ch-NNN/audit/pipeline.md`
+  (canonical name — the legacy variant `pipeline-integrity.md` is
+  accepted by the gate's glob for already-filed chapters; new chapters
+  file `pipeline.md`), schema
+  `id | line# | verbatim quote | rule | fix-direction`, rows
   tagged `ARTIFACT` (a file claim) or `BIBLE` (a tracker claim).
 - **No flag-only findings** — every row carries a fix-direction;
   "minor" is not a disposition.

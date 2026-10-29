@@ -271,5 +271,17 @@ out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/plan.md" 2>&1); r
   || { bad "complete plan FAILs"; echo "$out" | sed 's/^/       /'; }
 rm -f "$nov/work/chapters/ch-003/plan.md"
 
+# 21. CONV content — a naming-map pin fabricated vs the registry advisories
+printf 'CONV_GATE=1\n' > "$nov/work/tools/checks.local.conf"
+printf 'naming-map:\n  Aldous Vern → the doorway-keeper — metonym\n  Aldous Vern → the doorway that didn'"'"'t kneel — metonym\n  Posy → the little girl — lands this chapter\n' > "$nov/work/chapters/ch-003/conventions-ok"
+out=$(FORGE_TOOLS_DIR="$nov/work/tools" bash "$GATE" "$nov/work/chapters/ch-003.txt" 2>&1)
+{ echo "$out" | grep -q 'the doorway-keeper.*unattested'; } \
+  && ok "fabricated naming pin advisories" \
+  || { bad "fabricated pin passed"; echo "$out" | grep -i "conv\|unattested" | sed 's/^/       /'; }
+{ ! echo "$out" | grep -qE '(little girl|didn.t kneel).*unattested'; } \
+  && ok "attested + declared-new pins pass" \
+  || { bad "legitimate pin flagged"; echo "$out" | grep -i unattested | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/conventions-ok" "$nov/work/tools/checks.local.conf"
+
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]

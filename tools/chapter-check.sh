@@ -1511,6 +1511,31 @@ fi
 if [ "${CONV_GATE:-0}" -eq 1 ] && [ -f "$convfile" ]; then
   convrows=$(grep -cvE '^\s*(#|$)' "$convfile")
   [ "$convrows" -lt 3 ] && echo "   ! advisory: conventions-ok carries $convrows content rows — a ceremonial receipt is no lock (naming-map / custody / quotas must be real)"
+  # naming-map attestation — each pinned form must exist in
+  # narration-names.md somewhere (a fabricated form is a receipt lying);
+  # forms the receipt itself declares minted/landed this chapter exempt.
+  python3 - "$convfile" "$tools_dir/../../story-bible/narration-names.md" <<'PYV'
+import re, sys
+try:
+    conv = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+    reg = open(sys.argv[2], encoding='utf-8', errors='replace').read()
+except OSError:
+    sys.exit(0)
+nm = re.search(r'naming-map:(.*?)(?=\n\S|\Z)', conv, re.S)
+if not nm:
+    sys.exit(0)
+for m in re.finditer(r'^\s*([A-Z][\w ]+?)\s*→\s*(.+)$', nm.group(1), re.M):
+    ent, rest = m.group(1).strip(), m.group(2)
+    if re.search(r'minted|lands this chapter|goes legal|self-name|NEW|fence', rest, re.I):
+        continue
+    forms = re.split(r'\s*/\s*|→', rest.split('—')[0])
+    for fm in forms:
+        fm = fm.strip().strip('"\'').strip()
+        if len(fm) < 4 or fm in ent:
+            continue
+        if not re.search(r'\b' + re.escape(fm) + r'\b', reg, re.I):
+            print(f'   ! advisory: conventions-ok pins "{ent} → {fm}" but "{fm}" is unattested in narration-names.md — a fabricated form or an unpinned minting (disposition: pin it or mark it NEW)')
+PYV
 fi
 [ "$BEATS_GATE" -eq 1 ] && [ "${beatcount:-0}" -gt 0 ] && [ ! -f "$beatsfile" ] && { echo "FAIL: $beatcount compressed-action candidates unverified (no $beatsfile)"; fail=1; }
 [ "$LOADS_GATE" -eq 1 ] && [ ! -f "$loadsfile" ] && { echo "FAIL: no loads-used log ($loadsfile)"; fail=1; }

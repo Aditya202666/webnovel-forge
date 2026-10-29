@@ -830,7 +830,7 @@ draft.
 
 ### Step 0 — Mechanical pre-pass (added 2026-11-09)
 
-Before any subagent spawns, run `tools/plan-check.sh work/chapters/ch-NNN/plan.md`
+Before any subagent spawns, run `work/tools/plan-check.sh work/chapters/ch-NNN/plan.md`
 — its rows are the mechanical-registry classes the review shouldn't
 spend context on (never-on-page bible-terms, bare `#NN` refs, PRE-LOAD
 gaps vs the writer's Step-0 list, missing risk-register). Every row

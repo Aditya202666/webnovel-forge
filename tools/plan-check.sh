@@ -26,7 +26,9 @@ fail=0
 # narration-names.md rows marked `never on-page|bible-term` — the term is
 # banned in plan narration-text the same as prose text.
 reg="$BIBLE/narration-names.md"
-if [ -f "$reg" ]; then
+if [ ! -f "$reg" ]; then
+  echo "   ! advisory: narration-names.md unresolved (NOVEL=$NOVEL) — bible-term class skipped"
+else
   python3 - "$f" "$reg" <<'PYV'
 import re, sys
 planf, regf = sys.argv[1], sys.argv[2]
@@ -43,6 +45,7 @@ for m in re.finditer(r'^\s*-\s+(.+?)\s*→\s*(.+?)(?=\n\s*-|\n##|\Z)', sec, re.M
         continue
     banned += [t for t in re.findall(r"[A-Z][a-zA-Z']+", re.sub(r'\(.*?\)', '', left)) if len(t) >= 3]
     banned += re.findall(r'"([A-Z][a-zA-Z\'-]+)"', left + ' ' + right)
+found = 0
 for t in sorted(set(banned)):
     # case-insensitive + compound-aware — "attunement-read"/"an Attunement"
     # are the same banned term; the registry pins the capitalized form
@@ -50,7 +53,8 @@ for t in sorted(set(banned)):
             if re.search(r'\b' + re.escape(t) + r'[-\w]*\b', l, re.I)]
     if hits:
         print(f'PLAN-CHECK: bible-term "{t}" in plan narration-text at lines {hits[:5]} — never-on-page vocabulary')
-        sys.exit(1)
+        found = 1
+sys.exit(found)
 PYV
   [ $? -eq 1 ] && fail=1
 fi
@@ -59,10 +63,14 @@ fi
 # ledger/file context (#61 could be pending-ledger or emotional-map) ──────
 bare=$(python3 - "$f" <<'PYV'
 import re, sys
-ctx = re.compile(r'[a-zA-Z0-9_-]+\.md|ledger|log-|book|map|registry|board|stack|pending|constraint', re.I)
+# a #NN is namespaced when a ledger/file word sits on the line — and the
+# loose words (pending / constraint, which double as English) sit within
+# ~30 chars of the cite, not merely somewhere on the line
+file_ctx = re.compile(r'[a-zA-Z0-9_-]+\.md|ledger|log-|book|map|registry|board|stack', re.I)
+near_ctx = re.compile(r'(?:pending|constraint)[\w\s-]{0,25}$', re.I)
 for i, l in enumerate(open(sys.argv[1], encoding='utf-8', errors='replace'), 1):
     for m in re.finditer(r'#(\d+)', l):
-        if not ctx.search(l):
+        if not file_ctx.search(l) and not near_ctx.search(l[:m.start()]):
             print(f'{i}: {l.strip()[:90]}')
             break
 PYV
@@ -106,7 +114,7 @@ PYV
 fi
 
 # ── 4. risk-register section ─────────────────────────────────────────────
-grep -qiE '^#{1,3}.*risk' "$f" || { echo "PLAN-CHECK: no risk-register section — the plan's own risk surface is unpinned"; fail=1; }
+grep -qiE '^#{1,3}.*\brisk' "$f" || { echo "PLAN-CHECK: no risk-register section — the plan's own risk surface is unpinned"; fail=1; }
 
 [ $fail -eq 0 ] && echo "PLAN-CHECK: clean"
 exit $fail

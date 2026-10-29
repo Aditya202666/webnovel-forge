@@ -345,6 +345,9 @@ sections — or `none stocked for <class>`]
      in-world year (`calendar.md` current year − picked age — show the
      arithmetic). `DOB_GATE` greps the *string*; this check verifies
      the *value* — `Born: [in-world year…]` is a FAIL.
+     **Non-card files** under `characters/` (ensemble/tracker files
+     like `habits-and-tells.md`) declare `**Born: n/a**` — the gate's
+     opt-out marker; a bare missing `Born:` FAILs.
    - **Template fields present** — `Card status`, `Detail level`,
      `Battery`, `Waves run`, `Library refs`, and every `##` section of
      the card template exist and are filled (`unknown` where a wave
