@@ -35,6 +35,36 @@ error in the draft = rewrite + re-gate, worse than this hour). The
 question isn't whether the gate should run — it's whether its tail-cost
 is bounded. It isn't.
 
+## Phase-timing breakdown — ch-009, measured end-of-run
+## (this table is the per-chapter tracking format; fill a row per chapter)
+
+| Phase | Span | Cost | What ran |
+|---|---|---|---|
+| Direction (brief) | ~17:11→17:20 | ~10min | director-brief filed |
+| **Planning** | ~17:20→18:14 | **~54min** | planner waves → §5.4 self-audit → §5.5 hostile review R1 (17:41) → fix → verify R1 (17:58) → fix → verify R2 (18:14) — **3 cold subagent rounds** |
+| Render | 18:14→18:20 | ~6min | render-pack.md |
+| **Drafting** | 18:20→18:44 | ~24min | prose + 4 rereads + sync — **the actual writing** |
+| **Chapter-gate** | 18:44→~19:15 | ~30min+ | mechanical re-runs · pipeline-integrity (18:56) · prose-integrity nitpick+dialogue+emotion (19:02-03) · consistency-check (19:10) · receipts refresh (19:00-19:09) |
+| Recheck + scorer + director | ~19:15→? | est. +20-30min | — |
+| **Total (projected)** | 17:11→~19:45 | **~2h15-2h30** | ~60% verification, ~10% drafting |
+
+**Reading it:** the plan-gate (~54min) is the single biggest block —
+3 cold subagent rounds at ~15-18min each, each re-loading the full
+~40-file set. The chapter-gate (~30min) is 4 checker contexts run
+serially. Drafting (~24min) is a tenth of the total — the cost is
+concentrated in hostile verification, by design; the lever is *fewer
+findings reaching the gates* (front-loading via plan-check / NAMING /
+conv checks), not faster gates.
+
+**Compressible vs designed:**
+- Compressible: verify-round count (better first-pass quality →
+  fewer findings → cap-3 rarely hits); checker parallelism (the 4
+  contexts write disjoint files / hold independent verdicts — could
+  fan out); the mutable-plan problem (plan.md edited at 19:02 *during*
+  the gate — needs a hash-pin at gate-start).
+- Not compressible: a hostile fresh-eyes read is cold-context by
+  definition (~15-20min floor per round) — the guarantee's price.
+
 ## The three real defects (distinct from designed cost)
 
 ### D1 — The verify loop's per-round cost (capped, not unbounded — corrected)
