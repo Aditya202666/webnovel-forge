@@ -1538,6 +1538,16 @@ for m in re.finditer(r'^\s*([A-Z][\w ]+?)\s*→\s*(.+)$', nm.group(1), re.M):
         if not re.search(r'\b' + re.escape(fm) + r'\b', reg, re.I):
             print(f'   ! advisory: conventions-ok pins "{ent} → {fm}" but "{fm}" is unattested in narration-names.md — a fabricated form or an unpinned minting (disposition: pin it or mark it NEW)')
 PYV
+  # registry-version stamp — the lock declares `narration-names @ N` (the
+  # line-count it read); a registry that moved since = the lock pinned
+  # against stale pins (the "the reach" class — a pin landed mid-cycle and
+  # the draft violated it 3×). Advisory: re-derive the naming-map.
+  regf="$tools_dir/../../story-bible/narration-names.md"
+  stamp=$(grep -oE 'narration-names @ [0-9]+' "$convfile" | grep -oE '[0-9]+$')
+  if [ -n "$stamp" ] && [ -f "$regf" ]; then
+    live=$(wc -l < "$regf" | tr -d ' ')
+    [ "$stamp" != "$live" ] && echo "   ! advisory: conventions-ok locked against narration-names @ $stamp lines, live file is $live — the registry moved; re-derive the naming-map"
+  fi
 fi
 [ "$BEATS_GATE" -eq 1 ] && [ "${beatcount:-0}" -gt 0 ] && [ ! -f "$beatsfile" ] && { echo "FAIL: $beatcount compressed-action candidates unverified (no $beatsfile)"; fail=1; }
 [ "$LOADS_GATE" -eq 1 ] && [ ! -f "$loadsfile" ] && { echo "FAIL: no loads-used log ($loadsfile)"; fail=1; }
@@ -1610,6 +1620,28 @@ if [ "${PLAN_HOSTILE_GATE:-0}" -eq 1 ]; then
       echo "FAIL: $revf carries no finding/verdict marker — a ceremonial plan-review"; fail=1
     else
       grep -qiE 'LOADED|load-set|files read' "$revf" || echo "   ! advisory: $(basename "$revf") omits the §5.5 load-set declaration — the checker's hunt re-derives it"
+    fi
+    # receipt-freshness — a review/verify receipt written after sync.md
+    # was filed post-draft: the pass ran but wasn't receipted when it
+    # mattered. A DISCLOSURE header is disclosed debt (advisory); silent
+    # retro-filing is the skip-class wearing a file's clothes (FAIL).
+    syncf="${f%.txt}/sync.md"
+    if [ -f "$syncf" ]; then
+      for rf in "${f%.txt}"/plan-review-*.md "${f%.txt}"/plan-verify-*.md "${f%.txt}"/plan-delta*-verify*.md; do
+        [ -f "$rf" ] || continue
+        [ "$rf" -nt "$syncf" ] || continue
+        if grep -qi 'DISCLOSURE' "$rf"; then
+          echo "   ! advisory: $(basename "$rf") retro-filed after sync.md — disclosed debt, but file-on-write is the rule"
+        else
+          echo "FAIL: $(basename "$rf") filed after sync.md — the review ran but left no timely receipt; file-on-write is the rule"; fail=1
+        fi
+      done
+    fi
+    # plan-check receipt — the mechanical pre-pass must leave evidence
+    # somewhere in the chapter dir (its row in the audit/notes, or its
+    # own file). ch-010's run skipped it entirely: instruction ≠ receipt.
+    if ! grep -rliE 'plan[- ]check|PLAN-CHECK' "${f%.txt}" --include='*.md' --include='*-ok' 2>/dev/null | head -1 | grep -q .; then
+      echo "FAIL: no plan-check evidence in the chapter dir — the mechanical plan pre-pass never ran"; fail=1
     fi
   fi
 fi

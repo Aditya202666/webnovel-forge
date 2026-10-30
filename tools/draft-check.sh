@@ -19,12 +19,15 @@ BIBLE="$NOVEL/story-bible"
 TOOLS_DIR="$(cd "$(dirname "$0")" && pwd)"
 fail=0
 
-# ── 1. verbatim-echo — sliding 6-gram overlap vs shipped chapters ────────
-# a 6-word run shared with a shipped chapter is a re-rendered phrase, not
-# a callback; whitelisted callback-phrases live in work/tools/echo-ok.conf
-# (audited — one row per intentional reuse, never a silent pass)
+# ── 1. verbatim-echo — shared runs vs shipped chapters ──────────────────
+# ≥7-word shared runs flag outright; 5-6-word runs flag only when they carry
+# a corpus-rare token — that's the nitpicker's real echo-class (distinctive
+# image-phrases like "chin up like a fencepost"), while generic voice-idioms
+# ("didn't make it worse or better") stay suppressed. Whitelisted callbacks
+# live in work/tools/echo-ok.conf (audited, one row per intentional reuse).
 python3 - "$f" "$d" "$NOVEL" "$TOOLS_DIR" <<'PYV'
 import re, sys, glob, os
+from collections import Counter
 draftf, d, novel, tools_dir = sys.argv[1:5]
 
 def toks(s):
@@ -41,30 +44,57 @@ if os.path.isfile(okp):
         if l:
             okph.add(' '.join(toks(l)))
 
-draft = open(draftf, encoding='utf-8', errors='replace').read()
-N = 7      # a ≥7-word shared run is a re-rendered phrase; 5-6-word
-           # overlaps are voice-consistency, not echo-faults
-seen = {}  # 7-gram -> shipped chapter name
-for sp in sorted(glob.glob(os.path.join(novel, 'work/chapters/ch-*.txt'))):
-    if os.path.abspath(sp) == os.path.abspath(draftf):
-        continue
+shipped = [sp for sp in sorted(glob.glob(os.path.join(novel, 'work/chapters/ch-*.txt')))
+           if os.path.abspath(sp) != os.path.abspath(draftf)]
+freq = Counter()
+seen7, seen5 = {}, {}
+for sp in shipped:
     t = toks(open(sp, encoding='utf-8', errors='replace').read())
+    freq.update(t)
     ch = os.path.basename(sp)
-    for i in range(len(t) - N + 1):
-        g = ' '.join(t[i:i+N])
+    for i in range(len(t) - 6):
+        g = ' '.join(t[i:i+7])
         if g not in okph:
-            seen[g] = ch
+            seen7[g] = ch
+    for i in range(len(t) - 4):
+        g = ' '.join(t[i:i+5])
+        if g not in okph:
+            seen5[g] = ch
 
+# a 5-gram flags as echo when it's DISTINCTIVE, not stock-voice:
+# ≥3 non-function tokens (image-phrases: "sleeves still over her hands"),
+# or any corpus-rare token (freq ≤3: "fencepost"=1). Generic 5-grams are
+# all-function/light runs — "in the middle of it" — and stay suppressed.
+FUNC = set("""the of and to in a an was he his it that for on with at by
+had him her is are were as be been or not but its from they them their
+she you we all into out so what when where who how than then this these
+those there here now just only even very much more most some any no
+every each both few many own same other another such can could will
+would should shall may might must do does did have has been being am
+about i me my your our us if up down over under again once""".split())
+
+def distinctive(gram):
+    t = gram.split()
+    return sum(w not in FUNC for w in t) >= 3 or any(freq[w] <= 3 for w in t)
+
+draft = open(draftf, encoding='utf-8', errors='replace').read()
 found = {}
 for i, line in enumerate(draft.split('\n'), 1):
+    if len(re.findall(r'\[[^\]]*\]', line)) >= 3:
+        continue  # stat-display rows are fixed-format by design, not echoes
     t = toks(line)
-    if len(t) < N:
-        continue
-    for j in range(len(t) - N + 1):
-        g = ' '.join(t[j:j+N])
-        if g in seen:
-            found[g] = (i, seen[g], line.strip()[:70])
-            break
+    hit = None
+    for j in range(len(t) - 6):
+        g = ' '.join(t[j:j+7])
+        if g in seen7:
+            hit = (g, seen7[g]); break
+    if hit is None:
+        for j in range(len(t) - 4):
+            g = ' '.join(t[j:j+5])
+            if g in seen5 and distinctive(g):
+                hit = (g, seen5[g]); break
+    if hit:
+        found[hit[0]] = (i, hit[1], line.strip()[:70])
 for g, (i, ch, snip) in sorted(found.items(), key=lambda x: x[1][0])[:8]:
     print(f'DRAFT-CHECK: verbatim-echo L{i} vs {ch}: "{g}" — {snip}')
 sys.exit(1 if found else 0)
@@ -115,6 +145,117 @@ for i, n, snip in found[:6]:
 sys.exit(1 if found else 0)
 PYV
 [ $? -eq 1 ] && fail=1
+
+# ── 3. tic-counts + band-conformance — the draft must sit inside the caps
+# and cadence-band conventions-ok declares (declared-vs-measured drift is a
+# receipt-truth fault: the "the way" ×7>cap-6 and em-dash-25.5-vs-~20 classes)
+conv="${f%.txt}/conventions-ok"
+if [ -f "$conv" ]; then
+python3 - "$f" "$conv" <<'PYV'
+import re, sys
+draft = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+conv = open(sys.argv[2], encoding='utf-8', errors='replace').read()
+
+hits = 0
+# literal-quoted caps: "the way" ≤6 — count word-boundary occurrences;
+# "the way" excludes path-uses (the way down/to/out/home…), its cap counts
+# the comparison-idiom "the way <subject> <verb>"
+path_words = {'down','to','out','home','back','up','in','of','through',
+              'toward','over','off','around','along','across','beyond',
+              'behind','ahead','aside','forward'}
+for m in re.finditer(r'"([^"\n|]{3,40})"\s*≤~?\s*(\d+)', conv):
+    phrase, cap = m.group(1).lower(), int(m.group(2))
+    if phrase == 'the way':
+        n = sum(1 for mm in re.finditer(r'\bthe way\s+(\w+)', draft.lower())
+                if mm.group(1) not in path_words)
+    else:
+        n = len(re.findall(r'\b' + re.escape(phrase) + r'\b', draft.lower()))
+    if n > cap:
+        print(f'DRAFT-CHECK: tic over cap — "{phrase}" ×{n} > cap {cap}')
+        hits += 1
+
+# em-dash cadence band: `em-dash: … ~LO–HI/1k` or `~N/1k`
+bm = re.search(r'em-dash[^\n]*?~?\s*(\d+)\s*[-–]\s*(\d+)\s*/1k', conv)
+sm = re.search(r'em-dash[^\n]*?~\s*(\d+)\s*/1k', conv) if not bm else None
+words = len(re.findall(r"\S+", draft))
+per1k = draft.count('—') / max(words / 1000, 1)
+if bm:
+    lo, hi = int(bm.group(1)), int(bm.group(2))
+    if not (lo - 1 <= per1k <= hi + 1):
+        print(f'DRAFT-CHECK: em-dash measured {per1k:.1f}/1k outside declared band ~{lo}–{hi}/1k')
+        hits += 1
+elif sm:
+    target = int(sm.group(1))
+    if abs(per1k - target) > 3:
+        print(f'DRAFT-CHECK: em-dash measured {per1k:.1f}/1k vs declared ~{target}/1k')
+        hits += 1
+sys.exit(1 if hits else 0)
+PYV
+[ $? -eq 1 ] && fail=1
+fi
+
+# ── 4. reserved-term context — forms the registry declares "reserved for"
+# a non-territorial entity flag when they appear in extent-context (the
+# "the reach"-class: a sense-channel's noun used for the domain's edge).
+# Reads only DECLARED reserved-rows — no inference; no reserved-rows = no-op.
+reg="$BIBLE/narration-names.md"
+if [ -f "$reg" ]; then
+python3 - "$f" "$reg" <<'PYV'
+import re, sys
+draft = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+reg = re.sub(r'\s+', ' ', open(sys.argv[2], encoding='utf-8', errors='replace').read())
+EXT = re.compile(r'\b(edge|boundary|domain|territory|rim|swallow\w*|extent|west|east|north|south|far side)\b', re.I)
+reserved = set()
+# "**the reach** — reverted to **the domain** … (reserved for X)" declares
+# the reverted form reserved; also bare "(reserved for …)" tail-contexts
+for m in re.finditer(r'\*\*"?([^"*]{3,40})"?\*\*\s*—\s*reverted to[^)]*\(reserved for', reg):
+    reserved.add(m.group(1).strip().lower())
+hits = 0
+for i, line in enumerate(draft.split('\n'), 1):
+    low = line.lower()
+    for p in reserved:
+        if p in low and EXT.search(line):
+            print(f'DRAFT-CHECK: reserved-term "{p}" in extent-context L{i} — {line.strip()[:70]}')
+            hits += 1
+            break
+sys.exit(1 if hits else 0)
+PYV
+[ $? -eq 1 ] && fail=1
+fi
+
+# ── 5. naming-map re-attestation — every pin conventions-ok declares must
+# actually appear on the page (a declared-but-absent pin is a stale lock)
+if [ -f "$conv" ]; then
+python3 - "$f" "$conv" <<'PYV'
+import re, sys
+draft = open(sys.argv[1], encoding='utf-8', errors='replace').read().lower()
+conv = open(sys.argv[2], encoding='utf-8', errors='replace').read()
+hits = 0
+inmap = False
+for line in conv.split('\n'):
+    if re.match(r'\s*naming-map\s*:', line):
+        inmap = True; continue
+    if inmap and re.match(r'\S', line) and '→' not in line:
+        inmap = False
+    if inmap and '→' in line:
+        tail = line.split('→', 1)[1]
+        # quoted spans are the forms; a bare post-arrow tail counts only
+        # when it's a clean noun-phrase (status tails like "landed per
+        # registry" / "UNSURFACED" aren't forms and never land on-page)
+        forms = re.findall(r"[`'\"]([^`'\"]{3,40})[`'\"]", tail)
+        if not forms:
+            bare = tail.strip().split('—')[0].split('·')[0].strip()
+            if re.fullmatch(r"[a-z][a-z' \-]{2,40}", bare) and \
+               not re.search(r'landed|unsurfaced|off-page|minted|per registry|NEW|dropped|absent', bare, re.I):
+                forms = [bare]
+        for form in forms:
+            if form.lower() not in draft:
+                print(f'DRAFT-CHECK: naming-map pin never lands on-page — "{form}"')
+                hits += 1
+sys.exit(1 if hits else 0)
+PYV
+[ $? -eq 1 ] && fail=1
+fi
 
 [ $fail -eq 0 ] && echo "DRAFT-CHECK: clean"
 exit $fail

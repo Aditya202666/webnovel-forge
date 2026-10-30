@@ -325,6 +325,9 @@ writing a single line:
 
   ```
   # conventions-ok — ch-NNN (writer convention lock)
+  narration-names @ <line-count at lock-time>   # the registry version
+    the lock read — the gate diffs this against the live file; a moved
+    registry means a pin landed mid-cycle and the lock is stale
   naming-map:
     <entity> → <pinned form used> — landed | metonym | lands-this-chapter
   custody:

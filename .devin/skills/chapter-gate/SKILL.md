@@ -114,6 +114,14 @@ line is a finding that must be dispositioned (verified-clean rows get
 `KEEP — traced to <file>` with the trace written). A hard-gate FAIL
 short-circuits to the fix phase — no subagents until the gates pass.
 
+**The demotion rule (2026-11-10 — check-accumulation discipline):**
+every new gate-row is a tax on every future chapter. A finding-class
+that produces **zero rows for 3 consecutive gated chapters** demotes
+into `draft-check.sh` (the writer's pre-pass owns it; the gate row
+silences-but-arms — a single violation re-arms it at full weight).
+Rows are added on evidence, removed on evidence — the gate's own
+finding-count is the metric, not the checklist's length.
+
 ## Step 2 — Fan-out (independent hostile subagents)
 
 Spawn one subagent per checker **role** — consistency-check,
@@ -207,6 +215,15 @@ New canon introduced by a fix (a name, a history detail, a number)
 goes to the owning bible file in the same pass — an unlogged fix is
 tomorrow's consistency fault.
 
+**Post-fix mechanical sweep (2026-11-10 — the fix-bypass class):**
+after the fixer applies all `FIXED` rows, run
+`work/tools/draft-check.sh work/chapters/ch-NNN.txt` before the
+recheck spawns. The fix-path is the only edit that skips the writer's
+pre-pass — a disposition can splice grammar or re-import an
+echo/tic/naming-drift no diff-window catches (ch-010's L114 doubled-
+subject shipped exactly this way). A fix that fails draft-check gets
+re-fixed here — it does not reach the recheck.
+
 ## Step 5 — Recheck loop (mandatory, non-negotiable)
 
 After fixes:
@@ -214,7 +231,7 @@ After fixes:
 1. **Verify** — every `FIXED` row re-checked against current text;
    every `KEEP`/`FALSE-POSITIVE` row re-argued. Run by an agent that
    did not apply the fixes.
-2. **Regress** — re-run `chapter-check.sh`; **re-hunt every fix
+2. **Regress** — re-run `chapter-check.sh` **and `draft-check.sh`**; **re-hunt every fix
    region fresh — the ±15-line window around each `FIXED` row, all
    check types** (register shapes, prop/continuity, grammar,
    composition CE-#, quota re-measure) — never just the diff. Repairs

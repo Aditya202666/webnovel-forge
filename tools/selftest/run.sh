@@ -229,7 +229,7 @@ out=$(gate_ch3); rc=$?
 #     plan-verify-* names are the same evidence class)
 printf 'PLAN_HOSTILE_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
 printf '# plan\nbeats here\n' > "$nov/work/chapters/ch-003/plan.md"
-printf '# self-audit\n§5.4 hunt receipts\n' > "$nov/work/chapters/ch-003/plan-self-audit.md"
+printf '# self-audit\n§5.4 hunt receipts\nPLAN-CHECK: clean\n' > "$nov/work/chapters/ch-003/plan-self-audit.md"
 out=$(gate_ch3); rc=$?
 { [ $rc -ne 0 ] && echo "$out" | grep -q 'hostile plan-review'; } \
   && ok "missing hostile plan-review FAILs" \
@@ -298,6 +298,76 @@ out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$
 { [ $rc -eq 0 ] && echo "$out" | grep -q 'DRAFT-CHECK: clean'; } \
   && ok "draft-check passes a clean draft" \
   || { bad "clean draft FAILs"; echo "$out" | sed 's/^/       /'; }
+
+# 22b. echo calibration — a 5-word DISTINCTIVE run flags (the class the
+#      nitpicker actually hunts); a generic 5-word run stays silent
+printf 'line one. His chin stayed up like a fencepost through the whole levy.\nThe middle of it all sat quiet. The middle of it all sat quiet. The middle of it all sat quiet. The middle of it all sat quiet.\n' > "$nov/work/chapters/ch-001.txt"
+printf 'line one. Her chin stayed up like a fencepost the whole walk home.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1)
+{ echo "$out" | grep -q 'verbatim-echo'; } \
+  && ok "draft-check catches a 5-word distinctive echo" \
+  || { bad "distinctive 5-gram passed"; echo "$out" | sed 's/^/       /'; }
+printf 'line one. In the middle of it all she kept walking anyway.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1)
+{ ! echo "$out" | grep -q 'verbatim-echo'; } \
+  && ok "draft-check suppresses a generic 5-gram" \
+  || { bad "generic 5-gram flagged"; echo "$out" | sed 's/^/       /'; }
+
+# 22c. tic over-cap + em-dash band-drift + naming-map absent-pin
+printf 'tics (armed caps):\n  "the way" ≤6\nem-dash: operative band ~20–26/1k\n' > "$nov/work/chapters/ch-003/conventions-ok"
+printf 'The way water finds the low seam. The way a scar tells its weather. The way the lanes take arithmetic. The way cold climbs a fence. The way a man counts a debt. The way reeds lean before rain. The way silence prices a room. Quiet filler here, plain words carrying nothing.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1)
+{ echo "$out" | grep -q 'tic over cap'; } \
+  && ok "draft-check catches a tic over its cap" \
+  || { bad "tic over-cap passed"; echo "$out" | sed 's/^/       /'; }
+{ echo "$out" | grep -q 'em-dash measured.*outside declared band'; } \
+  && ok "draft-check catches band-drift" \
+  || { bad "band-drift passed"; echo "$out" | sed 's/^/       /'; }
+printf 'naming-map:\n  Posy → the little girl — metonym\n' >> "$nov/work/chapters/ch-003/conventions-ok"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1)
+{ echo "$out" | grep -q 'naming-map pin never lands'; } \
+  && ok "draft-check catches a declared-but-absent pin" \
+  || { bad "absent pin passed"; echo "$out" | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/conventions-ok"
+
+# 22d. reserved-term — a registry-declared reserved form in extent-context
+cp "$nov/story-bible/narration-names.md" /tmp/nn-selftest.bak
+printf '\n**the hush** — reverted to **the silence** throughout (reserved for the choir-channel)\n' >> "$nov/story-bible/narration-names.md"
+printf 'line one. The hush met him at the west edge of the lane.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1)
+{ echo "$out" | grep -q 'reserved-term "the hush"'; } \
+  && ok "draft-check catches a reserved-term in extent-context" \
+  || { bad "reserved-term passed"; echo "$out" | sed 's/^/       /'; }
+printf 'line one. The hush sat over the lane a while.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1)
+{ ! echo "$out" | grep -q 'reserved-term'; } \
+  && ok "draft-check passes a lawful reserved-form use" \
+  || { bad "lawful reserved-form flagged"; echo "$out" | sed 's/^/       /'; }
+mv /tmp/nn-selftest.bak "$nov/story-bible/narration-names.md"
+
+# 23. receipt-freshness + plan-check evidence rows (PLAN_HOSTILE_GATE)
+printf 'PLAN_HOSTILE_GATE=1\n' > "$nov/work/tools/checks.local.conf"
+printf '# plan\n' > "$nov/work/chapters/ch-003/plan.md"
+printf '# self-audit\n§5.4 hunts\n' > "$nov/work/chapters/ch-003/plan-self-audit.md"
+printf '# review\n## F-1 — FLAG — a finding\n## Verdict\nship\n' > "$nov/work/chapters/ch-003/plan-review-R1.md"
+printf '# sync\n' > "$nov/work/chapters/ch-003/sync.md"
+touch -d '1 hour ago' "$nov/work/chapters/ch-003/sync.md"
+out=$(gate_ch3)
+{ echo "$out" | grep -q 'filed after sync.md'; } \
+  && ok "retro-filed review receipt FAILs" \
+  || { bad "retro-filed receipt passed"; echo "$out" | grep -i 'sync\|review' | sed 's/^/       /'; }
+{ echo "$out" | grep -q 'no plan-check evidence'; } \
+  && ok "missing plan-check evidence FAILs" \
+  || { bad "missing plan-check passed"; echo "$out" | sed 's/^/       /'; }
+printf '<!--\nDISCLOSURE (filed late)\n-->\n# review\n## F-1 — FLAG — a finding\n## Verdict\nship\n' > "$nov/work/chapters/ch-003/plan-review-R1.md"
+printf '# self-audit\n§5.4 hunts\nPLAN-CHECK: clean\n' > "$nov/work/chapters/ch-003/plan-self-audit.md"
+out=$(gate_ch3); rc=$?
+{ echo "$out" | grep -q 'retro-filed.*disclosed' && ! echo "$out" | grep -q 'FAIL.*after sync'; } \
+  && ok "disclosed retro-file advisories, not fails" \
+  || { bad "disclosed retro-file mishandled"; echo "$out" | grep -i 'sync\|review' | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/plan.md" "$nov/work/chapters/ch-003/plan-self-audit.md" \
+      "$nov/work/chapters/ch-003/plan-review-R1.md" "$nov/work/chapters/ch-003/sync.md" \
+      "$nov/work/tools/checks.local.conf"
 
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]
