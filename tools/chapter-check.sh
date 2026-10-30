@@ -1003,7 +1003,7 @@ if [ -n "$WHITELIST_FILE" ] && [ -f "$WHITELIST_FILE" ]; then
   echo "-- mid-sentence capitalized words (first-mention audit):"
   wlpat=$(grep -v '^#' "$WHITELIST_FILE" | grep -v '^$' | paste -sd'|' -)
   base='The|A|An|It|He|She|His|Her|My|Your|If|When|But|And|Or|So|Then|That|This|Not|No|Yes|In|On|At|By|For|From|To|With|We|They|Name|Now|NEW'
-  grep -oE '[a-z,] [A-Z][a-z]+' "$f" | sed 's/^. //' | sort -u | grep -vxE "$base|$wlpat" | sed 's/^/   ? /'
+  grep -oE '[a-z,] [A-Z][a-z]+(-[A-Za-z]+)*' "$f" | sed 's/^. //' | sort -u | grep -vxE "$base|$wlpat" | grep -vE '^[A-Z][a-z]+-' | sed 's/^/   ? /'
 fi
 
 echo
@@ -1096,7 +1096,7 @@ if [ "${ANCHOR_AUDIT:-0}" -eq 1 ]; then
 import re, sys
 text = open(sys.argv[1]).read()
 blocks = re.split(r'\n\*\*\*[^\n]*\n', text)
-concrete = re.compile(r'\b(stone|walls?|floor|doors?|windows?|light|dust|grass|vines?|wood|iron|sky|tower|gate|room|bed|pillars?|hands?|fingers?|hair|eyes|face|legs?|knees?|back|breath|wind|rain|smell(?:ed|s)?|cold|warm|wet|dry|rough|smooth|sharp|blood|cloth|fire|water|earth|soil|leaves|leaf|petals?|beam|crow|table|chair|bread|seeds?|roots?|branch|bark|village|field|house|doorstep|weight|shoulder|palm)\b', re.I)
+concrete = re.compile(r'\b(stone|walls?|floor|doors?|windows?|light|dust|grass|vines?|wood|iron|sky|tower|gate|room|bed|pillars?|hands?|fingers?|hair|eyes|face|legs?|knees?|back|breath|wind|rain|smell(?:ed|s)?|cold|warm|wet|dry|rough|smooth|sharp|blood|cloth|fire|water|earth|soil|leaves|leaf|petals?|beam|crow|table|chair|bread|seeds?|roots?|branch|bark|village|field|house|doorstep|weight|shoulder|palm|shelf|shelves|ground|roster|line|post|pole|flag|lantern|candle|bins|slate|pot|kettle|cart|wagon|ox|rope|book|bowl|cup|knife|chain|fence|lintel|roof|coin|cloak)\b', re.I)
 for i, blk in enumerate(blocks):
     paras = [p.strip() for p in blk.split('\n\n')
              if p.strip() and not p.lstrip().startswith('Chapter') and p.strip() != '*']
@@ -1133,10 +1133,12 @@ setpos = re.compile(r'\b(sat(?: down)?|was sitting|knelt|was kneeling|lay|was ly
 goto   = re.compile(r'\b(?:he|she|they|[A-Za-z]+ )?(?:sat (?:down|back|in|into|on|up)|knelt|lay down|dropped to|collapsed|sank (?:to|into|down))\b', re.I)
 rise   = re.compile(r'\b(stood|stood up|rose|got up|got to (?:his|her|their) feet|pushed (?:himself|herself|themselves) up|climbed (?:out|up)|slid out|slid down off|scrambled up|jumped (?:up|back))\b', re.I)
 loco   = re.compile(r'\b(walked|crossed|strode|paced|stepped (?:forward|back|toward|through|over)|ran|rushed|headed|marched|approached|backed away|went back to|went to the)\b', re.I)
+veh = re.compile(r'\b(cart|wagon|wheels?|ox|oxen|boat|sled|ship|hoof|hooves|reins?)\b', re.I)
 for n, line in enumerate(lines, 1):
     if line.strip().startswith('"') or line.strip() in ('*','***') : continue
     lm, rm = loco.search(line), rise.search(line)
-    if lm and state in ('sitting','lying','kneeling') and not (rm and rm.start() < lm.start()):
+    if lm and state in ('sitting','lying','kneeling') and not (rm and rm.start() < lm.start()) \
+            and not veh.search(line[:lm.end()]):
         print(f"   ! L{n}: locomotion while {state} — body teleported (no stand/move transition): {line.strip()[:80]}")
     if rise.search(line): state = 'standing'
     if goto.search(line):

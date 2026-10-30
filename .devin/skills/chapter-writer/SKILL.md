@@ -1175,6 +1175,16 @@ instead of full chapters.
 
 ### Step 5.4: Chapter-gate (mandatory — author-locked 2026-10-04)
 
+**Before the handoff, run the mechanical pre-gate** (added 2026-11-09):
+`work/tools/draft-check.sh work/chapters/ch-NNN.txt` — the deterministic
+scan for classes the gate's checkers hunt by eye (cross-chapter
+verbatim-echoes, underived on-page numbers). Every row resolves FIXED
+or whitelisted-in-`echo-ok.conf` (audited — one row per intentional
+callback) before the gate sees the file; `draft-check: clean` lands as
+a row in conventions-ok. Then `work/tools/chapter-check.sh` itself runs
+early for the same reason — its FAILs are cheaper at writer-time than
+gate-time.
+
 The writer never checks its own draft beyond the steps above — the
 four re-reads (4.5), the earned-page audit (4.7), and the
 writer-only self-audit (5). All further verification hands off

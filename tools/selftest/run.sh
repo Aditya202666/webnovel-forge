@@ -283,5 +283,21 @@ out=$(FORGE_TOOLS_DIR="$nov/work/tools" bash "$GATE" "$nov/work/chapters/ch-003.
   || { bad "legitimate pin flagged"; echo "$out" | grep -i unattested | sed 's/^/       /'; }
 rm -f "$nov/work/chapters/ch-003/conventions-ok" "$nov/work/tools/checks.local.conf"
 
+# 22. draft-check.sh — verbatim-echo vs shipped chapters + underived numbers
+printf 'line one. The lanes took it the way the lanes took arithmetic today.\n' > "$nov/work/chapters/ch-001.txt"
+printf 'line one. The lanes took it the way the lanes took arithmetic again.\nThe pool read 4,260 souls tonight.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'verbatim-echo'; } \
+  && ok "draft-check catches a verbatim-echo" \
+  || { bad "echo passed"; echo "$out" | sed 's/^/       /'; }
+{ echo "$out" | grep -q 'underived number'; } \
+  && ok "draft-check catches an underived number" \
+  || { bad "underived number passed"; echo "$out" | sed 's/^/       /'; }
+printf 'line one. Fresh phrasing for a new morning, nothing borrowed.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$?
+{ [ $rc -eq 0 ] && echo "$out" | grep -q 'DRAFT-CHECK: clean'; } \
+  && ok "draft-check passes a clean draft" \
+  || { bad "clean draft FAILs"; echo "$out" | sed 's/^/       /'; }
+
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]
