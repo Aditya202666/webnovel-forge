@@ -50,7 +50,7 @@ Three rules make it honest:
 
 1. **Fresh eyes, always.** The scorer runs as a dedicated subagent —
    cold context, no shared memory with the writer, the gate, or other
-   checkers. The writer's own satisfaction estimate in notes.md is an
+   checkers. The writer's own satisfaction estimate in writer-runlog.md is an
    allegation; the scorer never reads it before forming its own.
 2. **It really reads.** Full chapter top to bottom — never skimmed,
    never sampled. Phase mode reads every chapter of the phase in
@@ -235,8 +235,8 @@ removal does. Intent documents enter post-verdict only.
      verbatim (platform, date, quote) — nothing auto-generates it;
      an unpublished novel ships with `reader-signal: none` honestly.*
    ```
-   It does **not** load before the verdict: `plan.md`, `engines.md`,
-   `render-pack.md`, writer `notes.md`, the audit TALLY, prior
+   It does **not** load before the verdict: `chapter-spec.md`, `chapter-spec.md`,
+   `chapter-spec.md`, writer `writer-runlog.md`, the audit TALLY, prior
    scores — anchoring vectors, proven. Those enter at step 6.
 6. **Pass 2 — Judge pass:** each dim gets its own independent block —
    evidence quote → reasoning → score (reason-before-verdict order;
@@ -245,11 +245,11 @@ removal does. Intent documents enter post-verdict only.
    verdicts:** apply SI-4's overlay (core/front/drop-flag/ambition
    caps), dual-report capped dims, file the SI-6 verdicts (CEILING /
    DROP-RISK / CONTINUE / WATCH-FLAGS / PREDICTED-TOP-COMMENT).
-7. **Calibration tail — now it may read** plan.md + engines.md +
-   render-pack.md (when present — the declared-vs-delivered surface
+7. **Calibration tail — now it may read** chapter-spec.md +
+   chapter-spec.md (when present — the declared-vs-delivered surface
    read: which pack rows the draft rendered, which it cut, whether
    the cuts paid) + gate
-   TALLY + prior scores + notes.md: (a) **plan-fidelity note** —
+   TALLY + prior scores + writer-runlog.md: (a) **plan-fidelity note** —
    where the chapter deviated from intent and whether the deviation
    paid (informational, never a score); **+ the pace reconcile
    (2026-10-11):** declared budget (plan's `**PACE:**` field —
@@ -400,7 +400,7 @@ one more sighting = pipeline fix under the two-sighting rule">
 - Gate TALLY overlap: <which weak spots were already dispositioned>
 - New signal: <what the gate never saw>
 - Rank-check: <"better/worse than ch.N−1" — flag if contradicts totals by >±4>
-- Writer self-score vs this score: <divergence, if notes.md has one>
+- Writer self-score vs this score: <divergence, if writer-runlog.md has one>
 - Blind reveal: <win-rate vs corpus; losing classes named — filed by the caller after the verdict, never by the scorer>
 
 ## Anchor run (Pass 0 — blind)
@@ -530,7 +530,7 @@ with them:
   the gate-runner, never shared context — and never the same model
   lineage as the writer where avoidable (self-preference captures
   ~0% of achievable judgment quality).
-- **Cold context is absolute.** plan.md, engines.md, notes.md, the
+- **Cold context is absolute.** chapter-spec.md, writer-runlog.md, the
   gate TALLY, and prior scores are proven anchoring vectors (d≈0.71)
   — they enter at the calibration tail, never before the verdict. No
   "disregard this" warning substitutes for removal.

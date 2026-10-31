@@ -73,7 +73,7 @@ update — the summarizer does NOT write timeline/foreshadowing/
 reveal-plan/emotional-map itself; double-writes produce silent
 divergence. Instead:
 
-- Confirm the chapter's SYNC STAMP exists in `ch-NNN/notes.md` —
+- Confirm the chapter's SYNC STAMP exists in `ch-NNN/writer-runlog.md` —
   a missing stamp means the sync never ran; escalate, don't
   duplicate its job.
 - Flag any new bible entries needed (new characters, locations,

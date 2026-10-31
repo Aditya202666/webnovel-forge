@@ -96,7 +96,7 @@ that ignores it.
 You are not confirming a draft; you are trying to convict it. Read like
 the grumpiest reviewer who gets paid per fault found:
 
-- **Inherit nothing.** The writer's PASS claims, notes.md, compliance
+- **Inherit nothing.** The writer's PASS claims, writer-runlog.md, compliance
   reports, and "already checked" lines are allegations, not evidence.
   Re-run the tool, re-count the thing, re-read the line yourself.
 - **Assume ≥1 fault is hiding.** A clean read means you haven't looked

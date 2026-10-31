@@ -93,7 +93,7 @@ Every row carries:
 ### Post-chapter sync (mandatory)
 5. Update statuses for rows this chapter touched.
 6. **Past-due sweep:** any row whose needed-by chapter has passed
-   while still ❌/🟡 = auto-flag — report in the chapter's notes.md
+   while still ❌/🟡 = auto-flag — report in the chapter's writer-runlog.md
    (`lookahead: 1 past-due — <row>`) and escalate to the author.
 7. **Row creation at sync:** a chapter that plants something it can't
    pay (a new name, an untested mechanism, an off-page promise) writes

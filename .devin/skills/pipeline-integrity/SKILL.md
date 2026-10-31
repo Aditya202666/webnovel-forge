@@ -65,7 +65,7 @@ real file that exists and was plausibly opened (not a directory glob
 with nothing inside). Special rows:
 - **The mechanical cite-layer is itself an allegation** — armed
   2026-10-11, `chapter-check.sh` now verbatim-verifies quotes in
-  claims-ok/beats-ok/register-diff/engines-MANIFEST and resolves
+  writer-runlog.md/beats-ok/register-diff/engines-MANIFEST and resolves
   declared load paths on disk (CITE_GATE / LOADS_PATH_GATE /
   DECL_GATE / NOTES_GATE). Re-derive its output like any claim:
   hunt what a skeleton-match can't see — quotes paraphrased
@@ -76,7 +76,7 @@ with nothing inside). Special rows:
   loads-used = the load never ran.
 - **director-brief** — mandatory on every path, including planless
   drafts. Absent = the chapter was drafted without its prescription.
-- **PLAN line** — must read `locked` (plan.md exists and is
+- **PLAN line** — must read `locked` (chapter-spec.md exists and is
   plan-gate-clean — `plan-review-*.md`/`plan-verify-*.md` present) or
   `none (author-waived <date>)`. Any other state = the director→
   plan-gate chain was bypassed silently.
@@ -90,9 +90,9 @@ with nothing inside). Special rows:
   used-at is a ceremonial load, not a real one; flag rows that load
   canon nothing in the chapter could have used.
 
-### H2 — claims-ok completeness
+### H2 — writer-runlog.md completeness
 Every history-claim row the mechanical gate emitted must appear in
-`claims-ok` with a disposition, and **every quoted source must be
+`writer-runlog.md` with a disposition, and **every quoted source must be
 verbatim-real** — open the cited file and check the quote exists
 (C-10's phantom-quote fault: reconciliations against quotes that were
 never in canon).
@@ -102,13 +102,13 @@ never in canon).
 verdict (rendered-at-length / compressed-with-reason), not a blanket
 "handled."
 
-### H4 — engines.md
-`engines.md` exists; the `MANIFEST` lists every scene; `CONSTANTS`
+### H4 — chapter-spec.md
+`chapter-spec.md` exists; the `MANIFEST` lists every scene; `CONSTANTS`
 block is declared; each card's engine fields are filled (an empty
 friction-axis is an unfilled card, not a stylistic choice).
 
-### H4.2 — rereads.md (added 2026-10-11; count updated 2026-11-09 — four passes R1/R2/R4/R6 + the 4.7/5.4 audit blocks)
-`rereads.md` exists; ≥6 pass-blocks (the four re-reads + the 4.7
+### H4.2 — writer-runlog.md (added 2026-10-11; count updated 2026-11-09 — four passes R1/R2/R4/R6 + the 4.7/5.4 audit blocks)
+`writer-runlog.md` exists; ≥6 pass-blocks (the four re-reads + the 4.7
 earned-page and 5.4 spot-check blocks); each block carries either
 real findings (`before→after` at line) or
 `clean — hunted: <checks>` naming what actually ran. A file of
@@ -117,15 +117,15 @@ bare "clean" rows with no hunt-names is a receipt of nothing —
 N findings in the file. Blocks covering the 4.7 earned-page audit
 and the 5.4 spot-checks count toward the coverage, not against it.
 
-### H4.3 — plan-self-audit.md (added 2026-10-11)
-`plan-self-audit.md` exists (planned chapters — not author-waived
+### H4.3 — plan-notes.md (added 2026-10-11)
+`plan-notes.md` exists (planned chapters — not author-waived
 drafts); one row per §5.4 hunt; each row names what ran, not just
 a verdict. Missing file or rows without evidence = the planner's
 self-audit evaporated — a finding in the same class as a missing
 loads-used.
 
-### H4.4 — render-pack.md (added 2026-10-14 — the render part)
-`render-pack.md` exists when the renderer ran — or loads-used
+### H4.4 — chapter-spec.md (added 2026-10-14 — the render part)
+`chapter-spec.md` exists when the renderer ran — or loads-used
 carries `PACK: none (author-waived <date>)`. When present:
 - **Touch-Manifest coverage** — every entity the prose touches
   appears in the manifest with a provenance tag; an on-page entity
@@ -145,7 +145,7 @@ carries `PACK: none (author-waived <date>)`. When present:
 
 ### H4.5 — PAYS declared vs delivered (contract-mapped audit — author-ruled 2026-10-10)
 The contract chain is now a measured artifact, not a posture:
-- **Declared:** `plan.md` carries a `**PAYS:**` line naming the
+- **Declared:** `chapter-spec.md` carries a `**PAYS:**` line naming the
   `contract.md` rows this chapter owes; the writer's `PRE-LOAD:`
   block re-declares it. Missing PAYS in either = the contract chain
   was bypassed — a finding (planless drafts: `PAYS: none
@@ -157,7 +157,7 @@ The contract chain is now a measured artifact, not a posture:
   a row declared but undelivered on-page is drift the scorer's
   contract table should also see (cross-filed with `score.md`'s
   Contract delivery section when it exists).
-- **PACE declared vs delivered (author-ruled 2026-10-10):** `plan.md`
+- **PACE declared vs delivered (author-ruled 2026-10-10):** `chapter-spec.md`
   carries `**PACE:**` (target dial vs the contract's band); the
   writer's `PRE-LOAD:` re-declares it; the score file's `PACE: N/10`
   verdict is the delivered read. Missing declaration in either =
@@ -171,7 +171,7 @@ When style.md cites a reference corpus: `register-diff.md` exists with
 not descriptions of the comparison.
 
 ### H6 — Sync-stamp truth
-The SYNC STAMP in `notes.md` claims one line per tracker — **re-derive
+The SYNC STAMP in `writer-runlog.md` claims one line per tracker — **re-derive
 it**: open each tracker and check the chapter's update is actually
 there (a `ch-NN` row, a dated entry, a flipped status). A stamp row
 that says `updated` against a tracker with no ch.N trace = finding.
@@ -179,7 +179,7 @@ that says `updated` against a tracker with no ch.N trace = finding.
 obviously moved can't be "unchanged."
 *(Scope note 2026-11-09: where `SYNC_GATE` is armed, sync.md's
 per-member disposition and the ch.N mark inside each stamped file
-are already machine-verified — the notes.md stamp's line-presence is
+are already machine-verified — the writer-runlog.md stamp's line-presence is
 that gate's floor, don't re-file it. This hunt owns what the parse
 can't see: a `stamped` row whose mark is technically present but
 semantically wrong (the row sits in the wrong section, the tracker
@@ -206,7 +206,7 @@ before 2026-10-09 predate the line — flag them once, run the battery,
 record the verdict.)
 
 ### H9 — Reader-satisfaction block
-`notes.md` carries the `READER SATISFACTION` /100 block with per-
+`writer-runlog.md` carries the `READER SATISFACTION` /100 block with per-
 dimension evidence cites — a missing block or bare numbers = the
 mandatory self-score was skipped.
 
@@ -248,7 +248,7 @@ chapter loop re-derives them by default, so this hunt does it:
 
 ### H11 — Waiver-ledger audit (added 2026-10-16)
 Every `author-waived` claim in the chapter's artifacts (loads-used,
-plan.md, render-pack.md, notes.md) must resolve to a live `W-NN` row
+chapter-spec.md, writer-runlog.md) must resolve to a live `W-NN` row
 in `story-bible/waivers.md`: the row exists, its scope covers the
 claim (a one-shot waiver can't justify a standing skip), and its
 expiry hasn't passed (standing waivers re-confirm at each phase
@@ -259,7 +259,7 @@ filed as incomplete — a waiver with no stated cost was never
 weighed.
 
 ### H12 — Advisory receipts (added 2026-10-16)
-`plan.md`'s wave log (and the phase/arc/series artifacts upstream)
+`chapter-spec.md`'s wave log (and the phase/arc/series artifacts upstream)
 must carry the `advisory: followed / declined (<why>)` disposition
 per wave — `_shared/choice-advisory.md`'s receipt rule. A wave log
 with picks but no advisory dispositions = the blind-picker fault:

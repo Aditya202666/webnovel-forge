@@ -228,8 +228,8 @@ out=$(gate_ch3); rc=$?
 #     fresh-eyes artifact (self-audit is not the gate; legacy
 #     plan-verify-* names are the same evidence class)
 printf 'PLAN_HOSTILE_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
-printf '# plan\nbeats here\n' > "$nov/work/chapters/ch-003/plan.md"
-printf '# self-audit\n§5.4 hunt receipts\nPLAN-CHECK: clean\n' > "$nov/work/chapters/ch-003/plan-self-audit.md"
+printf '# plan\nbeats here\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
+printf '# self-audit\n§5.4 hunt receipts\nPLAN-CHECK: clean\n' > "$nov/work/chapters/ch-003/plan-notes.md"
 out=$(gate_ch3); rc=$?
 { [ $rc -ne 0 ] && echo "$out" | grep -q 'hostile plan-review'; } \
   && ok "missing hostile plan-review FAILs" \
@@ -246,12 +246,12 @@ rm -f "$nov/work/chapters/ch-003/plan-review-R1.md"
 printf '# verify\n## F-1 — FLAG — a finding\n## Verdict\nadjust-first\n' > "$nov/work/chapters/ch-003/plan-verify-R1.md"
 out=$(gate_ch3); rc=$?
 [ $rc -eq 0 ] && ok "legacy plan-verify name accepted" || { bad "legacy verify FAILs"; echo "$out" | tail -6 | sed 's/^/       /'; }
-rm -f "$nov/work/chapters/ch-003/plan-verify-R1.md" "$nov/work/chapters/ch-003/plan.md" "$nov/work/chapters/ch-003/plan-self-audit.md"
+rm -f "$nov/work/chapters/ch-003/plan-verify-R1.md" "$nov/work/chapters/ch-003/chapter-spec.md" "$nov/work/chapters/ch-003/plan-notes.md"
 
 # 20. plan-check.sh — mechanical pre-pass over a locked plan (bible-terms /
 #     bare #NN / PRE-LOAD gaps vs load-index / missing risk-register)
-printf '# plan\n**PRE-LOAD:** contract.md state-board.md narration-names.md\nAttunement grows the bond.\nThe (#61 row moves.\n' > "$nov/work/chapters/ch-003/plan.md"
-out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/plan.md" 2>&1); rc=$?
+printf '# plan\n**PRE-LOAD:** contract.md state-board.md narration-names.md\nAttunement grows the bond.\nThe (#61 row moves.\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
+out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/chapter-spec.md" 2>&1); rc=$?
 { [ $rc -ne 0 ] && echo "$out" | grep -q 'bible-term "Attunement"'; } \
   && ok "plan-check catches a bible-term" \
   || { bad "bible-term passed"; echo "$out" | sed 's/^/       /'; }
@@ -264,12 +264,12 @@ out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/plan.md" 2>&1); r
 { echo "$out" | grep -q 'risk-register'; } \
   && ok "plan-check catches missing risk-register" \
   || { bad "missing risk-register passed"; echo "$out" | sed 's/^/       /'; }
-printf '# plan\n**PRE-LOAD:** contract.md state-board.md direction-ledger.md pending-ledger.md established-facts.md lookahead.md calendar.md timeline.md director-brief.md narration-names.md plan.md render-pack.md checker-config.md style.md chapter-shapes.md TALLY.md score.md relationship-map.md progression-log.md reveal-plan.md chapter-pipeline.md character-arcs.md habits-and-tells.md pov-map.md emotional-map.md foreshadowing.md b-plots.md callbacks.md org-board.md glossary.md ledger.md materials-ledger.md chapter-summaries\n## Risk register\n- rows\npending-#61 paid.\n' > "$nov/work/chapters/ch-003/plan.md"
-out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/plan.md" 2>&1); rc=$?
+printf '# plan\n**PRE-LOAD:** contract.md state-board.md direction-ledger.md pending-ledger.md established-facts.md lookahead.md calendar.md timeline.md director-brief.md narration-names.md chapter-spec.md canon-pins.md checker-config.md style.md chapter-shapes.md TALLY.md score.md relationship-map.md progression-log.md reveal-plan.md chapter-pipeline.md character-arcs.md habits-and-tells.md pov-map.md emotional-map.md foreshadowing.md b-plots.md callbacks.md org-board.md glossary.md ledger.md materials-ledger.md chapter-summaries\n## Risk register\n- rows\npending-#61 paid.\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
+out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/chapter-spec.md" 2>&1); rc=$?
 { [ $rc -eq 0 ] && echo "$out" | grep -q 'PLAN-CHECK: clean'; } \
   && ok "plan-check passes a complete plan" \
   || { bad "complete plan FAILs"; echo "$out" | sed 's/^/       /'; }
-rm -f "$nov/work/chapters/ch-003/plan.md"
+rm -f "$nov/work/chapters/ch-003/chapter-spec.md"
 
 # 21. CONV content — a naming-map pin fabricated vs the registry advisories
 printf 'CONV_GATE=1\n' > "$nov/work/tools/checks.local.conf"
@@ -347,8 +347,8 @@ mv /tmp/nn-selftest.bak "$nov/story-bible/narration-names.md"
 
 # 23. receipt-freshness + plan-check evidence rows (PLAN_HOSTILE_GATE)
 printf 'PLAN_HOSTILE_GATE=1\n' > "$nov/work/tools/checks.local.conf"
-printf '# plan\n' > "$nov/work/chapters/ch-003/plan.md"
-printf '# self-audit\n§5.4 hunts\n' > "$nov/work/chapters/ch-003/plan-self-audit.md"
+printf '# plan\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
+printf '# self-audit\n§5.4 hunts\n' > "$nov/work/chapters/ch-003/plan-notes.md"
 printf '# review\n## F-1 — FLAG — a finding\n## Verdict\nship\n' > "$nov/work/chapters/ch-003/plan-review-R1.md"
 printf '# sync\n' > "$nov/work/chapters/ch-003/sync.md"
 touch -d '1 hour ago' "$nov/work/chapters/ch-003/sync.md"
@@ -360,14 +360,61 @@ out=$(gate_ch3)
   && ok "missing plan-check evidence FAILs" \
   || { bad "missing plan-check passed"; echo "$out" | sed 's/^/       /'; }
 printf '<!--\nDISCLOSURE (filed late)\n-->\n# review\n## F-1 — FLAG — a finding\n## Verdict\nship\n' > "$nov/work/chapters/ch-003/plan-review-R1.md"
-printf '# self-audit\n§5.4 hunts\nPLAN-CHECK: clean\n' > "$nov/work/chapters/ch-003/plan-self-audit.md"
+printf '# self-audit\n§5.4 hunts\nPLAN-CHECK: clean\n' > "$nov/work/chapters/ch-003/plan-notes.md"
 out=$(gate_ch3); rc=$?
 { echo "$out" | grep -q 'retro-filed.*disclosed' && ! echo "$out" | grep -q 'FAIL.*after sync'; } \
   && ok "disclosed retro-file advisories, not fails" \
   || { bad "disclosed retro-file mishandled"; echo "$out" | grep -i 'sync\|review' | sed 's/^/       /'; }
-rm -f "$nov/work/chapters/ch-003/plan.md" "$nov/work/chapters/ch-003/plan-self-audit.md" \
+rm -f "$nov/work/chapters/ch-003/chapter-spec.md" "$nov/work/chapters/ch-003/plan-notes.md" \
       "$nov/work/chapters/ch-003/plan-review-R1.md" "$nov/work/chapters/ch-003/sync.md" \
       "$nov/work/tools/checks.local.conf"
+
+# 24. writer-runlog.md — the merged writer receipt (## rereads / ## claims / ## notes)
+printf 'REREADS_GATE=1\nNOTES_GATE=1\nCLAIMS_GATE=1\nPIN_GATE=1\n' > "$nov/work/tools/checks.local.conf"
+printf 'He used to count the lane-rows for years.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(gate_ch3)
+{ echo "$out" | grep -q 'no writer-runlog.md ## rereads'; } \
+  && ok "missing runlog ## rereads FAILs" \
+  || { bad "missing ## rereads passed"; echo "$out" | grep -i runlog | sed 's/^/       /'; }
+{ echo "$out" | grep -q 'no writer-runlog.md ## notes'; } \
+  && ok "missing runlog ## notes FAILs" \
+  || { bad "missing ## notes passed"; echo "$out" | grep -i runlog | sed 's/^/       /'; }
+{ echo "$out" | grep -q 'history claims unverified.*## claims'; } \
+  && ok "missing runlog ## claims FAILs" \
+  || { bad "missing ## claims passed"; echo "$out" | grep -i claims | sed 's/^/       /'; }
+printf '# runlog\n## rereads\nR1 pass hunted clean\nR2 pass hunted clean\nR3 pass hunted clean\nR4 pass hunted clean\nR5 pass hunted clean\nR6 pass hunted clean\n## claims\n- row traced\n## notes\ncheck output clean\nsync-stamp rows landed\nreader-satisfaction 8\n' > "$nov/work/chapters/ch-003/writer-runlog.md"
+printf 'Fresh prose with no history-claim phrasing at all.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(gate_ch3); rc=$?
+{ [ $rc -eq 0 ]; } \
+  && ok "complete writer-runlog passes" \
+  || { bad "complete runlog FAILs"; echo "$out" | tail -6 | sed 's/^/       /'; }
+# PIN_GATE — spec exists, pins missing → FAIL; New Element unpinned → FAIL
+printf '# spec\n## New Elements\n- Posy — char — needs card\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
+out=$(gate_ch3)
+{ echo "$out" | grep -q 'no canon-pins.md'; } \
+  && ok "missing canon-pins FAILs" \
+  || { bad "missing pins passed"; echo "$out" | grep -i pin | sed 's/^/       /'; }
+printf '# canon-pins\n## names/forms\nVern → the headman\n' > "$nov/work/chapters/ch-003/canon-pins.md"
+out=$(gate_ch3)
+{ echo "$out" | grep -q "New Element 'Posy' unpinned"; } \
+  && ok "unpinned New Element FAILs" \
+  || { bad "unpinned element passed"; echo "$out" | grep -i pin | sed 's/^/       /'; }
+printf '\nPosy → the little girl\n' >> "$nov/work/chapters/ch-003/canon-pins.md"
+out=$(gate_ch3); rc=$?
+{ [ $rc -eq 0 ]; } \
+  && ok "covered pins pass" \
+  || { bad "covered pins FAIL"; echo "$out" | tail -6 | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/writer-runlog.md" "$nov/work/chapters/ch-003/chapter-spec.md" \
+      "$nov/work/chapters/ch-003/canon-pins.md" "$nov/work/tools/checks.local.conf"
+
+# 25. skill-size budget — advisory only: a SKILL.md over ~800 lines is a
+#     spec designed to be partially-followed (the writer was slimmed once
+#     and re-bloated to 1,415 — doctrine lives in reference-docs, skills
+#     carry procedures + pointers)
+for sk in "$here"/../../.devin/skills/*/SKILL.md; do
+  n=$(wc -l < "$sk")
+  [ "$n" -gt 800 ] && echo "   ! advisory: $(basename "$(dirname "$sk")") SKILL.md is $n lines (>800 budget — doctrine belongs in reference-docs, not the procedure)"
+done
 
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]

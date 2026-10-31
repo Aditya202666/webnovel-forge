@@ -31,7 +31,7 @@ must not share the generator's context, assumptions, or stakes.
    (event-bank entries, arc-shapes, pace-craft — the wave's own law).
 4. The advisor returns the block below. The wave presents **options
    + advisory together**; the author's pick and whether it followed
-   the advisory record in the locked artifact (plan.md wave log,
+   the advisory record in the locked artifact (chapter-spec.md wave log,
    phase doc, series plan — whatever the skill locks).
 
 ## The block

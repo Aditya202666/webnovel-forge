@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# plan-check.sh — deterministic pre-pass over a locked plan.md, run by
+# plan-check.sh — deterministic pre-pass over a locked chapter-spec.md, run by
 # chapter-planner BEFORE the §5.5 hostile review spawns (armed 2026-11-09:
 # ~10 of ch-009's 22 review findings were mechanical classes a grep could
 # pre-clear — bible-terms, bare #NN refs, PRE-LOAD gaps, missing risk
 # register — leaving the subagent the semantic work it's actually for).
 #
-# Usage: bash tools/plan-check.sh <path-to>/plan.md
+# Usage: bash tools/plan-check.sh <path-to>/chapter-spec.md
 # Output: PLAN-CHECK rows; exit 1 when any row fires (each is a fix-or-
 # disposition BEFORE the hostile review reads this file as cleared context).
 
 set -u
 f="$1"
-[ -f "$f" ] || { echo "PLAN-CHECK: no plan.md at $f"; exit 2; }
+[ -f "$f" ] || { echo "PLAN-CHECK: no chapter-spec.md at $f"; exit 2; }
 
-# resolve the novel root from the plan's path (work/chapters/ch-NNN/plan.md)
+# resolve the novel root from the plan's path (work/chapters/ch-NNN/chapter-spec.md)
 d=$(cd "$(dirname "$f")" && pwd)
 NOVEL=$(cd "$d/../../.." 2>/dev/null && pwd || true)
 [ -d "$NOVEL/story-bible" ] || NOVEL=$(cd "$d/../.." 2>/dev/null && pwd || true)
@@ -87,7 +87,7 @@ li="$ENGINE_DIR/.devin/skills/_shared/load-index.md"
 if [ -f "$li" ]; then
   preload=$(awk '/PRE-LOAD/{f=1} f{print} f&&/^\*\*[A-Z]/&&!/PRE-LOAD/{exit} f&&/^$/{c++; if(c>1)exit}' "$f" || true)
   if [ -z "$preload" ]; then
-    echo "PLAN-CHECK: no PRE-LOAD row in plan.md"; fail=1
+    echo "PLAN-CHECK: no PRE-LOAD row in chapter-spec.md"; fail=1
   else
     missing=$(python3 - "$li" "$preload" <<'PYV'
 import re, sys

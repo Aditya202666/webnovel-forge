@@ -96,7 +96,7 @@ words — interpret it and route accordingly):
 - **Arc** — break a story arc into chapter-by-chapter plans
 - **Phases** — subdivide an arc into sequential locked phases, planned one at a time
 - **Chapter plan** — 3+ detailed options for the next chapter, locked before drafting
-- **Chapter render** — the render pass: every scene surface at image-test granularity, canon-swept, into `render-pack.md`
+- **Chapter render** — the render pass: every scene surface at image-test granularity, canon-swept, into `chapter-spec.md`
 - **Character plan** — design a character's baseline: the locked first-appearance snapshot (face, body, skills, habits) that growth is measured against
 - **Series** — plan a multi-volume story structure
 - **Scene** — a structured unit of story within a chapter

@@ -21,7 +21,7 @@ change:
 
 1. **Self-audit first** — the producing skill convicts its own
    artifact before the hostile pass (the planner's own hunts written
-   to a receipt file — `plan-self-audit.md` at chapter scale; the
+   to a receipt file — `plan-notes.md` at chapter scale; the
    span equivalent lives beside the artifact). **The deterministic
    pre-pass runs first (added 2026-11-09):** where the tier's
    mechanical check exists (`tools/plan-check.sh` at chapter scale —

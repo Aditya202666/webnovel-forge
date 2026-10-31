@@ -90,14 +90,17 @@ THROUGH the bible's index files, not by inventing lists:
 
 ALWAYS — **FULL** (read completely, every run — they bind every line):
 `contract.md` (locked tags, reader contract, pacing sensibility) ·
-`state-board.md` · `direction-ledger.md` · `pending-ledger.md` ·
-`established-facts.md` · `lookahead.md` · `calendar.md` + `timeline.md` ·
-`director-brief.md` (**never waivable**) · `narration-names.md` (the
-POV's own vocabulary — card/registry labels never on-page; new on-page
-terms must land here) · `work/chapters/ch-NNN/plan.md` ·
-`work/chapters/ch-NNN/render-pack.md` (the renderer's surface spec —
-FULL when the render part ran; absent = `PACK: none (author-waived, W-NN)`
-on the writer's PRE-LOAD row) ·
+`state-board.md` · `direction-ledger.md` ·
+`established-facts.md` · `lookahead.md` ·
+`director-brief.md` (**never waivable**) ·
+`work/chapters/ch-NNN/chapter-spec.md` (beats + surfaces + engines —
+the merged spec, 2026-11-10) ·
+`work/chapters/ch-NNN/canon-pins.md` (**the fact-layer, distilled —
+names/forms, derived numbers, reserved-terms, dates, mechanics-rows,
+contract rows, pending-due; the trackers behind it — narration-names,
+pending-ledger, calendar/timeline, mechanics-ledger — move to
+RESOLVE: opened at sync-write or when a pin proves thin, never
+pre-loaded whole**) ·
 `checker-config.md` · `style.md` · `chapter-shapes.md` ·
 **`work/chapters/ch-<N-1>/audit/TALLY.md` + `work/chapters/ch-<N-1>/score.md`**
 (the repeat-offender watch-list — last chapter's top finding-classes
@@ -122,7 +125,13 @@ not just the last one)
 ALWAYS — **RESOLVE** (open when the named trigger fires):
 `index/INDEX.md` (resolve the chapter's entity cards through it —
 trigger: a card the chapter touches) · `domains.conf` rows (trigger:
-the checker flags a domain the chapter touches)
+the checker flags a domain the chapter touches) ·
+**`narration-names.md` · `pending-ledger.md` · `calendar.md` +
+`timeline.md` · `mechanics-ledger.md`** (the trackers canon-pins.md
+distills — triggers: **sync-write** (the chapter's own rows land here
+at post-chapter sync) or **pin-thin** (a needed fact isn't in the
+pins — a thin pin-set is a plan-fault to disposition, not a gap to
+guess around — the ask-first rule binds))
 
 CONDITIONAL `EVENT-BANKS` (added 2026-10-11): the owning entry's
 block whenever the plan/brief names a typed supply —
@@ -160,7 +169,7 @@ Declare literally: `PRE-LOAD: <files>` + `SHAPE:` (opens/macro/closes).
 
 ### `chapter-planner` — Wave 0
 
-ALWAYS: the chapter-writer Step-0 stack MINUS `work/plan.md` (it writes
+ALWAYS: the chapter-writer Step-0 stack MINUS `work/chapter-spec.md` (it writes
 that) — `contract.md` is inherited from that stack — PLUS: `prose-window.md` (**mandatory — a missing/stale window
 blocks the waves**) · `materials-ledger.md` · `arcs/<arc>/arc-outline.md`
 + `arcs/<arc>/phase-NN.md` (the phase plan this chapter lives in) ·
@@ -184,7 +193,7 @@ premises, unpinned mechanisms) get named in the plan's PRE-LOAD row.
 
 ### `renderer` — Step 0 (the render-pass load — added 2026-10-14)
 
-ALWAYS — **FULL**: `work/chapters/ch-NNN/plan.md` (the locked plan —
+ALWAYS — **FULL**: `work/chapters/ch-NNN/chapter-spec.md` (the locked plan —
 beat chain, engines, constants, interactions, displays, New Elements,
 Inventions register) · every entity card the chapter touches
 (resolved through `index/` — render blocks bind the pack) ·
@@ -264,8 +273,8 @@ CONDITIONAL `SYSTEM`/`MECHANICS`: the power span-cards per the span
 ALWAYS: `chapter-pipeline.md` · `checker-config.md` · `meta.md`
 (the `**Template:**` row) · `checks.conf` (template-resolved —
 `templates/<name>/checks.conf` + `checks.local.conf`) ·
-`tics.conf` (resolved) · `director-brief.md` · the chapter file + `plan.md` + `engines.md` +
-`notes.md` + `loads-used` in `work/chapters/ch-NNN/` · `style.md`
+`tics.conf` (resolved) · `director-brief.md` · the chapter file + `chapter-spec.md` + `chapter-spec.md` +
+`writer-runlog.md` + `loads-used` in `work/chapters/ch-NNN/` · `style.md`
 
 The gate also **writes** `work/chapters/ch-NNN/blind-pairs.md`
 (CORPUS novels — the SI-10 sit-test input; label key held in the
@@ -290,8 +299,8 @@ half it polices — warm tone, no stat-soup, soft LitRPG) ·
 `calendar.md` + `timeline.md` · `characters/habits-and-tells.md` ·
 `established-facts.md` · `direction-ledger.md` · `narration-names.md`
 (term/vocabulary drift is a checker target) · the chapter +
-`plan.md` + `render-pack.md` (when present — declared-vs-rendered
-surfaces) + `notes.md` + `loads-used` · `style.md` · `index/INDEX.md`
+`chapter-spec.md` + `chapter-spec.md` (when present — declared-vs-rendered
+surfaces) + `writer-runlog.md` + `loads-used` · `style.md` · `index/INDEX.md`
 (resolve every card the chapter cites)
 
 `consistency-check` adds: `chapter-pipeline.md` · `mechanics-ledger.md`
@@ -323,9 +332,9 @@ Standalone — **Pass 1.5 only, never the verdict tail:**
 `work/chapters/ch-NNN/blind-pairs.md` (SI-10 — judged blind, labels
 stripped; the `<!-- KEY -->` footer is never read by the scorer)
 
-Calibration tail only: `plan.md` · `engines.md` · `render-pack.md`
+Calibration tail only: `chapter-spec.md` · `chapter-spec.md` · `chapter-spec.md`
 (when present — declared-vs-delivered surfaces) · gate TALLY · prior
-scores · `notes.md` · `story-bible/reader-signal.md` (if exists —
+scores · `writer-runlog.md` · `story-bible/reader-signal.md` (if exists —
 calibration context only: what real readers reward; never a score input)
 
 ### `refiner`
@@ -342,7 +351,7 @@ ALWAYS: `style.md` · `chapter-pipeline.md` · `calendar.md` +
 `established-facts.md` · `pending-ledger.md` · `narration-names.md`
 (the registry the edit must not break — a swapped name-form is a
 registry fault the next gate misattributes to the draft) ·
-`work/chapters/ch-NNN/conventions-ok` + `render-pack.md` (when they
+`work/chapters/ch-NNN/conventions-ok` + `chapter-spec.md` (when they
 exist — the writer's naming/custody lock + the renderer's surface
 spec; an edit that changes a declared surface re-verifies or updates
 the receipt in the same pass) · `edit-report.md`
@@ -367,8 +376,8 @@ ALWAYS: `chapter-pipeline.md` · `checker-config.md` · `meta.md`
 `index/INDEX.md` (**index-row coverage is its check**: every card the
 chapter cites has an index row; every index row resolves to a real
 file) · `story-bible/waivers.md` (the H11 audit — every
-`author-waived` claim must resolve to a live row) · **all `work/chapters/ch-NNN/` artifacts** — plan.md,
-engines.md, render-pack.md, notes.md, loads-used, claims-ok, beats-ok,
+`author-waived` claim must resolve to a live row) · **all `work/chapters/ch-NNN/` artifacts** — chapter-spec.md,
+chapter-spec.md, canon-pins.md, writer-runlog.md, loads-used, beats-ok,
 register-diff.md, plan-review-R*.md, plan-verify-R*.md, audit/*
 (it audits the whole artifact set, not a named subset)
 

@@ -70,12 +70,12 @@ DOB_GATE=1                 # every story-bible/characters/*.md has a Born: field
 CALENDAR_GATE=1            # chapter has a dated row in calendar.md
 CAL_HEADER_GATE=0          # calendar.md 'post-ch.N' header must not lag the gated chapter
 LOOKAHEAD_SWEEP=1          # fail when lookahead rows needed-by <= this ch are ❌/🟡
-WORLD_THREADS_GATE=0       # plan.md must declare **world-threads:**
-CLAIMS_GATE=0              # history claims need a .claims-ok reconciliation file
+WORLD_THREADS_GATE=0       # chapter-spec.md must declare **world-threads:**
+CLAIMS_GATE=0              # history claims need a .writer-runlog.md reconciliation file
 BEATS_GATE=0               # compressed-action candidates need a .beats-ok file
 LOADS_GATE=0               # chapter needs a .loads-used log
-ENGINES_GATE=0             # chapter needs an engines.md scene-engine declaration (chapter-writer Step 0.9)
-PACK_GATE=0                # chapter needs render-pack.md — or a cited PACK waiver
+ENGINES_GATE=0             # chapter needs a chapter-spec.md scene-engine declaration (chapter-writer Step 0.9)
+PACK_GATE=0                # chapter needs chapter-spec.md — or a cited PACK waiver
 CHAIN_GATE=0               # previous chapter must carry score.md + audit/ (the scorer→director chain)
 SYNC_GATE=0                # sync.md must disposition every sync-set.conf member
 GLIMPSE_WINDOW=0           # rolling N-chapter window must carry a POV-glimpse fence (0 = off)
@@ -84,10 +84,10 @@ GLIMPSE_WINDOW=0           # rolling N-chapter window must carry a POV-glimpse f
 # Mechanically re-derives what the evidence artifacts claim: every quoted
 # span must exist verbatim in the draft or canon pool, every declared load
 # path must resolve on disk. Kills the fabrication/staleness class —
-# claims-ok quoting pre-revision text, corpus quotes that were never said,
+# writer-runlog.md quoting pre-revision text, corpus quotes that were never said,
 # declared loads that don't exist. pipeline-integrity still re-checks
 # hostile on top; these are the first-pass floor.
-CITE_GATE=1                # quoted spans in claims-ok/beats-ok/register-diff/engines MANIFEST must resolve
+CITE_GATE=1                # quoted spans in writer-runlog.md/beats-ok/register-diff/engines MANIFEST must resolve
 CITE_WORDS=4               # min words per quoted fragment before it is verified
 CITE_POOL_DIRS=''          # |-sep absolute dirs added to the cite pool
 #                          e.g. '/path/to/corpus novel|/path/to/reference-library'
@@ -97,13 +97,13 @@ NAMING_GATE=0              # narration-names.md registry enforced — unlanded c
 DECL_GATE=1                # loads-used must carry PRE-LOAD/DIRECTION/PAYS/PACE/
 #                          GROWTH/SHAPE/PLAN/REPEAT-OFFENDERS fields
 DECL_REGISTER=0            # REGISTER LOAD field also required (corpus-style novels)
-NOTES_GATE=1               # notes.md must carry check-results + sync-stamp +
+NOTES_GATE=1               # writer-runlog.md must carry check-results + sync-stamp +
 #                          reader-satisfaction markers
-REREADS_GATE=1             # six re-read passes must leave rereads.md receipts
+REREADS_GATE=1             # six re-read passes must leave writer-runlog.md receipts
 WINDOW_GATE=1              # prose-window.md must exist+cover last shipped+carry verdict+be fresh
 BRIEF_GATE=1               # director-brief.md must exist and its 'for ch.N' target not lag the check
 WAIVER_GATE=1              # 'author-waived' claims must cite a W-NN row in story-bible/waivers.md
-PLAN_AUDIT_GATE=1          # §5.4 plan self-audit receipts (plan-self-audit.md)
+PLAN_AUDIT_GATE=1          # §5.4 plan self-audit receipts (plan-notes.md)
 REGDIFF_GATE=0             # register-diff.md required when a register corpus exists
 CORPUS_HINT='corpus|register-card'  # loads-used rows matching this count as corpus evidence
 

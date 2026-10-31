@@ -40,7 +40,7 @@ You take a high-level arc concept and design its SKELETON — the beat spine,
 tension shape, reveal schedule, arc-scale world-motion, and chapter-range
 movements. **Rescoped 2026-09-27: this skill does NOT generate per-chapter
 plans** — chapter-level plans are chapter-planner's exclusive job (locked
-plan.md, wave-built). Arc-planner produces the roadmap; chapter-planner
+chapter-spec.md, wave-built). Arc-planner produces the roadmap; chapter-planner
 produces each chapter inside it. Two files, one owner each — no dual
 chapter-planning.
 

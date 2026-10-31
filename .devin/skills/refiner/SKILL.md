@@ -76,7 +76,7 @@ checks green."
 
 ## The One Rule
 
-**Fresh eyes, no trust.** Never rely on the chapter's notes.md / compliance
+**Fresh eyes, no trust.** Never rely on the chapter's writer-runlog.md / compliance
 report / claimed fixes. Re-run the checks yourself. The notes are evidence of
 intent, not of correctness. (Posture upgraded 2026-10-02 to the shared
 hostile-verification standard: assume ≥1 fault is hiding; hunt what could
@@ -87,7 +87,7 @@ forgive; report the hunt, not just the verdict.)
 
 1. Read `.active-novel` → resolve `novels/<slug>/`.
 2. Locate the live draft: `work/chapters/ch-NNN.txt` (chapter-output
-   convention). The `work/chapters/ch-NNN/` folder holds plan.md, notes.md,
+   convention). The `work/chapters/ch-NNN/` folder holds chapter-spec.md, writer-runlog.md,
    edit-report.md.
 3. **Snapshot before touching anything:** copy the live draft to
    `work/chapters/ch-NNN/draft-vN.txt` (N = next version number). Verify the
@@ -146,7 +146,7 @@ greens are inherited evidence only:
   decides, never the spec.
 
 Record each pass's actual output as evidence in the report — never quote
-the notes.md claim. THEN the claim hunt below runs — its job is what the
+the writer-runlog.md claim. THEN the claim hunt below runs — its job is what the
 named checks' framings *miss* (claim-level math, internal
 self-consistency, bible-vs-bible wobbles, fidelity silence).
 
@@ -311,7 +311,7 @@ Then report in chat, grouped by severity:
 - If any fix changed a fact a tracker recorded (a number, a term, an edge
   rendering), update the affected tracker line with a changelog note —
   most refiner fixes are draft-side and need no tracker movement.
-- If the plan.md status line mentions the draft state, keep it accurate.
+- If the chapter-spec.md status line mentions the draft state, keep it accurate.
 - Write a session log to `story-bible/session-logs/` — what was caught,
   what the first pass missed and why, what was flagged — the optimizer
   learns from what slipped through.
@@ -328,7 +328,7 @@ Then report in chat, grouped by severity:
 - **Bible edits without consent.** The refiner's only bible writes are
   changelog lines on flags the author approved — never silent canon
   changes.
-- **Trusting the notes.** notes.md says what was checked; it is not proof.
+- **Trusting the notes.** writer-runlog.md says what was checked; it is not proof.
   A chapter that passed five checks can still be wrong about the wall.
 
 ## Pending-ledger integration (mandatory)

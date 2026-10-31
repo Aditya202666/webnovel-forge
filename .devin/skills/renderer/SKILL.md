@@ -2,7 +2,7 @@
 name: renderer
 description: >
   The render pass between plan and prose — reads the locked chapter plan
-  and every touched card/tracker, then produces render-pack.md: every
+  and every touched card/tracker, then produces chapter-spec.md: every
   scene's drawable surface at image-test granularity (space, props,
   people, workings, blocking, tells, sensory floor), consistency-verified
   against canon and prior on-page renders, with durable detail written
@@ -53,18 +53,22 @@ draft composes; it doesn't conjure.
 ## Where it sits
 
 ```
-chapter-planner (plan.md locked, plan-gate clean)
-  → ASK "Render the chapter?" → renderer (render-pack.md)
+chapter-planner (chapter-spec.md locked, plan-gate clean)
+  → ASK "Render the chapter?" → renderer (chapter-spec.md)
   → ASK "Write the chapter?"     → chapter-writer (.txt + sync)
   → ASK "Run the chapter-gate?"  → chapter-gate → scorer → director
 ```
 
-Input: the locked `plan.md` + every card/tracker the chapter touches.
-Output: `work/chapters/ch-NNN/render-pack.md` — the writer's Step 0
-treats it as the surface spec; engines.md stays the structure spec.
+Input: the locked `chapter-spec.md` + every card/tracker the chapter touches.
+Output: the same `work/chapters/ch-NNN/chapter-spec.md` — the renderer
+**appends** its per-scene surface sections (`## Surfaces — S<N>`) to the
+locked structure; it never rewrites beats (the spec stays
+planner-owned; the surface rows are renderer-owned, merged 2026-11-10
+from the standalone render-pack). The writer's Step 0 treats those
+sections as the surface spec.
 
 **Planless drafting (the waiver pair):** the pack renders a locked
-plan — no `plan.md` means no beat chain to render. `PLAN: none
+plan — no `chapter-spec.md` means no beat chain to render. `PLAN: none
 (author-waived, W-NN)` implies `PACK: none (author-waived, W-NN)` —
 each cites its `story-bible/waivers.md` row (Waiver Discipline,
 AGENTS.md); the writer's
@@ -76,7 +80,7 @@ plan is decoration built on sand — don't run it.
 `PRE-LOAD: <files>` per `.devin/skills/_shared/load-index.md`
 §`renderer` — the full row, at its pinned depths. Headlines:
 
-- `work/chapters/ch-NNN/plan.md` (**FULL** — beat chain, scene
+- `work/chapters/ch-NNN/chapter-spec.md` (**FULL** — beat chain, scene
   engines, constants, interactions, displays, New Elements,
   Inventions register, Withhold — the pack renders THIS plan, not a
   better one; plan-vs-surface conflicts escalate, never re-plan)
@@ -236,7 +240,7 @@ signature visual, quality/variant tells, and entry/exit states:
 - **Tell-channel map per beat** — each character's body channels for
   the scene's emotional states (hands/gaze/verbal texture/stress-shape
   per their card): 2–3 channels per beat, varied against the last
-  chapters' usage. Seeds the writer's engines.md TELL-POOLS.
+  chapters' usage. Seeds the writer's chapter-spec.md TELL-POOLS.
 
 ### 3d. DISPLAYS — the mechanical surface (MECHANICS novels)
 
@@ -369,10 +373,13 @@ the audit that never ran:
      needed-depth ≥ medium lands in Forge-Flags with a status or has
      its card — a manifest-vs-flags membership diff, not a hunt.
 
-## Step 6 — Write `work/chapters/ch-NNN/render-pack.md`
+## Step 6 — Append the surface sections to `work/chapters/ch-NNN/chapter-spec.md`
+
+The renderer's output is **appended** to the planner's locked spec —
+`## Surfaces` lands after the beats it renders, never over them:
 
 ```markdown
-# Render Pack — Chapter N
+## Surfaces — Chapter N
 **SPEC:** renderer as of <YYYY-MM-DD>
 **PRE-LOAD:** <literal file list + depths>
 
@@ -407,7 +414,7 @@ SCENE <n> — <where> (<chars>)
 
 ## Pack Audit
 <the Step 5 verdicts — one row per check: `check | hunted | verdict`;
-"clean" rows name what was hunted (the rereads.md receipt doctrine —
+"clean" rows name what was hunted (the writer-runlog.md receipt doctrine —
 the audit that leaves no rows is the audit that never ran)>
 
 ## Open Questions
@@ -422,11 +429,11 @@ cards enriched, forge-flags resolved/deferred. Then **ask —
 never auto-invoke**: *"Write the chapter?"*
 
 - **Yes** → the chapter-writer runs; its Step 0 loads
-  `render-pack.md` as the surface spec (engines.md stays the
+  `chapter-spec.md` as the surface spec (chapter-spec.md stays the
   structure spec; the writer still owns register, prose, and its own
   gates).
 - **Anything else** → stop and report state: pack filed at
-  `work/chapters/ch-NNN/render-pack.md`; resume with "write ch.N".
+  `work/chapters/ch-NNN/chapter-spec.md`; resume with "write ch.N".
 
 ## Rules
 
@@ -454,7 +461,7 @@ never auto-invoke**: *"Write the chapter?"*
   goes through the owning forge (compressed waves allowed, author
   picks).
 - **Everything lands in the file.** A pack that lives only in chat
-  didn't happen — render-pack.md is the artifact, and the gate's
+  didn't happen — chapter-spec.md is the artifact, and the gate's
   pipeline-integrity audits it like the plan's.
 
 ## Pending-ledger integration (mandatory)

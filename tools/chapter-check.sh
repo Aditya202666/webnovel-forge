@@ -51,12 +51,12 @@ INTENSITY_AUDIT=0          # body-channel marker count (info)
 DOB_GATE=1                 # every character card carries Born:
 CALENDAR_GATE=1            # chapter has a dated row in calendar.md
 LOOKAHEAD_SWEEP=1          # fail on past-due lookahead rows
-WORLD_THREADS_GATE=0       # plan.md must declare world-threads
-CLAIMS_GATE=0              # history claims need a .claims-ok file
+WORLD_THREADS_GATE=0       # chapter-spec.md must declare world-threads
+CLAIMS_GATE=0              # history claims need a .writer-runlog.md file
 BEATS_GATE=0               # compressed-action candidates need .beats-ok
 LOADS_GATE=0               # chapter needs a .loads-used log
-ENGINES_GATE=0             # chapter needs an engines.md scene-engine declaration (CE spec: reference-library/narrative/composition-engine.md)
-PACK_GATE=0                # chapter needs render-pack.md — or 'PACK: none (author-waived)' in loads-used (pre-drafter Step 6)
+ENGINES_GATE=0             # chapter needs a chapter-spec.md scene-engine declaration (CE spec: reference-library/narrative/composition-engine.md)
+PACK_GATE=0                # chapter needs chapter-spec.md — or 'PACK: none (author-waived)' in loads-used (pre-drafter Step 6)
 MAIN_POV=''                # primary POV name — pronoun-attributed quotes outside *** blocks resolve to them
 REGDIFF_GATE=0             # chapter needs register-diff.md (writer Re-read 6 corpus artifact) when a corpus exists
 CORPUS_HINT='corpus|register-card'  # loads-used rows matching this count as corpus evidence (extend per-novel)
@@ -82,14 +82,14 @@ READOUT_AUDIT=0            # mechanics taught by display before discovery (info)
 # Kills the fabrication/staleness class: a quoted span in an evidence
 # artifact must resolve verbatim against the draft or canon pool, and a
 # declared load path must exist on disk. Claims are re-derived, not trusted.
-CITE_GATE=0                # verify quoted spans in claims-ok/beats-ok/register-diff/engines MANIFEST
+CITE_GATE=0                # verify quoted spans in writer-runlog.md/beats-ok/register-diff/engines MANIFEST
 CITE_WORDS=4               # min words in a quoted span before it is verified
 CITE_POOL_DIRS=''          # |-sep extra dirs (corpus, reference-library) added to the cite pool
 LOADS_PATH_GATE=0          # LOADED/MISSING paths in loads-used must resolve on disk
 DECL_GATE=0                # loads-used must carry the Step-0 declaration fields (PRE-LOAD/DIRECTION/PAYS/PACE/GROWTH/SHAPE/PLAN/PACK)
 DECL_REGISTER=0            # REGISTER LOAD field also required (corpus novels)
-NOTES_GATE=0               # notes.md must carry check-log + sync-stamp + reader-satisfaction markers
-REREADS_GATE=0             # six re-read passes must leave rereads.md receipts
+NOTES_GATE=0               # writer-runlog.md must carry check-log + sync-stamp + reader-satisfaction markers
+REREADS_GATE=0             # six re-read passes must leave writer-runlog.md receipts
 WINDOW_GATE=0             # prose-window.md exists, covers last shipped, fresh, carries verdict
 BRIEF_GATE=0              # director-brief.md exists; 'for ch.N' target not older than the check
 WAIVER_GATE=0             # 'author-waived' claims must cite a live W-NN row in story-bible/waivers.md
@@ -111,8 +111,9 @@ MODERN_VOCAB=''           # narration-only modernism watchlist regex (advisory)
 ANCHOR_AUDIT=0            # scene-opens anchor a concrete thing before evaluating
 BODY_STATE_AUDIT=0        # locomotion while tracked-seated without a rise transition
 VOICE_SPECS_AUDIT=0       # natural-attribution stats + never-word gate (never-word hits FAIL)
-PLAN_AUDIT_GATE=0         # plan.md requires a plan-self-audit.md receipt
-PLAN_HOSTILE_GATE=0       # plan.md requires a hostile plan-review-/plan-verify- receipt (the §5.5 fresh-eyes pass; self-audit is not the gate)
+PLAN_AUDIT_GATE=0         # chapter-spec.md requires a plan-notes.md receipt
+PLAN_HOSTILE_GATE=0       # chapter-spec.md requires a hostile plan-review-/plan-verify- receipt (the §5.5 fresh-eyes pass; self-audit is not the gate)
+PIN_GATE=0                # chapter-spec.md requires canon-pins.md; its New Elements must be pinned
 THOUGHT_RUN_CAP=0         # consecutive THOUGHT_OPEN paragraphs cap (advisory; 0 = off)
 THOUGHT_END_CAP=0         # THOUGHT_OPEN marks in closing ~15% cap (advisory; 0 = off)
 GRAND_AUDIT=0             # power-display beats carry scale/witness (advisory)
@@ -246,7 +247,7 @@ fi
 
 # HISTORY-CLAIM audit — asserted habits/prior-use must trace to established-facts
 claims=$(grep -cE '(a dozen|dozens of|a hundred|always |every time|used to|for years|ever since|times before|as always|never miss|first time|since I was|years of|dozens|countless)' "$f" || true)
-claimfile="${f%.txt}/claims-ok"   # sidecars live in the chapter folder
+claimfile="${f%.txt}/writer-runlog.md"   # the merged writer receipt — claims live in its ## claims section
 convfile="${f%.txt}/conventions-ok"   # writer's applied-conventions receipt (Step 0.5 convention lock)
 [ "$claims" -gt 0 ] && {
   echo "-- history claims (must trace to established-facts.md / habits log):"
@@ -276,13 +277,13 @@ if [ "${beatcount:-0}" -gt 0 ] && [ ! -f "$beatsfile" ]; then
   echo "   (GATE: $beatcount compressed-action candidates unverified — reconcile each in $beatsfile)"
 fi
 
-if [ "$claims" -gt 0 ] && [ ! -f "$claimfile" ]; then
-  echo "   (GATE: $claims claims unverified — reconcile in established-facts.md, then write $claimfile)"
+if [ "$claims" -gt 0 ] && ! grep -q '^## claims' "$claimfile" 2>/dev/null; then
+  echo "   (GATE: $claims claims unverified — reconcile in established-facts.md, then write $claimfile's ## claims section)"
 fi
 
 # LOADS-USED gate — the mandatory load/usage log
 loadsfile="${f%.txt}/loads-used"  # sidecars live in the chapter folder
-enginesfile="${f%.txt}/engines.md" # scene-engine declaration (chapter-writer Step 0.9)
+enginesfile="${f%.txt}/chapter-spec.md" # scene-engine declaration (chapter-writer Step 0.9)
 if [ "$LOADS_GATE" -eq 1 ]; then
   echo "-- loads-used log:"
   if [ ! -f "$loadsfile" ]; then
@@ -499,17 +500,17 @@ try:
         mnum = re.search(r'(\d+)', os.path.basename(draft))
         chnum = mnum.group(1) if mnum else None
         fail_files = [
-            (os.path.join(chdir, 'claims-ok'), 'pool'),
+            (os.path.join(chdir, 'writer-runlog.md'), 'pool'),
             (os.path.join(chdir, 'beats-ok'), 'pool'),
             (os.path.join(chdir, 'register-diff.md'), 'regdiff'),
-            (os.path.join(chdir, 'engines.md'), 'engines'),
+            (os.path.join(chdir, 'chapter-spec.md'), 'engines'),
         ]
         # plan-gate artifacts quote argumentatively (paraphrase is their
-        # genre) — scanned and printed, but non-blocking like notes.md.
+        # genre) — scanned and printed, but non-blocking like writer-runlog.md.
         extra = glob.glob(os.path.join(chdir, 'plan-review-*.md')) + \
                 glob.glob(os.path.join(chdir, 'plan-verify-*.md')) + \
                 glob.glob(os.path.join(chdir, 'plan-delta*-verify*.md'))
-        adv_files = [(os.path.join(chdir, 'notes.md'), 'pool')]
+        adv_files = []
         adv_files += [(p, 'pool') for p in extra]
         # blind-pairs.md — the gate-runner writes it, nobody re-derives it:
         # its draft passage must resolve (draft pool) and its corpus passage
@@ -901,11 +902,11 @@ PYG
 fi
 
 # WAIVER_GATE (added 2026-10-16): every 'author-waived' claim in loads-used /
-# plan.md must cite its W-NN row in story-bible/waivers.md — an uncited waiver
+# chapter-spec.md must cite its W-NN row in story-bible/waivers.md — an uncited waiver
 # is an unrecorded one (AGENTS.md Waiver Discipline).
 if [ "${WAIVER_GATE:-0}" -eq 1 ]; then
   wav="$tools_dir/../../story-bible/waivers.md"
-  claimfiles="$loadsfile ${f%.txt}/plan.md ${f%.txt}/render-pack.md ${f%.txt}/notes.md"
+  claimfiles="$loadsfile ${f%.txt}/chapter-spec.md ${f%.txt}/writer-runlog.md"
   for cf in $claimfiles; do
     [ -f "$cf" ] || continue
     while IFS= read -r wline; do
@@ -939,14 +940,15 @@ fi
 # (check-log / sync-stamp / reader-satisfaction: dropped 3 chapters
 # running despite being flagged each time — ch-002, ch-003, ch-006 C-19).
 if [ "${NOTES_GATE:-0}" -eq 1 ]; then
-  notesfile="${f%.txt}/notes.md"
-  if [ ! -f "$notesfile" ]; then
-    echo "FAIL: no notes.md — the writer's reader-experience report is missing"
+  notesfile="${f%.txt}/writer-runlog.md"
+  notessec=$(sed -n '/^## notes/,/^## \|^# /p' "$notesfile" 2>/dev/null)
+  if [ -z "$notessec" ]; then
+    echo "FAIL: no writer-runlog.md ## notes section — the writer's reader-experience report is missing"
     pre_fail=1
   else
-    grep -qiE "check.?log|check output|pass 1|gate.?trail|mechanical|audit|re-read" "$notesfile" || { echo "FAIL: notes.md missing check-results block"; pre_fail=1; }
-    grep -qiE "sync.?stamp" "$notesfile" || { echo "FAIL: notes.md missing sync-stamp block"; pre_fail=1; }
-    grep -qiE "reader.?satisfaction" "$notesfile" || { echo "FAIL: notes.md missing reader-satisfaction block"; pre_fail=1; }
+    echo "$notessec" | grep -qiE "check.?log|check output|pass 1|gate.?trail|mechanical|audit|re-read" || { echo "FAIL: runlog ## notes missing check-results block"; pre_fail=1; }
+    echo "$notessec" | grep -qiE "sync.?stamp" || { echo "FAIL: runlog ## notes missing sync-stamp block"; pre_fail=1; }
+    echo "$notessec" | grep -qiE "reader.?satisfaction" || { echo "FAIL: runlog ## notes missing reader-satisfaction block"; pre_fail=1; }
   fi
 fi
 
@@ -955,13 +957,11 @@ fi
 # = the re-reads are a claim. (Six->four 2026-11-09: the >=6 count still binds —
 # four pass-blocks + the two appended audit blocks.)
 if [ "${REREADS_GATE:-0}" -eq 1 ]; then
-  rrfile="${f%.txt}/rereads.md"; [ -f "$rrfile" ] || rrfile="${f%.txt}.rereads.md"
-  if [ ! -f "$rrfile" ]; then
-    echo "FAIL: no rereads.md — the self-revision passes left no receipt"
+  rrfile="${f%.txt}/writer-runlog.md"
+  rrn=$(sed -n '/^## rereads/,/^## \|^# /p' "$rrfile" 2>/dev/null | grep -ciE "re-read|R[1-6]|pass|hunted")
+  if [ "$rrn" -lt 6 ]; then
+    echo "FAIL: no writer-runlog.md ## rereads receipt ($rrn pass-rows <6) — the self-revision passes left no receipt"
     pre_fail=1
-  else
-    rrn=$(grep -ciE "re-read|R[1-6]|pass|hunted" "$rrfile")
-    [ "$rrn" -lt 6 ] && { echo "FAIL: rereads.md thin ($rrn pass-rows <6) — receipts must cover every pass"; pre_fail=1; }
   fi
 fi
 
@@ -1505,7 +1505,7 @@ if [ "$TENSE" = "past" ]; then
   [ "$pres" -gt 3 ] && { echo "FAIL: present-tense anchors ($pres>3) — narration is past tense"; fail=1; }
 fi
 [ "$SCAFFOLD_FLOOR" -gt 0 ] && [ "${scaf:-99}" -lt "$SCAFFOLD_FLOOR" ] && { echo "FAIL: under-explained (scaffolds $scaf<$SCAFFOLD_FLOOR)"; fail=1; }
-[ "$CLAIMS_GATE" -eq 1 ] && [ "$claims" -gt 0 ] && [ ! -f "$claimfile" ] && { echo "FAIL: $claims history claims unverified (no $claimfile)"; fail=1; }
+[ "$CLAIMS_GATE" -eq 1 ] && [ "$claims" -gt 0 ] && ! grep -q '^## claims' "$claimfile" 2>/dev/null && { echo "FAIL: $claims history claims unverified (no writer-runlog.md ## claims section)"; fail=1; }
 [ "${CONV_GATE:-0}" -eq 1 ] && [ ! -f "$convfile" ] && { echo "FAIL: no conventions-ok — the writer's convention lock (naming map / custody / quotas) left no receipt"; fail=1; }
 # a present-but-empty receipt is the same skip wearing a file's clothes —
 # CONV_GATE owns existence; the content audit is pipeline-integrity's, but
@@ -1557,21 +1557,21 @@ fi
 [ "${namebad:-0}" -gt 0 ] && { echo "FAIL: $namebad narration-names violations (unlanded canon-name / dialogue-only noun / bible-term in narration)"; fail=1; }
 if [ "$ENGINES_GATE" -eq 1 ]; then
   if [ ! -f "$enginesfile" ]; then
-    echo "FAIL: no engines.md scene-engine declaration ($enginesfile) — chapter-writer Step 0.9"; fail=1
+    echo "FAIL: no chapter-spec.md scene-engine declaration ($enginesfile) — chapter-writer Step 0.9"; fail=1
   else
-    grep -qE 'SCENE .+WANT|WANT:' "$enginesfile" || { echo "FAIL: engines.md missing SCENE engine cards (WANT:)"; fail=1; }
-    grep -qE 'CONSTANTS' "$enginesfile" || { echo "FAIL: engines.md missing CONSTANTS block"; fail=1; }
-    grep -qE 'TELL-POOLS' "$enginesfile" || echo "   ! engines.md missing TELL-POOLS block (advisory)"
+    grep -qE 'SCENE .+WANT|WANT:' "$enginesfile" || { echo "FAIL: chapter-spec.md missing SCENE engine cards (WANT:)"; fail=1; }
+    grep -qE 'CONSTANTS' "$enginesfile" || { echo "FAIL: chapter-spec.md missing CONSTANTS block"; fail=1; }
+    grep -qE 'TELL-POOLS' "$enginesfile" || echo "   ! chapter-spec.md missing TELL-POOLS block (advisory)"
   fi
 fi
 if [ "${PACK_GATE:-0}" -eq 1 ]; then
-  packfile="${f%.txt}/render-pack.md" # pre-drafter Step 6 — the surface spec
+  packfile="${f%.txt}/chapter-spec.md" # pre-drafter Step 6 — the surface spec
   if [ -f "$packfile" ]; then
-    grep -qiE 'touch.?manifest' "$packfile" || { echo "FAIL: render-pack.md missing Touch-Manifest"; fail=1; }
-    grep -qE 'PAINT' "$packfile" || { echo "FAIL: render-pack.md missing scene PAINT sections"; fail=1; }
-    grep -qiE 'inventions' "$packfile" || echo "   ! render-pack.md missing Inventions table (advisory)"
+    grep -qiE 'touch.?manifest' "$packfile" || { echo "FAIL: chapter-spec.md missing Touch-Manifest"; fail=1; }
+    grep -qE 'PAINT' "$packfile" || { echo "FAIL: chapter-spec.md missing scene PAINT sections"; fail=1; }
+    grep -qiE 'inventions' "$packfile" || echo "   ! chapter-spec.md missing Inventions table (advisory)"
   elif ! grep -qiE 'PACK: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
-    echo "FAIL: no render-pack.md ($packfile) and no PACK waiver declared in loads-used — pre-drafter Step 6"; fail=1
+    echo "FAIL: no chapter-spec.md ($packfile) and no PACK waiver declared in loads-used — pre-drafter Step 6"; fail=1
   fi
 fi
 if [ "$REGDIFF_GATE" -eq 1 ]; then
@@ -1597,12 +1597,12 @@ if [ "$ABSTRACTION_BAN" -eq 1 ]; then
   [ -n "$cmp_abst" ] && { echo "FAIL: comparison-to-abstraction banned constructions:"; echo "$cmp_abst"; fail=1; }
 fi
 
-# plan self-audit receipt — a planned chapter must leave plan-self-audit.md
+# plan self-audit receipt — a planned chapter must leave plan-notes.md
 # (pipeline-integrity H11 audits content; this gate audits existence)
 if [ "${PLAN_AUDIT_GATE:-0}" -eq 1 ]; then
-  if [ -f "${f%.txt}/plan.md" ] && [ ! -f "${f%.txt}/plan-self-audit.md" ] \
+  if [ -f "${f%.txt}/chapter-spec.md" ] && [ ! -f "${f%.txt}/plan-notes.md" ] \
      && ! grep -qiE 'PLAN-AUDIT: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
-    echo "FAIL: plan.md exists but no plan-self-audit.md — the plan self-audit left no receipt"; fail=1
+    echo "FAIL: chapter-spec.md exists but no plan-notes.md — the plan self-audit left no receipt"; fail=1
   fi
 fi
 
@@ -1611,11 +1611,11 @@ fi
 # names are the same evidence class — self-audit is not the gate).
 # Content check: a review carrying no finding/verdict marker is ceremonial.
 if [ "${PLAN_HOSTILE_GATE:-0}" -eq 1 ]; then
-  if [ -f "${f%.txt}/plan.md" ] \
+  if [ -f "${f%.txt}/chapter-spec.md" ] \
      && ! grep -qiE 'PLAN-AUDIT: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
     revf=$(ls "${f%.txt}"/plan-review-*.md "${f%.txt}"/plan-verify-*.md "${f%.txt}"/plan-delta*-verify*.md 2>/dev/null | head -1)
     if [ -z "$revf" ]; then
-      echo "FAIL: plan.md exists but no hostile plan-review/verify receipt — the §5.5 fresh-eyes pass never ran (self-audit is not the gate)"; fail=1
+      echo "FAIL: chapter-spec.md exists but no hostile plan-review/verify receipt — the §5.5 fresh-eyes pass never ran (self-audit is not the gate)"; fail=1
     elif [ "$(grep -cE 'F-[0-9]+|F[0-9]+–|NEW-[0-9]+|/10|[Vv][Ee][Rr][Dd][Ii][Cc][Tt]:|^#+ *[Vv]erdict' "$revf" 2>/dev/null)" -lt 1 ]; then
       echo "FAIL: $revf carries no finding/verdict marker — a ceremonial plan-review"; fail=1
     else
@@ -1646,17 +1646,41 @@ if [ "${PLAN_HOSTILE_GATE:-0}" -eq 1 ]; then
   fi
 fi
 
+# pin-coverage — the planner's canon-pins.md must exist and cover every
+# entity the spec declares new (an unpinned entity is a draft-invention
+# waiting to happen — over-include is the rule, miss is the fault)
+if [ "${PIN_GATE:-0}" -eq 1 ]; then
+  pinf="${f%.txt}/canon-pins.md"; specf="${f%.txt}/chapter-spec.md"
+  if [ -f "$specf" ] && [ ! -f "$pinf" ]; then
+    echo "FAIL: chapter-spec.md exists but no canon-pins.md — the planner's distilled pin-set was never emitted"; fail=1
+  elif [ -f "$pinf" ]; then
+    python3 - "$specf" "$pinf" <<'PYV'
+import re, sys
+spec = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+pins = open(sys.argv[2], encoding='utf-8', errors='replace').read().lower()
+ne = re.search(r'## New Elements\n(.*?)(?=\n## |\Z)', spec, re.S)
+if ne:
+    for m in re.finditer(r'^\s*[-*\d.]?\s*([A-Z][\w\'-]+)', ne.group(1), re.M):
+        if m.group(1).lower() not in pins:
+            print(f"FAIL: spec's New Element '{m.group(1)}' unpinned — canon-pins.md has no row for it (a spec touching an unpinned entity is a draft-invention)")
+            sys.exit(1)
+sys.exit(0)
+PYV
+    [ $? -eq 1 ] && fail=1
+  fi
+fi
+
 # world-threads declaration — plan must name its non-MC surfaces
 if [ "$WORLD_THREADS_GATE" -eq 1 ]; then
-  planf="${f%.txt}/plan.md"
+  planf="${f%.txt}/chapter-spec.md"
   if [ -f "$planf" ]; then
     if ! grep -qiE '^\*\*world-threads:\*\*' "$planf"; then
-      echo "FAIL: plan.md missing **world-threads:** line (world-motion declaration)"; fail=1
+      echo "FAIL: chapter-spec.md missing **world-threads:** line (world-motion declaration)"; fail=1
     elif grep -qiE '^\*\*world-threads:\*\*\s*$' "$planf"; then
       echo "FAIL: world-threads declared but empty — name the surface or 'none — reason'"; fail=1
     fi
   else
-    echo "FAIL: plan.md missing entirely — an unplanned chapter can't be gated"; fail=1
+    echo "FAIL: chapter-spec.md missing entirely — an unplanned chapter can't be gated"; fail=1
   fi
 fi
 

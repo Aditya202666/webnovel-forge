@@ -7,7 +7,7 @@ description: >-
   turn, cost, question, beat-manifest (Step 0.9) — drafts one engine at a
   time at full effective density — an attention hierarchy, not a flat
   mandate (Step 0.75), then self-revises through four receipted
-  re-reads (Step 4.5 — rereads.md is the evidence) before the
+  re-reads (Step 4.5 — writer-runlog.md's `## rereads` is the evidence) before the
   self-audit and the chapter-gate handoff. Use for "write chapter",
   "draft ch.N", "write the chapter", "chapter writer".
 ---
@@ -62,7 +62,7 @@ contradiction. Never invent what a question would pin.
 - **Chapter number · POV character · Location** — voice profile,
   emotional matrix, location card load from the bible.
 - **Plot beats · Emotional arc · Reveal plan · Cliffhanger/hook ·
-  Opening** — all from `work/chapters/ch-NNN/plan.md` when a locked
+  Opening** — all from `work/chapters/ch-NNN/chapter-spec.md` when a locked
   plan exists (chapter-planner); planless drafting picks them in
   Steps 1/4.
 - **Target word count** — `WORD_FLOOR`/`WORD_HARD_FLOOR` from the
@@ -150,7 +150,7 @@ REPEAT-OFFENDERS: <the last chapter's top finding-classes from its
         clean)" is a legal row only when true
 SHAPE: opens=<opening>, macro=<form>, closes=<closing>
        — checked against chapter-shapes.md (macro <3x run, closing <2x run)
-PLAN: locked plan at work/chapters/ch-NNN/plan.md — or
+PLAN: locked plan at work/chapters/ch-NNN/chapter-spec.md — or
       "none (author-waived <date>, W-NN)" recorded here and in
       loads-used — the waiver cites its waivers.md row (Waiver
       Discipline, AGENTS.md; the cost gets stated before it's
@@ -158,7 +158,7 @@ PLAN: locked plan at work/chapters/ch-NNN/plan.md — or
       manifest, no plan-gate).
       Planless drafting is the author's explicit waiver; it still runs
       Steps 0–5 in full and the director brief is NOT waivable.
-PACK: the renderer's render-pack at work/chapters/ch-NNN/render-pack.md
+PACK: the renderer's surfaces at work/chapters/ch-NNN/chapter-spec.md
       — the surface spec the draft renders (scene paint, render-lines,
       blocking, channels, displays, states); "none (author-waived
       <date>, W-NN)" when the render part was skipped — cited to
@@ -176,9 +176,9 @@ just the presence.
 Load the current state of everything the chapter will touch. The chapter must be
 consistent with established state — this load is what makes that possible:
 
-- **render-pack.md** (mandatory when it exists) — the renderer's surface
+- **chapter-spec.md** (mandatory when it exists) — the renderer's surface
   spec: the draft renders its declared rows, never re-invents them. A
-  pack row cut consciously is dispositioned in notes.md; a surface
+  pack row cut consciously is dispositioned in writer-runlog.md's `## notes`; a surface
   invented over the pack is drift. Pack-vs-plan conflicts escalate.
 - **state-board.md** — per appearing character: position, condition
   (active injuries/limits), carrying, knows/doesn't-know. Plus
@@ -386,10 +386,10 @@ writing a single line:
   must resolve to *carded at ≥ needed depth* or *explicitly deferred by the
   author in the plan* before a line is drafted. In delegated mode the
   writer runs the owning skill itself; the block lifts only when the card
-  exists. The resolution lands in notes.md as
+  exists. The resolution lands in writer-runlog.md's `## notes` as
   `entity-flesh: PASS (N carded: <names>) | deferred: <name> (author)`.
 
-  **When `render-pack.md` exists (added 2026-10-14 — the render part
+  **When `chapter-spec.md` exists (added 2026-10-14 — the render part
   ran):** the flesh-check reads the pack's Touch-Manifest + Forge-Flags
   instead of re-deriving the entity list — every manifest row must be
   `carded/rendered/invention-logged` at ≥ needed depth or carry a
@@ -542,7 +542,7 @@ The plan decides what beats exist; the engine decides how they pull.
 Before drafting, declare **one engine card per scene** — including every
 `***` glimpse/cutaway block, which has its own head and its own engine —
 printed in chat like the PRE-LOAD declaration. **Seed from the plan:**
-when `plan.md` carries `## Scene Engines` + `## Constants` (the
+when `chapter-spec.md` carries `## Scene Engines` + `## Constants` (the
 planner's Engine Pass), the writer's job is *confirm-and-refine* —
 verify each card survives contact with the loaded canon (flesh-check
 depths, voice specs, state-board), tick MANIFEST as beats land, add
@@ -574,7 +574,7 @@ CONSTANTS:  <every number the chapter will assert — distances,
             cards (Step 0.5 constant lock), never invented per-line>
 TELL-POOLS: <per speaking character: 2–3 signature channels drawn
             from their card — hands / gaze / verbal texture /
-            stress-shape — seeded from render-pack.md's CHANNELS
+            stress-shape — seeded from chapter-spec.md's CHANNELS
             (its per-beat tell-channel map) when the pack exists>
 ```
 
@@ -583,10 +583,12 @@ stop and fix the plan (author decides), never paper it with
 description. Engines are drafted one at a time to their turns; the
 chapter is the chain of engines, not one continuous pour.
 
-**The declaration is an artifact:** write the full engine declaration
-(every SCENE card + CONSTANTS + TELL-POOLS) to
-`work/chapters/ch-NNN/engines.md` before drafting — the mechanical
-gate hard-fails a chapter with no engines.md, pipeline-integrity
+**The declaration is an artifact:** append the full engine declaration
+(every SCENE card + CONSTANTS + TELL-POOLS) as the `## Engines` section
+of `work/chapters/ch-NNN/chapter-spec.md` before drafting — appended,
+never over the planner's beats or the renderer's surfaces (merged
+2026-11-10 — was a standalone engines.md). The mechanical
+gate hard-fails a chapter whose spec carries no engine block, pipeline-integrity
 verifies MANIFEST coverage, and consistency-check audits the prose
 against the declared engines. As beats land, tick the manifest rows.
 
@@ -626,7 +628,7 @@ emotion.
 ### Step 2: Scene Execution
 
 Per scene: render its plan-beats through its declared engine card
-(plan.md / engines.md) — hit emotional beats in order, carry the
+(beats and surfaces both land) — hit emotional beats in order, carry the
 POV's voice profile in monologue + dialogue, micro-details per the
 pack, pacing per the declared dial. Engines draft one at a time to
 their turns — the chapter is the chain of engines, never one pour.
@@ -823,7 +825,7 @@ hunts with fresh eyes; the author's own eye demonstrably misses them
 pass). The surviving four are the passes only the writer can run: canon
 truth, completeness, whole-chapter design, and the register-diff artifact
 the gate verifies. Receipt numbering R1/R2/R4/R6 is kept — shipped
-rereads.md files cite the old numbers.)*
+writer-runlog.md `## rereads` blocks cite the old numbers.)*
 
 - **Re-read 1 — Story & completeness.** Read as an editor who only has the
   plan and the page: does every planned beat actually land? Is anything
@@ -980,19 +982,19 @@ Rules for the re-reads:
   register-diff.md: X pass / Y flagged-fixed)`. The R6
   number is read off the artifact, never recalled.
 - **Every pass leaves a receipt (added 2026-10-11 — an unrecorded check
-  is an unrun check):** write `work/chapters/ch-NNN/rereads.md` — one
+  is an unrun check):** write `work/chapters/ch-NNN/writer-runlog.md` — one
   block per pass, each carrying its hunt-name + findings: the fixes
   applied (`before→after` at line), or `clean — hunted: <the checks
   run>` when nothing surfaced. `Self-revision: N fixed` is only true
   if the file shows N fixes. pipeline-integrity reads it the way it
-  reads claims-ok — a report with no file is a claim, not evidence.
+  reads the `## claims` section — a report with no block is a claim, not evidence.
   Four is the count, not a loop: a fourth pass still producing real
   fixes means the draft wasn't ready — fix, then stop and say so in
   the report rather than silently looping.
 - **The same file receipts the other self-review passes (added
   2026-10-11):** append a block for the 4.7 earned-page audit (the six
   questions, each with its verdict + the line evidence) and the 5.4
-  pre-gate spot-check — a pass with no block in rereads.md is a pass
+  pre-gate spot-check — a pass with no block in `## rereads` is a pass
   that never ran.
 
 ### Step 4.7: Earned-page audit (author-locked 2026-10-03 — distilled
@@ -1036,13 +1038,13 @@ nitpicker/consistency/prose-integrity.)*
 
 - [ ] **Engines fired** — every scene ran its declared engine (want
   opposed → escalation → turn → cost) or its marked texture beat;
-  every MANIFEST row ticked in engines.md.
+  every MANIFEST row ticked in chapter-spec.md.
 - [ ] **Canon walls held** — POV knowledge, custody, dates, counts,
   and named-vs-metonym forms consistent with the loaded state; every
   conventions-ok declaration is TRUE of the shipped text (naming-map,
   custody, interior count, never-words, tics).
 - [ ] **Plan-vs-page** — every locked beat landed or dispositioned in
-  notes.md; the draft is the chapter the plan specified (shape, open,
+  writer-runlog.md's `## notes`; the draft is the chapter the plan specified (shape, open,
   close); deviations logged.
 - [ ] **Clock & resources** — scene times/weather/light agree with the
   chapter's clock and the calendar's season; every spend has a ledger
@@ -1123,14 +1125,14 @@ READER SATISFACTION — ch.NN: XX/100
 ...
 ```
 
-The scored block is written into `notes.md` at delivery — a chapter
-whose notes.md lacks the `READER SATISFACTION` block has a dropped
+The scored block is written into writer-runlog.md's `## notes` at delivery — a chapter
+whose `## notes` lacks the `READER SATISFACTION` block has a dropped
 mandatory step (ch-002 shipped without it; the scorer's calibration
 caught the absence). Tooling recommendation: the mechanical gate can
-grep `notes.md` for the block header.
+grep writer-runlog.md for the block header.
 
 ## Sync stamp (mandatory — author-locked 2026-09-27)
-The post-chapter sync isn't done until `ch-NNN/notes.md` carries the
+The post-chapter sync isn't done until `ch-NNN/writer-runlog.md`'s `## notes` carries the
 SYNC STAMP — one line per tracker (`updated` / `unchanged (why)`),
 covering the full tracker list from chapter-pipeline.md's GATE STACK.
 A chapter without the stamp isn't delivered.
@@ -1142,25 +1144,30 @@ work/chapters/ch-X.txt   — the chapter draft (plain text — chapters are
                            written and kept as .txt, platform-ready)
 work/chapters/ch-X/      — EVERYTHING else lives here (author-locked
                            2026-10-03): only the .txt sits outside
-  outline.md      — the chapter outline (plan.md, or arc/phase outline)
-  plan.md         — the locked plan (chapter-planner output)
-  engines.md      — the Step 0.9 scene-engine declaration: per-scene
-                    engine cards + CONSTANTS + TELL-POOLS (added
-                    2026-10-08 — the artifact checkers audit against)
+  chapter-spec.md — THE spec (merged 2026-11-10 — was the plan /
+                    the render-pack / engines.md): planner's beats +
+                    dimensions + risk-register, the renderer's per-scene
+                    surfaces, and the Step-0.9 `## Engines` declaration
+                    (engine cards + CONSTANTS + TELL-POOLS appended by
+                    the writer before drafting)
+  canon-pins.md   — the planner's distilled pin-set (names / derived
+                    numbers / reserved-terms / dates / contract rows the
+                    chapter must honor — the downstream load)
+  writer-runlog.md — the merged writer receipt (2026-11-10 — was
+                    the rereads / claims / notes files): `## rereads`
+                    (Step-4.5 pass-blocks), `## claims` (history-claim
+                    reconciliation — each flagged claim traced),
+                    `## notes` (check-log / style results / sync-stamp /
+                    reader-satisfaction / deviation-flags)
   register-diff.md — the Re-read 6 corpus side-by-side (mandatory where
                     style.md cites a reference text — added 2026-10-08)
-  notes.md        — reader experience check results, style check results, flags
-  rereads.md      — the Step 4.5 self-revision receipts (one block per
-                    pass — added 2026-10-11)
-  render-pack.md  — the renderer's surface spec (present when the
-                    render part ran — added 2026-10-14)
   loads-used      — the mandatory load log (PRE-LOAD rows + used-at/skipped)
   conventions-ok  — the Step 0.5 convention-lock receipt (naming map /
                     custody / quotas — added 2026-11-09)
-  claims-ok       — history-claim reconciliation (each flagged claim traced)
   beats-ok        — action-compression reconciliation (each flag's verdict)
   summary.md      — 3-5 sentence chapter summary (for long-range context)
-  bible-updates.md — any new bible entries or changes needed
+  sync.md         — the post-chapter sync record (incl. bible-updates
+                    rows — merged 2026-11-10)
 ```
 
 ## Chapter Summary (for long-range context)
@@ -1237,7 +1244,7 @@ gate's last full pass — a score-redo edit, an author tweak, a
 post-refiner touch — re-enters through this rule**, because fixes and
 revisions breed their own faults and stale evidence (ch-002: the
 CS-18 fix added a corpus-banned line no check re-ran; the 83→92
-revision left engines.md contradicting the shipped text and trackers
+revision left chapter-spec.md contradicting the shipped text and trackers
 recording the pre-revision close — which is what ch-003's plan then
 inherited as M1).
 
@@ -1248,15 +1255,15 @@ inherited as M1).
    it applies to post-gate edits too). **Then re-run
    `work/tools/chapter-check.sh <chapter>.txt` (added 2026-10-11 —
    the CITE layer is the instrument: a post-edit stale quote in
-   claims-ok/regdiff/beats-ok only surfaces when the script runs,
+   writer-runlog.md/regdiff/beats-ok only surfaces when the script runs,
    and nothing else schedules it). Every new `!` row gets a
    disposition in the same pass.** "The fix landed" is not the
    check; "what did the change break" is.
 2. **Evidence-artifact sweep** — a revision sweeps every companion
-   artifact that cites the changed text: notes.md claims, engines.md
-   manifest, render-pack.md surface rows (when present — a revised
-   scene's paint/blocking/states must still match), claims-ok /
-   beats-ok cites, bible-updates.md. **Cites
+   artifact that cites the changed text: writer-runlog.md `## claims`,
+   chapter-spec.md's engine-manifest + surface rows (a revised
+   scene's paint/blocking/states must still match),
+   beats-ok cites, sync.md bible-rows. **Cites
    carry quote-anchors, not bare line numbers** — a line-number-only
    cite dies on every revision; an anchored cite can be grep-verified
    stale in one pass. Any cite whose anchor no longer matches the

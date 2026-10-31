@@ -68,7 +68,7 @@ below.
 You are not confirming a draft; you are trying to convict it. Read like
 the grumpiest reviewer who gets paid per fault found:
 
-- **Inherit nothing.** The writer's PASS claims, notes.md, compliance
+- **Inherit nothing.** The writer's PASS claims, writer-runlog.md, compliance
   reports, and "already checked" lines are allegations, not evidence.
   Re-run the tool, re-count the thing, re-read the line yourself.
 - **Assume ≥1 fault is hiding.** A clean read means you haven't looked
@@ -104,7 +104,7 @@ What this file itself owns (the checker-side material, kept in full):
 - the **sibling-checker verifications** (Steps 5.4–5.6)
 - the **author-directives + plausibility audit** (Pass 4)
 - the **hard-gate registry** (the armed-gate list with text pointers)
-- the **notes.md grep contracts** (check-log, sync stamp)
+- the **writer-runlog.md grep contracts** (check-log, sync stamp)
 
 ## Pipeline integrity
 
@@ -118,7 +118,7 @@ Also verify, as pipeline integrity (the full artifact audit lives in
   PRE-LOAD declared, gates run, sync written). A step skipped without its
   stated condition or an author waiver = FAIL — soft vocabulary never
   relaxed it.
-- **notes.md artifacts** — check log (`hard-gates | consistency | scene-clock |
+- **writer-runlog.md artifacts** — check log (`hard-gates | consistency | scene-clock |
   resources | dialogue | nitpick | emotion | story-health` — a missing line
   means the gate didn't run), compliance report, refiner line when triggered.
 
@@ -132,26 +132,26 @@ marks). Canonical text: `.devin/skills/chapter-writer/SKILL.md`.
 
 | Writer step | Evidence to verify |
 |---|---|
-| **Inputs** | Each claimed input resolved from a real source (plan.md / director-brief / bible files) — or flagged as missing |
+| **Inputs** | Each claimed input resolved from a real source (chapter-spec.md / director-brief / bible files) — or flagged as missing |
 | **Step 0 PRE-LOAD** | The declared block carries every required line (files, REGISTER LOAD where a corpus exists, DIRECTION, GROWTH + cadence, SHAPE, PLAN); `loads-used` rows all carry used-at or skipped-with-reason; director-brief loaded — it is not waivable even on planless drafts |
-| **Step 0.5 locks** | Prop/term/mechanic/skill/DOB locks + entity-flesh verdicts present in notes.md; every medium+ entity has a card at needed depth; where `render-pack.md` exists, on-page surfaces match its declared render-lines/states — pack-vs-prose drift is a finding |
+| **Step 0.5 locks** | Prop/term/mechanic/skill/DOB locks + entity-flesh verdicts present in writer-runlog.md; every medium+ entity has a card at needed depth; where `chapter-spec.md` exists, on-page surfaces match its declared render-lines/states — pack-vs-prose drift is a finding |
 | **Step 0.75 prose rules** | Draft satisfies each rule — spot-derive ≥3 (density hierarchy, distance dial, register ceiling, why-on-page, dialogue delivery, etc.) |
 | **Step 0.9 engines** | See the engine-fidelity audit below — this checker's own audit |
 | **Steps 1–4 drafting** | Plan beats rendered (MANIFEST); opening/ending per plan — or planless-waiver recorded + serial-craft taxonomy used |
 | **Special modules** | Where a scene type fired (death/flashback/reveal/opening/bridge/system) its module conventions were followed |
-| **Step 4.5 re-reads** | notes.md carries `Self-revision: 4 re-reads` (R1/R2/R4/R6 — numbering kept from the six-pass layout) |
+| **Step 4.5 re-reads** | writer-runlog.md carries `Self-revision: 4 re-reads` (R1/R2/R4/R6 — numbering kept from the six-pass layout) |
 | **Step 4.7 earned-page** | The audit ran; violations fixed or dispositioned |
 | **Step 5 self-audit** | The check-output block exists — the writer-verifiable rows all verdicted (engines/canon/plan/clock/surface/emotion/kicker/score) |
-| **Satisfaction score** | `READER SATISFACTION — ch.NN: XX/100` block sits in notes.md with per-dimension evidence cites |
-| **Sync stamp** | One line per tracker in notes.md; `unchanged (why)` rows plausible (pipeline-integrity re-derives them) |
+| **Satisfaction score** | `READER SATISFACTION — ch.NN: XX/100` block sits in writer-runlog.md with per-dimension evidence cites |
+| **Sync stamp** | One line per tracker in writer-runlog.md; `unchanged (why)` rows plausible (pipeline-integrity re-derives them) |
 | **Manifest** | Every artifact on the writer's Chapter Output list exists in `work/chapters/ch-NNN/` |
 
 A declared artifact that is missing, empty, or ceremonial = finding,
 dispositioned like any other.
 
 *(Scope note 2026-11-09 — presence vs content: existence of the
-receipt-class artifacts — engines.md, render-pack.md, register-diff.md,
-rereads.md, plan-self-audit.md, sync.md, notes.md, loads-used,
+receipt-class artifacts — chapter-spec.md, register-diff.md,
+writer-runlog.md, plan-notes.md, sync.md, loads-used,
 conventions-ok — is already hard-gated where the matching conf key is
 armed (`ENGINES_/PACK_/REGDIFF_/REREADS_/PLAN_AUDIT_/SYNC_/NOTES_/
 LOADS_/CONV_GATE`), and advisory rows catch the thin/ceremonial edge.
@@ -159,14 +159,14 @@ Don't re-file missing-file rows the mechanical layer emits; an existing
 file is where your audit starts — verify the content is real, not
 ceremonial.)*
 
-## Step 0.9: Scene-Engine Declaration (verify — engines.md vs prose)
+## Step 0.9: Scene-Engine Declaration (verify — chapter-spec.md vs prose)
 
 The writer's Step 0.9 declares one engine card per scene plus chapter
 CONSTANTS + TELL-POOLS, and writes the declaration to
-`work/chapters/ch-NNN/engines.md`. This checker owns the engine-vs-prose
+`work/chapters/ch-NNN/chapter-spec.md`. This checker owns the engine-vs-prose
 fidelity audit (CE-1/2/3/7/12/14 from `narrative/composition-engine.md`):
 
-- **engines.md exists and is complete** — a SCENE card per scene
+- **chapter-spec.md exists and is complete** — a SCENE card per scene
   (incl. every `***` block), a CONSTANTS block, TELL-POOLS per
   speaker. Missing or empty engines = FAIL (the mechanical gate also
   hard-fails).
@@ -330,7 +330,7 @@ an armed gate the draft fails = FAIL.
 | Action-density mandate | chapter-writer tail §Action-density | beats-ok reconciliation |
 
 ## Check log (mandatory — author-locked 2026-09-27)
-`ch-NNN/notes.md` carries a **CHECK LOG** before the sync stamp — one
+`ch-NNN/writer-runlog.md` carries a **CHECK LOG** before the sync stamp — one
 line per gate, machine-auditable:
 ```
 checks: revision=3r | reader-xp=PASS | dialogue=PASS | nitpick=Xf/Yfl |
@@ -340,7 +340,7 @@ emotion=PASS | story-health=PASS | satisfaction=NN/100
 No line = the check didn't run; a missing line blocks delivery.
 
 ## Sync stamp (mandatory — author-locked 2026-09-27)
-The post-chapter sync isn't done until `ch-NNN/notes.md` carries the
+The post-chapter sync isn't done until `ch-NNN/writer-runlog.md` carries the
 SYNC STAMP — one line per tracker (`updated` / `unchanged (why)`),
 covering the full tracker list from chapter-pipeline.md's GATE STACK.
 A chapter without the stamp isn't delivered.

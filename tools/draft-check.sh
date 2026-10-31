@@ -102,16 +102,17 @@ PYV
 [ $? -eq 1 ] && fail=1
 
 # ── 2. arithmetic-derivation — on-page numbers near tracker-keywords must
-# trace to a derived value in plan.md or a bible tracker ─────────────────
+# trace to a derived value in chapter-spec.md or a bible tracker ─────────────────
 # a number that can't show its derivation is a guess (CS-02's rule)
 python3 - "$f" "$d" "$BIBLE" <<'PYV'
 import re, sys, glob, os
 draftf, d, bible = sys.argv[1:4]
 draft = open(draftf, encoding='utf-8', errors='replace').read()
 
-# the derived pool — plan.md Constants + the numeric trackers
+# the derived pool — chapter-spec.md Constants + the numeric trackers
+# (plan.md kept as the legacy fallback for pre-merge chapters)
 sources = []
-for p in ([os.path.join(d, 'plan.md')] +
+for p in ([os.path.join(d, 'chapter-spec.md'), os.path.join(d, 'plan.md')] +
           glob.glob(os.path.join(bible, '*ledger*.md')) +
           glob.glob(os.path.join(bible, 'mechanics-*.md')) +
           [os.path.join(bible, 'state-board.md'), os.path.join(bible, 'established-facts.md'),

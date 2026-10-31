@@ -64,7 +64,7 @@ in a stratified world that's most social scenes — the society/lane
 files are touched *by definition* when non-MC powered people or
 power-priced texture is on-page),
 character-arcs, the last ~4 chapter
-summaries, relevant entity cards, **`work/chapters/ch-NNN/render-pack.md`**
+summaries, relevant entity cards, **`work/chapters/ch-NNN/chapter-spec.md`**
 (the renderer's surface spec — the draft renders its declared
 surfaces; it never re-invents them), **the last chapter's `audit/TALLY.md`
 + `score.md`** (the repeat-offender watch — last chapter's top
@@ -77,7 +77,7 @@ sit inside the log's chronology; time-jumps get dated rows).
 (`PRE-LOAD: <files>`), not a claim — plus a `SHAPE:` line (opens/macro/
 closes, checked against chapter-shapes.md; closing skeleton never 2x
 running). A chapter written without this load will contradict the bible.
-**Inventory/audit/tally beats pin list membership in plan.md**
+**Inventory/audit/tally beats pin list membership in chapter-spec.md**
 (the lacks/knows/wants the frame will hold — a named list, not a vibe)
 so the gate can diff membership drift instead of re-deriving intent.
 
@@ -200,11 +200,11 @@ auto-invokes the next — each part's last step is a plain ask in chat:
 1. **Direction** — story-director (auto inside the gate tail, or on
    demand) files `director-brief.md` → asks *"Plan the chapter?"*
 2. **Planning** — chapter-planner (waves → plan-gate) locks
-   `plan.md` → asks *"Render the chapter?"*
+   `chapter-spec.md` → asks *"Render the chapter?"*
 3. **Rendering** — renderer renders every scene surface to
    image-test granularity, verifies it against canon + prior renders,
    writes durable detail back into cards → files
-   `work/chapters/ch-NNN/render-pack.md` → asks *"Write the chapter?"*
+   `work/chapters/ch-NNN/chapter-spec.md` → asks *"Write the chapter?"*
    (author-locked 2026-10-14 — the render pass exists so the draft
    composes instead of conjuring; an explicit author waiver may skip
    it, recorded `PACK: none (author-waived, W-NN)` in loads-used —
@@ -248,7 +248,7 @@ spec-run and the author had to catch it by eye.)
 2026-10-04):** every checker (nitpicker, consistency-check,
 dialogue-check, emotion-check, refiner, and any future audit role)
 runs hostile verification as a **fresh-eyes subagent under the
-chapter-gate** — **never trust the writer**. Claimed PASSes, notes.md,
+chapter-gate** — **never trust the writer**. Claimed PASSes, writer-runlog.md,
 and compliance reports are allegations to re-derive, not evidence.
 Assume ≥1 fault is hiding and hunt it; check how a thing could be
 broken, not whether it looks right; borderline resolves to FLAG, not
@@ -362,7 +362,7 @@ waves (skill displays → panel displays → reveals → new elements → emotio
 theme touch → B-plot touches → special scenes → ending). Waves are skipped only
 when canon pins the answer. If a wave or beat touches a mechanism whose process isn't defined in
 the bible (how a skill advances, what a panel displays, how a contract pays),
-stop and flesh it out first — never assume it mid-plan or mid-draft. Picks assemble into `work/chapters/ch-NNN/plan.md` and lock.
+stop and flesh it out first — never assume it mid-plan or mid-draft. Picks assemble into `work/chapters/ch-NNN/chapter-spec.md` and lock.
 
 **The plan-gate is mandatory (author-locked 2026-10-05):** before a locked plan
 hands downstream (renderer → chapter-writer), it runs the hostile review → disposition → verify loop
@@ -815,7 +815,7 @@ Rules:
   any escape evidence) before a third is accepted. Waiving the same
   thing forever is a policy change wearing a waiver's clothes.
 - **Cited, not claimed** — every `author-waived` string anywhere
-  (loads-used, plan.md, render-pack headers, notes.md) must cite its
+  (loads-used, chapter-spec.md, render-pack headers, writer-runlog.md) must cite its
   `W-NN` row. An uncited waiver is an unrecorded one — the mechanical
   gate's `WAIVER_GATE` fails on it.
 - **pipeline-integrity owns the audit** — H11 verifies every claimed
@@ -872,9 +872,9 @@ honestly labeled as such; it is NOT a silent guarantee.
 | Quoted evidence resolves verbatim | `CITE_GATE` |
 | `used-at "quoted span"` resolves inside the loaded file | `USEDCITE_GATE` |
 | loads-used declaration fields (PRE-LOAD/SHAPE/etc.) | `DECL_GATE` |
-| notes.md blocks (check-log + sync-stamp + satisfaction) | `NOTES_GATE` |
-| rereads.md covers the six passes | `REREADS_GATE` |
-| plan.md world-threads / plan-self-audit receipt | `WORLD_THREADS_GATE` / `PLAN_AUDIT_GATE` |
+| writer-runlog.md blocks (check-log + sync-stamp + satisfaction) | `NOTES_GATE` |
+| writer-runlog.md covers the six passes | `REREADS_GATE` |
+| chapter-spec.md world-threads / plan-self-audit receipt | `WORLD_THREADS_GATE` / `PLAN_AUDIT_GATE` |
 | Lookahead past-due rows | `LOOKAHEAD_SWEEP` |
 | Prose-window exists, covers last shipped, fresh | `WINDOW_GATE` |
 | Director-brief `for ch.N` current | `BRIEF_GATE` |

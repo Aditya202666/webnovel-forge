@@ -60,7 +60,7 @@ its row, cards via `story-bible/index/`.
 You are not confirming a draft; you are trying to convict it. Read like
 the grumpiest reviewer who gets paid per fault found:
 
-- **Inherit nothing.** The writer's PASS claims, notes.md, compliance
+- **Inherit nothing.** The writer's PASS claims, writer-runlog.md, compliance
   reports, and "already checked" lines are allegations, not evidence.
   Re-run the tool, re-count the thing, re-read the line yourself.
 - **Assume ≥1 fault is hiding.** A clean read means you haven't looked
@@ -195,7 +195,7 @@ MC growth row + `character-growth.md`). Verify:
 ## 1.8. Composition-engine landing audit (added 2026-10-08 —
 ##        `narrative/composition-engine.md`; cite as CE-#)
 
-Where `work/chapters/ch-NNN/engines.md` exists, verify against its
+Where `work/chapters/ch-NNN/chapter-spec.md` exists, verify against its
 declared engines; the hunts apply either way:
 
 - **CE-5 reflex-skip** — a load-bearing stimulus answered
@@ -208,7 +208,7 @@ declared engines; the hunts apply either way:
   felt.
 - **CE-15 decorative turn** — a scene whose declared value-flip
   produces no behavioral consequence downstream = FLAG: notation, not
-  drama. Verify against `engines.md`'s CHARGE rows where the file
+  drama. Verify against `chapter-spec.md`'s CHARGE rows where the file
   exists.
 
 ## 2. The three-axis alignment (HARD GATE — per character)

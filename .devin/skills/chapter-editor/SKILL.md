@@ -30,7 +30,7 @@ the story is told. The reader experience check identifies what's wrong; you fix 
 (template-resolved — under `Template:` follow the stub to
 `templates/<name>/style.md`) + `story-bible/checker-config.md` +
 `story-bible/narration-names.md` + the chapter's
-`work/chapters/ch-NNN/conventions-ok` + `render-pack.md` (when they
+`work/chapters/ch-NNN/conventions-ok` + `chapter-spec.md` (when they
 exist — the naming/custody/surface registries an edit must keep
 true; an edit that quietly swaps a pinned name-form or moves a
 custody holder is a registry fault, not prose polish).
@@ -209,20 +209,20 @@ gates still pass:
   rows get re-verified/updated — prose edits can orphan ledger rows
   and established-facts silently. The edit-report lists the trackers
   re-checked.
-- **render-pack rule (added 2026-10-14):** where `render-pack.md`
+- **render-pack rule (added 2026-10-14):** where `chapter-spec.md`
   exists, an edit that changes a declared surface (a render-line,
   a prop state, a blocking detail) either keeps the pack true or
   flags the pack-vs-prose drift for the gate — the pack is the
   spec's record; stale rows are drift, not history. On pre-pack
   chapters, `PACK: none (author-waived, W-NN)` in loads-used satisfies the
   armed PACK_GATE.
-- **notes.md check-log updated** — the fix + re-check results append
+- **writer-runlog.md check-log updated** — the fix + re-check results append
   to the chapter's audit trail.
 - **Gates receipt in edit-report.md (added 2026-11-09):** the report's
   `## Post-edit gates` block carries the results verbatim — flagging-
   gate re-run, chapter-check.sh verdict, registries re-verified,
   trackers re-checked, receipts updated. A gate with no row is a gate
-  that never ran (the rereads.md doctrine).
+  that never ran (the writer-runlog.md doctrine).
 
 If the author asks you to change any of these, confirm explicitly: "This changes the plot/emotional arc/reveal plan. Are you sure?"
 
@@ -291,7 +291,7 @@ work/chapters/ch-X/
 - chapter-check.sh: [PASS / FAIL — summary]
 - registries re-verified: [narration-names forms / conventions-ok rows / render-pack surfaces touched]
 - trackers re-checked: [list — or "none touched"]
-- receipts updated: [conventions-ok / engines.md / render-pack.md — or "none touched"]
+- receipts updated: [conventions-ok / chapter-spec.md — or "none touched"]
 
 ## Remaining Issues
 - [Issues that couldn't be fixed without changing plot — flag for author]

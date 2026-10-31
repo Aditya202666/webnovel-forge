@@ -714,7 +714,7 @@ phase boundaries) and does three things with it:
    three reconciliations — the scorer produces the numbers; the
    director diffs them and owns the verdict:
    - **The pace three-way diff** — prescribed dial (last brief's
-     `## Pace prescription`) → declared budget (plan.md's `**PACE:**`
+     `## Pace prescription`) → declared budget (chapter-spec.md's `**PACE:**`
      field) → measured mix (score.md's `PACE` line):
      *prescribed ≠ declared* = planner drift — the plan re-dialed
      without carrying the fix (name it to the planner);

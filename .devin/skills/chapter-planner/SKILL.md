@@ -83,8 +83,8 @@ description: >
 > card** is fillable honestly (measurable want, named friction-axes,
 > escalation, yes-but/no-and turn, cost, reader-formulable question,
 > value that turns). The Engine Pass (Wave 2.5) derives the cards from
-> the picked beats and writes them to plan.md; chapter-writer's Step 0.9
-> seeds `engines.md` from them. Beats chain by **therefore/but/
+> the picked beats and writes them to chapter-spec.md; chapter-writer's Step 0.9
+> seeds `chapter-spec.md` from them. Beats chain by **therefore/but/
 > meanwhile**, never and-then; intel beats carry a **landing** (what
 > the information costs and which behavior it changes); numeric beats
 > pin their **constants** in the plan — the plan-gate verifies numbers
@@ -111,11 +111,11 @@ Load chapter context (pre-chapter load + pipeline obligations)
   → run the waves (one dimension each, 5 options, pick before next)
   → assemble → whole-plan review (weaknesses + adjustments)
   → confirm the merged shape in one chat paragraph
-  → lock → write work/chapters/ch-NNN/plan.md
+  → lock → write work/chapters/ch-NNN/chapter-spec.md
   → THE PLAN GATE (mandatory — hostile fresh-eyes review →
     disposition → verify loop, capped at 3 iterations)
   → ASK "Render the chapter?" (pipeline parts — never auto-invoke)
-  → on yes: renderer (render-pack.md → asks before the writer)
+  → on yes: renderer (chapter-spec.md → asks before the writer)
 ```
 
 ## 1. Inputs — Load Before Planning
@@ -236,7 +236,7 @@ down the most-overdue territory. `drip` rows nominate only when their
 reveal-plan moment is scheduled.
 
 **SHAPE declaration is mandatory in the finished plan (author-locked
-2026-09-26):** plan.md must carry a `SHAPE:` line —
+2026-09-26):** chapter-spec.md must carry a `SHAPE:` line —
 `opens=<opening>, macro=<form>, closes=<closing>` — validated against
 the shape log: same macro never 3x running; same closing skeleton
 **never 2x running**; same opening never 3x running. If the last
@@ -635,7 +635,7 @@ After the last wave:
 6. **Write the locked plan:**
 
 ```
-work/chapters/ch-NNN/plan.md
+work/chapters/ch-NNN/chapter-spec.md
 ```
 
 ```markdown
@@ -670,7 +670,7 @@ reviewer checks this list against the plan's claims.
 
 ## Scene Engines
 [added 2026-10-08 — one engine card per scene from the Engine Pass;
-the writer's Step 0.9 seeds work/chapters/ch-NNN/engines.md from
+the writer's Step 0.9 seeds work/chapters/ch-NNN/chapter-spec.md from
 these. SEQUEL and texture blocks carry QUESTION only.]
 SCENE <n> — <where> (<chars>)
   WANT:      ...
@@ -744,12 +744,41 @@ failure-mode + its mitigation or an accepted-risk reason. Required:
 plan without it is a plan that never priced its own fragility.]
 ```
 
+7. **Emit `work/chapters/ch-NNN/canon-pins.md`** (added 2026-11-10 —
+   the load-distillation): while the full load is still hot, extract
+   the pin-set every downstream stage needs — **over-include: a pin
+   too many costs a line, a pin too few costs a draft invention.**
+
+   ```markdown
+   # canon-pins — ch-NNN (extracted at plan-lock)
+   ## names/forms      <entity → pinned page-form, from narration-names>
+   ## numbers          <the Constants rows + every derived value the
+                       chapter asserts — pool/census/wages/distances/clocks>
+   ## reserved-terms   <registry rows declaring `reserved for` — the
+                       forms that must not leak outside their entity>
+   ## dates/clock      <the in-world date this chapter opens on +
+                       elapsed-time pins + deadlines in force>
+   ## mechanics        <the mechanics-ledger rows the touched
+                       powers/lanes bind — costs, caps, preconditions>
+   ## contract         <the contract.md rows this chapter's PAYS rows
+                       deliver + any PACE band pins>
+   ## pending          <pending-ledger rows due/touched this chapter>
+   ## touched-files    <the tracker/cards the sync will write — so the
+                       gate knows which registries this chapter owns>
+   ```
+
+   Completeness is the contract: every entity the spec's beat-chain +
+   naming needs must resolve against these pins, or the writer
+   invents. The gate's pin-coverage row diffs spec-entities vs
+   pin-rows — **a spec touching an unpinned entity is a FAIL, not a
+   gap to improvise around.**
+
 ## 5.4. The pre-gate self-audit (mandatory — added 2026-10-09)
 
 Before the hostile pass, the planner convicts its own plan — the gate
 exists to catch what survives this, not to do this work. Ten hunts,
 each mapped to a fault-class the gate kept finding. Every check's
-result lands in `work/chapters/ch-NNN/plan-self-audit.md` — one row
+result lands in `work/chapters/ch-NNN/plan-notes.md` — one row
 per hunt (`<hunt>: <what ran> → <finding, or "clean — hunted: X">`);
 an unrecorded check is an unrun check, and a hunt with no file-row
 is one the reviewer assumes never ran.
@@ -798,7 +827,7 @@ is one the reviewer assumes never ran.
    starved the middle band exactly where the scorer priced it).
    Hedge-pins rewrite to a decision before the gate sees them.
 9. **Template conformance** *(added 2026-10-11)* — every §5 plan-
-   template field present in plan.md: the header rows (world-threads ·
+   template field present in chapter-spec.md: the header rows (world-threads ·
    SPEC · PRE-LOAD · Premise · POV · Tension · Target length · SHAPE ·
    DIRECTION · PAYS · PACE · GROWTH) and the `##` sections (Anchor ·
    Beat Chain incl. unit-typing + PITQ + [P]/[T] + Result + connectors ·
@@ -821,7 +850,7 @@ is one the reviewer assumes never ran.
 ## 5.5. The Plan Gate (mandatory — author-locked 2026-10-05)
 
 A locked plan is verified like a draft is — the planner never
-self-certifies. After `plan.md` is written and **before** the
+self-certifies. After `chapter-spec.md` is written and **before** the
 chapter-writer handoff, the plan runs the same hostile fresh-eyes
 doctrine as chapter-gate, in miniature. The failure mode this kills:
 a plan that "looked right" to the context that built it shipping a
@@ -830,7 +859,7 @@ draft.
 
 ### Step 0 — Mechanical pre-pass (added 2026-11-09)
 
-Before any subagent spawns, run `work/tools/plan-check.sh work/chapters/ch-NNN/plan.md`
+Before any subagent spawns, run `work/tools/plan-check.sh work/chapters/ch-NNN/chapter-spec.md`
 — its rows are the mechanical-registry classes the review shouldn't
 spend context on (never-on-page bible-terms, bare `#NN` refs, PRE-LOAD
 gaps vs the writer's Step-0 list, missing risk-register). Every row
@@ -841,11 +870,11 @@ hunts semantics only.
 ### Step 1 — Review subagent (hostile, fresh eyes)
 
 Spawn a **read-only subagent that never saw the planning session**.
-**The `plan-self-audit.md` must be filed BEFORE this spawn** — the
+**The `plan-notes.md` must be filed BEFORE this spawn** — the
 review audits "the plan + its self-audit"; a review that cites a
 not-yet-filed self-audit is a flag (the audit's content ran but its
 receipt landed late — same class as ch-008's substitution, milder).
-It reads `plan.md` + **the full load-set the draft will use** —
+It reads `chapter-spec.md` + **the full load-set the draft will use** —
 the writer's pre-chapter load scoped to what this chapter touches:
 state-board, phase plan, last chapter's summary + draft tail,
 checker-config, pending-ledger, lookahead, calendar + timeline,
@@ -890,7 +919,7 @@ Standing prompt contract (state all of it):
   field (learned from engine cards shipping `cost=none` — every
   engine has a cost: attention, position, exposure, time, a
   resource, or a relationship)**,
-  **self-audit receipt (work/chapters/ch-NNN/plan-self-audit.md
+  **self-audit receipt (work/chapters/ch-NNN/plan-notes.md
   exists with one row per §5.4 hunt — missing file = the audit
   never ran)**,
   **closed-set (hedge-pins — `optional`/`if any`/`may cut`/`if
@@ -919,13 +948,13 @@ Standing prompt contract (state all of it):
 Every finding resolves to `FIXED` / `KEEP` (deliberate, written
 reason) / `FALSE-POSITIVE` (named evidence). **"Minor" is not a
 disposition** — an unapplied flag is a fix not yet done. Fixes land in
-plan.md in the same pass; author-decision items get surfaced to chat,
+chapter-spec.md in the same pass; author-decision items get surfaced to chat,
 never silently assumed.
 
 **The residual sweep (added 2026-10-09 — the two-site fault law;
 extended 2026-10-10 — the knock-on law):** after applying each fix:
 
-a. **Stale-string grep** — grep plan.md for the stale string and its
+a. **Stale-string grep** — grep chapter-spec.md for the stale string and its
    variants file-wide. A fact corrected in Constants but surviving in
    Anchor or Interactions is not FIXED; a fix isn't FIXED until the
    old string's count is zero *at its flagged sites*. (Learned from
@@ -951,7 +980,7 @@ c. **Fix-at-cite** — each fix lands at the finding's *cited
 ### Step 3 — Verify subagent (fresh eyes, did not fix)
 
 A second subagent — **not the reviewer, not the fixer** — runs the
-verify pass: every `FIXED` row re-checked against current plan.md;
+verify pass: every `FIXED` row re-checked against current chapter-spec.md;
 every `KEEP`/`FALSE-POSITIVE` re-argued; **and a new hunt** for faults
 the review missed or the fixes introduced (the same hostility, fresh
 eyes). Writes `work/chapters/ch-NNN/plan-verify-R<n>.md`.
@@ -1004,18 +1033,18 @@ never auto-invoke**: *"Render the chapter?"*
 
 - **Yes** → the **renderer** runs
   (`.devin/skills/renderer/SKILL.md`): it renders every scene
-  surface to image-test granularity into `render-pack.md`, sweeps it
+  surface to image-test granularity into `chapter-spec.md`, sweeps it
   against canon + prior renders, writes durable detail back into
   cards, and resolves/flags the New Elements' card debt — then it
   asks *"Write the chapter?"* and hands plan + pack to the
   chapter-writer (Step 0.5 asset & mechanic lock still applies — the
   plan fixes direction, not props; the `## Scene Engines` +
-  `## Constants` sections **seed the writer's Step 0.9 `engines.md`**
+  `## Constants` sections **seed the writer's Step 0.9 `chapter-spec.md`**
   — the writer confirms/refines the cards (ticks MANIFEST as beats
   land), and escalates plan-vs-page conflicts to the author instead
   of silently re-planning).
-- **Anything else** → stop and report state: plan.md is locked and
-  plan-gate-clean at `work/chapters/ch-NNN/plan.md`; resume with
+- **Anything else** → stop and report state: chapter-spec.md is locked and
+  plan-gate-clean at `work/chapters/ch-NNN/chapter-spec.md`; resume with
   "render ch.N" (or "write ch.N" to skip the render pass). A
   parked plan stays valid until the bible moves under it — stale
   cards or a re-filed brief means re-run the plan-gate on the delta
@@ -1039,7 +1068,7 @@ brief is a gate on both paths.
   what the chapter genuinely can't use or what canon already decided.
 - **Owed beats are obligations.** Waves that ignore the pipeline must flag the
   deferral explicitly, with reason.
-- **Locked plan feeds the draft.** The chapter-writer treats plan.md as the outline —
+- **Locked plan feeds the draft.** The chapter-writer treats chapter-spec.md as the outline —
   deviation mid-draft needs a reason, not drift.
 - **New elements always flagged for depth** — this is what makes the entity-flesh
   check catch gaps before prose exists.
@@ -1053,7 +1082,7 @@ brief is a gate on both paths.
   style suggestion the draft inherits by accident. Save the register
   for the corpus; the plan carries decisions, not cadence.
 - **Plans are closed sets (added 2026-10-11).** `optional`, `if any`,
-  `may cut`, `if rendered`, `as needed` are banned in plan.md — every
+  `may cut`, `if rendered`, `as needed` are banned in chapter-spec.md — every
   element is IN, OUT, or DEFERRED-WITH-REASON. A maybe can't be
   membership-diffed at audit time, and the plan's own cut-order
   pre-commits every maybe to death (learned from ch-004: five
