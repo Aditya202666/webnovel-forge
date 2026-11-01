@@ -41,9 +41,9 @@ volumes). Every option carries the concrete volume-arc only that reading
 produces. When options collapse to "more of the same but bigger," STOP
 and ask.
 
-**Choice advisory (author-locked 2026-10-16):** every wave presented to
-the author carries an `ADVISORY:` block from a fresh-eyes subagent that
-didn't generate the options (`_shared/choice-advisory.md`); the locked
+**Choice advisory (batched 2026-11-10):** the assembled series plan
+carries ONE `ADVISORY:` block from a fresh-eyes subagent at lock —
+never per wave (`_shared/choice-advisory.md`); the locked
 `series-plan.md` records `advisory: followed / declined (<why>)` per
 wave.
 

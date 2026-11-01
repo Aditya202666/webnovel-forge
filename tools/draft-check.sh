@@ -115,6 +115,9 @@ sources = []
 for p in ([os.path.join(d, 'chapter-spec.md'), os.path.join(d, 'plan.md')] +
           glob.glob(os.path.join(bible, '*ledger*.md')) +
           glob.glob(os.path.join(bible, 'mechanics-*.md')) +
+          # post bible-merge the numeric trackers live inside the ledgers
+          [os.path.join(bible, n) for n in
+           ('state.md', 'people.md', 'plot.md', 'time.md', 'canon.md')] +
           [os.path.join(bible, 'state-board.md'), os.path.join(bible, 'established-facts.md'),
            os.path.join(bible, 'calendar.md'), os.path.join(bible, 'timeline.md')]):
     if os.path.isfile(p):

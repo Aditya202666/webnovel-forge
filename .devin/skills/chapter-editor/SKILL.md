@@ -82,7 +82,7 @@ Run these passes in order. Each pass is focused — don't try to fix everything 
   economy/progression stretches — does the POV only optimize, perform
   a role unmarked, emote at a metric, or level friction-free? The
   counterweights are the novel's Author Directives (checker-config.md +
-  AGENTS.md [core] rows own the specifics). Revision adds the
+  _shared/author-directives.md rows own the specifics). Revision adds the
   counterweight, never a lecture — a clause, a face, a felt price.
 - Chapter opening: does it hook within the first paragraph?
 - Chapter ending: does it create a page-turner?

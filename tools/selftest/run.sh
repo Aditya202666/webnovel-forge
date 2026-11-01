@@ -264,7 +264,7 @@ out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/chapter-spec.md" 
 { echo "$out" | grep -q 'risk-register'; } \
   && ok "plan-check catches missing risk-register" \
   || { bad "missing risk-register passed"; echo "$out" | sed 's/^/       /'; }
-printf '# plan\n**PRE-LOAD:** contract.md state-board.md direction-ledger.md pending-ledger.md established-facts.md lookahead.md calendar.md timeline.md director-brief.md narration-names.md chapter-spec.md canon-pins.md checker-config.md style.md chapter-shapes.md TALLY.md score.md relationship-map.md progression-log.md reveal-plan.md chapter-pipeline.md character-arcs.md habits-and-tells.md pov-map.md emotional-map.md foreshadowing.md b-plots.md callbacks.md org-board.md glossary.md ledger.md materials-ledger.md chapter-summaries\n## Risk register\n- rows\npending-#61 paid.\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
+printf '# plan\n**PRE-LOAD:** contract.md state-board.md direction-ledger.md pending-ledger.md established-facts.md lookahead.md calendar.md timeline.md director-brief.md narration-names.md chapter-spec.md canon-pins.md checker-config.md style.md chapter-shapes.md audit.md score.md relationship-map.md progression-log.md reveal-plan.md chapter-pipeline.md character-arcs.md habits-and-tells.md pov-map.md emotional-map.md foreshadowing.md b-plots.md callbacks.md org-board.md glossary.md ledger.md materials-ledger.md chapter-summaries\n## Risk register\n- rows\npending-#61 paid.\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
 out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/chapter-spec.md" 2>&1); rc=$?
 { [ $rc -eq 0 ] && echo "$out" | grep -q 'PLAN-CHECK: clean'; } \
   && ok "plan-check passes a complete plan" \
@@ -373,10 +373,10 @@ rm -f "$nov/work/chapters/ch-003/chapter-spec.md" "$nov/work/chapters/ch-003/pla
 printf 'REREADS_GATE=1\nNOTES_GATE=1\nCLAIMS_GATE=1\nPIN_GATE=1\n' > "$nov/work/tools/checks.local.conf"
 printf 'He used to count the lane-rows for years.\n' > "$nov/work/chapters/ch-003.txt"
 out=$(gate_ch3)
-{ echo "$out" | grep -q 'no writer-runlog.md ## rereads'; } \
+{ echo "$out" | grep -q 'no re-read receipt'; } \
   && ok "missing runlog ## rereads FAILs" \
   || { bad "missing ## rereads passed"; echo "$out" | grep -i runlog | sed 's/^/       /'; }
-{ echo "$out" | grep -q 'no writer-runlog.md ## notes'; } \
+{ echo "$out" | grep -q 'no writer receipt'; } \
   && ok "missing runlog ## notes FAILs" \
   || { bad "missing ## notes passed"; echo "$out" | grep -i runlog | sed 's/^/       /'; }
 { echo "$out" | grep -q 'history claims unverified.*## claims'; } \
@@ -407,7 +407,32 @@ out=$(gate_ch3); rc=$?
 rm -f "$nov/work/chapters/ch-003/writer-runlog.md" "$nov/work/chapters/ch-003/chapter-spec.md" \
       "$nov/work/chapters/ch-003/canon-pins.md" "$nov/work/tools/checks.local.conf"
 
-# 25. skill-size budget — advisory only: a SKILL.md over ~800 lines is a
+# 25. bible-merge — merged tracker layout + TRACKER_MAP resolution
+nov2="$tmp/novel2"
+mkdir -p "$nov2/work/tools" "$nov2/work/chapters/ch-001" "$nov2/story-bible"
+printf -- '- **Template:** none\n' > "$nov2/story-bible/meta.md"
+cp "$nov/work/tools/checks.conf" "$nov2/work/tools/checks.conf"
+printf 'CALENDAR_GATE=1\n' > "$nov2/work/tools/checks.local.conf"
+printf '# cal\n| 1 | Seedmonth 3 | the chapter happened |\n' > "$nov2/story-bible/calendar.md"
+printf '# tl\n| ch.1 | things |\n' > "$nov2/story-bible/timeline.md"
+printf '# state\n' > "$nov2/story-bible/state-board.md"
+printf 'The wall was cold. His hand touched it.\n' > "$nov2/work/chapters/ch-001.txt"
+bash "$here/../bible-merge.sh" "$nov2" >/dev/null 2>&1
+{ [ -f "$nov2/story-bible/time.md" ] && grep -q 'calendar (merged tracker' "$nov2/story-bible/time.md" \
+    && [ -f "$nov2/work/tools/TRACKER_MAP" ] \
+    && [ -f "$nov2/story-bible/archive/pre-merge/calendar.md" ]; } \
+  && ok "bible-merge produces ledger + map + archive" \
+  || bad "bible-merge layout broken"
+n2=$(bash "$here/../bible-merge.sh" "$nov2" 2>&1 | grep -oE '[0-9]+ trackers merged' | grep -oE '^[0-9]+')
+[ "$n2" = "0" ] && ok "bible-merge idempotent" || bad "bible-merge re-merged (n=$n2)"
+r=$(bash -c "source '$here/../_forge-lib.sh'; resolve_tracker '$nov2' calendar.md")
+[ "$r" = "$nov2/story-bible/time.md" ] && ok "resolve_tracker maps calendar.md→time.md" || bad "resolve_tracker: $r"
+out=$(FORGE_TOOLS_DIR="$nov2/work/tools" bash "$GATE" "$nov2/work/chapters/ch-001.txt" 2>&1)
+{ echo "$out" | grep -q 'no calendar.md date-log row'; } \
+  && { bad "merged calendar row missed by CALENDAR_GATE"; echo "$out" | tail -5 | sed 's/^/       /'; } \
+  || ok "merged calendar row satisfies CALENDAR_GATE"
+
+# 26. skill-size budget — advisory only: a SKILL.md over ~800 lines is a
 #     spec designed to be partially-followed (the writer was slimmed once
 #     and re-bloated to 1,415 — doctrine lives in reference-docs, skills
 #     carry procedures + pointers)

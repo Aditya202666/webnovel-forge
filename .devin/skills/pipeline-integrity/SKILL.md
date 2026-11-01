@@ -97,10 +97,11 @@ verbatim-real** — open the cited file and check the quote exists
 (C-10's phantom-quote fault: reconciliations against quotes that were
 never in canon).
 
-### H3 — beats-ok existence + reconciliation
-`beats-ok` exists and every flagged action-compression candidate has a
-verdict (rendered-at-length / compressed-with-reason), not a blanket
-"handled."
+### H3 — beats receipt existence + reconciliation
+The beats receipt exists — `writer-runlog.md` `## beats` (or the
+pre-merge `beats-ok` file) — and every flagged action-compression
+candidate has a verdict (rendered-at-length / compressed-with-reason),
+not a blanket "handled."
 
 ### H4 — chapter-spec.md
 `chapter-spec.md` exists; the `MANIFEST` lists every scene; `CONSTANTS`
@@ -224,7 +225,7 @@ chapter loop re-derives them by default, so this hunt does it:
 - **director-brief.md** — beyond BRIEF_GATE staleness: **re-derive
   every provenance claim** — "two scorers converged on 89" → the
   score files exist and say that; "N findings dispositioned" →
-  audit/TALLY.md's count; "cast-clock: Osric courier-drifting" → the
+  audit.md's count; "cast-clock: Osric courier-drifting" → the
   tracker row exists. A brief asserting state it can't point to is a
   prescription built on sand.
 - **cascade-rows (added 2026-10-16)** — every demand the brief's
@@ -258,14 +259,15 @@ hunt's finding. Rows missing the reason or cost-note fields are
 filed as incomplete — a waiver with no stated cost was never
 weighed.
 
-### H12 — Advisory receipts (added 2026-10-16)
+### H12 — Advisory receipts (added 2026-10-16; batched 2026-11-10)
 `chapter-spec.md`'s wave log (and the phase/arc/series artifacts upstream)
-must carry the `advisory: followed / declined (<why>)` disposition
-per wave — `_shared/choice-advisory.md`'s receipt rule. A wave log
-with picks but no advisory dispositions = the blind-picker fault:
-options generated and chosen with no independent verdict on record.
-Declined advisories are legitimate — the disposition line is the
-receipt that the author saw the counter-case before ruling.
+must carry the lock-time advisory verdict + the
+`advisory: followed / declined (<why>)` disposition per changed pick —
+`_shared/choice-advisory.md`'s receipt rule. A lock with picks but no
+advisory verdict = the blind-picker fault: options generated and
+chosen with no independent verdict on record. Declined advisories are
+legitimate — the disposition line is the receipt that the author saw
+the counter-case before ruling.
 
 ## Output
 

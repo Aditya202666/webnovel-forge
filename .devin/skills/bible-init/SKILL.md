@@ -249,7 +249,7 @@ forge knows which novel is active. Then scaffold the mechanical gate:
    > Born: n/a. The panel law (displays state, never explains
    > mechanism) · the discovery law (claims trace to VERIFIED/
    > SUSPECTED rows, book-canon, or framed hypothesis) · the creation
-   > law (built by effort, never purchased). See AGENTS.md rule 19.
+   > law (built by effort, never purchased). See _shared/author-directives.md directive 19.
 
    ## The ledger
    | Mechanic | Displays | Never says | True mechanism | Public model | POV's model | Status | Discovery plan |

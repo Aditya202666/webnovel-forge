@@ -11,6 +11,13 @@ description: >
   "publish", "arc", "dialogue", "backstory", "item", "faction", "creature", "theme", "POV".
 ---
 
+> **Contract header (added 2026-11-10):** this file is a PROCEDURE — inputs,
+> steps, filed outputs, hard gates. Doctrine (why the steps work) lives in
+> `reference-library/` and `.devin/skills/_shared/` — cite it, don't paste it.
+> A rule that accretes here without an enforcement row in AGENTS.md's gate
+> contract is a convention — name it so or delete it (the new-rule protocol).
+
+
 > **Reference library:** check `reference-library/INDEX.md` for ideas and details
 > before inventing anything — vague or concrete, planning or drafting.
 > Stocked entries are copy-ready.
@@ -62,6 +69,7 @@ lists is a menu; a partner recommends. Skip the mark only when canon pins the
 answer (then say so instead of offering options).
 
 ---
+
 
 ## 1. Entry Point — The Only Command You Need
 
@@ -609,278 +617,28 @@ for world-agnostic material.
 > procedure (concept → core/detail dimensions → growth arc → card
 > template) lives in its own skill now, same as every other forge.
 
-## 4. Location Forge — SUPERSEDED
+## 4–12. Superseded forge bodies — deleted 2026-11-10
 
-> **Use `.devin/skills/location-forge/SKILL.md` instead** — the wave-based,
-> depth-gated, scale-aware version. The material below is kept as reference
-> for large-location dimension ideas only.
+The old inline forge procedures lived here as "reference for dimension
+ideas." They were already extracted to real skills (character-forge,
+location-forge, power-system-forge, world-forge, chapter-writer,
+chapter-planner); the bodies stayed anyway. Deleted — the dimension
+ideas live in the owning skills; this file's git history keeps the
+originals.
 
-## Geography
-- Terrain:
-- Climate:
-- Size:
-- Natural features:
+| Old section | Owning skill now |
+|---|---|
+| 3 Character Forge | `character-forge/SKILL.md` |
+| 4 Location Forge | `location-forge/SKILL.md` |
+| 5 Power System Forge | `power-system-forge/SKILL.md` |
+| 6 Scene Forge | `chapter-planner/SKILL.md` (beat chain + engines) |
+| 7 Plot Hook Forge | arc-planner / chapter-planner + `narrative/serial-craft.md` |
+| 8 Dialogue Forge | `chapter-writer/SKILL.md` + `dialogue-check/SKILL.md` |
+| 9 Emotional Arc Forge | chapter-planner emotional-arc row / arc-planner |
+| 10 World-Building Forge | `world-forge/SKILL.md` |
+| 11 Naming Forge | the owning forge's name wave |
+| 12 Chapter Forge | `chapter-writer/SKILL.md` |
 
-## Atmosphere
-- Mood:
-- Sensory profile:
-  - Sound (dawn/noon/night):
-  - Smell:
-  - Touch:
-  - Color palette:
-- Day feel:
-- Night feel:
-
-## Culture
-- Governance:
-- Economy:
-- Religion:
-- Attitude to outsiders:
-- Customs:
-- Taboos:
-
-## Landmarks
-1. [Name]: [description] — [history] — [feeling]
-2. ...
-3. ...
-
-## Conflict Seeds
-1. ...
-2. ...
-3. ...
-
-## Immersion Details
-- Greeting custom:
-- Local superstition:
-- Defining sound:
-- Stranger notices:
-- Local notices:
-- Local dishes:
-
-## Genre-Specific
-- [loaded from genre dimensions]
-
-## Changelog
-- [Ch.X] created
-```
-
----
-
-## 5. Power System Forge — SUPERSEDED
-
-> **Use `.devin/skills/power-system-forge/SKILL.md` instead.** The
-> material below is kept as reference for dimension ideas only.
-
-## Type
-- System type:
-- Source:
-- Cost:
-
-## Progression
-| Tier | Name | What changes | Breakthrough req | Bottleneck | Est. time |
-|------|------|-------------|-----------------|-----------|-----------|
-| 1    | ...  | ...         | ...             | ...       | ...       |
-| 2    | ...  | ...         | ...             | ...       | ...       |
-
-## Abilities by Tier
-### Tier 1: [Name]
-- [Ability]: [description] | Cost: | Limit: | Visual:
-...
-
-## Limitations
-1. ...
-2. ...
-
-## Weaknesses
-- Archetype: [X] — Weakness: [Y]
-...
-
-## Genre-Specific
-- [loaded from genre dimensions]
-
-## Changelog
-- [Ch.X] created
-```
-
----
-
-## 6. Scene Forge — SUPERSEDED
-
-> **Scene design lives in `.devin/skills/chapter-planner/SKILL.md`**
-> (the beat chain + scene-engine cards) with doctrine in
-> `reference-library/narrative/scene-craft.md`. The material below is
-> kept as reference for dimension ideas only.
-
-## Purpose
-- Primary: [what this scene accomplishes]
-- Secondary: [what else it accomplishes]
-- Tertiary: [bonus]
-
-## Structure
-- Type: [structure choice]
-- Beat 1: [what happens]
-- Beat 2: [what happens]
-- Beat 3: [what happens]
-- Turn: [the pivotal moment]
-- Ending: [how the scene closes]
-
-## Emotional Arc
-- Opening emotion:
-- Beat 1: [emotion] — [trigger]
-- Beat 2: [emotion] — [trigger]
-- Turn: [emotion shift] — [trigger]
-- Closing emotion:
-- Transition method:
-
-## Information Reveal
-- New info: [what] — [amount: full/partial/misleading/implied]
-- Questions opened:
-- Questions answered:
-- Reveal technique:
-- POV knows that reader doesn't:
-- Reader knows that POV doesn't:
-- Withheld: [what] — [target reveal chapter]
-
-## Immersion
-- Primary sense:
-- Secondary sense:
-- Sensory anchors: [count per the novel's texture-density rules where pinned]
-  1. [specific detail]
-  2. [specific detail]
-  3. [specific detail]
-- Micro-details:
-  1. [character micro-action]
-  2. [environmental micro-change]
-  3. [relationship micro-moment]
-- Grounding object:
-
-## Tension & Pacing
-- Tension level: [1-10]
-- Pacing rhythm:
-- Fast/slow ratio:
-
-## Characters Present
-- [Name]: [role in scene] — [emotional state] — [what they want from this scene]
-- [Name]: [role in scene] — [emotional state] — [what they want from this scene]
-
-## Reader Experience Goal
-- What the reader should feel:
-- What the reader should wonder:
-- What the reader should notice (but maybe not consciously):
-- What the reader should remember about this scene:
-```
-
----
-
-## 7. Plot Hook Forge — SUPERSEDED
-
-> **Hooks are designed inside the planners** — arc-planner (arc-scale
-> promises) and chapter-planner (Opening/Ending waves), with doctrine
-> in `reference-library/narrative/serial-craft.md`. Kept below as
-> reference for hook types only.
-
-## 8. Dialogue Forge — SUPERSEDED
-
-> **Dialogue is written inside `.devin/skills/chapter-writer/SKILL.md`**
-> (the dialogue engine) and audited by `dialogue-check/SKILL.md`, with
-> doctrine in `reference-library/narrative/people-craft.md`. Kept below
-> as reference for conversation types only.
-
-## Setup
-- Characters: [who's talking]
-- Location: [where]
-- Context: [what just happened / what's at stake]
-- Conversation type: [type]
-
-## Subtext
-| Character | Says | Means | Hiding | Wants |
-|-----------|------|------|--------|-------|
-| [Name]    | ...  | ...  | ...    | ...   |
-| [Name]    | ...  | ...  | ...    | ...   |
-
-## Dramatic Irony
-- Reader knows: [what]
-- Characters don't know: [what]
-
-## Beat Sheet
-1. [Opening beat]
-2. [Action beat + dialogue]
-3. [Silence/pause]
-4. [Escalation]
-5. [Interruption]
-6. [Closing beat]
-
-## Key Lines (3 versions each)
-- Line 1: cold / warm / sarcastic / desperate / controlled
-- Line 2: ...
-
-## Reader Experience
-- Feel:
-- Notice:
-- Wonder:
-- Memorable line:
-```
-
----
-
-## 9. Emotional Arc Forge — SUPERSEDED
-
-> **Emotional arcs are designed inside the planners** — chapter-planner's
-> emotional-arc wave (chapter-level) and arc-planner Pass A (arc-level).
-> Kept below as reference for the two-level model only.
-
-## Level: Chapter / Arc
-
-## Chapter-Level
-- Opening emotion:
-- Beats:
-  1. [emotion] — [trigger]
-  2. [emotion] — [trigger]
-  3. [emotion] — [trigger]
-- Turn: [shift] — [trigger]
-- Closing emotion:
-- Transition methods: [per beat]
-- Journey map: [visual]
-
-## Arc-Level
-- Arc type:
-- Beat sheet:
-  1. [emotion] — [trigger] — [ch X-Y]
-  2. [emotion] — [trigger] — [ch X-Y]
-- Tension curve: [description]
-- Rest points: [chapter numbers]
-- Peak: [chapter number]
-- Resolution: [chapter number]
-- Fatigue status: [ok / warning / critical]
-
-## Reader Experience
-- What the reader should feel across this arc:
-- What the reader should feel at the end:
-- What the reader should be desperate to know:
-```
-
----
-
-## 10. World-Building Forge — SUPERSEDED
-
-> **Use `.devin/skills/world-forge/SKILL.md` instead** — the macro-frame
-> waves delegate depth to city/org/tech/map forges. Kept below as
-> reference for world dimensions only.
-
-## 11. Naming Forge — SUPERSEDED
-
-> **Naming rides each owning forge** — every creation skill's name
-> wave (insider/outsider/enemy alias sets, micro-detail.md) owns it.
-> Kept below as reference for naming conventions only.
-
-## 12. Chapter Forge — SUPERSEDED
-
-> **Use `.devin/skills/chapter-writer/SKILL.md` instead** — the standalone
-> chapter-writing skill and the forge's most important step: pre-chapter load,
-> asset & mechanic & convention lock, prose craft rules with mandatory
-> descriptive density, the draft, **four mandatory self-revision re-reads**
-> (Step 4.5), the writer-only self-audit, and the chapter-gate handoff.
-> The routing table sends every "write chapter" request there.
 
 ## 13. Reading Experience Layer
 

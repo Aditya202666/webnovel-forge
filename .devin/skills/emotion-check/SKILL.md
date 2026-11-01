@@ -145,7 +145,7 @@ For each emotional beat, verify:
   same audit as concern-register, pointed at the system text.
 
 ## 1.6. Character-lock audit (author-locked 2026-10-06 — generalized
-##        from author notes on progression chapters; AGENTS.md
+##        from author notes on progression chapters; _shared/author-directives.md
 ##        directives 15–18)
 
 Runs on every chapter; bites hardest on bridge/system chapters and

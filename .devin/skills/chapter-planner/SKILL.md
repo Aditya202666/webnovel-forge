@@ -3,13 +3,20 @@ name: chapter-planner
 description: >
   Plan the next chapter before writing it — incremental chat waves: anchor first,
   then a beat-by-beat chain (who → where → talk/move/act/react/reveal/describe →
-  result → then-what), then chapter dimensions (skill displays, panel displays,
-  reveals, new characters/creatures/flora/props, emotional arc, ending) — 5 options per wave,
-  author picks per wave, then assemble + lock the plan and ask before
+  result → then-what), then two bundled dimension passes (on-page surface /
+  texture & structure) — 5 options per wave/row,
+  author picks per wave or bundle, then assemble + lock the plan and ask before
   the chapter-writer runs (pipeline parts — never auto-invokes).
   Use for "plan chapter", "chapter plan", "chapter options", "plan the next chapter",
   "chapter planner", "what should happen in this chapter".
 ---
+
+> **Contract header (added 2026-11-10):** this file is a PROCEDURE — inputs,
+> steps, filed outputs, hard gates. Doctrine (why the steps work) lives in
+> `reference-library/` and `.devin/skills/_shared/` — cite it, don't paste it.
+> A rule that accretes here without an enforcement row in AGENTS.md's gate
+> contract is a convention — name it so or delete it (the new-rule protocol).
+
 
 > **Reference library:** check `reference-library/INDEX.md` for ideas and details
 > before inventing anything — vague or concrete, planning or drafting.
@@ -94,10 +101,13 @@ description: >
 > active novel in `novels/<slug>/` (pointer: `webnovel-forge/.active-novel`).
 
 Plans the chapter that's about to be written. Works **incrementally in chat** —
-one dimension per wave, 5 options per wave, **a marked recommendation per wave**
-(the planner's pick + one line of why), author picks before the next wave —
-then assembles the picks into a locked plan and asks before the
-chapter-writer runs (pipeline parts — author-locked 2026-10-14).
+one dimension per wave on the spine (shape, anchor, beat chain, engines),
+5 options per wave, **a marked recommendation per wave** (the planner's
+pick + one line of why), author picks before the next wave — then **two
+bundled dimension passes** (on-page surface / texture & structure, one
+option-table each) — then assembles the picks into a locked plan and
+asks before the chapter-writer runs (pipeline parts — author-locked
+2026-10-14).
 
 This sits between the arc/phase plans and the draft: arc → phases → **chapter plan** →
 prose. A chapter written from a locked plan needs fewer revision rounds because the
@@ -108,7 +118,9 @@ direction was decided before a word of prose existed.
 ```
 Load chapter context (pre-chapter load + pipeline obligations)
   → present the frame (what this chapter owes — not an option wave)
-  → run the waves (one dimension each, 5 options, pick before next)
+  → run the spine waves (one dimension each, 5 options, pick before next)
+  → run the two bundled dimension passes (surface A + texture B, one
+    option-table each)
   → assemble → whole-plan review (weaknesses + adjustments)
   → confirm the merged shape in one chat paragraph
   → lock → write work/chapters/ch-NNN/chapter-spec.md
@@ -271,14 +283,14 @@ a wave only when canon already pins the answer** (e.g., the locked phase dictate
 the ending hook) — say "wave skipped, canon pins X" rather than offering fake
 options.
 
-**The choice advisory (mandatory, author-locked 2026-10-16):** every wave's
-option-set goes through the advisory before it's presented — a fresh-eyes
-subagent that didn't generate the options recommends from evidence
-(`_shared/choice-advisory.md`). Presented waves show options + the
-`ADVISORY:` block together; the locked plan's wave log records the pick +
-`advisory: followed / declined (<why>)`. The anchor wave, Engine Pass, and
-ending wave always run the advisory individually; the beat chain may batch
-one advisory call per presented wave-set.
+**The choice advisory (batched 2026-11-10):** one fresh-eyes advisory
+runs on the **assembled plan at lock** — never per wave
+(`_shared/choice-advisory.md`). Each presented wave still carries the
+planner's own marked recommendation + one line of why; the single
+lock-time advisory verdicts the whole (per-pick reversals, weakest
+joint, the case against). The locked plan's wave log records the
+advisory verdict + `advisory: followed / declined (<why>)` per changed
+pick.
 
 ### Wave 1 — Chapter Anchor
 
@@ -470,32 +482,54 @@ canonically wrong, forced a mid-draft deviation). The plan-gate
 re-runs the rate-simulation, not just the subtraction; the writer
 transcribes; nobody improvises numbers mid-draft again.
 
-### Chapter-dimension waves (after the engine pass)
+### Chapter-dimension passes (after the engine pass — bundled 2026-11-10)
 
-| Wave | What it decides |
-|------|-----------------|
+The dimensions run as **two bundled passes, each presented as ONE
+option-table** — the author picks a recommended bundle or overrides
+rows singly. (~15–18 per-dimension waves → 2 author interactions;
+every dimension still gets decided and locked, none skipped silently.
+A dimension canon already pins is filled, not offered.)
+
+**Pass A — On-page surface** (what shows up):
+
+| Dimension | What it decides |
+|---
+
+--------|-----------------|
 | **Skill displays** | Which abilities/skills appear on-page within the chained beats — which ones, used how, rendered how (shown-in-action vs. felt vs. observed). Skills from the progression log + first-time displays. |
 | **Panel displays** | Status windows / system panels / mark-readouts shown on-page (if the novel uses them) — which panels, in which beat, displaying what. Skip for no-panel novels. **Confirm-don't-teach (author-locked 2026-10-06):** a panel line about a mechanic the POV hasn't yet met must be planned as *confirmation* — the discovery/action beat precedes the readout. A panel that teaches a rule before the world showed it is an info-dump planned. |
 | **POV & knowledge** | (merged from pov-manager 2026-10-07 — MANDATORY when >1 POV exists or a glimpse runs) Which POV(s) own this chapter's blocks + WHY this head (does it add what no other POV can?). Run the knowledge check: what does the POV know / not know that the chapter touches — flag anything it can't legally know; name the dramatic irony if the reader knows more. Check pov-map.md recency — a POV gone quiet too long is a balance flag; a transition needs its type named (chapter break / scene break / `***` glimpse). |
+| **New elements** | Anything appearing for the first time across the beats — new characters, creatures, flora species, locations/environments, props/items, organizations. Each flagged: **needs card? at what depth?** (feeds the entity-flesh check). **Speaker/psyche debt (2026-09-30):** a character gaining recurring dialogue flags voice-forge; one gaining a `***` block flags personality-forge — the plan names the owed forge so Step 0.5 can enforce it. |
+| **Special scenes** | If a beat is a **death**, **flashback**, **timeskip**, or **discovery/research** (the MC learns/tests a mechanism on-page), pick its module dimensions here (chapter-writer §Special Scene Modules): death → type/final-moment/gut-punch/arc; flashback → type/trigger/content/reliability/entry-exit; timeskip → duration/changed/anchored/reorientation/off-screen; discovery → pattern (from `narrative/discovery-craft.md` — hypothesis-loop/anomaly-drive/instrument-gate/learn-by-breaking/distributed-synthesis/…) + the wrong-first-model + iteration cost + what the panel/system withholds. Hook-phase chapters (1–3) check the opening module's requirements **and pin the event budget (added 2026-10-08):** position of the first state-change event (~≤30% of target length), the first voice that isn't the POV's, and the first payoff — the retention gauntlet prices these. An author-locked exception (e.g. a locked-room opening) must be *priced*, not just waived — the plan states what the slow stretch buys and what carries the reader through it. Skip for chapters without one. |
+| **Life-glimpse** | Which character gets the chapter's `***`-fenced micro-POV — pick the subject + the moment (their own life/weather, not MC-adjacent), matching their card's register. Mandatory ≥1 per 2–3 chapters (track last-glimpse chapter in pipeline), ≥3–4 paragraphs on-page; first para must anchor who/where. |
+
+**Pass B — Texture & structure** (how it lands):
+
+| Dimension | What it decides |
+|-----------|-----------------|
 | **Reveals** | What the reader learns this chapter — within the reveal-plan budget. What's revealed, in which beat, and what's still withheld. **Reveal mechanics (merged from reveal-scene-forge 2026-10-07):** when a beat IS a reveal, pick its type (identity / motivation / betrayal / alliance / world / power / past / future / self / dead-alive), its mechanism (discovery / confession / confrontation / deduction / accident / action / environmental), and run the fairness check before locking: **planted?** (the clues exist in foreshadowing.md — a reveal the reader couldn't have figured out is a cheat) · **consistent?** · **earned?** (buildup ≥ payoff) · **creates new questions?** · **respects the reader?** |
 | **Payoffs** | Where the reader gets *paid* inside the chapter — wins, reveals, advancements, set-pieces, genre candy delivered **before** the ending hook. Plan ≥1 mid-chapter payoff on a specific beat (promise → progress → payoff; a chapter whose only reward is the hook plans a ~7/10). 5 options: micro-advancement / clever win / small reveal / set-piece moment / genre-candy beat — each placed on a specific beat. |
-| **New elements** | Anything appearing for the first time across the beats — new characters, creatures, flora species, locations/environments, props/items, organizations. Each flagged: **needs card? at what depth?** (feeds the entity-flesh check). **Speaker/psyche debt (2026-09-30):** a character gaining recurring dialogue flags voice-forge; one gaining a `***` block flags personality-forge — the plan names the owed forge so Step 0.5 can enforce it. |
 | **Emotional arc** | Opening emotion → turn → closing emotion — 3 different emotional shapes over the locked beats. **Mandatory (2026-09-26 — novel-scoped):** pick the chapter's **spike beat** — where an emotion peaks per the novel's intensity floor (checker-config/style.md own the floor and the render channels) — plus its floor (the quiet it lands against), its residue (what still shakes after), **and its legible stakes** (the why rendered concrete — a spike whose stakes aren't legible is noise; amended 2026-09-30). Intensity at felt-size per the novel's pinned floor. **Want-timing (added 2026-10-08 — the bond is a budgeted beat):** name the beat where the POV's driving want lands on-page in the reader's ear (not just the plan's notes — a line or act the reader can point to). Readers bond to wanting; a want first landing past ~70% of the chapter is a late-bond flag — move it earlier or consciously accept the cost with a stated reason. |
 | **Withhold map** | (author-locked 2026-09-30 — MANDATORY; renamed + rescoped 2026-10-11) Plan what the chapter does NOT *give away*: ≥2 beats whose full meaning stays withheld at the **information** level — the question left open past its scene, the read the reader must build themselves. How each withheld beat renders on-page is the novel's checker-config/style.md call — a shown-register leaves the image uninterpreted; a didactic register annotates what the loaded beat meant while still withholding the larger answer. The plan names what stays open, never dictates the render convention. |
 | **Theme touch** | Which thematic thread(s) this chapter echoes (themes.md) + where the resonance lands — and whether a dark-mirror beat is planned. |
-| **Joy cadence** | (author-locked 2026-09-26) Every 50–60 chapters the book owes a **pure-joy chapter** — a whole chapter of warmth/delight/earned rest with *safe* stakes (nothing irreversible at risk). Check the counter in chapter-pipeline.md; at 50+ since last, this chapter is a candidate — flag it in Wave 0.5 shape-pick. |
-| **Direction check** | (author-locked 2026-09-27 — MANDATORY) Wave 0 reads `direction-ledger.md`: this chapter must name which character's logged direction it advances and how — stated in the plan (`DIRECTION: <char> — <want> advances via <this chapter's engine>`). A chapter that advances nobody's direction is a failed plan before it's a failed draft. |
-| **Character-lock check** | (author-locked 2026-10-06 — MANDATORY for bridge/system chapters and any progression beat) When the chapter's spine is waiting/farming/economy/system-management, or a power-up lands, apply the novel's Author Directives for these stretches — checker-config.md's directive block + AGENTS.md's [core] rows own the specifics (felt-stake, collective-stakes anchor, role-performance cost, power-up price). The plan names — in text, on the relevant beats — how each pinned directive lands. A system chapter planned calm-and-optimal is a locked character planned. |
-| **Phase-close intensity** | (author-locked 2026-09-26 — MANDATORY) **A phase's final chapter IS its highest-intensity chapter** — the phase closes at max voltage in ONE register (tense/sad/action/scheme/dread/pursuit), rotating registers across phases. Wave 0 checks chapter-pipeline.md: if this chapter is the phase's LAST, it must be planned at peak intensity — the shape-pick is locked to high-voltage shapes. The 2–3 chapters before the close ramp toward it. A phase may not close quiet. |
-| **Life-glimpse** | Which character gets the chapter's `***`-fenced micro-POV — pick the subject + the moment (their own life/weather, not MC-adjacent), matching their card's register. Mandatory ≥1 per 2–3 chapters (track last-glimpse chapter in pipeline), ≥3–4 paragraphs on-page; first para must anchor who/where. |
 | **B-plot touches** | Which secondary plots surface this chapter (check b-plots.md cadences — anything past due must surface or get a `held` note), via which instrument (ripple / cutaway), and where a cutaway sits in a low-load stretch if used. |
 | **Ending** | Cliffhanger type + the hook — check variety against the last 3-5 chapters (don't repeat the same type). Picked from the `narrative/serial-craft.md` §3 taxonomy: the ending lands on one of the four-hook stack (unanswered-question / raised-stake / revealed-secret / status-change — best endings stack 2–3) **cut before release, at maximum imbalance**; the closing line follows the novel's ending rule in checker-config/style.md (e.g. a pointing-concrete where pinned — CE-16); every hook is a ledgered debt due within 1–2 chapters. |
-| **Special scenes** | If a beat is a **death**, **flashback**, **timeskip**, or **discovery/research** (the MC learns/tests a mechanism on-page), pick its module dimensions here (chapter-writer §Special Scene Modules): death → type/final-moment/gut-punch/arc; flashback → type/trigger/content/reliability/entry-exit; timeskip → duration/changed/anchored/reorientation/off-screen; discovery → pattern (from `narrative/discovery-craft.md` — hypothesis-loop/anomaly-drive/instrument-gate/learn-by-breaking/distributed-synthesis/…) + the wrong-first-model + iteration cost + what the panel/system withholds. Hook-phase chapters (1–3) check the opening module's requirements **and pin the event budget (added 2026-10-08):** position of the first state-change event (~≤30% of target length), the first voice that isn't the POV's, and the first payoff — the retention gauntlet prices these. An author-locked exception (e.g. a locked-room opening) must be *priced*, not just waived — the plan states what the slow stretch buys and what carries the reader through it. Skip for chapters without one. |
+
+**Mandatory checks folded into Pass B (not optional waves — the plan
+must answer them in its bundle rows):**
+
+| Check | The rule |
+|-------|----------|
+| **Joy cadence** | (author-locked 2026-09-26) Every 50–60 chapters the book owes a **pure-joy chapter** — a whole chapter of warmth/delight/earned rest with *safe* stakes (nothing irreversible at risk). Check the counter in chapter-pipeline.md; at 50+ since last, this chapter is a candidate — flag it in Wave 0.5 shape-pick. |
+| **Direction check** | (author-locked 2026-09-27 — MANDATORY) Wave 0 reads `direction-ledger.md`: this chapter must name which character's logged direction it advances and how — stated in the plan (`DIRECTION: <char> — <want> advances via <this chapter's engine>`). A chapter that advances nobody's direction is a failed plan before it's a failed draft. |
+| **Character-lock check** | (author-locked 2026-10-06 — MANDATORY for bridge/system chapters and any progression beat) When the chapter's spine is waiting/farming/economy/system-management, or a power-up lands, apply the novel's Author Directives for these stretches — checker-config.md's directive block + _shared/author-directives.md's rows own the specifics (felt-stake, collective-stakes anchor, role-performance cost, power-up price). The plan names — in text, on the relevant beats — how each pinned directive lands. A system chapter planned calm-and-optimal is a locked character planned. |
+| **Phase-close intensity** | (author-locked 2026-09-26 — MANDATORY) **A phase's final chapter IS its highest-intensity chapter** — the phase closes at max voltage in ONE register (tense/sad/action/scheme/dread/pursuit), rotating registers across phases. Wave 0 checks chapter-pipeline.md: if this chapter is the phase's LAST, it must be planned at peak intensity — the shape-pick is locked to high-voltage shapes. The 2–3 chapters before the close ramp toward it. A phase may not close quiet. |
 | **Register check** | (author-locked 2026-09-26) Flag any beat touching a domain that pushes technical vocabulary — siege/court/craft/medicine/architecture scenes. For each, pre-decide the words the novel's vocabulary ceiling allows (checker-config owns the ceiling + its fix-idiom — plain descriptive words under a plain ceiling, taught glosses where allowed; slang/dialect policy is the config's). Cards may be technical; narration follows the pinned register. |
 
-**Chapter size scales the waves.** A quiet chapter may skip panels/skills; a battle
-chapter may need extra act-type beats. Never run a wave the chapter can't use —
-but never skip a dimension the chapter will need on-page.
+**Chapter size scales the bundles.** A quiet chapter's Pass A skips
+panels/skills; a battle chapter's Pass B may need extra act-type beats.
+Never fill a dimension the chapter can't use — but never skip one the
+chapter will need on-page.
 
 ## 4. Wave Mechanics
 
@@ -645,7 +679,7 @@ work/chapters/ch-NNN/chapter-spec.md
 was built against — post-dated rules read as not-yet-required, never violations)*
 **PRE-LOAD:** <literal file list the planner actually opened — director-brief,
 prose-window, contract.md, the writer Step-0 stack, the phase plan, the
-touched cards, the last chapter's audit/TALLY.md + score.md weakest-3
+touched cards, the last chapter's audit.md + score.md weakest-3
 (the repeat-offender watch — plan-level recurrences get named: "pool-math
 recycled dusk value last chapter → dawn sim re-derived from ledger rate,
 not copied")>. An undeclared load is an unproven one — the plan-gate
@@ -763,6 +797,14 @@ plan without it is a plan that never priced its own fragility.]
    ## contract         <the contract.md rows this chapter's PAYS rows
                        deliver + any PACE band pins>
    ## pending          <pending-ledger rows due/touched this chapter>
+   ## state            <the state-board rows the chapter inherits —
+                       who is where, in what condition, carrying what,
+                       knowing what — at open>
+   ## lookahead        <armed/due lookahead rows this chapter surfaces>
+   ## facts            <established-facts rows the chapter asserts —
+                       habits, prior uses, named claims it relies on>
+   ## direction        <the direction-ledger row(s) this chapter
+                       advances — name it, the direction-check binds>
    ## touched-files    <the tracker/cards the sync will write — so the
                        gate knows which registries this chapter owns>
    ```
@@ -977,42 +1019,52 @@ c. **Fix-at-cite** — each fix lands at the finding's *cited
    :156 was "fixed" on the :31 parallel — a whole verify round spent
    catching one word).
 
-### Step 3 — Verify subagent (fresh eyes, did not fix)
+### Step 3 — Verify (one cold round, then mechanical — re-capped 2026-11-10)
 
-A second subagent — **not the reviewer, not the fixer** — runs the
-verify pass: every `FIXED` row re-checked against current chapter-spec.md;
-every `KEEP`/`FALSE-POSITIVE` re-argued; **and a new hunt** for faults
-the review missed or the fixes introduced (the same hostility, fresh
-eyes). Writes `work/chapters/ch-NNN/plan-verify-R<n>.md`.
+The fix-verify loop used to spawn a fresh cold subagent per round —
+~15–18 min each at a full load-set, ch-009 measured three rounds ≈
+54 min. Re-capped on cost evidence: **one cold verify round; every
+subsequent fix-verification is mechanical.**
 
-**The hunt converges (added 2026-10-10 — the trivia-ratchet rule):**
-the round-1 verify hunts the whole plan on the full load-set — it
-backstops the review. **Round-2+ verifies hunt the delta**: fixed-row
-verification, each fix's knock-on radius, regressions, and anything
-that could cause a *wrong render* or a canon/hard-gate breach — not
-another whole-plan pass at arbitrary depth. Findings outside that
-scope land in a `## Writer-notes` section of the verify file, each
-with a one-line disposition (`deferred-to-draft: <reason>` — they are
-dispositioned, not dropped), and do not re-trigger the loop. A fresh
-hostile agent told "assume ≥1 fault" will always find the
-next-smaller layer — ch-004 spent two subagent runs on seven
-word-level findings; without a shrinking scope the loop cannot
-converge.
+**Round 1 — cold verify (one subagent, delta-scoped):** a second
+subagent — **not the reviewer, not the fixer** — hunts **the delta
+only**: every `FIXED` row re-checked against current chapter-spec.md;
+every `KEEP`/`FALSE-POSITIVE` re-argued; each fix's knock-on radius
+and any regression it could have introduced (wrong render, canon/
+hard-gate breach). The full-load-set whole-plan backstop is retired —
+the review already paid that load; paying it again per round is the
+defect the 2026-11-09 latency audit named. Writes
+`work/chapters/ch-NNN/plan-verify-R1.md`. Findings outside the delta
+scope land in a `## Writer-notes` section (each dispositioned
+`deferred-to-draft: <reason>` — they don't re-trigger the loop).
 
-### Step 4 — Loop, capped at 3
+**A second cold round fires only when a fix touched a load-bearing
+surface** — an engine card's fields, the `## Constants` table, a canon
+pin, the beat chain's connectors, or the PRE-LOAD/PAYS declarations.
+Word-level and site-level fixes don't buy another cold context.
 
-Repeat review → fix → verify until a verify pass returns **zero new
-in-scope findings and zero regressions** ("in-scope" per Step 3's
-converged hunt — writer-notes rows don't count against the gate).
-Cap at 3 iterations — a plan still carrying faults after R3
+**Round 2+ — mechanical:** the planner runs
+`bash work/tools/plan-check.sh chapter-spec.md --verify-fixes plan-verify-R1.md`
+— the quoted fix-rows verify against the spec (before-strings gone,
+after-strings present) and the stale-string advisory sites get eyeballed.
+Rows carrying no quoted strings stay in the verify file's Writer-notes
+with dispositions — they are dispositioned, not dropped. A fresh hostile
+agent told "assume ≥1 fault" will always find the next-smaller layer —
+ch-004 spent two subagent runs on seven word-level findings; the
+converged scope is what lets the loop end.
+
+### Step 4 — Converge or escalate
+
+The plan is gate-clean when the cold verify + mechanical re-checks
+return **zero new in-scope findings and zero regressions** (writer-notes
+rows don't count against the gate). If the R1 verify's surviving rows
+are all trivial one-line fixes with prescribed directions, the planner
+applies them, files a `## Cap-closure` addendum on the R1 file
+(before→after at each cite + the residual greps), and reports the
+closure — no second cold subagent for word-level residue. A plan still
+carrying ≥ MINOR or undecided findings after the mechanical round
 **escalates to the author** with the surviving rows; it does not hand
-off dirty. **Cap-closure (added 2026-10-10):** if the R3 verify's
-surviving rows are all trivial one-line fixes with prescribed
-directions, the planner applies them, files a `## Cap-closure`
-addendum on the R3 file (before→after at each cite + the residual
-greps), and reports the closure to the author — no fourth subagent
-for word-level residue. Anything ≥ MINOR or undecided still
-escalates as before.
+off dirty.
 
 ### Step 5 — Handoff
 
@@ -1062,10 +1114,15 @@ brief is a gate on both paths.
 
 ## 7. Rules
 
-- **Options live in chat, one wave at a time.** No option files, no bundled waves.
-- **5 options per wave** unless canon pins the answer (then say so, no fake options).
-- **The wave list is exhaustive by default** — run every applicable wave; skip only
-  what the chapter genuinely can't use or what canon already decided.
+- **Options live in chat, one wave at a time** for the spine (shape,
+  anchor, beat chain, engines); the chapter-dimensions run as the two
+  bundled passes (one option-table each — the author picks a bundle or
+  overrides rows). No option files.
+- **5 options per wave / per bundle row** unless canon pins the answer
+  (then say so, no fake options).
+- **The dimension list is exhaustive by default** — decide every
+  applicable dimension; skip only what the chapter genuinely can't use
+  or what canon already decided.
 - **Owed beats are obligations.** Waves that ignore the pipeline must flag the
   deferral explicitly, with reason.
 - **Locked plan feeds the draft.** The chapter-writer treats chapter-spec.md as the outline —
@@ -1093,11 +1150,13 @@ brief is a gate on both paths.
   payment curve, character load, knowledge walls, mechanic completeness,
   the missing thing, risk register. The review reports even when the
   plan passes clean.
-- **The plan gate is mandatory** (author-locked 2026-10-05) — no plan
-  hands to the chapter-writer without the hostile fresh-eyes review →
-  disposition → verify loop (§5.5). Reviewer and verifier are separate
-  subagents; nothing is flag-only; the loop caps at 3 iterations before
-  author escalation.
+- **The plan gate is mandatory** (author-locked 2026-10-05; re-capped
+  2026-11-10) — no plan hands to the chapter-writer without the hostile
+  fresh-eyes review → disposition → verify loop (§5.5). Reviewer and
+  verifier are separate subagents; nothing is flag-only; the cold
+  verify runs **one round** (a second only on load-bearing fixes) —
+  further fix-verification is mechanical via `plan-check.sh
+  --verify-fixes`. Undecided or ≥ MINOR residue escalates to the author.
 - **Always ask — never guess (author-locked 2026-10-04).** When any detail the
   plan or the draft will need is unpinned — a name, a mechanism, a cost, a
   witness, a prop, a layout — stop and ask the author, even mid-wave or

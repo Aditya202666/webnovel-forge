@@ -41,6 +41,13 @@ description: >
   "who does the mc become".
 ---
 
+> **Contract header (added 2026-11-10):** this file is a PROCEDURE — inputs,
+> steps, filed outputs, hard gates. Doctrine (why the steps work) lives in
+> `reference-library/` and `.devin/skills/_shared/` — cite it, don't paste it.
+> A rule that accretes here without an enforcement row in AGENTS.md's gate
+> contract is a convention — name it so or delete it (the new-rule protocol).
+
+
 > **Reference library:** `story-craft/` is this skill's shelf —
 > `chapter-types.md` (the type-set + best/worst rubric),
 > `pacing-and-tempo.md` (cadence laws + flag taxonomy),
@@ -81,7 +88,9 @@ marked recommendation, and the worst move; **the author decides**.
 ## The zoom ladder — who owns what
 
 | zoom | trigger | output | consumed by |
-|------|---------|--------|-------------|
+|---
+
+---|---------|--------|-------------|
 | **chapter** | auto — every post-gate sync | next-chapter brief | chapter-planner Wave 0 · renderer Step 0 (hard constraints + card implications bind the render pack) |
 | **phase** | auto — next chapter crosses a phase edge; **and before phase-planner opens any phase's waves** | phase review + slot-map | phase-planner (mandatory opening position) + boundary chapter's brief |
 | **arc** | auto — after arc closure gate (arc-planner Step 5) | arc compass: the next arc's job | arc-planner (whole-arc plan) |
@@ -965,7 +974,7 @@ At a phase boundary (or "phase review"):
   phase flag. **Plus the materials manifest** — file/refresh the
   span's section in `story-bible/materials-ledger.md`: every entity
   the phase will touch, each with its render-block state (per
-  AGENTS.md's Blueprint Bar), the demand it must carry, owning
+  _shared/creation-gates.md's Blueprint Bar), the demand it must carry, owning
   skill, and deadline. phase-planner may not open Wave 1 until the
   manifest is filed — the review's research IS the manifest, not a
   summary of it. **Every manifest entity also lands in
@@ -1146,7 +1155,7 @@ existence.
    foundation gets the next-level pass *at world scope*: world-rules,
    mechanics, world-entities, neighbor-rings, leak-channels for the
    mystery-reserve. A village character is never a foundation
-   elevation — that's the arc/phase tier's lane (AGENTS.md bar #8).
+   elevation — that's the arc/phase tier's lane (_shared/creation-gates.md bar #8).
    Nothing files "done" without its next move.
 
 Per-element verdicts use the Excellence Bar (name the mediocre

@@ -110,7 +110,7 @@ plan is decoration built on sand — don't run it.
 - `reference-library/INDEX.md` + the shelves this chapter touches
   (RESOLVE per domain) — texture is lifted, not invented.
 - **Repeat-offender watch (surface layer):** the last chapter's
-  `audit/TALLY.md` + `score.md` weakest-3 — a flagged *surface*
+  `audit.md` + `score.md` weakest-3 — a flagged *surface*
   fault (a recycled render-line, a reused simile, a tell-channel
   over-drawn) gets re-derived in this pack, never copied forward.
 

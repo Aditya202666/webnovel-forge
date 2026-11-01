@@ -12,6 +12,13 @@ description: >-
   "draft ch.N", "write the chapter", "chapter writer".
 ---
 
+> **Contract header (added 2026-11-10):** this file is a PROCEDURE — inputs,
+> steps, filed outputs, hard gates. Doctrine (why the steps work) lives in
+> `reference-library/` and `.devin/skills/_shared/` — cite it, don't paste it.
+> A rule that accretes here without an enforcement row in AGENTS.md's gate
+> contract is a convention — name it so or delete it (the new-rule protocol).
+
+
 > **Reference library:** check `reference-library/INDEX.md` for ideas and details
 > before inventing anything — vague or concrete, planning or drafting.
 > Stocked entries are copy-ready.
@@ -140,7 +147,7 @@ GROWTH: <lane(s) evidenced this chapter — knowledge/emotion/
         holds — every 3rd chapter MUST evidence a lane (the MC
         struggles and evolves a little, never stalls silent)
 REPEAT-OFFENDERS: <the last chapter's top finding-classes from its
-        audit/TALLY.md + score.md weakest-3, each with the counter
+        audit.md + score.md weakest-3, each with the counter
         this draft applies — e.g. "semantic antithesis (×5 last
         chapter): zero — narration renders what the thing IS;
         name-registry leak (×3): every spoken/narrated term checked
@@ -311,20 +318,20 @@ writing a single line:
   mid-scene. A number that isn't derivable from a card is a flesh-check
   flag, not a guess — inventing it is how "ten paces" becomes "twenty"
   three pages later.
-- **Convention lock (added 2026-11-09 — the ch-008 escape set):** the
-  conventions the draft will apply are DECLARED before prose, to
-  `work/chapters/ch-NNN/conventions-ok` — the registry naming map
-  (every named entity → the pinned narration-form it carries this
-  chapter + carrier state), the custody map (which copy/party holds
-  which version of a record or object when copies disagree), the
-  named-interior count vs the config floor, per-speaker never-words,
-  and the tic-counts the config caps. NAMING_GATE mechanically
-  enforces the naming map; the checkers diff the rest — a receipt
-  that asserts what the draft never applied is a fabricated claim
-  (pipeline-integrity's hunt). Format:
+- **Convention lock (added 2026-11-09 — the ch-008 escape set; folded
+  into writer-runlog.md 2026-11-10):** the conventions the draft will
+  apply are DECLARED before prose, to `writer-runlog.md`'s
+  `## conventions` section — the registry naming map (every named
+  entity → the pinned narration-form it carries this chapter + carrier
+  state), the custody map (which copy/party holds which version of a
+  record or object when copies disagree), the named-interior count vs
+  the config floor, per-speaker never-words, and the tic-counts the
+  config caps. NAMING_GATE mechanically enforces the naming map; the
+  checkers diff the rest — a receipt that asserts what the draft never
+  applied is a fabricated claim (pipeline-integrity's hunt). Format:
 
   ```
-  # conventions-ok — ch-NNN (writer convention lock)
+  ## conventions — ch-NNN (writer convention lock)
   narration-names @ <line-count at lock-time>   # the registry version
     the lock read — the gate diffs this against the live file; a moved
     registry means a pin landed mid-cycle and the lock is stale
@@ -925,7 +932,9 @@ writer-runlog.md `## rereads` blocks cite the old numbers.)*
 
   ## Density fingerprint (added 2026-10-09 — measured, not recalled)
   | measure | corpus baseline | draft | verdict |
-  |---|---|---|---|
+  |---
+
+|---|---|---|
   | literal connectors/1k (the corpus's own set, e.g. "It turned out that," "Just then," "For some reason") | X | Y | sit / drift |
   | em-dashes/1k | X | Y | sit / drift |
   | similes/1k (lyric vs crude-concrete split) | X | Y | sit / drift |
@@ -1041,7 +1050,7 @@ nitpicker/consistency/prose-integrity.)*
   every MANIFEST row ticked in chapter-spec.md.
 - [ ] **Canon walls held** — POV knowledge, custody, dates, counts,
   and named-vs-metonym forms consistent with the loaded state; every
-  conventions-ok declaration is TRUE of the shipped text (naming-map,
+  `## conventions` declaration is TRUE of the shipped text (naming-map,
   custody, interior count, never-words, tics).
 - [ ] **Plan-vs-page** — every locked beat landed or dispositioned in
   writer-runlog.md's `## notes`; the draft is the chapter the plan specified (shape, open,
@@ -1072,7 +1081,7 @@ After the self-audit, generate a report:
 
 ## Writer-verifiable surface
 - [ ] Engines fired: [pass/fail — MANIFEST coverage]
-- [ ] Canon walls held: [pass/fail — conventions-ok rows all true]
+- [ ] Canon walls held: [pass/fail — conventions rows all true]
 - [ ] Plan-vs-page: [pass/fail — deviations logged]
 - [ ] Clock & resources: [scene-clock: PASS / resources: PASS]
 - [ ] Surface compliance: [pass/fail — DRAFT-BOUNDARY walked]
@@ -1154,17 +1163,18 @@ work/chapters/ch-X/      — EVERYTHING else lives here (author-locked
                     numbers / reserved-terms / dates / contract rows the
                     chapter must honor — the downstream load)
   writer-runlog.md — the merged writer receipt (2026-11-10 — was
-                    the rereads / claims / notes files): `## rereads`
+                    rereads / claims / notes / conventions / beats
+                    files): `## conventions` (Step-0.5 convention lock —
+                    naming map / custody / quotas), `## rereads`
                     (Step-4.5 pass-blocks), `## claims` (history-claim
                     reconciliation — each flagged claim traced),
-                    `## notes` (check-log / style results / sync-stamp /
-                    reader-satisfaction / deviation-flags)
+                    `## beats` (action-compression reconciliation —
+                    each flag's verdict), `## notes` (check-log / style
+                    results / sync-stamp / reader-satisfaction /
+                    deviation-flags)
   register-diff.md — the Re-read 6 corpus side-by-side (mandatory where
                     style.md cites a reference text — added 2026-10-08)
   loads-used      — the mandatory load log (PRE-LOAD rows + used-at/skipped)
-  conventions-ok  — the Step 0.5 convention-lock receipt (naming map /
-                    custody / quotas — added 2026-11-09)
-  beats-ok        — action-compression reconciliation (each flag's verdict)
   summary.md      — 3-5 sentence chapter summary (for long-range context)
   sync.md         — the post-chapter sync record (incl. bible-updates
                     rows — merged 2026-11-10)
@@ -1191,7 +1201,7 @@ scan for classes the gate's checkers hunt by eye (cross-chapter
 verbatim-echoes, underived on-page numbers). Every row resolves FIXED
 or whitelisted-in-`echo-ok.conf` (audited — one row per intentional
 callback) before the gate sees the file; `draft-check: clean` lands as
-a row in conventions-ok. Then `work/tools/chapter-check.sh` itself runs
+a row in the runlog's `## conventions`. Then `work/tools/chapter-check.sh` itself runs
 early for the same reason — its FAILs are cheaper at writer-time than
 gate-time.
 
@@ -1263,7 +1273,7 @@ inherited as M1).
    artifact that cites the changed text: writer-runlog.md `## claims`,
    chapter-spec.md's engine-manifest + surface rows (a revised
    scene's paint/blocking/states must still match),
-   beats-ok cites, sync.md bible-rows. **Cites
+   `## beats` cites, sync.md bible-rows. **Cites
    carry quote-anchors, not bare line numbers** — a line-number-only
    cite dies on every revision; an anchored cite can be grep-verified
    stale in one pass. Any cite whose anchor no longer matches the

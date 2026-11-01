@@ -31,7 +31,11 @@ trusted, and ~50 real faults ship. The gate's doctrine:
    Writer notes and prior PASSes are *allegations to verify*, never
    evidence.
 3. **Every finding lands in a file.** `work/chapters/ch-NNN/audit/`
-   holds one ledger per checker + a master TALLY. Nothing lives only
+   holds the scratch ledgers through the loop (one per checker + the
+   TALLY); at delivery they consolidate into the shipped
+   `work/chapters/ch-NNN/audit.md` — `## TALLY` first, then `## mechanical`,
+   then one `## <checker>` section per ledger, and audit/ is removed
+   (consolidated 2026-11-10: 8–13 files → one ledger). Nothing lives only
    in chat.
 4. **Nothing is flag-only.** Every finding resolves to one of three
    dispositions — `FIXED`, `KEEP` (deliberate, with a reason), or
@@ -61,7 +65,7 @@ Read first — these decide which gates are armed:
   (template-resolved — under `Template:` the novel file is a stub;
   follow it to `templates/<name>/style.md`).
 - The target chapter's folder: `work/chapters/ch-NNN/` — chapter-spec.md,
-  writer-runlog.md, loads-used, beats-ok, **chapter-spec.md** (the
+  writer-runlog.md, loads-used, **chapter-spec.md** (the
   Step 0.9 scene-engine declaration), **chapter-spec.md** (the
   renderer's surface spec — present when the render part ran;
   its Touch-Manifest + sweep rows + inventions table are the
@@ -143,7 +147,7 @@ gate-runner's suspicions or other checkers' output):
 | pipeline-integrity | `audit/pipeline.md` | procedure: `.devin/skills/pipeline-integrity/SKILL.md` — loads-used vs claimed loads (incl. **corpus rows — a REGISTER LOAD claim with no corpus file in loads-used = the load never ran**; **director-brief + PLAN line present**), writer-runlog.md completeness (every mechanical history-claim row present, every quote verbatim-real — C-10's phantom-quote fault), beats-ok existence, **chapter-spec.md presence + MANIFEST coverage + CONSTANTS block declared, register-diff.md presence + ≥3 verdict pairs**, sync-stamp rows actually in trackers, **audit-dir completeness (all mandatory checker files exist + non-empty), battery-status of every entity card the chapter touches** |
 
 Conditional subagents:
-- **refiner** — `audit/refiner.md` — when triggers fire: any checker found-and-fixed this chapter, phase-boundary chapter, every-4th-chapter standing sample, or author asks. Full fresh-eyes claim re-verification.
+- **refiner** — `audit/refiner.md` — **boundary-gated (2026-11-10):** fires on triggers only: phase-boundary chapter, every-4th-chapter standing sample, or the author asks. (The "any checker found-and-fixed" trigger retired — it fired on every gated chapter and duplicated what the recheck loop already re-verifies.) Full fresh-eyes claim re-verification when it does run.
 - **story-health** — `audit/health.md` — **boundary-gated (2026-11-09):** no longer a routine every-chapter tail — the routine holistic pass produced ~0.7 FIXEDs/chapter while a holistic read costs a full context. It fires ONLY on triggers: (a) the shipped chapter is the active phase's LAST chapter (same mapping bible-audit uses — fires together), (b) the shipped chapter number equals the phase doc's `**Halfway chapter:**` field → drift-gate mode (`story-health/SKILL.md` §2h), (c) the author asks. On a triggered run it files the holistic pass plus top-3 priorities.
 - **bible-audit** — `story-bible/health-reports/bible-audit-<phaseNN>.md` — **phase-close trigger (mandatory check, added 2026-10-16):** if the shipped chapter is the active phase's LAST chapter (same chapter→phase mapping — the phase doc's chapter range end), spawn `bible-audit/SKILL.md` as an additional subagent: the reverse audit — living trackers re-derived against the shipped span's prose, tracker-side corrections dispositioned. Ledger rot is invisible to the forward checkers; this is the sweep that catches it before compaction bakes it. Its one-line summary lands in TALLY like the other checkers' (`bible-audit: N drift rows — <worst>`); the report itself lives in health-reports/, not audit/ — it's a bible artifact, not a chapter artifact.
 
@@ -177,9 +181,11 @@ Prompt contract for every checker subagent (state all of it):
 - "Distinguish text-faults (fix in chapter) from bible-faults
   (fix in trackers) — tag each row `CHAPTER` or `BIBLE`."
 
-## Step 3 — Tally + arbitrate (`audit/TALLY.md`)
+## Step 3 — Tally + arbitrate (the gate ledger)
 
-Merge all finding files into `audit/TALLY.md` with columns:
+Merge all finding files into the gate ledger — `audit/TALLY.md` as
+scratch during the loop (consolidated into `audit.md`'s `## TALLY`
+section at delivery) — with columns:
 `id · checker · line · quote · finding · severity · disposition · fix/keep evidence`.
 
 - **Dedupe** overlapping rows (same fault, two checkers = one row, two
@@ -251,6 +257,14 @@ regressions**. Cap at 3 iterations — if the chapter still isn't clean,
 stop and escalate to the author with the remaining rows.
 
 ## Step 6 — Deliver the consolidated report
+
+First, **consolidate the ledger** (added 2026-11-10 — the artifact
+collapse): assemble `work/chapters/ch-NNN/audit.md` as
+`## TALLY` (the working ledger verbatim) + `## mechanical` (the
+mechanical gate's verbatim output) + one `## <checker>` section per
+audit/ file — then **remove `audit/`** (the shipped chapter carries
+one ledger, not a directory; the consolidation is a cat, the evidence
+is identical). Recheck sections stay inside their checker sections.
 
 Paste in chat: arming table → per-checker verdict with find/fix/keep/FP
 counts → the surviving open items (author decisions only) → final

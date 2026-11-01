@@ -87,7 +87,7 @@ description: >
 ## MODE B — CHAPTER-PUBLISH (per chapter)
 
 ### Precondition (mandatory)
-The chapter must be **gate-clean**: `work/chapters/ch-NNN/audit/TALLY.md`
+The chapter must be **gate-clean**: `work/chapters/ch-NNN/audit.md`
 exists with a SHIPS disposition. No TALLY → the chapter-gate owns it
 first; publishing unverified text is a pipeline finding, not a choice.
 

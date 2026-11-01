@@ -247,8 +247,11 @@ fi
 
 # HISTORY-CLAIM audit — asserted habits/prior-use must trace to established-facts
 claims=$(grep -cE '(a dozen|dozens of|a hundred|always |every time|used to|for years|ever since|times before|as always|never miss|first time|since I was|years of|dozens|countless)' "$f" || true)
-claimfile="${f%.txt}/writer-runlog.md"   # the merged writer receipt — claims live in its ## claims section
-convfile="${f%.txt}/conventions-ok"   # writer's applied-conventions receipt (Step 0.5 convention lock)
+claimfile="$(receipt_file "${f%.txt}" claims claims-ok)"   # runlog ## claims section or the legacy claims-ok
+# claimsec=1 → claims live in a ## claims section (merged file); 0 →
+# standalone claims-ok (the whole file is the receipt)
+claimsec=1; [ "$claimfile" = "${f%.txt}/claims-ok" ] && claimsec=0
+convfile="$(receipt_file "${f%.txt}" conventions conventions-ok)"   # writer's convention lock — runlog ## conventions or the legacy file
 [ "$claims" -gt 0 ] && {
   echo "-- history claims (must trace to established-facts.md / habits log):"
   grep -nE '(a dozen|dozens of|a hundred|always |every time|used to|for years|ever since|times before|as always|never miss|first time|since I was|years of|dozens|countless)' "$f" | sed 's/^/   ! /' || true
@@ -272,18 +275,18 @@ if [ -z "$beatcount" ]; then
   echo "   (FAIL: action-compression audit produced no verdict — python error above)"
   pre_fail=1; beatcount=0
 fi
-beatsfile="${f%.txt}/beats-ok"    # sidecars live in the chapter folder
-if [ "${beatcount:-0}" -gt 0 ] && [ ! -f "$beatsfile" ]; then
-  echo "   (GATE: $beatcount compressed-action candidates unverified — reconcile each in $beatsfile)"
+beatsfile="$(receipt_file "${f%.txt}" beats beats-ok)"    # runlog ## beats or the legacy sidecar
+if [ "${beatcount:-0}" -gt 0 ] && [ -z "$beatsfile" ]; then
+  echo "   (GATE: $beatcount compressed-action candidates unverified — reconcile each in writer-runlog.md ## beats)"
 fi
 
-if [ "$claims" -gt 0 ] && ! grep -q '^## claims' "$claimfile" 2>/dev/null; then
+if [ "$claims" -gt 0 ] && [ "$claimsec" -eq 1 ] && ! grep -q '^## claims' "$claimfile" 2>/dev/null; then
   echo "   (GATE: $claims claims unverified — reconcile in established-facts.md, then write $claimfile's ## claims section)"
 fi
 
 # LOADS-USED gate — the mandatory load/usage log
 loadsfile="${f%.txt}/loads-used"  # sidecars live in the chapter folder
-enginesfile="${f%.txt}/chapter-spec.md" # scene-engine declaration (chapter-writer Step 0.9)
+enginesfile="$(spec_file "${f%.txt}" engines)" # scene-engine declaration (chapter-writer Step 0.9) — falls back to engines.md pre-merge
 if [ "$LOADS_GATE" -eq 1 ]; then
   echo "-- loads-used log:"
   if [ ! -f "$loadsfile" ]; then
@@ -319,13 +322,14 @@ fi
 if [ "${CITE_GATE:-0}" -eq 1 ] || [ "${LOADS_PATH_GATE:-0}" -eq 1 ] || [ "${NAMING_GATE:-0}" -eq 1 ]; then
   ROOT=$(cd "$tools_dir/../.." && pwd)
   adir="${f%.txt}"        # sidecar dir: work/chapters/ch-NNN/
-  verifyout=$(python3 - "$f" "$loadsfile" "$ROOT" "$adir" "$CITE_WORDS" "$CITE_GATE" "$LOADS_PATH_GATE" "$CITE_POOL_DIRS" "$engine_root" "${USEDCITE_GATE:-0}" "${NAMING_GATE:-0}" <<'PYV'
+  verifyout=$(python3 - "$f" "$loadsfile" "$ROOT" "$adir" "$CITE_WORDS" "$CITE_GATE" "$LOADS_PATH_GATE" "$CITE_POOL_DIRS" "$engine_root" "${USEDCITE_GATE:-0}" "${NAMING_GATE:-0}" "$tools_dir/TRACKER_MAP" <<'PYV'
 import re, sys, os, glob
 
 draft, loadsfile, ROOT, chdir, minw, cite_on, loads_on, pooldirs = sys.argv[1:9]
 ENGINE = sys.argv[9] if len(sys.argv) > 9 else ''
 usedcite_on = len(sys.argv) > 10 and sys.argv[10] == '1'
 naming_on = len(sys.argv) > 11 and sys.argv[11] == '1'
+tmapf = sys.argv[12] if len(sys.argv) > 12 else ''
 minw, cite_on, loads_on = int(minw), cite_on == '1', loads_on == '1'
 skel = lambda s: re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
 cite_bad = loads_bad = name_bad = 0
@@ -361,10 +365,25 @@ try:
         rp = os.path.realpath(t)
         return any(rp == a or rp.startswith(a + os.sep) for a in ALLOWED)
 
+    # TRACKER_MAP — post bible-merge, a logical load claim (calendar.md)
+    # resolves to the merged ledger's physical file before any tree walk.
+    TMAP = {}
+    if tmapf and os.path.isfile(tmapf):
+        for _l in open(tmapf, encoding='utf-8', errors='replace'):
+            _l = _l.strip()
+            if _l and not _l.startswith('#') and '=' in _l:
+                _k, _v = _l.split('=', 1); TMAP[_k.strip()] = _v.strip()
+
     def _resolve_raw(p):
         p = p.strip().strip('`"\'').rstrip('.,;:')
         p = p.replace('{', '').replace('}', '')   # brace residue from seg-split
+        p = p.strip('()[]')                        # "(locked + plan-self-audit.md)"
         if not p: return None
+        mapped = TMAP.get(p) or TMAP.get('story-bible/' + p) or \
+                 (TMAP.get(p[len('story-bible/'):]) if p.startswith('story-bible/') else None)
+        if mapped:
+            t = os.path.join(ROOT, 'story-bible', mapped)
+            if os.path.isfile(t): return t
         if os.path.isabs(p):
             return p if os.path.isfile(p) else None
         ms = re.match(r'skills?\s+([\w-]+)', p)
@@ -407,7 +426,7 @@ try:
         # must never resolve into an unrelated sibling project's tree.
         for b in bases:
             for x in BINDEX.get(b, []):
-                if 'archive' not in x and 'audit' not in x \
+                if 'archive' not in x.split(os.sep) and 'audit' not in x.split(os.sep) \
                         and (not d or x.endswith(d + '/' + b)):
                     hits.append(x)
         hits.sort(key=lambda x: 0 if '/story-bible/' in x else 1)
@@ -499,11 +518,13 @@ try:
     if cite_on:
         mnum = re.search(r'(\d+)', os.path.basename(draft))
         chnum = mnum.group(1) if mnum else None
+        engines_spec = next((os.path.join(chdir, n) for n in
+            ('chapter-spec.md', 'engines.md') if os.path.isfile(os.path.join(chdir, n))), '')
         fail_files = [
             (os.path.join(chdir, 'writer-runlog.md'), 'pool'),
             (os.path.join(chdir, 'beats-ok'), 'pool'),
             (os.path.join(chdir, 'register-diff.md'), 'regdiff'),
-            (os.path.join(chdir, 'chapter-spec.md'), 'engines'),
+            (engines_spec, 'engines'),
         ]
         # plan-gate artifacts quote argumentatively (paraphrase is their
         # genre) — scanned and printed, but non-blocking like writer-runlog.md.
@@ -512,6 +533,10 @@ try:
                 glob.glob(os.path.join(chdir, 'plan-delta*-verify*.md'))
         adv_files = []
         adv_files += [(p, 'pool') for p in extra]
+        # pre-merge receipts (notes.md / rereads.md / claims-ok) predate CITE
+        # verification — scanned like plan-review files, never blocking.
+        adv_files += [(os.path.join(chdir, n), 'pool') for n in
+                      ('notes.md', 'rereads.md', 'claims-ok')]
         # blind-pairs.md — the gate-runner writes it, nobody re-derives it:
         # its draft passage must resolve (draft pool) and its corpus passage
         # must be real canon (pool) — a fabricated pair poisons SI-10.
@@ -640,6 +665,10 @@ try:
         for line in txt.splitlines():
             s = line.strip()
             if not s or s.startswith('#'): continue
+            # waiver-declaration rows (X-AUDIT: none (author-waived, W-NN))
+            # are dispositions, not load claims — filenames in their
+            # rationale aren't declared loads.
+            if re.search(r'author-waived', s, re.I): continue
             if (re.match(r'[-*]?\s*(skills?|session|checker|subagent)\b', s, re.I)
                     and '/' not in s and not re.search(r'\.(md|txt)\b', s)):
                 continue
@@ -715,7 +744,7 @@ try:
     # A draft whose own dialogue carries the name is the landing beat — the
     # narration-use is advisory, not fail (order can't be checked positionally).
     if naming_on:
-        regf = os.path.join(ROOT, 'story-bible', 'narration-names.md')
+        regf = os.path.join(ROOT, 'story-bible', TMAP.get('narration-names.md', 'narration-names.md'))
         if not os.path.isfile(regf):
             print('   ! NAMING-NOREG: story-bible/narration-names.md absent — gate unarmed')
         else:
@@ -906,7 +935,7 @@ fi
 # is an unrecorded one (AGENTS.md Waiver Discipline).
 if [ "${WAIVER_GATE:-0}" -eq 1 ]; then
   wav="$tools_dir/../../story-bible/waivers.md"
-  claimfiles="$loadsfile ${f%.txt}/chapter-spec.md ${f%.txt}/writer-runlog.md"
+  claimfiles="$loadsfile $(spec_file "${f%.txt}" any) ${f%.txt}/writer-runlog.md ${f%.txt}/notes.md"
   for cf in $claimfiles; do
     [ -f "$cf" ] || continue
     while IFS= read -r wline; do
@@ -941,14 +970,18 @@ fi
 # running despite being flagged each time — ch-002, ch-003, ch-006 C-19).
 if [ "${NOTES_GATE:-0}" -eq 1 ]; then
   notesfile="${f%.txt}/writer-runlog.md"
-  notessec=$(sed -n '/^## notes/,/^## \|^# /p' "$notesfile" 2>/dev/null)
-  if [ -z "$notessec" ]; then
-    echo "FAIL: no writer-runlog.md ## notes section — the writer's reader-experience report is missing"
-    pre_fail=1
-  else
-    echo "$notessec" | grep -qiE "check.?log|check output|pass 1|gate.?trail|mechanical|audit|re-read" || { echo "FAIL: runlog ## notes missing check-results block"; pre_fail=1; }
-    echo "$notessec" | grep -qiE "sync.?stamp" || { echo "FAIL: runlog ## notes missing sync-stamp block"; pre_fail=1; }
-    echo "$notessec" | grep -qiE "reader.?satisfaction" || { echo "FAIL: runlog ## notes missing reader-satisfaction block"; pre_fail=1; }
+  if [ -f "$notesfile" ]; then
+    notessec=$(sed -n '/^## notes/,/^## \|^# /p' "$notesfile" 2>/dev/null)
+    if [ -z "$notessec" ]; then
+      echo "FAIL: no writer-runlog.md ## notes section — the writer's reader-experience report is missing"
+      pre_fail=1
+    else
+      echo "$notessec" | grep -qiE "check.?log|check output|pass 1|gate.?trail|mechanical|audit|re-read" || { echo "FAIL: runlog ## notes missing check-results block"; pre_fail=1; }
+      echo "$notessec" | grep -qiE "sync.?stamp" || { echo "FAIL: runlog ## notes missing sync-stamp block"; pre_fail=1; }
+      echo "$notessec" | grep -qiE "reader.?satisfaction" || { echo "FAIL: runlog ## notes missing reader-satisfaction block"; pre_fail=1; }
+    fi
+  elif [ ! -f "${f%.txt}/notes.md" ]; then
+    echo "FAIL: no writer receipt (writer-runlog.md or notes.md) — the writer's report is missing"; pre_fail=1
   fi
 fi
 
@@ -958,9 +991,14 @@ fi
 # four pass-blocks + the two appended audit blocks.)
 if [ "${REREADS_GATE:-0}" -eq 1 ]; then
   rrfile="${f%.txt}/writer-runlog.md"
-  rrn=$(sed -n '/^## rereads/,/^## \|^# /p' "$rrfile" 2>/dev/null | grep -ciE "re-read|R[1-6]|pass|hunted")
-  if [ "$rrn" -lt 6 ]; then
-    echo "FAIL: no writer-runlog.md ## rereads receipt ($rrn pass-rows <6) — the self-revision passes left no receipt"
+  if [ -f "$rrfile" ]; then
+    rrn=$(sed -n '/^## rereads/,/^## \|^# /p' "$rrfile" 2>/dev/null | grep -ciE "re-read|R[1-6]|pass|hunted")
+    if [ "$rrn" -lt 6 ]; then
+      echo "FAIL: no writer-runlog.md ## rereads receipt ($rrn pass-rows <6) — the self-revision passes left no receipt"
+      pre_fail=1
+    fi
+  elif [ ! -f "${f%.txt}/rereads.md" ]; then
+    echo "FAIL: no re-read receipt (writer-runlog.md ## rereads or rereads.md) — the self-revision passes left no receipt"
     pre_fail=1
   fi
 fi
@@ -1505,18 +1543,18 @@ if [ "$TENSE" = "past" ]; then
   [ "$pres" -gt 3 ] && { echo "FAIL: present-tense anchors ($pres>3) — narration is past tense"; fail=1; }
 fi
 [ "$SCAFFOLD_FLOOR" -gt 0 ] && [ "${scaf:-99}" -lt "$SCAFFOLD_FLOOR" ] && { echo "FAIL: under-explained (scaffolds $scaf<$SCAFFOLD_FLOOR)"; fail=1; }
-[ "$CLAIMS_GATE" -eq 1 ] && [ "$claims" -gt 0 ] && ! grep -q '^## claims' "$claimfile" 2>/dev/null && { echo "FAIL: $claims history claims unverified (no writer-runlog.md ## claims section)"; fail=1; }
-[ "${CONV_GATE:-0}" -eq 1 ] && [ ! -f "$convfile" ] && { echo "FAIL: no conventions-ok — the writer's convention lock (naming map / custody / quotas) left no receipt"; fail=1; }
+[ "$CLAIMS_GATE" -eq 1 ] && [ "$claims" -gt 0 ] && { { [ "$claimsec" -eq 1 ] && ! grep -q '^## claims' "$claimfile" 2>/dev/null; } || [ ! -f "$claimfile" ]; } && { echo "FAIL: $claims history claims unverified (no claims receipt — writer-runlog.md ## claims or claims-ok)"; fail=1; }
+[ "${CONV_GATE:-0}" -eq 1 ] && [ -z "$convfile" ] && { echo "FAIL: no conventions receipt (writer-runlog.md ## conventions or conventions-ok) — the writer's convention lock left no receipt"; fail=1; }
 # a present-but-empty receipt is the same skip wearing a file's clothes —
 # CONV_GATE owns existence; the content audit is pipeline-integrity's, but
 # a <3-row receipt is arithmetic nobody should have to read to catch.
-if [ "${CONV_GATE:-0}" -eq 1 ] && [ -f "$convfile" ]; then
-  convrows=$(grep -cvE '^\s*(#|$)' "$convfile")
+if [ "${CONV_GATE:-0}" -eq 1 ] && [ -n "$convfile" ]; then
+  convrows=$(receipt_text "${f%.txt}" conventions conventions-ok | grep -cvE '^\s*(#|$)')
   [ "$convrows" -lt 3 ] && echo "   ! advisory: conventions-ok carries $convrows content rows — a ceremonial receipt is no lock (naming-map / custody / quotas must be real)"
   # naming-map attestation — each pinned form must exist in
   # narration-names.md somewhere (a fabricated form is a receipt lying);
   # forms the receipt itself declares minted/landed this chapter exempt.
-  python3 - "$convfile" "$tools_dir/../../story-bible/narration-names.md" <<'PYV'
+  python3 - "$convfile" "$(resolve_tracker "$novel_root" narration-names.md)" <<'PYV'
 import re, sys
 try:
     conv = open(sys.argv[1], encoding='utf-8', errors='replace').read()
@@ -1542,36 +1580,36 @@ PYV
   # line-count it read); a registry that moved since = the lock pinned
   # against stale pins (the "the reach" class — a pin landed mid-cycle and
   # the draft violated it 3×). Advisory: re-derive the naming-map.
-  regf="$tools_dir/../../story-bible/narration-names.md"
-  stamp=$(grep -oE 'narration-names @ [0-9]+' "$convfile" | grep -oE '[0-9]+$')
+  regf="$(resolve_tracker "$novel_root" narration-names.md)"
+  stamp=$(receipt_text "${f%.txt}" conventions conventions-ok | grep -oE 'narration-names @ [0-9]+' | grep -oE '[0-9]+$')
   if [ -n "$stamp" ] && [ -f "$regf" ]; then
     live=$(wc -l < "$regf" | tr -d ' ')
     [ "$stamp" != "$live" ] && echo "   ! advisory: conventions-ok locked against narration-names @ $stamp lines, live file is $live — the registry moved; re-derive the naming-map"
   fi
 fi
-[ "$BEATS_GATE" -eq 1 ] && [ "${beatcount:-0}" -gt 0 ] && [ ! -f "$beatsfile" ] && { echo "FAIL: $beatcount compressed-action candidates unverified (no $beatsfile)"; fail=1; }
+[ "$BEATS_GATE" -eq 1 ] && [ "${beatcount:-0}" -gt 0 ] && [ -z "$beatsfile" ] && { echo "FAIL: $beatcount compressed-action candidates unverified (no beats receipt — writer-runlog.md ## beats or beats-ok)"; fail=1; }
 [ "$LOADS_GATE" -eq 1 ] && [ ! -f "$loadsfile" ] && { echo "FAIL: no loads-used log ($loadsfile)"; fail=1; }
 [ "$LOADS_GATE" -eq 1 ] && [ "${unver:-0}" -gt 0 ] && { echo "FAIL: $unver unverified loads-used rows"; fail=1; }
 [ "${citebad:-0}" -gt 0 ] && { echo "FAIL: $citebad phantom/stale artifact quotes (evidence layer unverifiable)"; fail=1; }
 [ "${loadsbad:-0}" -gt 0 ] && { echo "FAIL: $loadsbad loads-used path faults (declared loads don't resolve)"; fail=1; }
 [ "${namebad:-0}" -gt 0 ] && { echo "FAIL: $namebad narration-names violations (unlanded canon-name / dialogue-only noun / bible-term in narration)"; fail=1; }
 if [ "$ENGINES_GATE" -eq 1 ]; then
-  if [ ! -f "$enginesfile" ]; then
-    echo "FAIL: no chapter-spec.md scene-engine declaration ($enginesfile) — chapter-writer Step 0.9"; fail=1
+  if [ -z "$enginesfile" ]; then
+    echo "FAIL: no spec carrying a scene-engine declaration (chapter-spec.md or engines.md) — chapter-writer Step 0.9"; fail=1
   else
-    grep -qE 'SCENE .+WANT|WANT:' "$enginesfile" || { echo "FAIL: chapter-spec.md missing SCENE engine cards (WANT:)"; fail=1; }
-    grep -qE 'CONSTANTS' "$enginesfile" || { echo "FAIL: chapter-spec.md missing CONSTANTS block"; fail=1; }
-    grep -qE 'TELL-POOLS' "$enginesfile" || echo "   ! chapter-spec.md missing TELL-POOLS block (advisory)"
+    grep -qE 'SCENE .+WANT|WANT:' "$enginesfile" || { echo "FAIL: $enginesfile missing SCENE engine cards (WANT:)"; fail=1; }
+    grep -qE 'CONSTANTS' "$enginesfile" || { echo "FAIL: $enginesfile missing CONSTANTS block"; fail=1; }
+    grep -qE 'TELL-POOLS' "$enginesfile" || echo "   ! $enginesfile missing TELL-POOLS block (advisory)"
   fi
 fi
 if [ "${PACK_GATE:-0}" -eq 1 ]; then
-  packfile="${f%.txt}/chapter-spec.md" # pre-drafter Step 6 — the surface spec
-  if [ -f "$packfile" ]; then
-    grep -qiE 'touch.?manifest' "$packfile" || { echo "FAIL: chapter-spec.md missing Touch-Manifest"; fail=1; }
-    grep -qE 'PAINT' "$packfile" || { echo "FAIL: chapter-spec.md missing scene PAINT sections"; fail=1; }
-    grep -qiE 'inventions' "$packfile" || echo "   ! chapter-spec.md missing Inventions table (advisory)"
+  packfile="$(spec_file "${f%.txt}" pack)" # pre-drafter Step 6 — the surface spec (render-pack.md pre-merge)
+  if [ -n "$packfile" ]; then
+    grep -qiE 'touch.?manifest' "$packfile" || { echo "FAIL: $packfile missing Touch-Manifest"; fail=1; }
+    grep -qE 'PAINT' "$packfile" || { echo "FAIL: $packfile missing scene PAINT sections"; fail=1; }
+    grep -qiE 'inventions' "$packfile" || echo "   ! $packfile missing Inventions table (advisory)"
   elif ! grep -qiE 'PACK: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
-    echo "FAIL: no chapter-spec.md ($packfile) and no PACK waiver declared in loads-used — pre-drafter Step 6"; fail=1
+    echo "FAIL: no surface spec (chapter-spec.md or render-pack.md) and no PACK waiver declared in loads-used — pre-drafter Step 6"; fail=1
   fi
 fi
 if [ "$REGDIFF_GATE" -eq 1 ]; then
@@ -1598,11 +1636,13 @@ if [ "$ABSTRACTION_BAN" -eq 1 ]; then
 fi
 
 # plan self-audit receipt — a planned chapter must leave plan-notes.md
-# (pipeline-integrity H11 audits content; this gate audits existence)
+# (pipeline-integrity H11 audits content; this gate audits existence;
+# plan-self-audit.md is the pre-merge name)
 if [ "${PLAN_AUDIT_GATE:-0}" -eq 1 ]; then
-  if [ -f "${f%.txt}/chapter-spec.md" ] && [ ! -f "${f%.txt}/plan-notes.md" ] \
+  if [ -n "$(spec_file "${f%.txt}" plan)" ] \
+     && [ ! -f "${f%.txt}/plan-notes.md" ] && [ ! -f "${f%.txt}/plan-self-audit.md" ] \
      && ! grep -qiE 'PLAN-AUDIT: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
-    echo "FAIL: chapter-spec.md exists but no plan-notes.md — the plan self-audit left no receipt"; fail=1
+    echo "FAIL: plan exists but no plan-notes.md/plan-self-audit.md — the plan self-audit left no receipt"; fail=1
   fi
 fi
 
@@ -1611,11 +1651,11 @@ fi
 # names are the same evidence class — self-audit is not the gate).
 # Content check: a review carrying no finding/verdict marker is ceremonial.
 if [ "${PLAN_HOSTILE_GATE:-0}" -eq 1 ]; then
-  if [ -f "${f%.txt}/chapter-spec.md" ] \
+  if [ -n "$(spec_file "${f%.txt}" plan)" ] \
      && ! grep -qiE 'PLAN-AUDIT: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
     revf=$(ls "${f%.txt}"/plan-review-*.md "${f%.txt}"/plan-verify-*.md "${f%.txt}"/plan-delta*-verify*.md 2>/dev/null | head -1)
     if [ -z "$revf" ]; then
-      echo "FAIL: chapter-spec.md exists but no hostile plan-review/verify receipt — the §5.5 fresh-eyes pass never ran (self-audit is not the gate)"; fail=1
+      echo "FAIL: plan exists but no hostile plan-review/verify receipt — the §5.5 fresh-eyes pass never ran (self-audit is not the gate)"; fail=1
     elif [ "$(grep -cE 'F-[0-9]+|F[0-9]+–|NEW-[0-9]+|/10|[Vv][Ee][Rr][Dd][Ii][Cc][Tt]:|^#+ *[Vv]erdict' "$revf" 2>/dev/null)" -lt 1 ]; then
       echo "FAIL: $revf carries no finding/verdict marker — a ceremonial plan-review"; fail=1
     else
@@ -1640,7 +1680,9 @@ if [ "${PLAN_HOSTILE_GATE:-0}" -eq 1 ]; then
     # plan-check receipt — the mechanical pre-pass must leave evidence
     # somewhere in the chapter dir (its row in the audit/notes, or its
     # own file). ch-010's run skipped it entirely: instruction ≠ receipt.
-    if ! grep -rliE 'plan[- ]check|PLAN-CHECK' "${f%.txt}" --include='*.md' --include='*-ok' 2>/dev/null | head -1 | grep -q .; then
+    # (PLAN-AUDIT waiver row covers chapters planned before the tool existed.)
+    if ! grep -rliE 'plan[- ]check|PLAN-CHECK' "${f%.txt}" --include='*.md' --include='*-ok' 2>/dev/null | head -1 | grep -q . \
+       && ! grep -qiE 'PLAN-AUDIT: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
       echo "FAIL: no plan-check evidence in the chapter dir — the mechanical plan pre-pass never ran"; fail=1
     fi
   fi
@@ -1650,9 +1692,10 @@ fi
 # entity the spec declares new (an unpinned entity is a draft-invention
 # waiting to happen — over-include is the rule, miss is the fault)
 if [ "${PIN_GATE:-0}" -eq 1 ]; then
-  pinf="${f%.txt}/canon-pins.md"; specf="${f%.txt}/chapter-spec.md"
-  if [ -f "$specf" ] && [ ! -f "$pinf" ]; then
-    echo "FAIL: chapter-spec.md exists but no canon-pins.md — the planner's distilled pin-set was never emitted"; fail=1
+  pinf="${f%.txt}/canon-pins.md"; specf="$(spec_file "${f%.txt}" plan)"
+  if [ -n "$specf" ] && [ ! -f "$pinf" ] \
+     && ! grep -qiE 'PIN-AUDIT: *none *\(author-waived|PLAN-AUDIT: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
+    echo "FAIL: plan exists but no canon-pins.md — the planner's distilled pin-set was never emitted"; fail=1
   elif [ -f "$pinf" ]; then
     python3 - "$specf" "$pinf" <<'PYV'
 import re, sys
@@ -1672,20 +1715,20 @@ fi
 
 # world-threads declaration — plan must name its non-MC surfaces
 if [ "$WORLD_THREADS_GATE" -eq 1 ]; then
-  planf="${f%.txt}/chapter-spec.md"
-  if [ -f "$planf" ]; then
+  planf="$(spec_file "${f%.txt}" plan)"
+  if [ -n "$planf" ]; then
     if ! grep -qiE '^\*\*world-threads:\*\*' "$planf"; then
-      echo "FAIL: chapter-spec.md missing **world-threads:** line (world-motion declaration)"; fail=1
+      echo "FAIL: $(basename "$planf") missing **world-threads:** line (world-motion declaration)"; fail=1
     elif grep -qiE '^\*\*world-threads:\*\*\s*$' "$planf"; then
       echo "FAIL: world-threads declared but empty — name the surface or 'none — reason'"; fail=1
     fi
   else
-    echo "FAIL: chapter-spec.md missing entirely — an unplanned chapter can't be gated"; fail=1
+    echo "FAIL: no plan/spec file at all — an unplanned chapter can't be gated"; fail=1
   fi
 fi
 
 # lookahead past-due sweep — rows whose needed-by has passed without ✅/🔶
-LA="$tools_dir/../../story-bible/lookahead.md"
+LA="$(resolve_tracker "$novel_root" lookahead.md)"
 if [ "$LOOKAHEAD_SWEEP" -eq 1 ] && [ -f "$LA" ] && [ -n "$chnum" ]; then
   overdue=$(awk -v cn="$chnum" '
     $0 ~ /❌|🟡/ {
@@ -1714,7 +1757,7 @@ if [ "$DOB_GATE" -eq 1 ] && [ -d "$CHARDIR" ]; then
 fi
 
 # calendar-row hard gate — this chapter must have a dated row in calendar.md
-CAL="$tools_dir/../../story-bible/calendar.md"
+CAL="$(resolve_tracker "$novel_root" calendar.md)"
 if [ "$CALENDAR_GATE" -eq 1 ] && [ -f "$CAL" ] && [ -n "$chnum" ]; then
   grep -qE "^\| *${chnum}[^0-9]" "$CAL" || { echo "FAIL: no calendar.md date-log row for ch.$chnum — stamp the in-world date before delivery"; fail=1; }
 fi
@@ -1747,16 +1790,25 @@ if [ "${SYNC_GATE:-0}" -eq 1 ] && [ -n "$chnum" ]; then
     echo "FAIL: no sync manifest at work/chapters/ch-${chpad}/sync.md — the post-chapter sync didn't close (or its proof wasn't written)"
     fail=1
   elif [ -f "$SYNCSET" ]; then
+    # post bible-merge, a ledger row in sync-set is satisfied when the
+    # manifest dispositions the ledger OR any tracker that merged into
+    # it — shipped chapters dispositioned the pre-merge names.
+    TMAP_FILE="$tools_dir/TRACKER_MAP"
     while IFS= read -r req || [ -n "$req" ]; do
       req="${req%%#*}"; req="$(echo "$req" | tr -d '[:space:]')"
       [ -z "$req" ] && continue
       # boundary-aware match: 'ledger.md' must not match 'growth-ledger.md'
       # lines; dir entries ('relationships/') match as path prefixes.
-      reqesc=$(printf '%s' "$req" | sed 's/[].[\*^$/]/\\&/g')
+      accept="$req"
+      if [ -f "$TMAP_FILE" ]; then
+        srcs=$(awk -F= -v l="$req" '$2==l{print $1}' "$TMAP_FILE" | tr '\n' '|')
+        [ -n "$srcs" ] && accept="${req}|${srcs%|}"
+      fi
+      reqesc=$(printf '%s' "$accept" | sed 's/[].[\*^$/]/\\&/g')
       if [ "${req%/}" != "$req" ]; then
-        line=$(grep -E "(^|[^a-zA-Z0-9/_.-])${reqesc}" "$syncfile" | head -1)
+        line=$(grep -E "(^|[^a-zA-Z0-9/_.-])(${reqesc})" "$syncfile" | head -1)
       else
-        line=$(grep -E "(^|[^a-zA-Z0-9/_.-])${reqesc}([^a-zA-Z0-9/_.-]|$)" "$syncfile" | head -1)
+        line=$(grep -E "(^|[^a-zA-Z0-9/_.-])(${reqesc})([^a-zA-Z0-9/_.-]|$)" "$syncfile" | head -1)
       fi
       if [ -z "$line" ]; then
         echo "FAIL: sync-set member '$req' absent from sync.md — dropped sync step"
@@ -1786,10 +1838,15 @@ if [ "${CHAIN_GATE:-0}" -eq 1 ] && [ -n "$chnum" ] && [ "$chnum" -gt 1 ]; then
   if [ -d "$prevd" ]; then
     [ -f "$prevd/score.md" ] || { echo "FAIL: ch.$((chnum-1)) has no score.md — the scorer link of the post-gate chain never ran"; fail=1; }
     [ -f "$prevd/score.md" ] && ! grep -q 'BLIND:' "$prevd/score.md" && { echo "FAIL: ch.$((chnum-1)) score.md carries no BLIND: verdict — the blind-pairs prep/reveal chain (SI-10) left no evidence"; fail=1; }
-    [ -f "$prevd/audit/TALLY.md" ] || { echo "FAIL: ch.$((chnum-1)) has no audit/TALLY.md — the gate ledger is missing"; fail=1; }
+    # consolidated audit.md (post-collapse) or the audit/ dir (pre-collapse)
+    { [ -f "$prevd/audit.md" ] || [ -f "$prevd/audit/TALLY.md" ]; } || { echo "FAIL: ch.$((chnum-1)) has no gate ledger (audit.md or audit/TALLY.md)"; fail=1; }
     for c in consistency dialogue emotion nitpick pipeline; do
-      cf=$(ls "$prevd/audit/$c.md" "$prevd/audit/$c"-integrity.md 2>/dev/null | head -1)
-      { [ -z "$cf" ] || [ ! -s "$cf" ]; } && echo "   ! advisory: ch.$((chnum-1)) audit/$c*.md missing or empty (checker dropped from fan-out)"
+      if [ -f "$prevd/audit.md" ]; then
+        grep -qE "^## $c" "$prevd/audit.md" || echo "   ! advisory: ch.$((chnum-1)) audit.md has no ## $c section (checker dropped from fan-out)"
+      else
+        cf=$(ls "$prevd/audit/$c.md" "$prevd/audit/$c"-integrity.md 2>/dev/null | head -1)
+        { [ -z "$cf" ] || [ ! -s "$cf" ]; } && echo "   ! advisory: ch.$((chnum-1)) audit/$c*.md missing or empty (checker dropped from fan-out)"
+      fi
     done
     if [ -f "$prevd/score.md" ]; then
       # score arithmetic — the dim table's raws must sum to the filed TOTAL
@@ -1855,10 +1912,20 @@ if [ -d "$IDXROOT/index" ]; then
   python3 - "$IDXROOT" <<'PYX'
 import re, sys, os, glob
 root = sys.argv[1]
+# TRACKER_MAP — index rows name logical trackers; merged names resolve
+# to their ledger, never dead.
+tmap = {}
+tmf = os.path.join(root, '..', 'work', 'tools', 'TRACKER_MAP')
+if os.path.isfile(tmf):
+    for l in open(tmf):
+        l = l.strip()
+        if l and not l.startswith('#') and '=' in l:
+            k, v = l.split('=', 1); tmap[k.strip()] = v.strip()
 idxfiles = glob.glob(os.path.join(root, 'index', '*.md'))
 for f in idxfiles:
     for m in re.finditer(r'(?m)^\s*\|\s*`([^`\n]+\.md)`', open(f).read()):
-        if not os.path.isfile(os.path.join(root, m.group(1))):
+        tgt = tmap.get(m.group(1), m.group(1))
+        if not os.path.isfile(os.path.join(root, tgt)):
             print(f"   ! INDEX-DEAD-ROW {os.path.basename(f)}: `{m.group(1)}` resolves to no file")
 idxtext = '\n'.join(open(f).read() for f in idxfiles)
 for f in glob.glob(os.path.join(root, '*', '*.md')):

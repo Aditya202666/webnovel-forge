@@ -152,7 +152,7 @@ dispositioned like any other.
 *(Scope note 2026-11-09 — presence vs content: existence of the
 receipt-class artifacts — chapter-spec.md, register-diff.md,
 writer-runlog.md, plan-notes.md, sync.md, loads-used,
-conventions-ok — is already hard-gated where the matching conf key is
+conventions (runlog ## conventions or conventions-ok) — is already hard-gated where the matching conf key is
 armed (`ENGINES_/PACK_/REGDIFF_/REREADS_/PLAN_AUDIT_/SYNC_/NOTES_/
 LOADS_/CONV_GATE`), and advisory rows catch the thin/ceremonial edge.
 Don't re-file missing-file rows the mechanical layer emits; an existing

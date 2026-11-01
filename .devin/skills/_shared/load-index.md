@@ -64,6 +64,26 @@ no trigger named are the same failure — the load's *depth* is the
 contract, not just its presence. pipeline-integrity audits the
 depth, not just the row.
 
+## Merged ledgers — logical names still bind (added 2026-11-10)
+
+Post `bible-merge`, a novel's trackers live in five ledgers; every
+load row below keeps naming the **logical** tracker — the physical
+file resolves via `work/tools/TRACKER_MAP` (tools: `resolve_tracker`
+in `_forge-lib.sh`; agents: open the ledger and go to the
+`## <tracker> (merged tracker)` section):
+
+| Ledger | Holds the logical trackers |
+|---|---|
+| `time.md` | calendar.md · timeline.md |
+| `state.md` | state-board.md · progression-log.md · materials-ledger.md · ledger.md · mechanics-ledger.md |
+| `people.md` | relationship-map.md · emotional-map.md · character-arcs.md · growth-ledger.md · pov-map.md · characters/habits-and-tells.md |
+| `plot.md` | chapter-pipeline.md · pending-ledger.md · reveal-plan.md · foreshadowing.md · direction-ledger.md · lookahead.md · b-plots.md · world-threads.md · callbacks.md |
+| `canon.md` | established-facts.md · narration-names.md · glossary.md · chapter-shapes.md |
+
+Depth rules apply per logical tracker, not per ledger: `calendar.md`
+is FULL means its section of `time.md`, not the whole ledger.
+Unmerged novels keep their flat files — the map simply doesn't exist.
+
 ## The card indexes (novel side — `story-bible/index/`)
 
 Roles resolving "every card the chapter/span touches" resolve them
@@ -90,19 +110,19 @@ THROUGH the bible's index files, not by inventing lists:
 
 ALWAYS — **FULL** (read completely, every run — they bind every line):
 `contract.md` (locked tags, reader contract, pacing sensibility) ·
-`state-board.md` · `direction-ledger.md` ·
-`established-facts.md` · `lookahead.md` ·
 `director-brief.md` (**never waivable**) ·
 `work/chapters/ch-NNN/chapter-spec.md` (beats + surfaces + engines —
 the merged spec, 2026-11-10) ·
 `work/chapters/ch-NNN/canon-pins.md` (**the fact-layer, distilled —
 names/forms, derived numbers, reserved-terms, dates, mechanics-rows,
-contract rows, pending-due; the trackers behind it — narration-names,
-pending-ledger, calendar/timeline, mechanics-ledger — move to
+contract rows, pending-due, inherited state, armed lookahead,
+asserted facts, the direction row; the trackers behind it —
+narration-names, pending-ledger, calendar/timeline, mechanics-ledger,
+state-board, lookahead, established-facts, direction-ledger — move to
 RESOLVE: opened at sync-write or when a pin proves thin, never
 pre-loaded whole**) ·
 `checker-config.md` · `style.md` · `chapter-shapes.md` ·
-**`work/chapters/ch-<N-1>/audit/TALLY.md` + `work/chapters/ch-<N-1>/score.md`**
+**`work/chapters/ch-<N-1>/audit.md` + `work/chapters/ch-<N-1>/score.md`**
 (the repeat-offender watch-list — last chapter's top finding-classes
 are this draft's named counters; declared in PRE-LOAD as
 `REPEAT-OFFENDERS:`)
@@ -127,11 +147,12 @@ ALWAYS — **RESOLVE** (open when the named trigger fires):
 trigger: a card the chapter touches) · `domains.conf` rows (trigger:
 the checker flags a domain the chapter touches) ·
 **`narration-names.md` · `pending-ledger.md` · `calendar.md` +
-`timeline.md` · `mechanics-ledger.md`** (the trackers canon-pins.md
-distills — triggers: **sync-write** (the chapter's own rows land here
-at post-chapter sync) or **pin-thin** (a needed fact isn't in the
-pins — a thin pin-set is a plan-fault to disposition, not a gap to
-guess around — the ask-first rule binds))
+`timeline.md` · `mechanics-ledger.md` · `state-board.md` ·
+`lookahead.md` · `established-facts.md` · `direction-ledger.md`** (the
+trackers canon-pins.md distills — triggers: **sync-write** (the
+chapter's own rows land here at post-chapter sync) or **pin-thin** (a
+needed fact isn't in the pins — a thin pin-set is a plan-fault to
+disposition, not a gap to guess around — the ask-first rule binds))
 
 CONDITIONAL `EVENT-BANKS` (added 2026-10-11): the owning entry's
 block whenever the plan/brief names a typed supply —
@@ -187,7 +208,7 @@ CONDITIONAL `SPAN`: every entity card the chapter will touch (via
 `index/`)
 
 **The planner inherits the writer's repeat-offender watch:** the last
-chapter's `audit/TALLY.md` + `score.md` weakest-3 are in the writer
+chapter's `audit.md` + `score.md` weakest-3 are in the writer
 stack it mirrors — plan-level recurrences (wrong constants, stale
 premises, unpinned mechanisms) get named in the plan's PRE-LOAD row.
 
@@ -208,7 +229,7 @@ plausibility) · `characters/habits-and-tells.md` (speakers) ·
 `emotional-map.md` (recent rows — the residue the pack pre-stages) ·
 `chapter-pipeline.md` (this chapter's row) · `maps/` cells the beats
 touch · `materials-ledger.md` (depth manifest cross-check) ·
-`chapter-summaries/` last ~4 · the last chapter's `audit/TALLY.md`
+`chapter-summaries/` last ~4 · the last chapter's `audit.md`
 + `score.md` weakest-3 (**the surface repeat-offender watch** — a
 flagged render-line/simile/tell-channel is re-derived, never copied)
 
@@ -383,25 +404,25 @@ register-diff.md, plan-review-R*.md, plan-verify-R*.md, audit/*
 
 ### Post-chapter sync (the update set — who writes, not loads)
 
-ALWAYS UPDATES: `timeline.md` + `calendar.md` (the dated row + the
-`Current in-world date` header advanced — both, hard-fail without;
-a correct row under a stale header is still a stale clock) ·
-`state-board.md` · `relationship-map.md` +
-`relationships/` · `progression-log.md` · `org-board.md` · `maps/` ·
-`character-arcs.md` · `growth-ledger.md` · `established-facts.md` ·
-`glossary.md` · `pov-map.md` · `emotional-map.md` · `reveal-plan.md` ·
-`foreshadowing.md` · `b-plots.md` · `ledger.md` · `callbacks.md` ·
-`chapter-pipeline.md` · `pending-ledger.md` · `direction-ledger.md` ·
-`mechanics-ledger.md` (MECHANICS — status flips) · `lookahead.md` ·
-`chapter-shapes.md` (this chapter's skeleton logged) ·
-`characters/habits-and-tells.md` (new/confirmed habits + tells) ·
-`chapter-summaries/` (the new summary) · `narration-names.md` (new
-on-page terms land) · `world-threads.md` (off-page events advanced) ·
-`themes.md` (living — update on manifestation shifts) · `index/` rows
-(new/updated cards — the index stays true) · action-beats
-reconciliation · `materials-ledger.md` where consumed · the
-render-pack's pre-staged rows committed (established-facts /
-narration-names / state-board residue — when the render part ran)
+ALWAYS UPDATES — **merged novels: the five ledgers**, writing into each
+tracker's `## <name> (merged tracker)` section:
+`time.md` — the calendar dated row + `Current in-world date` header
+advanced + the timeline row (both, hard-fail without; a correct row
+under a stale header is still a stale clock) ·
+`state.md` — state-board / progression-log / ledger / mechanics-ledger
+(MECHANICS — status flips) / materials-ledger where consumed ·
+`people.md` — relationship-map / emotional-map / character-arcs /
+growth-ledger / pov-map / habits-and-tells (new/confirmed habits) ·
+`plot.md` — chapter-pipeline / pending-ledger / reveal-plan /
+foreshadowing / direction-ledger / lookahead / b-plots / world-threads
+(off-page events advanced) / callbacks ·
+`canon.md` — established-facts / narration-names (new on-page terms) /
+glossary / chapter-shapes (this chapter's skeleton logged) ·
+plus the unmerged members: `org-board.md` · `themes.md` (living) ·
+`relationships/` + `maps/` + `index/` rows + `chapter-summaries/` ·
+action-beats reconciliation · the render-pack's pre-staged rows
+committed (when the render part ran). **Unmerged novels** update the
+flat per-tracker files of the same logical names.
 
 ALWAYS ENDS WITH the sync manifest — `work/chapters/ch-NNN/sync.md`:
 one row per set member — `stamped` (the ch.N mark quoted) · `created`

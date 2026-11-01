@@ -97,11 +97,10 @@ Collect before planning:
 ## 2. Arc Structure Templates
 
 Generate **3 arc structure options** based on the arc type — and per
-the choice-advisory rule (author-locked 2026-10-16,
-`_shared/choice-advisory.md`), every option-set presented to the
-author carries an `ADVISORY:` block from a fresh-eyes subagent that
-didn't generate the options; the locked arc docs record
-`advisory: followed / declined (<why>)` per wave:
+the choice-advisory rule (`_shared/choice-advisory.md` — batched
+2026-11-10), the assembled arc outline gets ONE `ADVISORY:` block from
+a fresh-eyes subagent at lock; the locked arc docs record
+`advisory: followed / declined (<why>)` per changed pick:
 
 ### Rising Action Arc
 - Setup → Complication → Escalation → Crisis → Cliffhanger into next arc

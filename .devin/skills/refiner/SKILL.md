@@ -123,6 +123,10 @@ Load the bible for exactly what the chapter touches — never the whole thing:
   callbacks, org-board, **pending-ledger, established-facts,
   habits-and-tells, direction-ledger, lookahead, world-threads** (2026-09-27 —
   the bugs live where the reload list didn't look).
+  **Post-merge (2026-11-10):** these live in the five ledgers — resolve
+  via `work/tools/TRACKER_MAP`; `canon-pins.md` is the touch-index
+  (what the chapter surfaces), never the evidence — facts verify
+  against the ledger sections, not the producer's distillate.
 - **The rules:** `style.md` in full (template-resolved — follow the
   stub to `templates/<name>/style.md`) — the numbered rules are hard gates.
 - `meta.md` + `blurb.md` for genre/promise sanity.

@@ -41,10 +41,10 @@ valley-then-spike), **what it pays vs opens** (the promise-ledger balance),
 phases). Every option carries the concrete beat-sequence only that reading
 produces. When options collapse to plot-summary variants, STOP and ask.
 
-**Choice advisory (author-locked 2026-10-16):** every presented wave carries
-an `ADVISORY:` block from a fresh-eyes subagent that didn't generate the
-options (`_shared/choice-advisory.md`); the locked phase doc records
-`advisory: followed / declined (<why>)` per wave.
+**Choice advisory (batched 2026-11-10):** the assembled phase plan
+carries ONE `ADVISORY:` block from a fresh-eyes subagent at lock —
+never per wave (`_shared/choice-advisory.md`); the locked phase doc
+records `advisory: followed / declined (<why>)` per changed pick.
 
 The result: `story-bible/arcs/<arc-slug>/phase-NN.md` documents that arc-planner expands
 into chapter-by-chapter plans.
@@ -469,7 +469,7 @@ flag (⚠) and a concrete recommendation; never silently patch.
 - **Every wave is a real choice.** 3 options that differ genuinely — not three
   costumes on the same direction. **And every option names the mediocre
   default** — the genre's average version of this beat — so the pick is
-  Excellence-Bar legible (AGENTS.md): the author must be able to see why
+  Excellence-Bar legible (_shared/creation-gates.md): the author must be able to see why
   each option isn't the generic thing. If the best available option is
   still generic, say so and route the dimension through its owning skill
   instead of locking filler.

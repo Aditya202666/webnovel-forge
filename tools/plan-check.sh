@@ -20,12 +20,13 @@ NOVEL=$(cd "$d/../../.." 2>/dev/null && pwd || true)
 BIBLE="$NOVEL/story-bible"
 TOOLS_DIR="$(cd "$(dirname "$0")" && pwd)"
 ENGINE_DIR="$(cd "$TOOLS_DIR/.." && pwd)"
+source "$TOOLS_DIR/_forge-lib.sh"
 fail=0
 
 # ── 1. bible-terms / never-on-page vocabulary ────────────────────────────
 # narration-names.md rows marked `never on-page|bible-term` — the term is
 # banned in plan narration-text the same as prose text.
-reg="$BIBLE/narration-names.md"
+reg="$(resolve_tracker "$NOVEL" narration-names.md)"
 if [ ! -f "$reg" ]; then
   echo "   ! advisory: narration-names.md unresolved (NOVEL=$NOVEL) — bible-term class skipped"
 else
@@ -115,6 +116,65 @@ fi
 
 # ── 4. risk-register section ─────────────────────────────────────────────
 grep -qiE '^#{1,3}.*\brisk' "$f" || { echo "PLAN-CHECK: no risk-register section — the plan's own risk surface is unpinned"; fail=1; }
+
+# ── 5. --verify-fixes <receipt.md> — mechanical fix-row verification ─────
+# After dispositions land, the FIXED rows' quoted claims are greppable:
+# an "after"-string must resolve in chapter-spec.md, a "before"-string
+# must be gone (the §5.5 residual sweep, mechanized). Rows carrying no
+# quoted strings stay for the cold verifier — this covers the rest.
+# Exit 1 on any violated row.
+if [ "${2:-}" = "--verify-fixes" ]; then
+  receipt="$3"
+  [ -f "$receipt" ] || { echo "VERIFY-FIX: no receipt at $receipt"; exit 2; }
+  python3 - "$f" "$receipt" <<'PYV'
+import re, sys
+spec = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+lines = open(sys.argv[2], encoding='utf-8', errors='replace').read().splitlines()
+
+def norm(s):
+    return re.sub(r'\s+', ' ', s.strip())
+
+fail = covered = 0
+for i, l in enumerate(lines, 1):
+    if not re.search(r'\bFIXED\b', l):
+        continue
+    # pattern A: "before" → "after"  or  `before` → `after`
+    m = re.search(r'["`]([^"`]{4,120})["`]\s*→\s*["`]([^"`]{4,120})["`]', l)
+    if m:
+        before, after = norm(m.group(1)), norm(m.group(2))
+        if before in norm(spec):
+            print(f'VERIFY-FIX:{i}: stale "before" still in spec: "{before[:60]}"'); fail += 1
+        elif after not in norm(spec):
+            print(f'VERIFY-FIX:{i}: "after" not found in spec: "{after[:60]}"'); fail += 1
+        else:
+            covered += 1
+        continue
+    # pattern B: → "after"  (fix text only)
+    m = re.search(r'→\s*["`]([^"`]{4,120})["`]', l)
+    if m:
+        after = norm(m.group(1))
+        if after not in norm(spec):
+            print(f'VERIFY-FIX:{i}: fix text not found in spec: "{after[:60]}"'); fail += 1
+        else:
+            covered += 1
+        continue
+    # pattern C: stale "<s>" sweep / zero remaining — before-string only.
+    # ADVISORY only: a string can survive legitimately in a re-attributed
+    # context (ch-010's "~20×" stayed, re-pinned to the guides' figure) —
+    # residue-vs-unfixed-site needs eyes, not a grep verdict.
+    m = re.search(r'stale\s+["`]([^"`]{4,120})["`]|["`]([^"`]{4,120})["`]\s*(?:sweep|gone|removed|zero)', l, re.I)
+    if m:
+        s = norm(m.group(1) or m.group(2))
+        if s in norm(spec):
+            print(f'   ? VERIFY-FIX:{i}: "stale" string still in spec — eyeball the site: "{s[:60]}"')
+        else:
+            covered += 1
+print(f'VERIFY-FIX: {covered} quoted fix-rows verified against spec; {fail} violated' if covered or fail
+      else 'VERIFY-FIX: no quoted fix-rows — rows without quotes need the cold verifier')
+sys.exit(1 if fail else 0)
+PYV
+  exit $?
+fi
 
 [ $fail -eq 0 ] && echo "PLAN-CHECK: clean"
 exit $fail
