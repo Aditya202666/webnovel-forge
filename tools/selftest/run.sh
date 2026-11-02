@@ -404,6 +404,17 @@ out=$(gate_ch3); rc=$?
 { [ $rc -eq 0 ]; } \
   && ok "covered pins pass" \
   || { bad "covered pins FAIL"; echo "$out" | tail -6 | sed 's/^/       /'; }
+# pin-section presence + manifest-entity coverage (2026-11-10 review)
+printf '# canon-pins\n## names/forms\nVern → the headman\nPosy → the little girl\n' > "$nov/work/chapters/ch-003/canon-pins.md"
+printf '# spec\n## New Elements\n- Posy — char\n\n| entity | kind | needed depth |\n| Osric | person | med |\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
+out=$(gate_ch3)
+{ echo "$out" | grep -q 'no ## state section'; } \
+  && ok "missing pin section advisories" \
+  || bad "missing ## state silently passed"
+{ echo "$out" | grep -q 'manifest entities unpinned'; } \
+  && ok "unpinned manifest entity FAILs" \
+  || { bad "manifest entity unpinned passed"; echo "$out" | grep -i pin | sed 's/^/       /'; }
+printf 'Osric → the foreman\n' >> "$nov/work/chapters/ch-003/canon-pins.md"
 rm -f "$nov/work/chapters/ch-003/writer-runlog.md" "$nov/work/chapters/ch-003/chapter-spec.md" \
       "$nov/work/chapters/ch-003/canon-pins.md" "$nov/work/tools/checks.local.conf"
 
@@ -416,15 +427,25 @@ printf 'CALENDAR_GATE=1\n' > "$nov2/work/tools/checks.local.conf"
 printf '# cal\n| 1 | Seedmonth 3 | the chapter happened |\n' > "$nov2/story-bible/calendar.md"
 printf '# tl\n| ch.1 | things |\n' > "$nov2/story-bible/timeline.md"
 printf '# state\n' > "$nov2/story-bible/state-board.md"
+mkdir -p "$nov2/story-bible/characters"
+printf '# habits\n' > "$nov2/story-bible/characters/habits-and-tells.md"
 printf 'The wall was cold. His hand touched it.\n' > "$nov2/work/chapters/ch-001.txt"
-bash "$here/../bible-merge.sh" "$nov2" >/dev/null 2>&1
+git -C "$nov2" init -q && git -C "$nov2" add -A && git -C "$nov2" -c user.email=t@t -c user.name=t commit -qm init
+bash "$here/../bible-merge.sh" "$nov2" >/dev/null 2>&1 \
+  || bad "bible-merge refused on a clean repo"
 { [ -f "$nov2/story-bible/time.md" ] && grep -q 'calendar (merged tracker' "$nov2/story-bible/time.md" \
     && [ -f "$nov2/work/tools/TRACKER_MAP" ] \
     && [ -f "$nov2/story-bible/archive/pre-merge/calendar.md" ]; } \
   && ok "bible-merge produces ledger + map + archive" \
   || bad "bible-merge layout broken"
+out2=$(bash "$here/../bible-merge.sh" "$nov2" 2>&1)
+{ echo "$out2" | grep -q 'dirty tree'; } \
+  && ok "bible-merge refuses a dirty tree" \
+  || bad "dirty-tree guard missing: $out2"
+git -C "$nov2" add -A && git -C "$nov2" -c user.email=t@t -c user.name=t commit -qm merged
 n2=$(bash "$here/../bible-merge.sh" "$nov2" 2>&1 | grep -oE '[0-9]+ trackers merged' | grep -oE '^[0-9]+')
 [ "$n2" = "0" ] && ok "bible-merge idempotent" || bad "bible-merge re-merged (n=$n2)"
+git -C "$nov2" add -A && git -C "$nov2" -c user.email=t@t -c user.name=t commit -qm post >/dev/null 2>&1 || true
 r=$(bash -c "source '$here/../_forge-lib.sh'; resolve_tracker '$nov2' calendar.md")
 [ "$r" = "$nov2/story-bible/time.md" ] && ok "resolve_tracker maps calendar.md→time.md" || bad "resolve_tracker: $r"
 out=$(FORGE_TOOLS_DIR="$nov2/work/tools" bash "$GATE" "$nov2/work/chapters/ch-001.txt" 2>&1)
@@ -432,7 +453,57 @@ out=$(FORGE_TOOLS_DIR="$nov2/work/tools" bash "$GATE" "$nov2/work/chapters/ch-00
   && { bad "merged calendar row missed by CALENDAR_GATE"; echo "$out" | tail -5 | sed 's/^/       /'; } \
   || ok "merged calendar row satisfies CALENDAR_GATE"
 
-# 26. skill-size budget — advisory only: a SKILL.md over ~800 lines is a
+# 26. merged-machinery regressions (review fixes 2026-11-10)
+# a) section-name collision — `## claims-extra` must NOT satisfy ## claims
+nov3="$tmp/novel3"
+mkdir -p "$nov3/work/tools" "$nov3/work/chapters/ch-001" "$nov3/story-bible"
+printf -- '- **Template:** none\n' > "$nov3/story-bible/meta.md"
+cp "$nov/work/tools/checks.conf" "$nov3/work/tools/checks.conf"
+printf 'CLAIMS_GATE=1\n' > "$nov3/work/tools/checks.local.conf"
+printf 'He used to count the lane-rows for years.\n' > "$nov3/work/chapters/ch-001.txt"
+printf '# runlog\n## claims-extra\n- traced\n## notes\nok\n' > "$nov3/work/chapters/ch-001/writer-runlog.md"
+out=$(FORGE_TOOLS_DIR="$nov3/work/tools" bash "$GATE" "$nov3/work/chapters/ch-001.txt" 2>&1)
+{ echo "$out" | grep -q 'history claims unverified'; } \
+  && ok "## claims-extra does not satisfy ## claims" \
+  || { bad "prefixed section name satisfied the claims gate"; echo "$out" | grep -i claim | sed 's/^/       /'; }
+printf '# runlog\n## rereads\nR1 pass hunted clean\nR2 pass hunted clean\nR3 pass hunted clean\nR4 pass hunted clean\nR5 pass hunted clean\nR6 pass hunted clean\n## claims\n- row traced\n## notes\nok\n' > "$nov3/work/chapters/ch-001/writer-runlog.md"
+# b) parenthesized load token resolves in the sidecar dir
+printf 'plan-body\n' > "$nov3/work/chapters/ch-001/plan.md"
+printf 'PLAN: work/chapters/ch-001/plan.md (locked + plan.md)\n' > "$nov3/work/chapters/ch-001/loads-used"
+out=$(FORGE_TOOLS_DIR="$nov3/work/tools" bash "$GATE" "$nov3/work/chapters/ch-001.txt" 2>&1)
+{ ! echo "$out" | grep -q 'LOADS-NOFILE'; } \
+  && ok "parenthesized load token resolves" \
+  || { bad "paren load NOFILE"; echo "$out" | grep NOFILE | sed 's/^/       /'; }
+# c) bare-basename tracker claim resolves through TRACKER_MAP
+printf 'x\n' > "$nov2/work/chapters/ch-001/loads-used"
+printf 'LOADED habits-and-tells.md used-at tells\n' > "$nov2/work/chapters/ch-001/loads-used"
+out=$(FORGE_TOOLS_DIR="$nov2/work/tools" bash "$GATE" "$nov2/work/chapters/ch-001.txt" 2>&1)
+{ ! echo "$out" | grep -q 'LOADS-NOFILE.*habits-and-tells'; } \
+  && ok "bare-basename claim resolves via TRACKER_MAP" \
+  || { bad "basename claim NOFILE on merged bible"; echo "$out" | grep NOFILE | sed 's/^/       /'; }
+# d) sync-set strictness — one merged source alone fails; all pass
+printf 'SYNC_GATE=1\n' > "$nov2/work/tools/checks.local.conf"
+printf 'time.md\n' > "$nov2/work/tools/sync-set.conf"
+printf '# time\n| 1 | Seedmonth 3 | the chapter happened |\n' >> "$nov2/story-bible/time.md"
+printf 'calendar.md — stamped\n' > "$nov2/work/chapters/ch-001/sync.md"
+out=$(FORGE_TOOLS_DIR="$nov2/work/tools" bash "$GATE" "$nov2/work/chapters/ch-001.txt" 2>&1)
+{ echo "$out" | grep -q "sync-set member 'time.md' absent"; } \
+  && ok "one merged source alone fails the ledger row" \
+  || { bad "half-sync passed the ledger row"; echo "$out" | grep -i sync | sed 's/^/       /'; }
+printf 'calendar.md — stamped\ntimeline.md — stamped\n' > "$nov2/work/chapters/ch-001/sync.md"
+out=$(FORGE_TOOLS_DIR="$nov2/work/tools" bash "$GATE" "$nov2/work/chapters/ch-001.txt" 2>&1)
+{ ! echo "$out" | grep -q "sync-set member 'time.md' absent"; } \
+  && ok "all merged sources satisfy the ledger row" \
+  || { bad "full merged-source sync failed"; echo "$out" | grep -i sync | sed 's/^/       /'; }
+printf 'time.md — stamped\n' > "$nov2/work/chapters/ch-001/sync.md"
+out=$(FORGE_TOOLS_DIR="$nov2/work/tools" bash "$GATE" "$nov2/work/chapters/ch-001.txt" 2>&1)
+{ ! echo "$out" | grep -q "sync-set member 'time.md' absent"; } \
+  && ok "ledger name satisfies the ledger row" \
+  || { bad "ledger-name sync failed"; echo "$out" | grep -i sync | sed 's/^/       /'; }
+rm -f "$nov2/work/tools/checks.local.conf" "$nov2/work/tools/sync-set.conf" "$nov2/work/chapters/ch-001/sync.md"
+printf 'x\n' > "$nov2/work/chapters/ch-001/loads-used"
+
+# 27. skill-size budget — advisory only: a SKILL.md over ~800 lines is a
 #     spec designed to be partially-followed (the writer was slimmed once
 #     and re-bloated to 1,415 — doctrine lives in reference-docs, skills
 #     carry procedures + pointers)

@@ -30,7 +30,7 @@ the story is told. The reader experience check identifies what's wrong; you fix 
 (template-resolved — under `Template:` follow the stub to
 `templates/<name>/style.md`) + `story-bible/checker-config.md` +
 `story-bible/narration-names.md` + the chapter's
-`work/chapters/ch-NNN/conventions-ok` + `chapter-spec.md` (when they
+writer-runlog.md's `## conventions` section (or the legacy `conventions-ok`) + `chapter-spec.md` (when they
 exist — the naming/custody/surface registries an edit must keep
 true; an edit that quietly swaps a pinned name-form or moves a
 custody holder is a registry fault, not prose polish).
@@ -147,7 +147,7 @@ Run these passes in order. Each pass is focused — don't try to fix everything 
   hunt):** every name-form the edit touched still matches
   `narration-names.md`'s pinned form + carrier state (the NAMING_GATE
   rule — a metonym the registry never pinned, or a canon-name swapped
-  in as a "fix," is a registry fault); every conventions-ok-declared
+  in as a "fix," is a registry fault); every conventions-declared
   surface the edit touched (naming-map rows, custody holders, quota
   counts) still holds — an edit that moves one updates the receipt in
   the same pass (the writer's Step 5.5 evidence-artifact sweep applies
@@ -209,7 +209,7 @@ gates still pass:
   rows get re-verified/updated — prose edits can orphan ledger rows
   and established-facts silently. The edit-report lists the trackers
   re-checked.
-- **render-pack rule (added 2026-10-14):** where `chapter-spec.md`
+- **surface-spec rule (added 2026-10-14 — was render-pack):** where `chapter-spec.md`
   exists, an edit that changes a declared surface (a render-line,
   a prop state, a blocking detail) either keeps the pack true or
   flags the pack-vs-prose drift for the gate — the pack is the
@@ -289,9 +289,9 @@ work/chapters/ch-X/
 ## Post-edit gates
 - flagging-gate re-run: [check re-run — verdict]
 - chapter-check.sh: [PASS / FAIL — summary]
-- registries re-verified: [narration-names forms / conventions-ok rows / render-pack surfaces touched]
+- registries re-verified: [narration-names forms / conventions rows / chapter-spec surfaces touched]
 - trackers re-checked: [list — or "none touched"]
-- receipts updated: [conventions-ok / chapter-spec.md — or "none touched"]
+- receipts updated: [## conventions / chapter-spec.md — or "none touched"]
 
 ## Remaining Issues
 - [Issues that couldn't be fixed without changing plot — flag for author]

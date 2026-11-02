@@ -429,8 +429,8 @@ cards enriched, forge-flags resolved/deferred. Then **ask —
 never auto-invoke**: *"Write the chapter?"*
 
 - **Yes** → the chapter-writer runs; its Step 0 loads
-  `chapter-spec.md` as the surface spec (chapter-spec.md stays the
-  structure spec; the writer still owns register, prose, and its own
+  `chapter-spec.md` `## Surfaces` as the surface spec (the same file's
+  plan sections stay the structure spec; the writer still owns register, prose, and its own
   gates).
 - **Anything else** → stop and report state: pack filed at
   `work/chapters/ch-NNN/chapter-spec.md`; resume with "write ch.N".

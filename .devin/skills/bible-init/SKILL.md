@@ -66,8 +66,11 @@ novels/<slug>/
     chapter-summaries/   — 3-5 sentence summary per chapter (for long-range context)
     reveal-plan.md       — what information is revealed when, and what is withheld
     emotional-map.md     — reader emotional journey across chapters
+    growth-ledger.md     — the running micro-growth record (who grew, lane, evidence)
     relationship-map.md  — who feels what toward whom, updated per chapter
     state-board.md       — character locations, conditions, possessions, knowledge per chapter
+    director-brief.md    — the director's filed prescriptions (chapter/phase/arc)
+    director-notes.md    — the director's private playbook
     mechanics-ledger.md  — mechanism-knowledge tracking: what displays vs explains,
                            what the POV knows vs can't (novels with a mechanics/
                            system layer; delete for systems-free settings)
@@ -139,7 +142,14 @@ novels/<slug>/
 ```
 
 After creating the structure, write the slug to `webnovel-forge/.active-novel` so the
-forge knows which novel is active. Then scaffold the mechanical gate:
+forge knows which novel is active. **Merged layout (2026-11-10):** the
+tree above names logical trackers; a novel merged by
+`tools/bible-merge.sh` folds the marked sources into five physical
+ledgers (`time/state/people/plot/canon.md` sections) with
+`work/tools/TRACKER_MAP` keeping the logical names binding. New novels
+start flat; merge when the flat set becomes a sync burden, or merge at
+init — `index/trackers.md` records which layout a novel runs.
+Then scaffold the mechanical gate:
 
 1. Install the gate as thin wrappers — do NOT copy the scripts. The engine
    copy is the single source of truth; a wrapper execs it so every novel

@@ -32,7 +32,7 @@ When run as part of a chapter audit, this checker executes as a
 - **Cold context** — no shared memory with the writer or other
   checkers; writer notes and prior PASSes are allegations, never
   evidence.
-- **Findings file mandatory** — `work/chapters/ch-NNN/audit/pipeline.md`
+- **Findings receipt mandatory** — the pipeline ledger lands as `audit/pipeline.md` scratch (folded into `audit.md`'s `## pipeline` section at delivery)
   (canonical name — the legacy variant `pipeline-integrity.md` is
   accepted by the gate's glob for already-filed chapters; new chapters
   file `pipeline.md`), schema
@@ -99,7 +99,7 @@ never in canon).
 
 ### H3 — beats receipt existence + reconciliation
 The beats receipt exists — `writer-runlog.md` `## beats` (or the
-pre-merge `beats-ok` file) — and every flagged action-compression
+pre-merge `beats-ok` file as legacy fallback) — and every flagged action-compression
 candidate has a verdict (rendered-at-length / compressed-with-reason),
 not a blanket "handled."
 
@@ -188,11 +188,15 @@ moved without an entry), and `unchanged (why)` rows covering
 trackers the chapter obviously moved.)*
 
 ### H7 — Audit-dir completeness
-`audit/` must carry a non-empty file per mandatory checker:
-`consistency.md`, `dialogue.md`, `emotion.md`, `nitpick.md`,
-`pipeline.md` — plus `refiner.md`/`health.md` when their triggers
-fired. A missing or empty file = the checker never ran = the gate's
-fan-out dropped a member. **Phase-close trigger (added 2026-10-16):**
+Every mandatory checker's ledger must exist, non-empty — either as a
+`## <checker>` section in `audit.md` (the shipped form, post
+2026-11-10 consolidation) or as `audit/<checker>.md` (the scratch form,
+pre-consolidation): `consistency`, `dialogue`, `emotion`, `nitpick`,
+`pipeline` — plus `refiner`/`health` when their triggers fired. A
+missing section/file = the checker never ran = the gate's fan-out
+dropped a member. `audit.md` is canonical when both exist; `audit/`
+files are intermediate evidence. **Phase-close trigger (added
+2026-10-16):**
 when the chapter closes a phase (chapter→phase map via
 `chapter-pipeline.md`), `story-bible/health-reports/bible-audit-<phaseNN>.md`
 must exist — the reverse audit lives outside `audit/` but its firing
@@ -271,5 +275,5 @@ the counter-case before ruling.
 
 ## Output
 
-`audit/pipeline.md` + a one-line summary for TALLY:
+`audit/pipeline.md` (folded to `## pipeline` at delivery) + a one-line summary for `## TALLY`:
 `pipeline-integrity: N rows — <worst finding>`.

@@ -391,36 +391,23 @@ against the prescribed dial's budget:
 - **covered** — the span's material fills its remaining road.
 - **PHASE-THIN** — owed < needed: the phase is running out of
   material before it runs out of chapters → the brief names the
-  supply source (a due thread pulled forward · a dormant card/
-  specter activated — cast-clock cold rows are event-supply · an
-  event-type from `reference-library/power-systems/conflict-
-  taxonomy/` — the event bank: pick the TYPE by yield-class to fit
-  the gap (a 2-ch gap takes a burst — heist, raid, storm; a 6-ch
-  gap takes a sustained — siege, embargo, beast-tide), check its
-  preconditions + system-shape gate, then file it on the event
-  ledger · an edge-event from `reference-library/relationships/
-  relationship-taxonomy/` — when the thin span is relation-shaped
-  (a stalled bond, a droughted relation payout): pick by the
-  selection table (deepening → shared-ordeal/earned-secret;
-  stress → boundary-violation/temptation; a clock → public-
-  private split; a break → switched-side/told-secret); the bond
-  ladder's rung gates which types are legal · a comedic type from
-  `reference-library/story-craft/comedy/` — when the span needs a
-  breather-with-yield or a levity register: comic-quest is the
-  inter-arc answer, farce accelerates, domestic delivers edges;
-  the carried-pull law still applies · an org-event from
-  `reference-library/org-craft/` (added 2026-10-11) — when the
-  thin span is institution-shaped (the MC's org/sect/business/
-  city/army must deliver): pick the domain file by org type
-  (sect/kingdom/business/army/city, org-craft.md for the shared
-  engine + specialist orgs), then the event by yield-class and
-  **the scale-ladder tier** — a Tier-2 sect's supply is audits,
-  promotion tournaments, and poaching raids, not succession wars;
-  the domain file's event-yield table is the menu · a move-bank
-  injection from
-  `plot-moves.md` — beat-scale plays that complicate a scheduled
-  event · a droughted currency paid) — never "add events," always
-  WHICH event.
+  supply source — pick the TYPE by the gap's shape, then the event
+  from the owning bank's own yield/selection tables (never "add
+  events," always WHICH event):
+  a due thread pulled forward · a dormant card/specter activated
+  (cast-clock cold rows are event-supply) · an event-type from
+  `reference-library/power-systems/conflict-taxonomy/` (yield-class
+  fits the gap — a 2-ch gap takes a burst, a 6-ch gap a sustained;
+  preconditions + system-shape gate apply) · an edge-event from
+  `reference-library/relationships/relationship-taxonomy/` (when
+  the thin span is relation-shaped — the bond ladder's rung gates
+  which types are legal) · a comedic type from
+  `reference-library/story-craft/comedy/` (a breather-with-yield;
+  the carried-pull law applies) · an org-event from
+  `reference-library/org-craft/` (institution-shaped gaps — the
+  domain file by org type, the event by yield-class + scale-ladder
+  tier) · a move-bank injection from `plot-moves.md` (beat-scale
+  plays inside a scheduled event) · a droughted currency paid.
 - **PHASE-STUFFED** — owed > capacity: the phase owes more events
   than its remaining chapters can carry → escalate NOW: re-spine,
   extend the span, or compress delivery — the last-chapter-cram is

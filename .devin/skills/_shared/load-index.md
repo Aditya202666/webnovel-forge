@@ -218,7 +218,9 @@ ALWAYS — **FULL**: `work/chapters/ch-NNN/chapter-spec.md` (the locked plan —
 beat chain, engines, constants, interactions, displays, New Elements,
 Inventions register) · every entity card the chapter touches
 (resolved through `index/` — render blocks bind the pack) ·
-`established-facts.md` · `narration-names.md` · `state-board.md` ·
+`canon-pins.md` (**touch-index** — the pin-set names what this chapter owns;
+verifier roles still open the source tracker when a row is load-bearing,
+never trust the pin itself) · `established-facts.md` · `narration-names.md` · `state-board.md` ·
 `calendar.md` + `timeline.md` · `checker-config.md` · `style.md` ·
 `contract.md` · `director-brief.md` (hard constraints + card
 implications)
@@ -294,7 +296,7 @@ CONDITIONAL `SYSTEM`/`MECHANICS`: the power span-cards per the span
 ALWAYS: `chapter-pipeline.md` · `checker-config.md` · `meta.md`
 (the `**Template:**` row) · `checks.conf` (template-resolved —
 `templates/<name>/checks.conf` + `checks.local.conf`) ·
-`tics.conf` (resolved) · `director-brief.md` · the chapter file + `chapter-spec.md` + `chapter-spec.md` +
+`tics.conf` (resolved) · `director-brief.md` · the chapter file + `chapter-spec.md` +
 `writer-runlog.md` + `loads-used` in `work/chapters/ch-NNN/` · `style.md`
 
 The gate also **writes** `work/chapters/ch-NNN/blind-pairs.md`
@@ -318,9 +320,11 @@ half it polices — warm tone, no stat-soup, soft LitRPG) ·
 · `checks.conf` + `tics.conf` (both template-resolved —
 `templates/<name>/` + `*.local.conf` deltas) ·
 `calendar.md` + `timeline.md` · `characters/habits-and-tells.md` ·
-`established-facts.md` · `direction-ledger.md` · `narration-names.md`
+`canon-pins.md` (**touch-index** — the checker's scope map;
+facts it verifies still re-derive at source, never against the pin)
+· `established-facts.md` · `direction-ledger.md` · `narration-names.md`
 (term/vocabulary drift is a checker target) · the chapter +
-`chapter-spec.md` + `chapter-spec.md` (when present — declared-vs-rendered
+`chapter-spec.md` (when present — declared-vs-rendered
 surfaces) + `writer-runlog.md` + `loads-used` · `style.md` · `index/INDEX.md`
 (resolve every card the chapter cites)
 
@@ -353,7 +357,7 @@ Standalone — **Pass 1.5 only, never the verdict tail:**
 `work/chapters/ch-NNN/blind-pairs.md` (SI-10 — judged blind, labels
 stripped; the `<!-- KEY -->` footer is never read by the scorer)
 
-Calibration tail only: `chapter-spec.md` · `chapter-spec.md` · `chapter-spec.md`
+Calibration tail only: `chapter-spec.md`
 (when present — declared-vs-delivered surfaces) · gate TALLY · prior
 scores · `writer-runlog.md` · `story-bible/reader-signal.md` (if exists —
 calibration context only: what real readers reward; never a score input)
@@ -372,7 +376,7 @@ ALWAYS: `style.md` · `chapter-pipeline.md` · `calendar.md` +
 `established-facts.md` · `pending-ledger.md` · `narration-names.md`
 (the registry the edit must not break — a swapped name-form is a
 registry fault the next gate misattributes to the draft) ·
-`work/chapters/ch-NNN/conventions-ok` + `chapter-spec.md` (when they
+writer-runlog.md `## conventions` + `chapter-spec.md` (when they
 exist — the writer's naming/custody lock + the renderer's surface
 spec; an edit that changes a declared surface re-verifies or updates
 the receipt in the same pass) · `edit-report.md`
@@ -398,8 +402,8 @@ ALWAYS: `chapter-pipeline.md` · `checker-config.md` · `meta.md`
 chapter cites has an index row; every index row resolves to a real
 file) · `story-bible/waivers.md` (the H11 audit — every
 `author-waived` claim must resolve to a live row) · **all `work/chapters/ch-NNN/` artifacts** — chapter-spec.md,
-chapter-spec.md, canon-pins.md, writer-runlog.md, loads-used, beats-ok,
-register-diff.md, plan-review-R*.md, plan-verify-R*.md, audit/*
+canon-pins.md, writer-runlog.md, loads-used, audit.md,
+register-diff.md, plan-review-R*.md, plan-verify-R*.md
 (it audits the whole artifact set, not a named subset)
 
 ### Post-chapter sync (the update set — who writes, not loads)
@@ -420,7 +424,7 @@ foreshadowing / direction-ledger / lookahead / b-plots / world-threads
 glossary / chapter-shapes (this chapter's skeleton logged) ·
 plus the unmerged members: `org-board.md` · `themes.md` (living) ·
 `relationships/` + `maps/` + `index/` rows + `chapter-summaries/` ·
-action-beats reconciliation · the render-pack's pre-staged rows
+action-beats reconciliation · the chapter-spec `## Surfaces` rows
 committed (when the render part ran). **Unmerged novels** update the
 flat per-tracker files of the same logical names.
 

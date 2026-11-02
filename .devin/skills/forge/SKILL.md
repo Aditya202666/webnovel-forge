@@ -428,82 +428,15 @@ The story bible is the single source of truth. Every forge output gets saved her
 editor, and consistency checker all reference it. Initialize on first run; never overwrite existing
 entries without confirmation.
 
-Located at `novels/<slug>/story-bible/`:
-
-```
-story-bible/
-  meta.md              — genre, tone, themes, world overview, writing style fingerprint
-  characters/          — one .md per character (full character card)
-  locations/           — one .md per location (full location card)
-  powers/              — power system definition + ability catalog
-    abilities/         — one .md per skill/spell/technique (locked mechanics)
-    structures/        — one .md per powered structure (spawners, wards, tower functions)
-  world/               — history, factions, economics, religion, culture, technology.md, tech-tree.md
-  glossary.md          — terminology (in-world terms with exact spelling + definition)
-  timeline.md          — chapter-by-chapter in-story timeline
-  calendar.md          — the in-world time system + running date log (dates per chapter, travel, countdowns)
-  foreshadowing.md     — ledger of planted setups and their payoffs
-  style.md             — writing style fingerprint + per-character voice profiles
-                         (template-resolved — under meta.md `**Template:**` the novel
-                         file is a pointer stub + deltas; canonical spec lives at
-                         `templates/<name>/style.md`; see _shared/load-index.md
-                         §style-bundle-resolution)
-  arcs/                — arc outlines and beat sheets
-  chapter-summaries/   — 3-5 sentence summary per chapter (for long-range context)
-  reveal-plan.md       — what information is revealed when, and what is withheld
-  emotional-map.md     — reader emotional journey across chapters
-  relationship-map.md  — who feels what toward whom, updated per chapter
-  state-board.md       — character locations, conditions, possessions, knowledge per chapter
-  progression-log.md   — power levels, abilities, advancement history per chapter
-  org-board.md         — faction membership, resources, territory, operations per chapter
-  character-arcs.md    — internal transformation: lie, wound, truth, arc stage per character
-  blurb.md             — the novel's pitch + the story promise (north star)
-  maps/                — spatial layer: world grid, city maps, building layouts
-    world.md           — region grid with directional exits + travel times
-    cities/            — one .md per city/town (district scale)
-    buildings/         — one .md per important building (room scale)
-  relationships/       — one .md per character: personal agenda, voice fingerprint,
-                       touch register, outgoing edges (value + palette + agenda-
-                       toward + unsaid topics + delta log); indexed by relationship-map.md
-  items/               — one .md per significant item/artifact
-  organizations/       — one .md per faction/guild/sect/company
-  creatures/           — one .md per beast/monster species or individual creature
-  races/               — one .md per sentient species (peoples: elves, demi-humans, etc.)
-  flora/               — one .md per plant/herb/fungus/tree species (creature-forge Part C)
-  antagonists/         — one .md per antagonist (specialized character card)
-  themes.md            — thematic threads and how they manifest
-  backstories/         — one .md per character backstory
-  pov-map.md           — POV assignments per chapter (for multi-POV stories)
-  ledger.md            — the purse + world prices: earn/spend log, balance, benchmarks
-  b-plots.md           — secondary storylines board: status, cadence, ripple/cutaway instruments
-  chapter-shapes.md    — chapter skeleton log: opening/macro/closing shapes, no-repeat rules
-  chapter-pipeline.md  — what upcoming chapters owe: planned beats, open threads, standing rules
-  lookahead.md         — far-horizon radar: what later chapters need, seeds due now, decision deadlines
-  pending-ledger.md    — opened debts awaiting payoff: promised beats, items, threads
-  established-facts.md — on-page asserted facts (habits, prior uses, claims) later chapters must honor
-  direction-ledger.md  — per-chapter logged direction — nobody idles on-page
-  callbacks.md         — planted details available for callback/echo
-  world-threads.md     — world events advancing off-page between chapters
-  health-reports/      — one .md per story-health report
-  prose-window.md      — fresh-eyes read of the last ~5–10 shipped chapters' prose (director Step 0.5)
-  archive/             — compacted tracker history (rolling window keeps last 30 ch live)
-  checker-config.md    — checker conventions: dialogue/thought marks, POV, voice sources, gate profile
-  session-logs/        — forge session logs (for the optimizer)
-  mechanics-ledger.md  — mechanism-knowledge tracker (novels with a mechanics/system layer)
-  narration-names.md   — what the page calls things (POV vocabulary, never card labels)
-  materials-ledger.md  — entity-depth manifest per planning span (director-owned)
-  director-brief.md    — the director's filed prescriptions (chapter/phase/arc)
-  director-state.md    — tempo log · cast clock · promise board
-  director-notes.md    — the director's private playbook
-  scores/              — chapter + phase score files (story-scorer)
-                         + first-pass-log.md (append-only first-score
-                         ledger — survivorship record, never rewritten)
-  index/               — THE CARD REGISTRY (AGENTS.md §The Index Layer):
-                         INDEX.md master + one index per category dir +
-                         trackers.md. Every card gets a row at creation;
-                         skills resolve "every X card" through it — the
-                         canonical load lists live in _shared/load-index.md
-```
+Located at `novels/<slug>/story-bible/` — the file inventory is
+canonical in **bible-init's scaffold tree** + the live
+`index/trackers.md` (every card type + every registered tracker has
+a row). Tracker names are *logical*: `work/tools/TRACKER_MAP` maps
+each to its physical file (merged novels fold them into the five
+ledgers — `time/state/people/plot/canon.md`; unmerged novels keep the
+flat files). Load lists never live here — `_shared/load-index.md` owns
+them; style.md/`checks.conf`/`tics.conf` resolve template-first per
+§style-bundle-resolution.
 
 ### Bible Entry Rules
 
@@ -642,121 +575,22 @@ originals.
 
 ## 13. Reading Experience Layer
 
-This is a cross-cutting concern that applies to ALL forges. Every creative decision should be
-evaluated against these principles.
+Cross-cutting doctrine for every forge — reveal strategy, immersion
+principles, page-turner mechanics, reader psychology, pacing defaults,
+and the named-vs-shown table now live in the reference library:
+`narrative/serial-craft.md` §1–§4 (retention, reveals, endings),
+`narrative/scene-craft.md` (immersion, description economy),
+`narrative/people-craft.md` (emotion render, named-vs-shown),
+`story-craft/pace-craft.md` (pacing doctrine). The novel's
+style.md/checker-config owns any register-specific pins — these are
+defaults it may re-pin.
 
-### Information Reveal Strategy
+## 14. Tracker formats (file shapes)
 
-**The Reveal Pyramid (what to reveal at each stage of the story):**
-- **Early chapters:** Establish baseline, plant questions, create curiosity. Reveal world and
-  character through action, not exposition.
-- **Rising action:** Partial reveals that deepen mysteries. Each answer should create a new question.
-- **Midpoint:** Major reveal that changes the story's direction. The reader should feel the ground shift.
-- **Climax:** Full reveal of the central mystery. The reader should feel they should have seen it coming.
-- **Resolution:** Tie up loose ends, plant seeds for next arc. Not everything — leave some mystery.
-
-**Reveal Amount Spectrum:**
-- **Full reveal** — give all the information (rare, save for big moments)
-- **Partial reveal** — give enough to create new questions (most common)
-- **Misleading reveal** — give information that seems complete but isn't (creates twists)
-- **Implied reveal** — let the reader figure it out without stating it (most satisfying for the reader)
-- **Withheld** — deliberately hold back (track in foreshadowing ledger; must have a payoff)
-
-**Per-Chapter Reveal Plan (every chapter should define):**
-- What new information does the reader gain this chapter?
-- What questions are opened?
-- What questions are answered?
-- What is implied but not stated?
-- What does the POV character know that the reader doesn't? (suspense)
-- What does the reader know that the POV character doesn't? (dramatic irony)
-- What is the "aha moment" of this chapter (if any)?
-
-### Immersion Principles *(defaults — the novel's style.md/checker-config
-texture-density rules own the quotas; a sparser or denser register
-re-pins them)*
-
-1. **Specificity creates belief.** "The rust on the gate had eaten through the latch" beats "the gate was old."
-2. **Sensory anchoring.** Scenes carry specific sensory details — the count is the novel's texture-density call (default ~2-3 where unpinned), not all five senses at once.
-3. **Environmental storytelling.** The setting reflects and reinforces the emotional state. A character in despair notices decay; a character in love notices light.
-4. **Micro-moments.** Small character actions reveal personality: tapping fingers, checking a weapon, touching a scar, looking at a door.
-5. **Background life.** The world doesn't stop for the protagonist. People talk in the background, weather changes, animals react, the city has its own rhythm.
-6. **Object focus.** A grounding object per scene where the register wants one — a cup, a weapon, a letter, a door, a flower. The object can carry symbolic weight without being heavy-handed.
-
-### Page-Turner Mechanics
-
-1. **Every chapter ending creates a question.** The reader must need the answer.
-2. **Promise and payoff.** Every setup must have a payoff; every payoff should exceed expectations.
-3. **Delayed gratification.** The reader wants something — give it to them, but not yet. Make them wait, then deliver at the moment of maximum tension.
-4. **Escalating stakes.** Each arc should raise what the character can lose. If the stakes don't escalate, the reader's investment doesn't either.
-5. **The "one more chapter" feeling.** The reader should feel they can't stop here. This comes from: an unanswered question, an unresolved emotion, a character in danger, a revelation pending.
-
-### Reader Psychology
-
-1. **Curiosity gap.** The reader continues because they want to know. Open questions are fuel. Don't close them all at once.
-2. **Emotional resonance.** The reader remembers moments that made them feel, not moments that made them think. Prioritize emotional impact over cleverness.
-3. **Identification.** The reader reads because they care about the character. If the character doesn't feel real, nothing else matters.
-4. **Pattern satisfaction.** The reader loves noticing patterns (foreshadowing, callbacks, parallels). Plant them deliberately.
-5. **Surprise within expectation.** The best twists are surprising but feel inevitable in retrospect. The reader should think "I should have seen that coming," not "that came from nowhere."
-
-### Pacing Principles *(defaults — the novel's style.md owns cadence;
-its fingerprint re-pins all of these)*
-
-1. **Vary sentence length — per the corpus's cadence fingerprint.** Short sentences create tension; long sentences create immersion. The mix is deliberate and register-relative — a braided corpus runs long as its norm.
-2. **Vary paragraph length.** A single-line paragraph hits like a punch. A long paragraph sinks the reader in. Use both.
-3. **Vary scene intensity.** High-tension scenes need low-tension scenes around them to feel high. Contrast creates impact.
-4. **Vary chapter rhythm.** Not every chapter should be the same speed. Some chapters are slow burns; some are sprints. The variation itself is engaging.
-5. **Forward-motion vs. breathing-room ratio.** The split is the novel's call (default ~70/30 under a plot-forward register; a denser-interiority register leans more breathing). Adjust per genre and per style.md.
-
-### Named-vs-Shown — Operationalized *(per-register convention — the
-novel's checker-config.md/style.md owns the split. Under a shown
-register, the "write instead" column applies; a naming register
-REQUIRES plain interior states at its floor — enforce the config's
-rule, never this table as universal law)*
-
-| Telling (flag under a shown-register) | Showing | Why |
-|---|---|---|
-| She was angry. | She set the cup down. Too hard. The ceramic cracked. | Action reveals emotion |
-| He was sad. | He sat in the dark for a long time, turning the ring over in his fingers. | Behavior reveals emotion |
-| The city was dangerous. | She counted three knife-fights before she'd walked a single block. | Specific detail creates belief |
-| They were in love. | He remembered how she took her tea, even though she'd only told him once. | Small action reveals deep feeling |
-| The battle was fierce. | The shield was half its weight by the time the horns sounded retreat. | Aftermath implies intensity |
-| She was afraid. | Her hand found the doorframe and she didn't let go. | Body language reveals emotion |
-
----
-
-## 14. Foreshadowing Ledger
-
-Track every planted setup and its payoff. This is critical for long novels.
-
-### Ledger Format
-
-```markdown
-# Foreshadowing Ledger
-
-## Planted (not yet paid off)
-| ID | Planted in | What was planted | How it was planted | Target payoff | Payoff chapter | Status |
-|----|-----------|-----------------|-------------------|---------------|---------------|--------|
-| F-001 | Ch.3 | The old sword on the wall | Environmental detail | Reveals it's the MC's father's | Ch.47 | pending |
-
-## Paid off
-| ID | Planted in | Paid off in | What was planted | How it paid off | Reader impact |
-|----|-----------|------------|-----------------|----------------|--------------|
-| F-001 | Ch.3 | Ch.47 | The old sword | MC draws it in the final battle | High — reader remembers it from Ch.3 |
-
-## Overdue (planted but no payoff in sight)
-| ID | Planted in | What was planted | Chapters since | Risk |
-|----|-----------|-----------------|----------------|------|
-| F-005 | Ch.12 | The mysterious letter | 35 chapters | Reader may forget — needs a callback |
-```
-
-### Foreshadowing Rules
-- Every planted setup must have a planned payoff chapter (can change, but must exist)
-- If a setup has been planted for 30+ chapters without payoff, add a **callback** (a small reminder)
-- Never plant a setup without logging it
-- Never pay off a setup that wasn't planted (the reader will feel cheated)
-- The best payoffs make the reader go back and reread the planting chapter
-
----
+`foreshadowing.md`, `reveal-plan.md`, `emotional-map.md` and every other
+tracker/calendar/card file format lives in `bible-init` (it scaffolds
+them) and the owning tracker skills — this hub cites, never re-prints
+formats (a printed copy here drifts from the scaffold).
 
 ## 15. Chaining Logic
 
@@ -865,79 +699,7 @@ they never type another command.
 
 ---
 
-## 16. Reveal Plan Document
-
-Maintain `story-bible/reveal-plan.md` to track what the reader knows and when.
-
-### Format
-
-```markdown
-# Reveal Plan
-
-## What the Reader Knows (as of Chapter X)
-- [Fact 1] — revealed in Ch. Y
-- [Fact 2] — revealed in Ch. Z
-...
-
-## What the Reader Doesn't Know (planned reveals)
-| Reveal | Target chapter | Type | Currently planted? | Dramatic irony potential |
-|--------|--------------|------|-------------------|------------------------|
-| [The king is the villain] | Ch.50 | Full reveal | Yes (Ch.3, Ch.12) | High — reader suspects, MC doesn't |
-| [The magic system has a cost] | Ch.20 | Partial reveal | Yes (Ch.5) | Medium |
-
-## What Characters Know That the Reader Doesn't (suspense)
-| Character | Knows | Reader learns when | Tension type |
-|-----------|-------|-------------------|--------------|
-| [Mentor] | [MC's parentage] | Ch.40 | Slow dread |
-
-## What the Reader Knows That Characters Don't (dramatic irony)
-| Reader knows | Characters don't | Reader learns when | Characters learn when |
-|-------------|-------------------|-------------------|----------------------|
-| [The ally is a spy] | [MC] | Ch.15 | Ch.30 |
-```
-
----
-
-## 17. Emotional Map Document
-
-Maintain `story-bible/emotional-map.md` to track the reader's emotional journey across chapters.
-
-### Format
-
-```markdown
-# Emotional Map
-
-## Chapter-by-Chapter
-| Ch | Opening emotion | Key beats | Turn | Closing emotion | Tension (1-10) | Intensity trend |
-|----|----------------|----------|------|-----------------|----------------|-----------------|
-| 1 | Curiosity | Wonder → unease | The door opens | Dread | 4 | — |
-| 2 | Dread | Fear → relief → suspicion | The letter | Suspicion | 5 | ↑ |
-| 3 | Suspicion | Investigation → discovery | The name | Shock | 7 | ↑↑ |
-| 4 | Shock | Grief → resolve | The vow | Determination | 6 | ↓ |
-| 5 | Determination | Preparation → departure | The road | Anticipation | 5 | ↓ |
-
-## Fatigue Analysis
-- Last 5 chapters average tension: [X]
-- Trend: [rising/falling/stable]
-- Recommendation: [breather needed / raise stakes / maintain]
-
-## Arc-Level Emotional Curve
-```
-     Peak
-      ↑
-      |         ╱╲
-      |        ╱  ╲        ╱╲
-      |   ╱╲  ╱    ╲      ╱  ╲
-      |  ╱  ╲╱      ╲    ╱    ╲
-      | ╱            ╲  ╱      ╲
-      |╱              ╲╱        ╲
-      └──────────────────────────────→ Chapter
-       1   5   10  15  20  25  30
-```
-
----
-
-## 18. Output Rules
+## 16. Output Rules
 
 1. **Always save to the story bible** after the author confirms their choices.
 2. **Always generate a summary** of what was created and where it was saved.
@@ -954,49 +716,14 @@ Maintain `story-bible/emotional-map.md` to track the reader's emotional journey 
     `story-bible/session-logs/` following the session-logger format. This is automatic; the
     optimizer needs this data to improve the forge. Log what options were presented, picked,
     rejected, customized, and any gaps detected.
-12. **Always run the post-chapter sync** after a chapter is written or edited — update ALL
-    tracking files so the bible never drifts from the chapter content:
-    - `timeline.md` — new events in chronological order
-    - `calendar.md` — stamp the chapter's in-world dates in the date-log row
-      AND advance the `Current in-world date` header to the chapter's end
-      (both — the header is what every role reads for date math), log travel
-      times consumed, tick live countdowns (calendar-forge)
-    - `state-board.md` — locations, conditions, possessions, knowledge (state-tracker)
-      — plus **Residue** (closing emotional state per on-page character — next
-      chapter's opening weather), **Off-screen** paragraphs per active NPC (≥1
-      short para — what the days did to them), and **Resources** (purse/kit/org
-      asset changes)
-    - `relationship-map.md` + `relationships/<name>.md` — edge deltas logged
-      numerically per interaction (+ cause or `0 stalled`), unsaid topics and
-      agendas updated, index refreshed (relationship-tracker)
-    - `callbacks.md` — new echo-able moments logged, paid echoes marked
-    - `ledger.md` — purse balance, earn/spend rows, price benchmarks
-    - `b-plots.md` — B-plot board: statuses, last-touched, cadence compliance
-    - `chapter-shapes.md` — opening/macro/closing skeleton per chapter
-    - `progression-log.md` — levels, abilities, resources gained/lost (progression-tracker)
-    - `org-board.md` — membership, resources, territory, operations (org-tracker)
-    - `maps/` — new locations mapped, routes verified, layout changes (map-forge)
-    - `character-arcs.md` — arc-relevant moments, stage movement, stalls (character-arc-tracker)
-    - `growth-ledger.md` — the running micro-growth record: who grew,
-      which lane (knowledge/emotion/character-direction), the on-page
-      evidence, cumulative stage — every little growth captured so it's
-      resumable (author-locked 2026-10-06)
-    - Subplot status — which subplots advanced, which went quiet (flag 10+ ch dormant)
-    - `glossary.md` — new in-world terms introduced (exact spelling + definition)
-    - `pov-map.md` — this chapter's POV assignment (multi-POV stories)
-    - `emotional-map.md` — the chapter's emotional arc and tension
-    - `reveal-plan.md` — what was revealed or withheld
-    - `foreshadowing.md` — setups planted or paid off
-    - `chapter-pipeline.md` — mark delivered beats done, carry deferred ones forward,
-    - `pending-ledger.md` — mark paid/opened owed-items; add any new threads
-      the chapter planted;
-    - `lookahead.md` — update statuses/deadlines; seed-needs that this chapter
-      fulfilled or that newly surfaced;
-      add new threads the chapter opened, update standing rules if any changed
-    - `chapter-summaries/ch-N.md` — the 3-5 sentence summary
-    - `story-bible/index/` — the card registry stays true: every card
-      created/status-flipped this chapter has an accurate index row
-      (file + name + status); a new tracker file gets a `index/trackers.md`
+12. **Always run the post-chapter sync** after a chapter is written or
+    edited — the update-set is `_shared/load-index.md` §`post-chapter-
+    sync` (the five ledgers on merged novels; the flat per-tracker
+    files of the same logical names on unmerged ones): the dated
+    calendar row + current-date header, state rows incl. Residue +
+    Off-screen + Resources, edge deltas, growth-lane beats, owed-item
+    dispositions, the summary, the index rows. **Create missing
+    files — a missing tracker is a gap, not an exemption.**
       row. **Canonical update set:** the authoritative version of this
       list lives in `_shared/load-index.md` §post-chapter-sync — a new
       mandatory file is added THERE once, not inside this rule.
@@ -1006,7 +733,7 @@ Maintain `story-bible/emotional-map.md` to track the reader's emotional journey 
     gets its card created now.
     **Then ask "Run the chapter-gate?" — and hand off only on the author's
     go** (`.devin/skills/chapter-gate/SKILL.md`
-    — author-locked 2026-10-04; ask-first per §15 pipeline parts,
+    — author-locked 2026-10-04; ask-first per §14 pipeline parts,
     2026-10-14): the single entry point for ALL verification.
     Consistency-check, story-health, and every other checker run *inside the
     gate* as hostile fresh-eyes subagents writing `audit/<checker>.md` rows —
@@ -1022,11 +749,11 @@ Maintain `story-bible/emotional-map.md` to track the reader's emotional journey 
     tail silently corrupts the table.
     Report the sync as a single block: what was updated, what
     was flagged, what needs the author's attention — then the gate ask
-    (§15 pipeline parts); the gate report follows the author's go.
+    (§14 pipeline parts); the gate report follows the author's go.
 
 ---
 
-## 19. Quick Reference: Forge Decision Tree
+## 17. Quick Reference: Forge Decision Tree
 
 ```
 /forge

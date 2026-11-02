@@ -67,7 +67,7 @@ resolve_tracker() {
 # chapters carry the standalone legacy file.
 receipt_file() {
   local dir="$1" sec="$2" leg="$3"
-  if [ -f "$dir/writer-runlog.md" ] && grep -qE "^## ${sec}\b" "$dir/writer-runlog.md"; then
+  if [ -f "$dir/writer-runlog.md" ] && grep -qE "^## ${sec}([^a-zA-Z0-9_-]|$)" "$dir/writer-runlog.md"; then
     echo "$dir/writer-runlog.md"
   elif [ -f "$dir/$leg" ]; then echo "$dir/$leg"; fi
 }
@@ -76,7 +76,7 @@ receipt_file() {
 # receipt's CONTENT — the runlog section, else the whole legacy file.
 receipt_text() {
   local dir="$1" sec="$2" leg="$3"
-  if [ -f "$dir/writer-runlog.md" ] && grep -qE "^## ${sec}\b" "$dir/writer-runlog.md"; then
-    sed -n "/^## ${sec}\b/,/^## [^#]\|^# /p" "$dir/writer-runlog.md"
+  if [ -f "$dir/writer-runlog.md" ] && grep -qE "^## ${sec}([^a-zA-Z0-9_-]|$)" "$dir/writer-runlog.md"; then
+    sed -n "/^## ${sec}\([^a-zA-Z0-9_-]\|\$\)/,/^## [^#]\|^# /p" "$dir/writer-runlog.md"
   elif [ -f "$dir/$leg" ]; then cat "$dir/$leg"; fi
 }

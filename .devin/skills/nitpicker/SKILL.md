@@ -285,7 +285,7 @@ Work line by line. For each finding, fix it in place (small) or flag it
   an action, verify they fit each other AND that the same quantity
   means the same thing every time it's referenced. Found via
   contradiction with itself (two passages disagreeing) = the worst
-  kind; flag it, fix it, and reconcile in beats-ok.
+  kind; flag it, fix it, and reconcile it in writer-runlog.md's `## beats` section (the beats-ok receipt).
 - **Register word (novel-scoped HARD GATE — author-locked 2026-09-26):**
   the ceiling is whatever the novel's checker-config vocabulary rule +
   style.md register pin — hunt any word or sentence-shape that exceeds

@@ -118,7 +118,7 @@ Load the bible for exactly what the chapter touches — never the whole thing:
 - **Every item/prop that matters:** `items/<name>.md`.
 - **Trackers:** state-board, relationship-map, progression-log, timeline,
   **calendar.md (in-world date — all age/deadline math derives from it),**
-  calendar, ledger, glossary, reveal-plan, foreshadowing, emotional-map,
+  ledger, glossary, reveal-plan, foreshadowing, emotional-map,
   character-arcs, pov-map, chapter-pipeline, chapter-shapes, b-plots,
   callbacks, org-board, **pending-ledger, established-facts,
   habits-and-tells, direction-ledger, lookahead, world-threads** (2026-09-27 —
@@ -319,7 +319,7 @@ Then report in chat, grouped by severity:
 - Write a session log to `story-bible/session-logs/` — what was caught,
   what the first pass missed and why, what was flagged — the optimizer
   learns from what slipped through.
-- Chain prompt per forge §15: offer publish-prep / next-chapter planning /
+- Chain prompt per forge §14: offer publish-prep / next-chapter planning /
   the flagged bible fixes.
 
 ## Failure Modes

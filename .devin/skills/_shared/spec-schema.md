@@ -1,0 +1,149 @@
+# chapter-spec.md schema (extracted from chapter-planner 2026-11-10)
+
+The one output contract for the merged spec — planner writes it;
+renderer fills `## Surfaces`; writer renders it; plan-check / plan-gate /
+PIN_GATE / NAMING_GATE verify it. One schema, cited — never re-taught.
+
+```markdown
+# Chapter [N] Plan
+**world-threads:** <threads surfaced this chapter — or `none — <reason>`> — LOCKED [date]
+**SPEC:** chapter-planner as of <YYYY-MM-DD>  *(the skill-version the plan
+was built against — post-dated rules read as not-yet-required, never violations)*
+**PRE-LOAD:** <literal file list the planner actually opened — director-brief,
+prose-window, contract.md, the writer Step-0 stack, the phase plan, the
+touched cards, the last chapter's audit.md + score.md weakest-3
+(the repeat-offender watch — plan-level recurrences get named: "pool-math
+recycled dusk value last chapter → dawn sim re-derived from ledger rate,
+not copied")>. An undeclared load is an unproven one — the plan-gate
+reviewer checks this list against the plan's claims.
+
+**Premise:** [...]
+**POV:** [...]  **Tension:** [1-10]  **Target length:** [...]
+**SHAPE:** opens=<opening>, macro=<form>, closes=<closing>  *(author-locked — validated against chapter-shapes.md: macro <3x run, closing never 2x)*
+**DIRECTION:** <char> — <want> advances via <this chapter's engine>  *(author-locked)*
+**PAYS:** <the `contract.md` rows this chapter delivers — which tag(s)/promise it pays on-page; a plan paying zero contract rows fails the plan-gate>  *(contract-mapped, author-ruled 2026-10-10)*
+**PACE:** dial <N> · `band: <quoted verbatim> @<contract changelog date>` · budget: <P-events ~X (≈X/1k at ~Y target words, of which ≥1 `[P+]`: <the irreversible named>) · T-share ~Z% · pressure ~P pulls/1k · elapsed ~H story-hrs · tempo-profile <movement sequence — summary/scene/stretch/pause/iterative, 3–4 settings> · hook-type <question/stake/reveal/status-change — rotated from last 2> · dead-band cap 400w> · material: <~M P-events supplied by owed beats — covered / PACE-THIN (fix carried: lowered dial / pulled <thread> / split / pay <droughted currency>) / PACE-STUFFED (deferred <material>)>  *(author-ruled 2026-10-11 — designed per pacing-and-tempo.md §pace-budget + pace-craft.md §P-4; the scorer measures delivery against this; a dial with no counted budget is a vibe)*
+**GROWTH:** <lane(s) evidenced — knowledge/emotion/character-direction — or "none (marked hold)">  *(max 2 consecutive holds)*
+
+## Anchor
+[who opens the chapter / where / moment — connecting line to last chapter]
+
+## Beat Chain
+1. [P|T] [who / where / talk|move|act|react|reveal|describe: what / result /
+   → THEREFORE|BUT|MEANWHILE → next]
+2. ...
+(P/T pace-class per beat — the P-count feeds the PACE budget)
+
+## Scene Engines
+[added 2026-10-08 — one engine card per scene from the Engine Pass;
+the writer's Step 0.9 seeds work/chapters/ch-NNN/chapter-spec.md from
+these. SEQUEL and texture blocks carry QUESTION only.]
+SCENE <n> — <where> (<chars>)
+  WANT:      ...
+  FRICTION:  ...
+  ESCALATION:...
+  TURN:      ...
+  COST:      ...
+  QUESTION:  ...
+  CHARGE:    ...
+  MANIFEST:  ...
+  MODE-MIX:  ...
+
+## Constants
+[added 2026-10-08 — every number the chapter will assert: distances,
+costs/pool math, counts, clocks, ages — derived from cards, verified
+at plan-gate. The writer transcribes; nobody improvises on-page.
+Amended 2026-10-09: **derived, not asserted** — each row shows its
+derivation (base + rate × elapsed − spends, card cite, or `est.`).
+A number that can't show its derivation is a guess — mark it or cut it.]
+
+## Inventions register
+[added 2026-10-09 — every non-canon pin the plan asserts: new props,
+spatial facts, times, labels, invented objects. The gate diffs
+membership — anything the draft would have to guess that this list
+didn't name = a finding. "none" is a required answer.]
+
+## Deviations vs brief
+[added 2026-10-09 — every departure from the director-brief's letter,
+with reason (locked-cards-override included). "none" is a required
+answer — silence reads as an unlogged deviation.]
+
+## Interactions
+[each talk/react beat expanded: participants / about / accomplishes /
+edge value (−100…+100 per relationship-map) / palette emotion(s) the
+beat draws from / each side's agenda-in-scene / unsaid. A dialogue
+beat with no edge-emotion chosen is a beat that will render generic.]
+
+## Displays
+- Skills shown: [which, how rendered]
+- Panels shown: [which, when, contents] (omit section if none)
+
+## Reveals & Setups
+[learned / planted / withheld]
+
+## Payoffs
+- Mid-chapter: [beat # — what the reader is paid — type (advancement / win /
+  reveal / set-piece / candy)]
+- Ending hook: [from Ending — its own payoff]
+
+## New Elements
+[name — kind — needs card at [depth]? yes/no]
+
+## Emotional Arc
+[opening → beats → turn → closing]
+
+## Withhold
+[beats whose full meaning stays withheld (≥2) / questions kept open
+past their scene / ending register — render convention per
+checker-config.md/style.md]
+
+## Ending
+[cliffhanger type + hook]
+
+## Owed Beats Delivered
+[pipeline obligations fulfilled — or deferred, with reason]
+
+## Risk Register
+[the top 2–3 ways this plan fails at draft time — each a named
+failure-mode + its mitigation or an accepted-risk reason. Required:
+`tools/plan-check.sh` and the §5.5 review both read this section; a
+plan without it is a plan that never priced its own fragility.]
+```
+
+
+7. **Emit `work/chapters/ch-NNN/canon-pins.md`** (added 2026-11-10 —
+   the load-distillation): while the full load is still hot, extract
+   the pin-set every downstream stage needs — **over-include: a pin
+   too many costs a line, a pin too few costs a draft invention.**
+
+   ```markdown
+   # canon-pins — ch-NNN (extracted at plan-lock)
+   ## names/forms      <entity → pinned page-form, from narration-names>
+   ## numbers          <the Constants rows + every derived value the
+                       chapter asserts — pool/census/wages/distances/clocks>
+   ## reserved-terms   <registry rows declaring `reserved for` — the
+                       forms that must not leak outside their entity>
+   ## dates/clock      <the in-world date this chapter opens on +
+                       elapsed-time pins + deadlines in force>
+   ## mechanics        <the mechanics-ledger rows the touched
+                       powers/lanes bind — costs, caps, preconditions>
+   ## contract         <the contract.md rows this chapter's PAYS rows
+                       deliver + any PACE band pins>
+   ## pending          <pending-ledger rows due/touched this chapter>
+   ## state            <the state-board rows the chapter inherits —
+                       who is where, in what condition, carrying what,
+                       knowing what — at open>
+   ## lookahead        <armed/due lookahead rows this chapter surfaces>
+   ## facts            <established-facts rows the chapter asserts —
+                       habits, prior uses, named claims it relies on>
+   ## direction        <the direction-ledger row(s) this chapter
+                       advances — name it, the direction-check binds>
+   ## touched-files    <the tracker/cards the sync will write — so the
+                       gate knows which registries this chapter owns>
+   ```
+
+   Completeness is the contract: every entity the spec's beat-chain +
+   naming needs must resolve against these pins, or the writer
+   invents. The gate's pin-coverage row diffs spec-entities vs
+   pin-rows — **a spec touching an unpinned entity is a FAIL, not a
+   gap to improvise around.**

@@ -280,7 +280,7 @@ if [ "${beatcount:-0}" -gt 0 ] && [ -z "$beatsfile" ]; then
   echo "   (GATE: $beatcount compressed-action candidates unverified — reconcile each in writer-runlog.md ## beats)"
 fi
 
-if [ "$claims" -gt 0 ] && [ "$claimsec" -eq 1 ] && ! grep -q '^## claims' "$claimfile" 2>/dev/null; then
+if [ "$claims" -gt 0 ] && [ "$claimsec" -eq 1 ] && ! grep -qE '^## claims([^a-zA-Z0-9_-]|$)' "$claimfile" 2>/dev/null; then
   echo "   (GATE: $claims claims unverified — reconcile in established-facts.md, then write $claimfile's ## claims section)"
 fi
 
@@ -381,6 +381,11 @@ try:
         if not p: return None
         mapped = TMAP.get(p) or TMAP.get('story-bible/' + p) or \
                  (TMAP.get(p[len('story-bible/'):]) if p.startswith('story-bible/') else None)
+        if not mapped and '/' not in p:
+            # a bare basename (habits-and-tells.md) maps when exactly one
+            # map key ends in it — an ambiguous basename stays a normal claim
+            _hits = [v for k, v in TMAP.items() if k.endswith('/' + p)]
+            if len(_hits) == 1: mapped = _hits[0]
         if mapped:
             t = os.path.join(ROOT, 'story-bible', mapped)
             if os.path.isfile(t): return t
@@ -971,7 +976,7 @@ fi
 if [ "${NOTES_GATE:-0}" -eq 1 ]; then
   notesfile="${f%.txt}/writer-runlog.md"
   if [ -f "$notesfile" ]; then
-    notessec=$(sed -n '/^## notes/,/^## \|^# /p' "$notesfile" 2>/dev/null)
+    notessec=$(sed -n '/^## notes\([^a-zA-Z0-9_-]\|$\)/,/^## \|^# /p' "$notesfile" 2>/dev/null)
     if [ -z "$notessec" ]; then
       echo "FAIL: no writer-runlog.md ## notes section — the writer's reader-experience report is missing"
       pre_fail=1
@@ -992,7 +997,7 @@ fi
 if [ "${REREADS_GATE:-0}" -eq 1 ]; then
   rrfile="${f%.txt}/writer-runlog.md"
   if [ -f "$rrfile" ]; then
-    rrn=$(sed -n '/^## rereads/,/^## \|^# /p' "$rrfile" 2>/dev/null | grep -ciE "re-read|R[1-6]|pass|hunted")
+    rrn=$(sed -n '/^## rereads\([^a-zA-Z0-9_-]\|$\)/,/^## \|^# /p' "$rrfile" 2>/dev/null | grep -ciE "re-read|R[1-6]|pass|hunted")
     if [ "$rrn" -lt 6 ]; then
       echo "FAIL: no writer-runlog.md ## rereads receipt ($rrn pass-rows <6) — the self-revision passes left no receipt"
       pre_fail=1
@@ -1543,7 +1548,7 @@ if [ "$TENSE" = "past" ]; then
   [ "$pres" -gt 3 ] && { echo "FAIL: present-tense anchors ($pres>3) — narration is past tense"; fail=1; }
 fi
 [ "$SCAFFOLD_FLOOR" -gt 0 ] && [ "${scaf:-99}" -lt "$SCAFFOLD_FLOOR" ] && { echo "FAIL: under-explained (scaffolds $scaf<$SCAFFOLD_FLOOR)"; fail=1; }
-[ "$CLAIMS_GATE" -eq 1 ] && [ "$claims" -gt 0 ] && { { [ "$claimsec" -eq 1 ] && ! grep -q '^## claims' "$claimfile" 2>/dev/null; } || [ ! -f "$claimfile" ]; } && { echo "FAIL: $claims history claims unverified (no claims receipt — writer-runlog.md ## claims or claims-ok)"; fail=1; }
+[ "$CLAIMS_GATE" -eq 1 ] && [ "$claims" -gt 0 ] && { { [ "$claimsec" -eq 1 ] && ! grep -qE '^## claims([^a-zA-Z0-9_-]|$)' "$claimfile" 2>/dev/null; } || [ ! -f "$claimfile" ]; } && { echo "FAIL: $claims history claims unverified (no claims receipt — writer-runlog.md ## claims or claims-ok)"; fail=1; }
 [ "${CONV_GATE:-0}" -eq 1 ] && [ -z "$convfile" ] && { echo "FAIL: no conventions receipt (writer-runlog.md ## conventions or conventions-ok) — the writer's convention lock left no receipt"; fail=1; }
 # a present-but-empty receipt is the same skip wearing a file's clothes —
 # CONV_GATE owns existence; the content audit is pipeline-integrity's, but
@@ -1697,6 +1702,13 @@ if [ "${PIN_GATE:-0}" -eq 1 ]; then
      && ! grep -qiE 'PIN-AUDIT: *none *\(author-waived|PLAN-AUDIT: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
     echo "FAIL: plan exists but no canon-pins.md — the planner's distilled pin-set was never emitted"; fail=1
   elif [ -f "$pinf" ]; then
+    # section presence — the pin-set's five coverage surfaces must
+    # exist (a missing section is a coverage hole, not a thin pin:
+    # thin pins are allowed, absent sections are not)
+    for sec in names/forms numbers dates/clock state direction; do
+      grep -qE "^## ${sec}([^a-zA-Z0-9_-]|$)" "$pinf" \
+        || echo "   ! advisory: canon-pins.md has no ## $sec section — a coverage hole the writer may RESOLVE over"
+    done
     python3 - "$specf" "$pinf" <<'PYV'
 import re, sys
 spec = open(sys.argv[1], encoding='utf-8', errors='replace').read()
@@ -1707,6 +1719,16 @@ if ne:
         if m.group(1).lower() not in pins:
             print(f"FAIL: spec's New Element '{m.group(1)}' unpinned — canon-pins.md has no row for it (a spec touching an unpinned entity is a draft-invention)")
             sys.exit(1)
+# manifest-entity diff — every entity the spec DECLARES (touch-manifest
+# table rows: `| <name> | <kind> |`) must carry a pin row. Declared names
+# only — free-text capitalized words can't be diffed without false-fires.
+names = set()
+for m in re.finditer(r'(?m)^\s*\|\s*([A-Z][\w\' -]{1,40}?)\s*\|\s*(?:person|place|prop|flora|creature|ability|org|system|item|character|entity)', spec):
+    names.add(m.group(1).strip())
+miss = [n for n in sorted(names) if n.lower() not in pins]
+if miss:
+    print(f"FAIL: spec manifest entities unpinned — canon-pins.md has no row for: {', '.join(miss[:8])} (the writer would invent their state)")
+    sys.exit(1)
 sys.exit(0)
 PYV
     [ $? -eq 1 ] && fail=1
@@ -1799,16 +1821,33 @@ if [ "${SYNC_GATE:-0}" -eq 1 ] && [ -n "$chnum" ]; then
       [ -z "$req" ] && continue
       # boundary-aware match: 'ledger.md' must not match 'growth-ledger.md'
       # lines; dir entries ('relationships/') match as path prefixes.
-      accept="$req"
+      # Post-merge: a ledger row is satisfied by the ledger name OR every
+      # merged source dispositioned — any one source alone leaves the
+      # other sections unchecked (the coverage the two rows used to buy).
       if [ -f "$TMAP_FILE" ]; then
-        srcs=$(awk -F= -v l="$req" '$2==l{print $1}' "$TMAP_FILE" | tr '\n' '|')
-        [ -n "$srcs" ] && accept="${req}|${srcs%|}"
-      fi
-      reqesc=$(printf '%s' "$accept" | sed 's/[].[\*^$/]/\\&/g')
-      if [ "${req%/}" != "$req" ]; then
-        line=$(grep -E "(^|[^a-zA-Z0-9/_.-])(${reqesc})" "$syncfile" | head -1)
+        srcs=$(awk -F= -v l="$req" '$2==l{print $1}' "$TMAP_FILE")
       else
-        line=$(grep -E "(^|[^a-zA-Z0-9/_.-])(${reqesc})([^a-zA-Z0-9/_.-]|$)" "$syncfile" | head -1)
+        srcs=""
+      fi
+      line=""
+      if [ -n "$srcs" ]; then
+        reqesc=$(printf '%s' "$req" | sed 's/[].[\*^$/]/\\&/g')
+        line=$(grep -E "(^|[^a-zA-Z0-9/_.-])${reqesc}([^a-zA-Z0-9/_.-]|$)" "$syncfile" | head -1)
+        if [ -z "$line" ]; then
+          line="merged-sources"
+          for src in $srcs; do
+            sesc=$(printf '%s' "$src" | sed 's/[].[\*^$/]/\\&/g')
+            grep -qE "(^|[^a-zA-Z0-9/_.-])${sesc}([^a-zA-Z0-9/_.-]|$)" "$syncfile" \
+              || { line=""; break; }
+          done
+        fi
+      else
+        reqesc=$(printf '%s' "$req" | sed 's/[].[\*^$/]/\\&/g')
+        if [ "${req%/}" != "$req" ]; then
+          line=$(grep -E "(^|[^a-zA-Z0-9/_.-])${reqesc}" "$syncfile" | head -1)
+        else
+          line=$(grep -E "(^|[^a-zA-Z0-9/_.-])${reqesc}([^a-zA-Z0-9/_.-]|$)" "$syncfile" | head -1)
+        fi
       fi
       if [ -z "$line" ]; then
         echo "FAIL: sync-set member '$req' absent from sync.md — dropped sync step"
@@ -1842,7 +1881,7 @@ if [ "${CHAIN_GATE:-0}" -eq 1 ] && [ -n "$chnum" ] && [ "$chnum" -gt 1 ]; then
     { [ -f "$prevd/audit.md" ] || [ -f "$prevd/audit/TALLY.md" ]; } || { echo "FAIL: ch.$((chnum-1)) has no gate ledger (audit.md or audit/TALLY.md)"; fail=1; }
     for c in consistency dialogue emotion nitpick pipeline; do
       if [ -f "$prevd/audit.md" ]; then
-        grep -qE "^## $c" "$prevd/audit.md" || echo "   ! advisory: ch.$((chnum-1)) audit.md has no ## $c section (checker dropped from fan-out)"
+        grep -qE "^## ${c}([^a-zA-Z0-9_-]|$)" "$prevd/audit.md" || echo "   ! advisory: ch.$((chnum-1)) audit.md has no ## $c section (checker dropped from fan-out)"
       else
         cf=$(ls "$prevd/audit/$c.md" "$prevd/audit/$c"-integrity.md 2>/dev/null | head -1)
         { [ -z "$cf" ] || [ ! -s "$cf" ]; } && echo "   ! advisory: ch.$((chnum-1)) audit/$c*.md missing or empty (checker dropped from fan-out)"

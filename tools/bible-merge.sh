@@ -21,12 +21,23 @@
 # so gates/skills keep naming logical trackers.
 #
 # Usage: bash tools/bible-merge.sh <novel-root> [--dry-run]
-# The novel must be a git repo (tools/novel-git-init.sh); the script
-# commits a pre-merge snapshot before touching anything.
+# The novel must be a clean git repo (tools/novel-git-init.sh) — the
+# script refuses on a dirty tree so the merge is always revertible.
 set -u
 root="$1"; dry="${2:-}"
 bible="$root/story-bible"
 [ -d "$bible" ] || { echo "no story-bible at $bible"; exit 1; }
+
+# the merge moves canon — refuse on a dirty tree so 'git revert' always
+# has a clean parent. Dry-run skips the check.
+if [ "$dry" != "--dry-run" ]; then
+  if ! git -C "$root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    echo "bible-merge: $root is not a git repo — run tools/novel-git-init.sh first"; exit 1
+  fi
+  if [ -n "$(git -C "$root" status --porcelain)" ]; then
+    echo "bible-merge: dirty tree — commit or stash first (the merge must be revertible)"; exit 1
+  fi
+fi
 
 MAP_TIME="calendar.md timeline.md"
 MAP_STATE="state-board.md progression-log.md materials-ledger.md ledger.md mechanics-ledger.md"

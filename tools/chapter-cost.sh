@@ -49,7 +49,7 @@ cost_one() {
   dir_t=($(span "$d"/* "$d/audit/"* 2>/dev/null))
   brief_t=($(span "$bible/story-bible/director-brief.md"))
 
-  printf "\n== ch-%s — %s ==\n" "$ch" "$(basename "$(dirname "$(dirname "$d")")")"
+  printf "\n== ch-%s — %s ==\n" "$ch" "$(basename "$bible")"
   printf "  %-12s %-10s %s\n" "phase" "span" "artifacts"
   printf "  %-12s %-10s %s\n" "direction" "$(fmt_span ${brief_t[0]} ${brief_t[1]})" "director-brief.md"
   printf "  %-12s %-10s %s\n" "planning" "$(fmt_span ${plan_t[0]} ${plan_t[1]})" "chapter-spec/plan + gate receipts"
@@ -76,6 +76,7 @@ cost_one() {
 }
 
 if [ "${1:-}" = "--all" ]; then
+  [ -d "${2:-}/work/chapters" ] || { echo "usage: chapter-cost.sh --all <novel-root>"; exit 1; }
   for d in "$2"/work/chapters/ch-*/; do cost_one "${d%/}" "$2"; done
   exit 0
 fi

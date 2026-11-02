@@ -235,8 +235,7 @@ removal does. Intent documents enter post-verdict only.
      verbatim (platform, date, quote) — nothing auto-generates it;
      an unpublished novel ships with `reader-signal: none` honestly.*
    ```
-   It does **not** load before the verdict: `chapter-spec.md`, `chapter-spec.md`,
-   `chapter-spec.md`, writer `writer-runlog.md`, the audit TALLY, prior
+   It does **not** load before the verdict: `chapter-spec.md`, writer `writer-runlog.md`, the audit TALLY, prior
    scores — anchoring vectors, proven. Those enter at step 6.
 6. **Pass 2 — Judge pass:** each dim gets its own independent block —
    evidence quote → reasoning → score (reason-before-verdict order;

@@ -144,7 +144,7 @@ gate-runner's suspicions or other checkers' output):
 |---------|-----------|-------|
 | consistency-check | `audit/consistency.md` | bible/tracker/claims-vs-page, clocks, quantities, registry-name leaks, knowledge limits, corpus register drift — **re-derive, don't trust**: open the corpus itself and set ≥3 draft lines beside it; the writer's register-diff.md is an allegation to spot-check, not evidence (CE-1/2/3/7/12/14 engine-fidelity — prose vs chapter-spec.md); **edge-state legality when a named edge-event runs** (RT-§ — bond promoted without credit, repaired edge missing its scar/flag, a betrayal species firing outside its preconditions) |
 | prose-integrity | `audit/nitpick.md` + `audit/dialogue.md` + `audit/emotion.md` | ONE hostile close-reader running the nitpicker → dialogue-check → emotion-check passes in order (`.devin/skills/prose-integrity/SKILL.md`; the three checker SKILL.mds remain the canonical hunt specs): line-level faults + CE-4/6/9/10/11/13/16 + LC/PC/SC/CM hunts · voice fingerprints/never-words/subtext/agenda-collision/unsaid/delivery/humor-lane · depth/goal/age/POV-register/variety/restraint axes + intensity floor + body-channel sourcing + CE-5/8/15 landing + edge-event landing rules. **Report-only in gate mode** — files all three ledgers (merged 2026-11-09: 53 combined FIXEDs in 7 chapters prove the hunts; three contexts did not add protection — checker independence vs the *writer* is what matters) |
-| pipeline-integrity | `audit/pipeline.md` | procedure: `.devin/skills/pipeline-integrity/SKILL.md` — loads-used vs claimed loads (incl. **corpus rows — a REGISTER LOAD claim with no corpus file in loads-used = the load never ran**; **director-brief + PLAN line present**), writer-runlog.md completeness (every mechanical history-claim row present, every quote verbatim-real — C-10's phantom-quote fault), beats-ok existence, **chapter-spec.md presence + MANIFEST coverage + CONSTANTS block declared, register-diff.md presence + ≥3 verdict pairs**, sync-stamp rows actually in trackers, **audit-dir completeness (all mandatory checker files exist + non-empty), battery-status of every entity card the chapter touches** |
+| pipeline-integrity | `audit/pipeline.md` | procedure: `.devin/skills/pipeline-integrity/SKILL.md` — loads-used vs claimed loads (incl. **corpus rows — a REGISTER LOAD claim with no corpus file in loads-used = the load never ran**; **director-brief + PLAN line present**), writer-runlog.md completeness (every mechanical history-claim row present, every quote verbatim-real — C-10's phantom-quote fault), `## beats` receipt existence, **chapter-spec.md presence + MANIFEST coverage + CONSTANTS block declared, register-diff.md presence + ≥3 verdict pairs**, sync-stamp rows actually in trackers, **audit completeness (every mandatory checker has a `## <c>` section in audit.md or an audit/<c>.md file — H7), battery-status of every entity card the chapter touches** |
 
 Conditional subagents:
 - **refiner** — `audit/refiner.md` — **boundary-gated (2026-11-10):** fires on triggers only: phase-boundary chapter, every-4th-chapter standing sample, or the author asks. (The "any checker found-and-fixed" trigger retired — it fired on every gated chapter and duplicated what the recheck loop already re-verifies.) Full fresh-eyes claim re-verification when it does run.
@@ -183,9 +183,10 @@ Prompt contract for every checker subagent (state all of it):
 
 ## Step 3 — Tally + arbitrate (the gate ledger)
 
-Merge all finding files into the gate ledger — `audit/TALLY.md` as
-scratch during the loop (consolidated into `audit.md`'s `## TALLY`
-section at delivery) — with columns:
+Merge all finding files into the gate ledger — `audit.md`'s
+`## TALLY` section (top) as the working ledger through the loop;
+the `audit/<checker>.md` files are scratch that get folded into
+`## <checker>` sections at delivery — with columns:
 `id · checker · line · quote · finding · severity · disposition · fix/keep evidence`.
 
 - **Dedupe** overlapping rows (same fault, two checkers = one row, two

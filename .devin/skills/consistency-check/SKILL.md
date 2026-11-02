@@ -327,7 +327,7 @@ an armed gate the draft fails = FAIL.
 | Same-breath self-negation | chapter-writer tail §Self-negation | — |
 | Emotional intensity floor | chapter-writer tail §Intensity floor | checker-config |
 | No-abstraction | chapter-writer tail §No-abstraction + AGENTS.md | checker-config may waive named-emotions |
-| Action-density mandate | chapter-writer tail §Action-density | beats-ok reconciliation |
+| Action-density mandate | chapter-writer tail §Action-density | runlog ## beats reconciliation |
 
 ## Check log (mandatory — author-locked 2026-09-27)
 `ch-NNN/writer-runlog.md` carries a **CHECK LOG** before the sync stamp — one
