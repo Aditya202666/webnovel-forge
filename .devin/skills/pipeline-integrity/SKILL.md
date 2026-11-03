@@ -111,7 +111,8 @@ friction-axis is an unfilled card, not a stylistic choice).
 
 ### H4.2 — writer-runlog.md (added 2026-10-11; count updated 2026-11-09 — four passes R1/R2/R4/R6 + the 4.7/5.4 audit blocks)
 `writer-runlog.md` exists; ≥6 pass-blocks (the four re-reads + the 4.7
-earned-page and 5.4 spot-check blocks); each block carries either
+earned-page and 5.4 spot-check blocks — the procedures live in
+`chapter-writer/self-verify.md`); each block carries either
 real findings (`before→after` at line) or
 `clean — hunted: <checks>` naming what actually ran. A file of
 bare "clean" rows with no hunt-names is a receipt of nothing —
@@ -121,7 +122,7 @@ and the 5.4 spot-checks count toward the coverage, not against it.
 
 ### H4.3 — plan-notes.md (added 2026-10-11)
 `plan-notes.md` exists (planned chapters — not author-waived
-drafts); one row per §5.4 hunt; each row names what ran, not just
+drafts); one row per §5.4 hunt (`_shared/plan-review.md`); each row names what ran, not just
 a verdict. Missing file or rows without evidence = the planner's
 self-audit evaporated — a finding in the same class as a missing
 loads-used.

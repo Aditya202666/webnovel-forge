@@ -150,7 +150,7 @@ Run these passes in order. Each pass is focused — don't try to fix everything 
   in as a "fix," is a registry fault); every conventions-declared
   surface the edit touched (naming-map rows, custody holders, quota
   counts) still holds — an edit that moves one updates the receipt in
-  the same pass (the writer's Step 5.5 evidence-artifact sweep applies
+  the same pass (the writer's Step 5.5 evidence-artifact sweep — `chapter-writer/self-verify.md` — applies
   to editor deltas too).
 - Cross-reference the surfaces the edit TOUCHED against the story
   bible — the entities, claims, and tracker rows inside the edited

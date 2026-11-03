@@ -115,7 +115,9 @@ For each writer step, verify the artifact exists AND the evidence holds.
 Then spot-verify the draft against the step's canonical rules by
 re-derivation — pick ≥3 rules per pass from the writer's text and re-check
 them against the prose yourself (don't trust the writer's checklist
-marks). Canonical text: `.devin/skills/chapter-writer/SKILL.md`.
+marks). Canonical text: `.devin/skills/chapter-writer/SKILL.md` (Steps 0–4.5) +
+`chapter-writer/self-verify.md` (4.7→5.5) + `_shared/draft-rules.md`
+(the compliance tail).
 
 | Writer step | Evidence to verify |
 |---|---|
@@ -295,8 +297,8 @@ box-ticking — the checklist passed but the chapter didn't.
 ## The hard-gate registry
 
 The draft must satisfy every armed gate. Canonical rule text lives in
-`chapter-writer/SKILL.md`'s tail sections (load it for the current
-wording); `checker-config.md` scopes each gate's reach and may waive or
+`chapter-writer/self-verify.md` + `.devin/skills/_shared/draft-rules.md`
+(load them for the current wording); `checker-config.md` scopes each gate's reach and may waive or
 narrow it; `checks.conf` (template-resolved — `templates/<name>/`
 + `checks.local.conf`) arms the mechanical proxies. Verify compliance —
 an armed gate the draft fails = FAIL.
@@ -304,17 +306,17 @@ an armed gate the draft fails = FAIL.
 | Gate | Canonical text | Scoped/armed by |
 |---|---|---|
 | Emotion-check gate (MANDATORY PASS) | `emotion-check/SKILL.md` (whole skill) | checker-config |
-| Skill/spell bank trace | chapter-writer tail §Skill/spell bank | powers/ cards |
-| Progression fidelity | chapter-writer tail §Progression fidelity | progression-log |
-| Life-glimpse format + cadence | chapter-writer tail §Life-glimpse + AGENTS.md | checker-config fence rules |
-| Chapter header convention | chapter-writer tail §Chapter header | phases-overview |
-| Subject-contractions | chapter-writer tail §No contractions | checker-config may waive |
-| Vocabulary ceiling | chapter-writer tail §Vocabulary ceiling | checker-config register |
-| Direction gate | chapter-writer tail §Direction gate | direction-ledger.md |
-| Same-breath self-negation | chapter-writer tail §Self-negation | — |
-| Emotional intensity floor | chapter-writer tail §Intensity floor | checker-config |
-| No-abstraction | chapter-writer tail §No-abstraction + AGENTS.md | checker-config may waive named-emotions |
-| Action-density mandate | chapter-writer tail §Action-density | runlog ## beats reconciliation |
+| Skill/spell bank trace | `_shared/draft-rules.md` §Power-sourcing | powers/ cards |
+| Progression fidelity | `_shared/draft-rules.md` §Progression fidelity | progression-log |
+| Life-glimpse format + cadence | `_shared/draft-rules.md` §Life-glimpse + AGENTS.md | checker-config fence rules |
+| Chapter header convention | `_shared/draft-rules.md` §Chapter header | phases-overview |
+| Subject-contractions | `_shared/draft-rules.md` §No contractions | checker-config may waive |
+| Vocabulary ceiling | `_shared/draft-rules.md` §Vocabulary ceiling | checker-config register |
+| Direction gate | `_shared/draft-rules.md` §Direction gate | direction-ledger.md |
+| Same-breath self-negation | `_shared/draft-rules.md` §Same-breath self-negation | — |
+| Emotional intensity floor | `_shared/draft-rules.md` §Emotional intensity floor | checker-config |
+| No-abstraction | `_shared/draft-rules.md` §No-abstraction + AGENTS.md | checker-config may waive named-emotions |
+| Action-density mandate | `_shared/draft-rules.md` §Action-density | runlog ## beats reconciliation |
 
 ## Check log (mandatory — author-locked 2026-09-27)
 `ch-NNN/writer-runlog.md` carries a **CHECK LOG** before the sync stamp — one
