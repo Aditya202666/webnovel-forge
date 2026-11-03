@@ -37,13 +37,10 @@ description: >
 # Power-System Forge — metaphor → economy → ladder → edge → lock
 
 > **The image test (author-locked 2026-10-13 — hard bar, no silent
-> waivers):** every entity description — plant, creature, item,
-> working, place, person — must be granular enough that EVERY
-> reader pictures the same image: a signature visual + exact spec
-> (size/measure, color-shade, structure, behavior, distance-view)
-> + quality-tells. Below-bar = FAIL at any gate. Waiving requires
-> a clear author reconfirmation (explicit yes/no asked in chat),
-> never implicit. Canon: `.devin/skills/_shared/image-test.md`.
+> waivers; waiving needs an explicit author reconfirmation, never
+> implicit):** canon: `.devin/skills/_shared/image-test.md` — every
+> entity description must be granular enough that EVERY reader
+> pictures the same image. Below-bar = FAIL at any gate.
 
 > **Novel root:** all `story-bible/`, `work/`, `exports/` paths are
 > **Load (canonical):** `.devin/skills/_shared/load-index.md` §forges —

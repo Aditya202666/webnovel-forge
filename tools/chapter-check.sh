@@ -1701,7 +1701,9 @@ if [ "${PIN_GATE:-0}" -eq 1 ]; then
   if [ -n "$specf" ] && [ ! -f "$pinf" ] \
      && ! grep -qiE 'PIN-AUDIT: *none *\(author-waived|PLAN-AUDIT: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
     echo "FAIL: plan exists but no canon-pins.md — the planner's distilled pin-set was never emitted"; fail=1
-  elif [ -f "$pinf" ]; then
+  elif [ -f "$pinf" ] && [ -n "$specf" ]; then
+    # (pins-without-spec skips the diff — spec-existence is the first
+    # branch's own check; the diff has nothing to diff against)
     # section presence — the pin-set's five coverage surfaces must
     # exist (a missing section is a coverage hole, not a thin pin:
     # thin pins are allowed, absent sections are not)
@@ -1722,20 +1724,30 @@ if ne:
 # manifest-entity diff — every entity the spec DECLARES (touch-manifest
 # table rows: `| <name> | <kind> |`) must carry a pin row. Declared names
 # only — free-text capitalized words can't be diffed without false-fires.
+KINDS = r'(?:person|place|prop|flora|creature|ability|org|system|item|character|entity)'
 names = set()
-for m in re.finditer(r'(?m)^\s*\|\s*([A-Z][\w\' -]{1,40}?)\s*\|\s*(?:person|place|prop|flora|creature|ability|org|system|item|character|entity)', spec):
+for m in re.finditer(r'(?m)^\s*\|\s*([A-Z][\w\' -]{1,40}?)\s*\|\s*' + KINDS, spec):
     names.add(m.group(1).strip())
 miss = [n for n in sorted(names) if n.lower() not in pins]
 if miss:
     print(f"FAIL: spec manifest entities unpinned — canon-pins.md has no row for: {', '.join(miss[:8])} (the writer would invent their state)")
     sys.exit(1)
+# unknown-kind advisory — a manifest row whose kind isn't in the set is
+# a coverage hole, not a pass: renamed kinds must not silently disarm.
+# Requires a 3rd column (kind-shaped row) — `low/med/full` in col 2 is a
+# depth column on a kind-less table, not an unknown kind.
+for m in re.finditer(r"(?m)^\s*\|\s*([A-Z][\w' -]{1,40}?)\s*\|\s*([a-z][a-z-]+)\s*\|", spec):
+    if m.group(2) in ('low', 'med', 'full'):
+        continue
+    if not re.fullmatch(KINDS, m.group(2)):
+        print(f"   ! advisory: manifest row kind '{m.group(2)}' unrecognized ({m.group(1).strip()}) — the entity-pin diff doesn't cover it")
 sys.exit(0)
 PYV
     [ $? -eq 1 ] && fail=1
+  elif [ -f "$pinf" ]; then
+    echo "   ! advisory: canon-pins.md present but no chapter-spec.md — the pins' parent spec is missing"
   fi
 fi
-
-# world-threads declaration — plan must name its non-MC surfaces
 if [ "$WORLD_THREADS_GATE" -eq 1 ]; then
   planf="$(spec_file "${f%.txt}" plan)"
   if [ -n "$planf" ]; then

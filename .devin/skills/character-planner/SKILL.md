@@ -31,13 +31,10 @@ description: >
 # Character Planner: The Baseline
 
 > **The image test (author-locked 2026-10-13 — hard bar, no silent
-> waivers):** every entity description — plant, creature, item,
-> working, place, person — must be granular enough that EVERY
-> reader pictures the same image: a signature visual + exact spec
-> (size/measure, color-shade, structure, behavior, distance-view)
-> + quality-tells. Below-bar = FAIL at any gate. Waiving requires
-> a clear author reconfirmation (explicit yes/no asked in chat),
-> never implicit. Canon: `.devin/skills/_shared/image-test.md`.
+> waivers; waiving needs an explicit author reconfirmation, never
+> implicit):** canon: `.devin/skills/_shared/image-test.md` — every
+> entity description must be granular enough that EVERY reader
+> pictures the same image. Below-bar = FAIL at any gate.
 
 > **Novel root:** all `story-bible/`, `work/`, and `exports/` paths are relative to the
 > active novel in `novels/<slug>/` (pointer: `webnovel-forge/.active-novel`).
@@ -292,27 +289,7 @@ as the reference point. Trackers diff against it.
 - **Respect world constraints.** A baseline that ignores the world's body-signals
   (marks, brands, class dress) will contradict the setting on page one.
 
-## Emotion-bank sourcing (author-locked 2026-09-26)
-- Emotional signatures/palettes pull from `emotions/emotion-types/*`
-  (~800 renders — family-love, guilt/betrayal, drive, teen registers,
-  states+mixes, etc.) — do NOT invent emotional vocabulary when a bank
-  file covers it. Each character's signature tell + expression bank +
-  edge emotion-palettes should be sourced, then tweaked for the person.
-- **Emotion alignment (HARD-WIRED):** every emotional signature must
-  fit THREE axes — (1) GOALS: the emotion serves what they want;
-  (2) LIVED EXPERIENCE / DESIGNATION: the emotion's form matches what
-  they've lived (a gutter kid's fear ≠ a noble's fear; a handler's
-  guilt ≠ a mother's); (3) AGE: the register matches their years
-  (a 7-year-old's grief ≠ a 40-year-old's; teens feel hot + unnamed).
-  A signature that fails any axis is invalid — rebuild it.
-- **Depth rule (HARD-WIRED):** always build one tier deeper than the
-  current need. Low-recurring need → medium card; medium → full.
-- **Backstory + interiority minimums (author-locked 2026-09-26):**
-  - **FULL-depth card** → ≥2 paragraphs of backstory + an
-    internal-thought line (the voice they hear at 3am — the wound's
-    repeating sentence, sourced from backstories-and-interiority.md)
-  - **MEDIUM-depth card** → ≥1 paragraph of backstory + internal-thought
-  - All backstories are EMOTION-ORIENTED — built around the wound/
-    drive, not a CV. Source types from
-    `characters/backstories-and-interiority.md` (200 entries), re-skin
-    the nouns, keep the emotional skeleton.
+## Emotion-bank sourcing (author-locked 2026-09-26 — canonical: `.devin/skills/_shared/emotion-bank.md`)
+The sourcing/alignment/depth/minimums contract is extracted — every
+forge cites it; it binds identically here (this file's drifted copy
+was the fullest — its depth rule + minimums formed the union).

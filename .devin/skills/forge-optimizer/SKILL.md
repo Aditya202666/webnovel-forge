@@ -21,7 +21,7 @@ have every option on day one — it will miss dimensions, generate weak options,
 for patterns the author uses repeatedly. Your job is to detect these gaps and propose concrete
 improvements to the skill files.
 
-**Scope: all 40 skills, not just forge/SKILL.md.** A reader experience issue can trace to any
+**Scope: all the skills, not just forge/SKILL.md.** A reader experience issue can trace to any
 skill — chapter-editor, chapter-writer's modules, state-tracker, map-forge. When you trace an issue, identify
 which skill file owns the fix and propose the change there.
 

@@ -415,6 +415,19 @@ out=$(gate_ch3)
   && ok "unpinned manifest entity FAILs" \
   || { bad "manifest entity unpinned passed"; echo "$out" | grep -i pin | sed 's/^/       /'; }
 printf 'Osric → the foreman\n' >> "$nov/work/chapters/ch-003/canon-pins.md"
+# unknown-kind advisory fires, doesn't fail
+printf '\n| entity | kind |\n| Bess | faction |' >> "$nov/work/chapters/ch-003/chapter-spec.md"
+out=$(gate_ch3)
+{ echo "$out" | grep -q "kind 'faction' unrecognized"; } \
+  && ok "unknown manifest kind advisories" \
+  || { bad "unknown manifest kind silently passed"; echo "$out" | grep -i kind | sed 's/^/       /'; }
+# pins without a spec — no crash, named advisory
+rm -f "$nov/work/chapters/ch-003/chapter-spec.md"
+out=$(gate_ch3); rc=$?
+{ echo "$out" | grep -q "pins' parent spec is missing"; } \
+  && [ $rc -eq 0 ] \
+  && ok "pins-without-spec advisories, no crash" \
+  || { bad "pins-without-spec crashed or silently passed"; echo "$out" | tail -5 | sed 's/^/       /'; }
 rm -f "$nov/work/chapters/ch-003/writer-runlog.md" "$nov/work/chapters/ch-003/chapter-spec.md" \
       "$nov/work/chapters/ch-003/canon-pins.md" "$nov/work/tools/checks.local.conf"
 

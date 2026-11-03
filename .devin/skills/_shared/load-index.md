@@ -188,6 +188,16 @@ CONDITIONAL `MULTI-POV`: pov-cards for each POV that opens a scene (**FULL**)
 
 Declare literally: `PRE-LOAD: <files>` + `SHAPE:` (opens/macro/closes).
 
+### `story-director` — the director's Step-0 load (the showrunner stack — added 2026-11-10; the skill cited this row before it existed — the skill's rendered list is the canonical text)
+
+ALWAYS — **FULL**: `prose-window.md` (the fresh-eyes prose read — Step 0.5 refreshes it BEFORE the load completes; missing/stale blocks the engines) · `director-state.md` (tempo log + cast clock + promise board) · `director-notes.md` (the private playbook — load, learn, update) · `meta.md` + `blurb.md` (the reader contract) · `story-bible/index/INDEX.md` (span manifests resolve through it) · `reference-library/story-craft/*` (all nine) · `reference-library/design/editorial-diagnosis.md` (every run)
+
+ALWAYS — **SKIM**: `state-board.md` · `chapter-summaries/` last ~5 · `pending-ledger.md` · `lookahead.md` · `direction-ledger.md` · `growth-ledger.md` · `character-arcs.md` · `arcs/<arc>/character-growth.md` · `arcs/trajectory.md` + `arcs/growth-trajectory.md` (the ladders — plot & person; arc-tier runs verify the rung) · `reveal-plan.md` · `emotional-map.md` · `relationship-map.md` · `chapter-shapes.md` · `calendar.md` + `timeline.md` · `progression-log.md` · `foreshadowing.md` · `materials-ledger.md` · `world-threads.md` · `reference-library/narrative/serial-craft.md` §5–§7 · the latest `work/chapters/*/score.md` + `story-bible/scores/phase-*.md` at phase boundaries
+
+CONDITIONAL `SPAN` (arc/phase runs — author-flagged 2026-10-08): every span card the tier touches, resolved through `index/` · `card-audit.md` / `foundation-audit.md` / `design-gate.md` (the filed audits + the premise gate's fix-orders — director-owned work-orders) · `reader-signal.md` when present (external gradient — an open confusion row >2 chapters is clarity debt) · `reference-library/design/*` per entity-class touched
+
+**Merged novels:** the tracker names resolve through `TRACKER_MAP` — the director loads the ledger sections the sources folded into.
+
 ### `chapter-planner` — Wave 0
 
 ALWAYS: the chapter-writer Step-0 stack MINUS `work/chapter-spec.md` (it writes

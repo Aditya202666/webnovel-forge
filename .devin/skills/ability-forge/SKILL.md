@@ -33,13 +33,10 @@ description: >
 # Ability Forge: Skills, Spells & Powered Structures
 
 > **The image test (author-locked 2026-10-13 — hard bar, no silent
-> waivers):** every entity description — plant, creature, item,
-> working, place, person — must be granular enough that EVERY
-> reader pictures the same image: a signature visual + exact spec
-> (size/measure, color-shade, structure, behavior, distance-view)
-> + quality-tells. Below-bar = FAIL at any gate. Waiving requires
-> a clear author reconfirmation (explicit yes/no asked in chat),
-> never implicit. Canon: `.devin/skills/_shared/image-test.md`.
+> waivers; waiving needs an explicit author reconfirmation, never
+> implicit):** canon: `.devin/skills/_shared/image-test.md` — every
+> entity description must be granular enough that EVERY reader
+> pictures the same image. Below-bar = FAIL at any gate.
 
 > **Novel root:** all `story-bible/`, `work/`, and `exports/` paths are relative to the
 > active novel in `novels/<slug>/` (pointer: `webnovel-forge/.active-novel`).

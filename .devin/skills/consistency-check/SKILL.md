@@ -22,13 +22,10 @@ description: >-
 # Consistency Check (post-draft gate)
 
 > **The image test (author-locked 2026-10-13 — hard bar, no silent
-> waivers):** every entity description — plant, creature, item,
-> working, place, person — must be granular enough that EVERY
-> reader pictures the same image: a signature visual + exact spec
-> (size/measure, color-shade, structure, behavior, distance-view)
-> + quality-tells. Below-bar = FAIL at any gate. Waiving requires
-> a clear author reconfirmation (explicit yes/no asked in chat),
-> never implicit. Canon: `.devin/skills/_shared/image-test.md`.
+> waivers; waiving needs an explicit author reconfirmation, never
+> implicit):** canon: `.devin/skills/_shared/image-test.md` — every
+> entity description must be granular enough that EVERY reader
+> pictures the same image. Below-bar = FAIL at any gate.
 
 ## Execution contract (chapter-gate — author-locked 2026-10-04)
 
@@ -65,23 +62,11 @@ cites resolves through `story-bible/index/` (a cited card missing
 from the index is itself a finding). Role-unique loads stay listed
 below.
 
-You are not confirming a draft; you are trying to convict it. Read like
-the grumpiest reviewer who gets paid per fault found:
-
-- **Inherit nothing.** The writer's PASS claims, writer-runlog.md, compliance
-  reports, and "already checked" lines are allegations, not evidence.
-  Re-run the tool, re-count the thing, re-read the line yourself.
-- **Assume ≥1 fault is hiding.** A clean read means you haven't looked
-  hard enough — keep digging until you find it or can name exactly
-  where you hunted.
-- **Hunt what could be wrong,** never what looks right. For every
-  claim, number, name, state, or convention: ask "how would this be
-  broken if someone were sloppy?" and check that.
-- **Borderline = FLAG.** "Probably fine" is a flag. Ambiguity resolves
-  toward suspicion, not charity. Tiny faults count — report them; the
-  author decides severity, the checker doesn't forgive.
-- **Report the hunt,** not just the verdict — name what you tried to
-  break and how. A PASS without a listed hunt is a PASS nobody proved.
+You are not confirming a draft; you are trying to convict it — the
+canonical hostile posture lives in `.devin/skills/_shared/hostile-posture.md`
+(author-locked 2026-10-02 — inherit nothing, assume a fault hides, hunt
+the break, borderline = FLAG, report the hunt). Load it; it is this
+file's operating mode.
 
 ## How this file works (pointer-form — the mirror retired 2026-10-09)
 
@@ -119,8 +104,10 @@ Also verify, as pipeline integrity (the full artifact audit lives in
   stated condition or an author waiver = FAIL — soft vocabulary never
   relaxed it.
 - **writer-runlog.md artifacts** — check log (`hard-gates | consistency | scene-clock |
-  resources | dialogue | nitpick | emotion | story-health` — a missing line
-  means the gate didn't run), compliance report, refiner line when triggered.
+  resources | dialogue | nitpick | emotion` — a missing line means the
+  gate didn't run; `story-health`/`bible-audit`/`refiner` appear only when
+  their boundary triggers fired — `story-health=n/a (no trigger)` is the
+  routine row, not a missing check), compliance report, refiner line when triggered.
 
 ## The evidence matrix
 
@@ -335,9 +322,14 @@ line per gate, machine-auditable:
 ```
 checks: revision=3r | reader-xp=PASS | dialogue=PASS | nitpick=Xf/Yfl |
 hard-gates=PASS | consistency=PASS | scene-clock=PASS | resources=PASS |
-emotion=PASS | story-health=PASS | satisfaction=NN/100
+emotion=PASS | story-health=<verdict | n/a — no trigger> |
+bible-audit=<filed | n/a — phase open> | satisfaction=NN/100
 ```
 No line = the check didn't run; a missing line blocks delivery.
+Boundary-gated checks (story-health, bible-audit, refiner) carry their
+verdict when they fired or `n/a — no trigger` — the gate's own
+trigger-map owns whether the `n/a` is legal; a bare missing row on a
+chapter that should have fired is the finding.
 
 ## Sync stamp (mandatory — author-locked 2026-09-27)
 The post-chapter sync isn't done until `ch-NNN/writer-runlog.md` carries the

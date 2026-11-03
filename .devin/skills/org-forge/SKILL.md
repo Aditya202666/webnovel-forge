@@ -40,13 +40,10 @@ description: >
 # Organization Forge — Incremental Chat Waves
 
 > **The image test (author-locked 2026-10-13 — hard bar, no silent
-> waivers):** every entity description — plant, creature, item,
-> working, place, person — must be granular enough that EVERY
-> reader pictures the same image: a signature visual + exact spec
-> (size/measure, color-shade, structure, behavior, distance-view)
-> + quality-tells. Below-bar = FAIL at any gate. Waiving requires
-> a clear author reconfirmation (explicit yes/no asked in chat),
-> never implicit. Canon: `.devin/skills/_shared/image-test.md`.
+> waivers; waiving needs an explicit author reconfirmation, never
+> implicit):** canon: `.devin/skills/_shared/image-test.md` — every
+> entity description must be granular enough that EVERY reader
+> pictures the same image. Below-bar = FAIL at any gate.
 
 > **Novel root:** all `story-bible/`, `work/`, and `exports/` paths are relative
 > to the active novel in `novels/<slug>/` (pointer: `webnovel-forge/.active-novel`).
@@ -290,16 +287,9 @@ sections — or `none stocked for <class>`]
 - Its relationship to the protagonist creates friction.
 - Immersion details are mandatory — the reader must feel the culture.
 
-## Emotion-bank sourcing (author-locked 2026-09-26)
-- Emotional signatures/palettes pull from `emotions/emotion-types/*`
-  (~800 renders — family-love, guilt/betrayal, drive, teen registers,
-  states+mixes, etc.) — do NOT invent emotional vocabulary when a bank
-  file covers it. Each character's signature tell + expression bank +
-  edge emotion-palettes must be sourced, then tweaked for the person.
-- **Alignment check (HARD-WIRED):** emotions must fit GOALS × LIVED
-  EXPERIENCE × AGE — a gutter kid's fear ≠ a noble's; a handler's guilt
-  ≠ a mother's; a teen's feelings run hot and unnamed. Fails an axis →
-  rebuild.
+## Emotion-bank sourcing (author-locked 2026-09-26 — canonical: `.devin/skills/_shared/emotion-bank.md`)
+The sourcing/alignment/depth/minimums contract is extracted — every forge
+cites it; it binds identically here.
 
 - **Backstory/founding-story sourcing (author-locked 2026-09-26):**
   any backstory, shared-history edge, or founding-myth pulls its

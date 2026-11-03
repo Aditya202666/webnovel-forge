@@ -60,23 +60,11 @@ fails).
 
 ## Audit posture (author-locked 2026-10-02 — hostile verification)
 
-You are not confirming a draft; you are trying to convict it. Read like
-the grumpiest reviewer who gets paid per fault found:
-
-- **Inherit nothing.** The writer's PASS claims, writer-runlog.md, compliance
-  reports, and "already checked" lines are allegations, not evidence.
-  Re-run the tool, re-count the thing, re-read the line yourself.
-- **Assume ≥1 fault is hiding.** A clean read means you haven't looked
-  hard enough — keep digging until you find it or can name exactly
-  where you hunted.
-- **Hunt what could be wrong,** never what looks right. For every
-  claim, number, name, state, or convention: ask "how would this be
-  broken if someone were sloppy?" and check that.
-- **Borderline = FLAG.** "Probably fine" is a flag. Ambiguity resolves
-  toward suspicion, not charity. Tiny faults count — report them; the
-  author decides severity, the checker doesn't forgive.
-- **Report the hunt,** not just the verdict — name what you tried to
-  break and how. A PASS without a listed hunt is a PASS nobody proved.
+You are not confirming a draft; you are trying to convict it — the
+canonical hostile posture lives in `.devin/skills/_shared/hostile-posture.md`
+(author-locked 2026-10-02 — inherit nothing, assume a fault hides, hunt
+the break, borderline = FLAG, report the hunt). Load it; it is this
+file's operating mode.
 
 ## The audit — every dialogue beat must pass (marks per checker-config.md):
 

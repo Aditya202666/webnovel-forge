@@ -29,13 +29,10 @@ description: >-
 # Story Scorer — the independent judge
 
 > **The image test (author-locked 2026-10-13 — hard bar, no silent
-> waivers):** every entity description — plant, creature, item,
-> working, place, person — must be granular enough that EVERY
-> reader pictures the same image: a signature visual + exact spec
-> (size/measure, color-shade, structure, behavior, distance-view)
-> + quality-tells. Below-bar = FAIL at any gate. Waiving requires
-> a clear author reconfirmation (explicit yes/no asked in chat),
-> never implicit. Canon: `.devin/skills/_shared/image-test.md`.
+> waivers; waiving needs an explicit author reconfirmation, never
+> implicit):** canon: `.devin/skills/_shared/image-test.md` — every
+> entity description must be granular enough that EVERY reader
+> pictures the same image. Below-bar = FAIL at any gate.
 
 ## Why this exists
 
@@ -244,9 +241,9 @@ removal does. Intent documents enter post-verdict only.
    verdicts:** apply SI-4's overlay (core/front/drop-flag/ambition
    caps), dual-report capped dims, file the SI-6 verdicts (CEILING /
    DROP-RISK / CONTINUE / WATCH-FLAGS / PREDICTED-TOP-COMMENT).
-7. **Calibration tail — now it may read** chapter-spec.md +
-   chapter-spec.md (when present — the declared-vs-delivered surface
-   read: which pack rows the draft rendered, which it cut, whether
+7. **Calibration tail — now it may read** chapter-spec.md
+   (when present — the declared-vs-delivered surface
+   read: which plan rows the draft rendered, which it cut, whether
    the cuts paid) + gate
    TALLY + prior scores + writer-runlog.md: (a) **plan-fidelity note** —
    where the chapter deviated from intent and whether the deviation

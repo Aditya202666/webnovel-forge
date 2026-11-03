@@ -65,7 +65,8 @@ real file that exists and was plausibly opened (not a directory glob
 with nothing inside). Special rows:
 - **The mechanical cite-layer is itself an allegation** — armed
   2026-10-11, `chapter-check.sh` now verbatim-verifies quotes in
-  writer-runlog.md/beats-ok/register-diff/engines-MANIFEST and resolves
+  writer-runlog.md's receipt sections/register-diff.md/chapter-spec.md's
+  MANIFEST and resolves
   declared load paths on disk (CITE_GATE / LOADS_PATH_GATE /
   DECL_GATE / NOTES_GATE). Re-derive its output like any claim:
   hunt what a skeleton-match can't see — quotes paraphrased
