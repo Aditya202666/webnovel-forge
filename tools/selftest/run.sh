@@ -451,6 +451,11 @@ bash "$here/../bible-merge.sh" "$nov2" >/dev/null 2>&1 \
     && [ -f "$nov2/story-bible/archive/pre-merge/calendar.md" ]; } \
   && ok "bible-merge produces ledger + map + archive" \
   || bad "bible-merge layout broken"
+# merged-source headings demote +2 — `(merged tracker)` markers own ##
+{ grep -q '^### cal$' "$nov2/story-bible/time.md" && \
+  ! grep -qE '^## cal([^a-zA-Z0-9_-]|$)' "$nov2/story-bible/time.md"; } \
+  && ok "bible-merge demotes source headings (markers own ##)" \
+  || bad "merged heading demotion broken"
 out2=$(bash "$here/../bible-merge.sh" "$nov2" 2>&1)
 { echo "$out2" | grep -q 'dirty tree'; } \
   && ok "bible-merge refuses a dirty tree" \

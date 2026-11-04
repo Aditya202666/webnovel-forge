@@ -27,7 +27,11 @@ span() {
 }
 
 fmt_span() { # first last → "+NNm" or "-"
-  [ "$1" -gt 0 ] && [ "$2" -ge "$1" ] && echo "+$(( ($2-$1+30)/60 ))m" || echo "-"
+  # >3d spans are mtime noise (retro-fits / rebuilds), not phase time —
+  # mark them instead of printing a real-looking number
+  [ "$1" -gt 0 ] && [ "$2" -ge "$1" ] || { echo "-"; return; }
+  local m=$(( ($2-$1+30)/60 ))
+  [ "$m" -gt 4320 ] && echo ">3d (mtime noise)" || echo "+${m}m"
 }
 
 cost_one() {
