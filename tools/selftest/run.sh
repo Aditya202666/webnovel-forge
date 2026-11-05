@@ -525,9 +525,10 @@ printf 'x\n' > "$nov2/work/chapters/ch-001/loads-used"
 #     spec designed to be partially-followed (the writer was slimmed once
 #     and re-bloated to 1,415 — doctrine lives in reference-docs, skills
 #     carry procedures + pointers)
-for sk in "$here"/../../.devin/skills/*/SKILL.md; do
+for sk in "$here"/../../.devin/skills/*/SKILL.md "$here"/../../.devin/skills/*/modes/*.md "$here"/../../.devin/skills/*/self-verify.md "$here"/../../.devin/skills/*/plan-gate.md; do
+  [ -f "$sk" ] || continue
   n=$(wc -l < "$sk")
-  [ "$n" -gt 800 ] && echo "   ! advisory: $(basename "$(dirname "$sk")") SKILL.md is $n lines (>800 budget — doctrine belongs in reference-docs, not the procedure)"
+  [ "$n" -gt 800 ] && echo "   ! advisory: ${sk#$here/../../.devin/skills/} is $n lines (>800 budget — doctrine belongs in reference-docs, not the procedure)"
 done
 
 # 28. merged-ledger integrity — stray `##` rows inside ledgers get flagged;
@@ -548,6 +549,94 @@ bash "$here/../bible-merge.sh" "$nov3" >/dev/null 2>&1 || true
 grep -q '^# fence comment' "$nov3/story-bible/time.md" \
   && ok "fenced # content survives merge demotion" \
   || bad "merge demotion corrupted fenced code"
+
+# 29. merged-ledger POV-scope — the `(primary POV)` anchor works at `####`
+#     (demoted) the same as `##` (standalone); the two shared regex sites
+#     were scanning 1 char on merged novels
+nov4="$tmp/novel4"
+mkdir -p "$nov4/story-bible" "$nov4/work/tools" "$nov4/work/chapters/ch-001"
+printf -- '- **Template:** none\n' > "$nov4/story-bible/meta.md"
+printf 'narration-names.md=canon.md\n' > "$nov4/work/tools/TRACKER_MAP"
+printf 'DOB_GATE=0\nCALENDAR_GATE=0\n' > "$nov4/work/tools/checks.conf"
+cat > "$nov4/story-bible/canon.md" <<'EOF'
+## narration-names (merged tracker — was story-bible/narration-names.md)
+
+#### Rowan (primary POV)
+- **Rowan** → narrator — never on-page|bible-term: "Threnody" is the registry's own word
+#### Yoss
+- **Yoss** → ally
+EOF
+PLAN4="$nov4/work/chapters/ch-001/chapter-spec.md"
+printf '# plan\n## Beats\nRowan hears the Threnody call.\n## risk\n- x\n' > "$PLAN4"
+out4=$(bash "$here/../plan-check.sh" "$PLAN4" 2>&1); rc4=$?
+{ [ $rc4 -eq 1 ] && echo "$out4" | grep -q 'bible-term "Threnody"'; } \
+  && ok "merged-ledger (primary POV) scope: bible-term caught" \
+  || { bad "plan-check blind on merged ledger: rc=$rc4"; echo "$out4" | tail -3 | sed 's/^/       /'; }
+# and the flat (unmerged) form still works
+nov5="$tmp/novel5"
+mkdir -p "$nov5/story-bible" "$nov5/work/tools" "$nov5/work/chapters/ch-001"
+printf -- '- **Template:** none\n' > "$nov5/story-bible/meta.md"
+printf 'DOB_GATE=0\nCALENDAR_GATE=0\n' > "$nov5/work/tools/checks.conf"
+cat > "$nov5/story-bible/narration-names.md" <<'EOF'
+## Rowan (primary POV)
+- **Rowan** → narrator — never on-page|bible-term: "Threnody" is the registry's own word
+## Yoss
+- **Yoss** → ally
+EOF
+PLAN5="$nov5/work/chapters/ch-001/chapter-spec.md"
+printf '# plan\n## Beats\nRowan hears the Threnody call.\n## risk\n- x\n' > "$PLAN5"
+out5=$(bash "$here/../plan-check.sh" "$PLAN5" 2>&1); rc5=$?
+{ [ $rc5 -eq 1 ] && echo "$out5" | grep -q 'bible-term "Threnody"'; } \
+  && ok "flat registry (primary POV) scope: bible-term caught" \
+  || { bad "plan-check flat-regression: rc=$rc5"; echo "$out5" | tail -3 | sed 's/^/       /'; }
+
+# 30. draft-check resolves runlog-section conventions + mapped registry —
+#     §3 tic-caps and §4 reserved-terms were silently off on merged novels
+DC="$tmp/dc"
+mkdir -p "$DC/work/tools" "$DC/work/chapters/ch-001" "$DC/story-bible"
+printf -- '- **Template:** none\n' > "$DC/story-bible/meta.md"
+printf 'narration-names.md=canon.md\n' > "$DC/work/tools/TRACKER_MAP"
+printf '## narration-names (merged tracker)\n- **the reach** — reverted to **the domain** (reserved for the wilds)\n' > "$DC/story-bible/canon.md"
+cat > "$DC/work/chapters/ch-001/writer-runlog.md" <<'EOF'
+# runlog
+## conventions
+"the way" ≤1
+em-dash: ~0-1/1k
+naming-map:
+- Rowan → `Rowan of the fen`
+EOF
+printf 'the way he moved. the way she looked. the way it fell. Rowan of the fen crossed the reach at the domain edge.\n' > "$DC/work/chapters/ch-001.txt"
+outd=$(cd "$DC" && FORGE_TOOLS_DIR="$DC/work/tools" bash "$here/../draft-check.sh" work/chapters/ch-001.txt 2>&1); rcd=$?
+{ echo "$outd" | grep -q 'tic over cap — "the way"'; } \
+  && ok "draft-check §3 reads ## conventions section (tic cap fires)" \
+  || { bad "draft-check §3 still blind: rcd=$rcd"; echo "$outd" | tail -4 | sed 's/^/       /'; }
+{ echo "$outd" | grep -q 'reserved-term "the reach"'; } \
+  && ok "draft-check §4 resolves registry via TRACKER_MAP" \
+  || { bad "draft-check §4 still blind: rcd=$rcd"; echo "$outd" | tail -4 | sed 's/^/       /'; }
+
+# 31. gate-diff lifecycle — init → drift → accept → clean
+GD="$tmp/gd"
+mkdir -p "$GD/story-bible" "$GD/work/tools"
+printf -- '- **Template:** none\n' > "$GD/story-bible/meta.md"
+printf 'SYNC_GATE=0\n' > "$GD/work/tools/checks.conf"
+FORGE_TOOLS_DIR="$GD/work/tools" bash "$here/../gate-diff.sh" --init >/dev/null 2>&1
+printf 'SYNC_GATE=0\nNEW_GATE=1\n' > "$GD/work/tools/checks.conf"
+gd1=$(FORGE_TOOLS_DIR="$GD/work/tools" bash "$here/../gate-diff.sh" 2>&1); grc1=$?
+{ [ $grc1 -eq 1 ] && echo "$gd1" | grep -q 'DRIFT.*checks.conf'; } \
+  && ok "gate-diff catches conf drift" \
+  || { bad "gate-diff blind to drift: rc=$grc1"; echo "$gd1" | tail -3 | sed 's/^/       /'; }
+FORGE_TOOLS_DIR="$GD/work/tools" bash "$here/../gate-diff.sh" --accept >/dev/null 2>&1
+gd2=$(FORGE_TOOLS_DIR="$GD/work/tools" bash "$here/../gate-diff.sh" 2>&1); grc2=$?
+{ [ $grc2 -eq 0 ] && echo "$gd2" | grep -q 'match baseline'; } \
+  && ok "gate-diff --accept re-freezes" \
+  || { bad "gate-diff accept failed: rc=$grc2"; echo "$gd2" | tail -3 | sed 's/^/       /'; }
+
+# 32. novel-git-init idempotent
+NG="$tmp/ng"; mkdir -p "$NG/story-bible"
+bash "$here/../novel-git-init.sh" "$NG" >/dev/null 2>&1
+[ -d "$NG/.git" ] && ok "novel-git-init creates repo" || bad "novel-git-init: no .git"
+ngout=$(bash "$here/../novel-git-init.sh" "$NG" 2>&1)
+echo "$ngout" | grep -q 'already a repo' && ok "novel-git-init idempotent" || bad "novel-git-init re-run: $ngout"
 
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]

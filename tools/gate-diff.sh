@@ -57,7 +57,9 @@ case "${1:-}" in
   --init)
     mkdir -p "$BASELINE_DIR"
     for f in $WATCHED; do
-      [ -f "$f" ] && cp "$f" "$BASELINE_DIR/$(bkey "$f")" && echo "baselined: $f"
+      b="$BASELINE_DIR/$(bkey "$f")"
+      if [ -f "$f" ]; then cp "$f" "$b" && echo "baselined: $f"
+      elif [ ! -f "$b" ]; then touch "$b" && echo "baselined (absent): $f"; fi
     done
     for t in $OPTIONAL_TOOLS; do
       [ -f "work/tools/$t" ] && cp "work/tools/$t" "$BASELINE_DIR/$t" && echo "baselined: work/tools/$t"
@@ -71,7 +73,9 @@ case "${1:-}" in
         cp "$f" "$b"; drift=1
         echo "re-baselined: $f"
       elif [ ! -f "$f" ] && [ -f "$b" ]; then
-        rm "$b"; drift=1; echo "re-baselined (removed): $f"
+        # an empty placeholder is already the absent-state baseline —
+        # only a content-carrying baseline marks a real deletion
+        [ -s "$b" ] && { rm "$b"; drift=1; echo "re-baselined (removed): $f"; }
       fi
     done
     for t in $OPTIONAL_TOOLS; do
@@ -105,7 +109,10 @@ for f in $WATCHED; do
     echo "DRIFT: $f has no baseline entry"; rc=1; continue
   fi
   if [ ! -f "$f" ]; then
-    echo "DRIFT: $f MISSING (baseline exists) — gate file deleted?"; rc=1; continue
+    # absent-file baselined empty (it never existed) is a matching state;
+    # a non-empty baseline with a missing file = real deletion drift
+    [ -s "$b" ] && { echo "DRIFT: $f MISSING (baseline exists) — gate file deleted?"; rc=1; }
+    continue
   fi
   if ! diff -q "$f" "$b" >/dev/null 2>&1; then
     echo "DRIFT: $f changed since last armed run — verify author ruling, then 'gate-diff.sh --accept'"

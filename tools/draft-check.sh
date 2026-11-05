@@ -17,6 +17,7 @@ NOVEL=$(cd "$d/../../.." 2>/dev/null && pwd || true)
 [ -d "$NOVEL/story-bible" ] || NOVEL=$(cd "$d/../.." 2>/dev/null && pwd || true)
 BIBLE="$NOVEL/story-bible"
 TOOLS_DIR="$(cd "$(dirname "$0")" && pwd)"
+source "$TOOLS_DIR/_forge-lib.sh"
 fail=0
 
 # ── 1. verbatim-echo — shared runs vs shipped chapters ──────────────────
@@ -153,12 +154,12 @@ PYV
 # ── 3. tic-counts + band-conformance — the draft must sit inside the caps
 # and cadence-band conventions-ok declares (declared-vs-measured drift is a
 # receipt-truth fault: the "the way" ×7>cap-6 and em-dash-25.5-vs-~20 classes)
-conv="${f%.txt}/conventions-ok"
-if [ -f "$conv" ]; then
-python3 - "$f" "$conv" <<'PYV'
-import re, sys
+CONVTEXT=$(receipt_text "${f%.txt}" conventions conventions-ok)
+if [ -n "$CONVTEXT" ]; then
+CONVTEXT="$CONVTEXT" python3 - "$f" <<'PYV'
+import re, sys, os
 draft = open(sys.argv[1], encoding='utf-8', errors='replace').read()
-conv = open(sys.argv[2], encoding='utf-8', errors='replace').read()
+conv = os.environ['CONVTEXT']
 
 hits = 0
 # literal-quoted caps: "the way" ≤6 — count word-boundary occurrences;
@@ -202,7 +203,7 @@ fi
 # a non-territorial entity flag when they appear in extent-context (the
 # "the reach"-class: a sense-channel's noun used for the domain's edge).
 # Reads only DECLARED reserved-rows — no inference; no reserved-rows = no-op.
-reg="$BIBLE/narration-names.md"
+reg="$(resolve_tracker "$NOVEL" narration-names.md)"
 if [ -f "$reg" ]; then
 python3 - "$f" "$reg" <<'PYV'
 import re, sys
@@ -229,11 +230,11 @@ fi
 
 # ── 5. naming-map re-attestation — every pin conventions-ok declares must
 # actually appear on the page (a declared-but-absent pin is a stale lock)
-if [ -f "$conv" ]; then
-python3 - "$f" "$conv" <<'PYV'
-import re, sys
+if [ -n "$CONVTEXT" ]; then
+CONVTEXT="$CONVTEXT" python3 - "$f" <<'PYV'
+import re, sys, os
 draft = open(sys.argv[1], encoding='utf-8', errors='replace').read().lower()
-conv = open(sys.argv[2], encoding='utf-8', errors='replace').read()
+conv = os.environ['CONVTEXT']
 hits = 0
 inmap = False
 for line in conv.split('\n'):

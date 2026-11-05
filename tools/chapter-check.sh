@@ -755,12 +755,15 @@ try:
         else:
             reg = read(regf)
             # scope: the primary-POV section (rows under `## X (primary POV)`
-            # to the next `## ` heading — glimpse sections' vocab is the
-            # owner's, not the POV's)
-            pm = re.search(r'^##\s.*\(primary POV\).*$', reg, re.M)
+            # to the next same-or-higher heading — glimpse sections' vocab is
+            # the owner's, not the POV's). Level-flexible: standalone files
+            # carry the anchor at `##`, merged ledgers demote it to `####`;
+            # a registry with no (primary POV) anchor scans whole-file.
+            pm = re.search(r'^(#{2,4})\s.*\(primary POV\).*$', reg, re.M)
             sec = reg[pm.start():] if pm else reg
-            nxt = re.search(r'^##\s', sec[1:], re.M)
-            sec = sec[:nxt.start()+1] if nxt else sec
+            nxt = ((re.compile(r'^#{1,%d}\s' % len(pm.group(1)), re.M)
+                        .search(sec, sec.index('\n') + 1)) if pm and '\n' in sec else None)
+            sec = sec[:nxt.start()] if nxt else sec
             unlanded, roleonly, bannedall = {}, [], []
             # `**form**` inside `***` fence-cites in row rationale is not a
             # pinned form — require the bold not sit inside a fence markup

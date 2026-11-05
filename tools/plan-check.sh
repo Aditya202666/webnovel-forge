@@ -35,10 +35,13 @@ import re, sys
 planf, regf = sys.argv[1], sys.argv[2]
 plan = open(planf, encoding='utf-8', errors='replace').read()
 reg = open(regf, encoding='utf-8', errors='replace').read()
-pm = re.search(r'^##\s.*\(primary POV\).*$', reg, re.M)
+# level-flexible scope: standalone registries carry `## X (primary POV)`;
+# merged ledgers demote it to `####`; no anchor → scan whole registry
+pm = re.search(r'^(#{2,4})\s.*\(primary POV\).*$', reg, re.M)
 sec = reg[pm.start():] if pm else reg
-nxt = re.search(r'^##\s', sec[1:], re.M)
-sec = sec[:nxt.start()+1] if nxt else sec
+nxt = ((re.compile(r'^#{1,%d}\s' % len(pm.group(1)), re.M)
+            .search(sec, sec.index('\n') + 1)) if pm and '\n' in sec else None)
+sec = sec[:nxt.start()] if nxt else sec
 banned = []
 for m in re.finditer(r'^\s*-\s+(.+?)\s*→\s*(.+?)(?=\n\s*-|\n##|\Z)', sec, re.M | re.S):
     left, right = m.group(1).strip(), m.group(2)
