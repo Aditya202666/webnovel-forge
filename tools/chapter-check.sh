@@ -1880,6 +1880,19 @@ if [ "${SYNC_GATE:-0}" -eq 1 ] && [ -n "$chnum" ]; then
   fi
 fi
 
+# merged-ledger integrity — `##` rows inside the five ledgers must be the
+# `(merged tracker)` markers only; a stray `##` section (e.g. a sync's
+# `## ch.N pendings` appended at level 2) silently breaks source-section
+# extraction. Cheap guard so the demotion contract can't rot.
+if [ -f "$tools_dir/TRACKER_MAP" ]; then
+  for lg in time.md state.md people.md plot.md canon.md; do
+    lf="$BIBLE/$lg"
+    [ -f "$lf" ] || continue
+    badsec=$(grep -nE '^## ' "$lf" | grep -v 'merged tracker' | head -3)
+    [ -n "$badsec" ] && echo "   ! advisory: $lg has \`##\` rows that aren't (merged tracker) markers — new sections inside merged ledgers go under \`###\`+ (the \`## <source>\` boundary is the extraction contract): $badsec"
+  done
+fi
+
 # chain-completeness gate — the previous chapter must carry its score.md +
 # audit/ dir (the scorer→director chain can't be silently skipped). Runs one
 # chapter late by design: gating ch.N verifies ch.N-1 shipped complete.

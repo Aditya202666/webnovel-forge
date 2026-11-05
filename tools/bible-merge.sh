@@ -59,10 +59,11 @@ merge_into() {  # <target> <src...>
     fi
     [ "$dry" = "--dry-run" ] && { echo "  would merge $src → $tf"; merged=$((merged+1)); continue; }
     { echo; echo "## ${base} (merged tracker — was story-bible/${src})"; echo
-      # source-internal headings demote one level — the `(merged tracker)`
+      # source-internal headings demote +2 — the `(merged tracker)`
       # markers stay the ledger's only `##` rows, so section-extraction
-      # (`^## <source>` → next `##`) returns the source's whole content
-      sed -e 's/^#/##&/' "$sp"; } >> "$bible/$tf"
+      # (`^## <source>` → next `##`) returns the source's whole content.
+      # fence-aware: `#` lines inside ``` blocks are content, not headers
+      awk 'BEGIN{f=0} /^```/{f=!f; print; next} f{print; next} /^#/{print "##" $0; next} {print}' "$sp"; } >> "$bible/$tf"
     arc="$bible/archive/pre-merge/$src"
     mkdir -p "$(dirname "$arc")"
     mv "$sp" "$arc"

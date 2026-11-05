@@ -291,5 +291,4 @@ as the reference point. Trackers diff against it.
 
 ## Emotion-bank sourcing (author-locked 2026-09-26 — canonical: `.devin/skills/_shared/emotion-bank.md`)
 The sourcing/alignment/depth/minimums contract is extracted — every
-forge cites it; it binds identically here (this file's drifted copy
-was the fullest — its depth rule + minimums formed the union).
+forge cites it; it binds identically here.

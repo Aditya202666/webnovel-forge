@@ -530,5 +530,24 @@ for sk in "$here"/../../.devin/skills/*/SKILL.md; do
   [ "$n" -gt 800 ] && echo "   ! advisory: $(basename "$(dirname "$sk")") SKILL.md is $n lines (>800 budget — doctrine belongs in reference-docs, not the procedure)"
 done
 
+# 28. merged-ledger integrity — stray `##` rows inside ledgers get flagged;
+#     fenced `#` content survives a merge (fence-aware demotion)
+nov3="$tmp/novel3"
+mkdir -p "$nov3/story-bible" "$nov3/work/tools" "$nov3/work/chapters/ch-001"
+printf 'calendar.md=time.md\n' > "$nov3/work/tools/TRACKER_MAP"
+printf 'SYNC_GATE=0\nPIN_GATE=0\n' > "$nov3/work/tools/checks.conf"
+printf '## calendar (merged tracker — was story-bible/calendar.md)\n### ok\n## stray section\n' > "$nov3/story-bible/time.md"
+printf 'line one\n' > "$nov3/work/chapters/ch-001.txt"
+out3=$(FORGE_TOOLS_DIR="$nov3/work/tools" bash "$GATE" "$nov3/work/chapters/ch-001.txt" 2>&1)
+{ echo "$out3" | grep -q "aren't (merged tracker) markers"; } \
+  && ok "stray ## in merged ledger flagged" \
+  || bad "ledger pollution check missing: $out3"
+printf '# src\n```\n# fence comment\n```\n' > "$nov3/story-bible/calendar.md"
+git -C "$nov3" init -q && git -C "$nov3" add -A && git -C "$nov3" -c user.email=t@t -c user.name=t commit -qm init
+bash "$here/../bible-merge.sh" "$nov3" >/dev/null 2>&1 || true
+grep -q '^# fence comment' "$nov3/story-bible/time.md" \
+  && ok "fenced # content survives merge demotion" \
+  || bad "merge demotion corrupted fenced code"
+
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]
