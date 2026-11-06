@@ -123,8 +123,8 @@ Load chapter context (pre-chapter load + pipeline obligations)
   → lock → write work/chapters/ch-NNN/chapter-spec.md
   → THE PLAN GATE (mandatory — hostile fresh-eyes review →
     disposition → verify loop, capped at 3 iterations)
-  → ASK "Render the chapter?" (pipeline parts — never auto-invoke)
-  → on yes: renderer (chapter-spec.md → asks before the writer)
+  → ASK "Write the chapter?" (pipeline parts — never auto-invoke)
+  → on yes: chapter-writer (chapter-spec.md + canon-pins.md)
 ```
 
 ## 1. Inputs — Load Before Planning
@@ -443,6 +443,12 @@ SCENE <n> — <where> (<chars>)
   CHARGE:    <the value that turns: X(-) → Y(+)>
   MANIFEST:  <the plan beats this scene covers>
   MODE-MIX:  <dialogue / action / description / interiority / summary>
+  PAINT:     <time/light → space → props → sensory floor → crowd →
+             distance-view → anchor — image-test specifics, not
+             mood-words (merged from the renderer 2026-11-10)>
+  BLOCKING:  <positions / eyelines / earshot / entrances-exits per beat>
+  STATES:    <entry → exit → aftermath/residue — what physically changed>
+  DISPLAYS:  <byte-level system/panel renders — omit the row if none>
 ```
 
 Derivation rules:
@@ -462,6 +468,14 @@ Derivation rules:
   behavior was filed, not felt; Mamet: information is not drama).
 - **`***` glimpse/cutaway blocks** are scenes too — their own head,
   their own engine (the owner's want, not MC-adjacent watching).
+
+- **Surface rows (PAINT/BLOCKING/STATES/DISPLAYS)** — the renderer's
+  unique rows folded in (2026-11-10; CHANNELS/ENTITIES/STAGING died —
+  they restated pins/cards/Interactions). PAINT/BLOCKING are the
+  spatial contract consistency-check audits against prose — a scene
+  whose surfaces can't be filled at plan-time is a location-gap:
+  resolve it against the cards or invent it **here, at plan price**
+  (`## Inventions register`), never at draft price.
 
 **The unfillable-field rule:** an engine card that can only be filled
 dishonestly (no real want, no friction, no flip, no cost) is a
@@ -694,24 +708,21 @@ without its clean review; run it after §5.4.
 ## 6. Handoff — ask-first (pipeline parts, author-locked 2026-10-14)
 
 Tell the author the plan is locked **and plan-gate-clean**, then **ask —
-never auto-invoke**: *"Render the chapter?"*
+never auto-invoke**: *"Write the chapter?"*
 
-- **Yes** → the **renderer** runs
-  (`.devin/skills/renderer/SKILL.md`): it renders every scene
-  surface to image-test granularity into `chapter-spec.md`, sweeps it
-  against canon + prior renders, writes durable detail back into
-  cards, and resolves/flags the New Elements' card debt — then it
-  asks *"Write the chapter?"* and hands plan + pack to the
-  chapter-writer (Step 0.5 asset & mechanic lock still applies — the
-  plan fixes direction, not props; the `## Scene Engines` +
-  `## Constants` sections **seed the writer's Step 0.9 `chapter-spec.md`**
-  — the writer confirms/refines the cards (ticks MANIFEST as beats
-  land), and escalates plan-vs-page conflicts to the author instead
-  of silently re-planning).
+- **Yes** → the **chapter-writer** runs
+  (`.devin/skills/chapter-writer/SKILL.md`) — its Step 0.5 asset &
+  mechanic lock applies: the spec fixes direction, not props; the
+  `## Scene Engines` + `## Constants` + the per-scene surface rows
+  (PAINT/BLOCKING/STATES/DISPLAYS — merged from the renderer
+  2026-11-10) **seed the writer's Step 0.9 `chapter-spec.md`** —
+  the writer confirms/refines the cards (ticks MANIFEST as beats
+  land), and escalates spec-vs-page conflicts to the author instead
+  of silently re-planning.
 - **Anything else** → stop and report state: chapter-spec.md is locked and
   plan-gate-clean at `work/chapters/ch-NNN/chapter-spec.md`; resume with
-  "render ch.N" (or "write ch.N" to skip the render pass). A
-  parked plan stays valid until the bible moves under it — stale
+  "write ch.N". A
+  parked spec stays valid until the bible moves under it — stale
   cards or a re-filed brief means re-run the plan-gate on the delta
   before drafting.
 

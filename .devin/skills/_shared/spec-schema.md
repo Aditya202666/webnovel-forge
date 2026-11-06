@@ -1,7 +1,7 @@
 # chapter-spec.md schema (extracted from chapter-planner 2026-11-10)
 
 The one output contract for the merged spec — planner writes it;
-renderer fills `## Surfaces`; writer renders it; plan-check / plan-gate /
+the planner's engine-cards carry the surface rows; writer renders them; plan-check / plan-gate /
 PIN_GATE / NAMING_GATE verify it. One schema, cited — never re-taught.
 
 ```markdown

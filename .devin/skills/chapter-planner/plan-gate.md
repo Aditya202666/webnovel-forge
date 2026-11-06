@@ -180,8 +180,7 @@ off dirty.
 
 ### Step 5 — Handoff
 
-Only a plan-gate-clean plan hands downstream (renderer →
-chapter-writer). The
+Only a plan-gate-clean plan hands downstream (chapter-writer). The
 `plan-review-*.md` / `plan-verify-*.md` files stay in the chapter
 folder as evidence — later checkers (chapter-gate, refiner) may read
 them to trace what the plan meant to deliver.

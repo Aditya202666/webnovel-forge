@@ -127,25 +127,23 @@ prose-window.md` (felt progression, sameness, dead bands, promised-not-felt,
 PROGRESSING/STALLING/DRIFTING). **Mandatory for the director's engines AND
 chapter-planner's Wave 0** — missing/stale blocks both.
 
-**Pipeline parts — the flow asks between stages (author-locked 2026-10-14):**
-five parts, no part auto-invokes the next:
+**Pipeline parts — the flow asks between stages (author-locked 2026-10-14;
+renderer folded into the planner's engine-cards 2026-11-10):**
+four parts, no part auto-invokes the next:
 
 1. **Direction** — director files `director-brief.md` → asks *"Plan the chapter?"*
 2. **Planning** — chapter-planner (waves → plan-gate) locks `chapter-spec.md`
-   → asks *"Render the chapter?"*
-3. **Rendering** — renderer renders every scene surface to image-test
-   granularity → `chapter-spec.md` → asks *"Write the chapter?"* (author waiver
-   may skip — `PACK: none (author-waived, W-NN)` in loads-used; the writer's
-   Step 0.5 flesh-check then stands at full weight)
-4. **Drafting** — chapter-writer drafts, self-revises, syncs → asks
+   (beats + engines + per-scene surface rows — PAINT/BLOCKING/STATES/DISPLAYS
+   now live in the engine cards) → asks *"Write the chapter?"*
+3. **Drafting** — chapter-writer drafts, self-revises, syncs → asks
    *"Run the chapter-gate?"*
-5. **Closeout** — gate → scorer → director, automatic → ends at the filed
+4. **Closeout** — gate → scorer → director, automatic → ends at the filed
    brief (Part 1's ask again).
 
 A "yes" invokes the next part; anything else **stops and reports state** with
-the resume line ("plan ch.N" / "render ch.N" / "write ch.N" / "gate ch.N"). A
+the resume line ("plan ch.N" / "write ch.N" / "gate ch.N"). A
 declined handoff never softens a requirement — the ask moves the *when*, never
-the *whether*. Internal gates (plan-gate, pack audit, checkers) run without
+the *whether*. Internal gates (plan-gate, checkers) run without
 asking; the same ask-rule binds the director's other zoom tiers (phase review
 → phase-planner, arc compass → arc-planner).
 
@@ -284,7 +282,7 @@ Every described entity must be granular enough that **every reader pictures
 the same image** — signature visual + exact spec + quality-tells. Below-bar =
 FAIL at any gate. **No silent waivers** — the skill MUST stop and re-ask
 explicitly. Criteria: `.devin/skills/_shared/image-test.md` — binds all
-creation skills, renderer, writer/planner, director, scorer, checkers.
+creation skills, writer/planner, director, scorer, checkers.
 
 ## The Freshness Rule & Universal Directives
 

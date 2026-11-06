@@ -60,7 +60,7 @@ rotating pairs, bleeds red when cut" passes.
   location-forge, city-planner, ability-forge, tech-forge,
   org-forge, character-planner, antagonist-forge, map-forge):
   below-bar description fails the entity's battery/lock-check.
-- **renderer:** the render pack IS the test's input — every
+- **chapter-planner:** the engine-cards' PAINT/BLOCKING rows are the test's input — every
   render-line it produces must pass the bar before the writer sees
   it; below-bar rows fail the pack audit (added 2026-10-14).
 - **chapter-writer / chapter-planner:** on-page description must

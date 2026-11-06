@@ -149,7 +149,7 @@ work/chapters/ch-X/      — EVERYTHING else lives here (author-locked
                            2026-10-03): only the .txt sits outside
   chapter-spec.md — THE spec (merged 2026-11-10 — was the plan /
                     chapter-spec.md `## Surfaces` / `## Engines`): planner's beats +
-                    dimensions + risk-register, the renderer's per-scene
+                    dimensions + risk-register, the spec's per-scene
                     surfaces, and the Step-0.9 `## Engines` declaration
                     (engine cards + CONSTANTS + TELL-POOLS appended by
                     the writer before drafting)

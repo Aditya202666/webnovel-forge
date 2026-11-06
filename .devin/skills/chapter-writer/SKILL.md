@@ -168,12 +168,9 @@ PLAN: locked plan at work/chapters/ch-NNN/chapter-spec.md — or
       manifest, no plan-gate).
       Planless drafting is the author's explicit waiver; it still runs
       Steps 0–5 in full and the director brief is NOT waivable.
-PACK: the renderer's surfaces at work/chapters/ch-NNN/chapter-spec.md
-      — the surface spec the draft renders (scene paint, render-lines,
-      blocking, channels, displays, states); "none (author-waived
-      <date>, W-NN)" when the render part was skipped — cited to
-      waivers.md like any waiver — then Step 0.5's
-      flesh-check stands at full weight.
+      (The spec's surface rows — PAINT/BLOCKING/STATES/DISPLAYS —
+      live inside its scene-engine cards; a planless draft has none,
+      so Step 0.5's flesh-check stands at full weight.)
 ```
 
 The `used-at` column records **load depth**, per the load-index tiers
@@ -446,7 +443,7 @@ chapter is the chain of engines, not one continuous pour.
 **The declaration is an artifact:** append the full engine declaration
 (every SCENE card + CONSTANTS + TELL-POOLS) as the `## Engines` section
 of `work/chapters/ch-NNN/chapter-spec.md` before drafting — appended,
-never over the planner's beats or the renderer's surfaces (merged
+never over the planner's beats or surfaces (merged
 2026-11-10 — was a standalone engines.md). The mechanical
 gate hard-fails a chapter whose spec carries no engine block, pipeline-integrity
 verifies MANIFEST coverage, and consistency-check audits the prose

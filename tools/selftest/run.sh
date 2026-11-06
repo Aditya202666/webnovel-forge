@@ -153,11 +153,11 @@ printf 'line one. The wall was cold again.\n' > "$chap"
 # (gate ch-003 from here on: ch-002/003 exist, so ch-001 would read as stale)
 printf 'WAIVER_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
 mkdir -p "$nov/work/chapters/ch-003"
-printf 'PACK: none (author-waived)\n' > "$nov/work/chapters/ch-003/loads-used"
+printf 'PLAN: none (author-waived)\n' > "$nov/work/chapters/ch-003/loads-used"
 out=$(gate_ch3); rc=$?
 { [ $rc -ne 0 ] && echo "$out" | grep -q 'waiver'; } && ok "uncited waiver FAILs" || bad "uncited author-waived passed"
 printf '# waivers\nW-01: pack skip ruled 2026-11-09\n' > "$nov/story-bible/waivers.md"
-printf 'PACK: none (author-waived, W-01)\n' > "$nov/work/chapters/ch-003/loads-used"
+printf 'PLAN: none (author-waived, W-01)\n' > "$nov/work/chapters/ch-003/loads-used"
 touch "$nov/story-bible/prose-window.md"   # shipped-file writes above made the window stale-by-mtime
 out=$(gate_ch3); rc=$?
 [ $rc -eq 0 ] && ok "cited W-NN waiver passes" || { bad "cited waiver still FAILs"; echo "$out" | tail -8 | sed 's/^/       /'; }
@@ -430,6 +430,21 @@ out=$(gate_ch3); rc=$?
   || { bad "pins-without-spec crashed or silently passed"; echo "$out" | tail -5 | sed 's/^/       /'; }
 rm -f "$nov/work/chapters/ch-003/writer-runlog.md" "$nov/work/chapters/ch-003/chapter-spec.md" \
       "$nov/work/chapters/ch-003/canon-pins.md" "$nov/work/tools/checks.local.conf"
+
+# 24b. PACK_GATE — a spec whose scene-cards carry no PAINT row FAILs
+#      (post-merge: the surface contract lives in the spec's engine-cards)
+printf 'PACK_GATE=1\n' > "$nov/work/tools/checks.local.conf"
+printf '# spec\n## Scene Engines\nSCENE 1 — the lane (Vern)\n  WANT: measure the breach\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
+out=$(gate_ch3)
+{ echo "$out" | grep -q 'no PAINT surface-rows'; } \
+  && ok "PAINT-less spec FAILs" \
+  || { bad "PAINT-less spec passed"; echo "$out" | grep -i 'paint\|pack' | sed 's/^/       /'; }
+printf '  PAINT: dusk light, cold flags\n' >> "$nov/work/chapters/ch-003/chapter-spec.md"
+out=$(gate_ch3); rc=$?
+{ [ $rc -eq 0 ]; } \
+  && ok "PAINT-carrying spec passes" \
+  || { bad "PAINT spec FAILs"; echo "$out" | tail -6 | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/chapter-spec.md" "$nov/work/tools/checks.local.conf"
 
 # 25. bible-merge — merged tracker layout + TRACKER_MAP resolution
 nov2="$tmp/novel2"

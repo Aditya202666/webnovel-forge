@@ -66,12 +66,10 @@ Read first — these decide which gates are armed:
   follow it to `templates/<name>/style.md`).
 - The target chapter's folder: `work/chapters/ch-NNN/` — chapter-spec.md
   (ONE merged spec — the plan + the Step 0.9 scene-engine
-  declarations + the renderer's `## Surfaces` spec; present when the
-  render part ran — its Touch-Manifest + sweep rows + inventions
-  table are the declared-vs-rendered evidence checkers diff against;
-  absent with no `PACK: none (author-waived, W-NN)` row in loads-used
-  = a finding — an uncited waiver row is itself a finding under
-  Waiver Discipline), writer-runlog.md, loads-used, **register-diff.md** (the
+  declarations incl. their PAINT/BLOCKING/STATES/DISPLAYS surface rows;
+  the `## Scene Engines` cards are the declared-vs-rendered evidence
+  checkers diff against — absent = a finding unless the chapter is
+  planless-waived `PLAN: none (author-waived, W-NN)` in loads-used), writer-runlog.md, loads-used, **register-diff.md** (the
   Re-read 6 corpus side-by-side — mandatory where style.md cites a
   reference text; missing = a finding, and it means every corpus-
   register claim in writer-runlog.md is unverified), **writer-runlog.md** (the

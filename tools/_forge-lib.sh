@@ -36,13 +36,12 @@ forge_template() {
 # spec_file <chdir> <kind> → the chapter's spec file.
 # Stage-B merge (2026-11-10) folded plan.md + render-pack.md + engines.md
 # into chapter-spec.md; chapters gated before the merge carry the trio.
-# kind: engines|pack|plan|any — per-kind fallback order; echoes the first
+# kind: engines|plan|any — per-kind fallback order; echoes the first
 # existing path (empty when none).
 spec_file() {
   local dir="$1" kind="${2:-any}" c
   case "$kind" in
     engines) c="chapter-spec.md engines.md" ;;
-    pack)    c="chapter-spec.md render-pack.md" ;;
     plan)    c="chapter-spec.md plan.md" ;;
     *)       c="chapter-spec.md plan.md render-pack.md engines.md" ;;
   esac

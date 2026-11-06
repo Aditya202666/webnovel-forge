@@ -43,9 +43,8 @@ cost_one() {
 
   # phase buckets — new-artifact names first, pre-merge names after /
   declare -A P
-  local plan_t render_t draft_t sync_t gate_t score_t dir_t brief_t
+  local plan_t draft_t sync_t gate_t score_t dir_t brief_t
   plan_t=($(span "$d/chapter-spec.md" "$d/plan.md" "$d/plan-notes.md" "$d/plan-self-audit.md" "$d"/plan-review-R*.md "$d"/plan-verify-R*.md "$d/plan-vs-draft-verify.md"))
-  render_t=($(span "$d/render-pack.md"))
   draft_t=($(span "$d/ch-"*.txt "$d/loads-used" "$d/conventions-ok" "$d/engines.md" "$d/writer-runlog.md" "$d/rereads.md" "$d/claims-ok" "$d/beats-ok" "$d/register-diff.md" "$d/notes.md" "$d/blind-pairs.md"))
   sync_t=($(span "$d/sync.md" "$d/bible-updates.md" "$d/summary.md"))
   gate_t=($(span "$d/audit/"*.md "$d/audit/"*.txt "$d/audit.md"))
@@ -57,7 +56,6 @@ cost_one() {
   printf "  %-12s %-10s %s\n" "phase" "span" "artifacts"
   printf "  %-12s %-10s %s\n" "direction" "$(fmt_span ${brief_t[0]} ${brief_t[1]})" "director-brief.md"
   printf "  %-12s %-10s %s\n" "planning" "$(fmt_span ${plan_t[0]} ${plan_t[1]})" "chapter-spec/plan + gate receipts"
-  printf "  %-12s %-10s %s\n" "render" "$(fmt_span ${render_t[0]} ${render_t[1]})" "render-pack"
   printf "  %-12s %-10s %s\n" "drafting" "$(fmt_span ${draft_t[0]} ${draft_t[1]})" "txt + loads + receipts + rereads"
   printf "  %-12s %-10s %s\n" "sync" "$(fmt_span ${sync_t[0]} ${sync_t[1]})" "sync/bible-updates/summary"
   printf "  %-12s %-10s %s\n" "gate" "$(fmt_span ${gate_t[0]} ${gate_t[1]})" "audit ledgers + rechecks"

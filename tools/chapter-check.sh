@@ -56,7 +56,7 @@ CLAIMS_GATE=0              # history claims need a .writer-runlog.md file
 BEATS_GATE=0               # compressed-action candidates need .beats-ok
 LOADS_GATE=0               # chapter needs a .loads-used log
 ENGINES_GATE=0             # chapter needs a chapter-spec.md scene-engine declaration (CE spec: reference-library/narrative/composition-engine.md)
-PACK_GATE=0                # chapter needs chapter-spec.md — or 'PACK: none (author-waived)' in loads-used (pre-drafter Step 6)
+PACK_GATE=0                # chapter-spec.md's scene-cards must carry PAINT surface-rows (the renderer folded into the planner 2026-11-10)
 MAIN_POV=''                # primary POV name — pronoun-attributed quotes outside *** blocks resolve to them
 REGDIFF_GATE=0             # chapter needs register-diff.md (writer Re-read 6 corpus artifact) when a corpus exists
 CORPUS_HINT='corpus|register-card'  # loads-used rows matching this count as corpus evidence (extend per-novel)
@@ -966,7 +966,7 @@ fi
 # chain bypassed: ch-005 PI-02, ch-006 PAYS-1).
 if [ "${DECL_GATE:-0}" -eq 1 ] && [ -f "$loadsfile" ]; then
   echo "-- Step-0 declaration fields:"
-  for fspec in "PRE-LOAD:PRE.?LOAD" "DIRECTION:DIRECTION:" "PAYS:PAYS:" "PACE:PACE:" "GROWTH:GROWTH:" "SHAPE:SHAPE:" "PLAN:PLAN:" "PACK:PACK:" "REPEAT-OFFENDERS:REPEAT.?OFFENDERS"; do
+  for fspec in "PRE-LOAD:PRE.?LOAD" "DIRECTION:DIRECTION:" "PAYS:PAYS:" "PACE:PACE:" "GROWTH:GROWTH:" "SHAPE:SHAPE:" "PLAN:PLAN:" "REPEAT-OFFENDERS:REPEAT.?OFFENDERS"; do
     fname="${fspec%%:*}"; fpat="${fspec#*:}"
     grep -qE "$fpat" "$loadsfile" || { echo "FAIL: loads-used missing $fname declaration"; pre_fail=1; }
   done
@@ -1611,13 +1611,12 @@ if [ "$ENGINES_GATE" -eq 1 ]; then
   fi
 fi
 if [ "${PACK_GATE:-0}" -eq 1 ]; then
-  packfile="$(spec_file "${f%.txt}" pack)" # pre-drafter Step 6 — the surface spec (render-pack.md pre-merge)
-  if [ -n "$packfile" ]; then
-    grep -qiE 'touch.?manifest' "$packfile" || { echo "FAIL: $packfile missing Touch-Manifest"; fail=1; }
-    grep -qE 'PAINT' "$packfile" || { echo "FAIL: $packfile missing scene PAINT sections"; fail=1; }
-    grep -qiE 'inventions' "$packfile" || echo "   ! $packfile missing Inventions table (advisory)"
-  elif ! grep -qiE 'PACK: *none *\(author-waived' "$loadsfile" 2>/dev/null; then
-    echo "FAIL: no surface spec (chapter-spec.md or render-pack.md) and no PACK waiver declared in loads-used — pre-drafter Step 6"; fail=1
+  # post-merge: the surface-contract lives in the spec's engine-cards.
+  # Only binds when a spec exists — a planless-waived chapter has none.
+  packfile="${f%.txt}/chapter-spec.md"
+  if [ -f "$packfile" ]; then
+    grep -qE 'PAINT:' "$packfile" || { echo "FAIL: chapter-spec.md's scene-cards carry no PAINT surface-rows — the spatial contract is empty"; fail=1; }
+    grep -qiE 'inventions register' "$packfile" || echo "   ! chapter-spec.md missing Inventions register (advisory)"
   fi
 fi
 if [ "$REGDIFF_GATE" -eq 1 ]; then

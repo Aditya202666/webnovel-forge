@@ -222,84 +222,11 @@ chapter's `audit.md` + `score.md` weakest-3 are in the writer
 stack it mirrors — plan-level recurrences (wrong constants, stale
 premises, unpinned mechanisms) get named in the plan's PRE-LOAD row.
 
-### `renderer` — Step 0 (the render-pass load — added 2026-10-14)
-
-ALWAYS — **FULL**: `work/chapters/ch-NNN/chapter-spec.md` (the locked plan —
-beat chain, engines, constants, interactions, displays, New Elements,
-Inventions register) · every entity card the chapter touches
-(resolved through `index/` — render blocks bind the pack) ·
-`canon-pins.md` (**touch-index** — the pin-set names what this chapter owns;
-verifier roles still open the source tracker when a row is load-bearing,
-never trust the pin itself) · `established-facts.md` · `narration-names.md` · `state-board.md` ·
-`calendar.md` + `timeline.md` · `checker-config.md` · `style.md` ·
-`contract.md` · `director-brief.md` (hard constraints + card
-implications)
-
-ALWAYS — **SKIM**: `ledger.md` (price benchmarks — supply-chain
-plausibility) · `characters/habits-and-tells.md` (speakers) ·
-`relationship-map.md` (on-page pairs) · `pov-map.md` ·
-`emotional-map.md` (recent rows — the residue the pack pre-stages) ·
-`chapter-pipeline.md` (this chapter's row) · `maps/` cells the beats
-touch · `materials-ledger.md` (depth manifest cross-check) ·
-`chapter-summaries/` last ~4 · the last chapter's `audit.md`
-+ `score.md` weakest-3 (**the surface repeat-offender watch** — a
-flagged render-line/simile/tell-channel is re-derived, never copied)
-
-ALWAYS — **PRIOR RENDERS (reader-model):** grep the last ~5 shipped
-`work/chapters/ch-*.txt` for every manifest entity's on-page details —
-rendered prose is reader-canon even where a card is silent.
-
-CONDITIONAL `MECHANICS`: `mechanics-ledger.md` (**FULL** —
-claim-ceilings bound every mechanics render) · every `powers/` card
-touched (**FULL**)
-
-CONDITIONAL `CORPUS`: `_register-card.md` (**FULL** — the register's
-surface devices pin the pack's CHANNELS/STAGING; the pack never
-writes prose but names the device each surface needs)
-
-CONDITIONAL `SPECS`: `relationships/<name>.md` voice specs +
-`characters/<name>.md` personality specs for every speaker /
-glimpse-owner (**FULL** for those characters)
-
-CONDITIONAL `MULTI-POV`: pov-cards for every head the pack renders —
-each `***` block is its own scene-pack through the owner's card
-(**FULL** for those POVs)
-
-RESOLVE: `reference-library/INDEX.md` → the shelves this chapter's
-domains touch (`sensory/`, `architecture/`, `terrain/`, `food/`,
-`economy/`, `materials/`…) — texture lifted, not invented.
-
-ALWAYS: `contract.md` (**the steering contract — every direction
-prescription names which tag/promise the chapter pays**) ·
-`state-board.md` · `chapter-summaries` (last ~5) ·
-`prose-window.md` (**mandatory — spawn the fresh-eyes reader first if
-missing/stale**) · `director-state.md` · `pending-ledger.md` ·
-`lookahead.md` · `direction-ledger.md` · `growth-ledger.md` ·
-`character-arcs.md` · `arcs/<arc>/character-growth.md` ·
-`arcs/trajectory.md` + `arcs/growth-trajectory.md` · `reveal-plan.md` ·
-`emotional-map.md` · `relationship-map.md` · `chapter-shapes.md` ·
-`calendar.md` + `timeline.md` · `progression-log.md` ·
-`foreshadowing.md` · `meta.md` + `blurb.md` · `materials-ledger.md`
-(its own per-span entity-depth inventory) · `world-threads.md` ·
-current arc/phase plan ·
-the latest `work/chapters/*/score.md` (+ `scores/phase-*.md` at phase
-boundaries) · `director-notes.md` (its own playbook) · `index/INDEX.md`
-
-CONDITIONAL `SPAN`: `card-audit.md` / `foundation-audit.md` /
-`design-gate.md` (added 2026-10-16 — the premise gate's verdict file;
-its fix-orders are director-owned work-orders) — its own
-filed audits, loaded when running audit-tier reviews
-
-CONDITIONAL `READER-SIGNAL` (added 2026-10-16 — if
-`story-bible/reader-signal.md` exists): the State read carries its
-trend rows — real-reader complaints/confusions/loves feed
-prescriptions; an open confusion row >2 chapters is clarity debt the
-brief must disposition.
-
-CONDITIONAL `SPAN` (**mandatory span cards**): every entity card the
-span touches — actual cards via `index/`, not audit verdicts
-
-CONDITIONAL `SYSTEM`/`MECHANICS`: the power span-cards per the span
+**PRIOR-RENDERS (folded from the retired renderer, 2026-11-10):** when a
+scene's PAINT/BLOCKING rows cover an already-rendered location/entity,
+grep the last ~5 shipped `work/chapters/ch-*.txt` for that entity's
+on-page details — rendered prose is reader-canon even where a card is
+silent; a surface-row that contradicts shipped paint is a drift-fault.
 
 ### `chapter-gate` — the gate's own load
 
@@ -387,7 +314,7 @@ ALWAYS: `style.md` · `chapter-pipeline.md` · `calendar.md` +
 (the registry the edit must not break — a swapped name-form is a
 registry fault the next gate misattributes to the draft) ·
 writer-runlog.md `## conventions` + `chapter-spec.md` (when they
-exist — the writer's naming/custody lock + the renderer's surface
+exist — the writer's naming/custody lock + the spec's surface rows
 spec; an edit that changes a declared surface re-verifies or updates
 the receipt in the same pass) · `edit-report.md`
 

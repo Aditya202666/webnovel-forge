@@ -105,7 +105,7 @@ When triggered, ask:
   the record survives even when the caution doesn't prevail.
 
 ### Step 10: Write the First Chapter
-- Route to chapter-planner → renderer → chapter-writer (the parts
+- Route to chapter-planner → chapter-writer (the parts
   ask at each boundary — "Render?" / "Write?")
 - Write the chapter following chapter-spec.md (the merged plan + surfaces)
 - Run the writer self-audit + four re-reads (chapter-writer Steps 4.5/5)

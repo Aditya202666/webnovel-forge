@@ -128,8 +128,9 @@ self-audit evaporated — a finding in the same class as a missing
 loads-used.
 
 ### H4.4 — chapter-spec.md (added 2026-10-14 — the render part)
-`chapter-spec.md` exists when the renderer ran — or loads-used
-carries `PACK: none (author-waived <date>)`. When present:
+`chapter-spec.md` carries the scene-engine cards incl. their
+surface rows (PAINT/BLOCKING/STATES — the renderer folded into the
+planner 2026-11-10). When present:
 - **Touch-Manifest coverage** — every entity the prose touches
   appears in the manifest with a provenance tag; an on-page entity
   absent from the manifest = a surface that skipped the canon sweep.

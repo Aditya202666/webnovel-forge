@@ -88,7 +88,7 @@ marked recommendation, and the worst move; **the author decides**.
 |---
 
 ---|---------|--------|-------------|
-| **chapter** | auto — every post-gate sync | next-chapter brief | chapter-planner Wave 0 · renderer Step 0 (hard constraints + card implications bind the render pack) |
+| **chapter** | auto — every post-gate sync | next-chapter brief | chapter-planner Wave 0 (hard constraints + card implications bind the spec) |
 | **phase** | auto — next chapter crosses a phase edge; **and before phase-planner opens any phase's waves** | phase review + slot-map | phase-planner (mandatory opening position) + boundary chapter's brief |
 | **arc** | auto — after arc closure gate (arc-planner Step 5) | arc compass: the next arc's job | arc-planner (whole-arc plan) |
 | **novel** — the person-ladder | auto — before arc-1's compass (rides the foundation window); re-verified at every arc compass | `arcs/growth-trajectory.md` — who the MC becomes across the book | every arc compass (confirms its rung, never invents) |

@@ -210,12 +210,10 @@ gates still pass:
   and established-facts silently. The edit-report lists the trackers
   re-checked.
 - **surface-spec rule (added 2026-10-14 — was render-pack):** where `chapter-spec.md`
-  exists, an edit that changes a declared surface (a render-line,
-  a prop state, a blocking detail) either keeps the pack true or
-  flags the pack-vs-prose drift for the gate — the pack is the
-  spec's record; stale rows are drift, not history. On pre-pack
-  chapters, `PACK: none (author-waived, W-NN)` in loads-used satisfies the
-  armed PACK_GATE.
+  exists, an edit that changes a declared surface (a PAINT row,
+  a prop state, a BLOCKING detail) either keeps the spec true or
+  flags the spec-vs-prose drift for the gate — the spec's surface
+  rows are the record; stale rows are drift, not history.
 - **writer-runlog.md check-log updated** — the fix + re-check results append
   to the chapter's audit trail.
 - **Gates receipt in edit-report.md (added 2026-11-09):** the report's

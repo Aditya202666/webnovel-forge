@@ -186,7 +186,6 @@ Each option maps to a procedure. All forges live in sibling skill files
 | Arc (plan) | `.devin/skills/arc-planner/SKILL.md` — Pass A skeleton → phase-planner → Pass B breakdown |
 | Phases | `.devin/skills/phase-planner/SKILL.md` |
 | Chapter plan | `.devin/skills/chapter-planner/SKILL.md` — includes the **plan-gate** (§5.5, mandatory hostile review before handoff) |
-| Chapter render (render pass — surfaces at image-test granularity, canon-swept, card write-back) | `.devin/skills/renderer/SKILL.md` |
 | Sentient item (a will, an agenda) | item-forge **+ personality-forge + voice-forge** — the mind half is an NPC, never a prop |
 | Powered construct that acts (golem, ward-tower) | creature-forge if it has a body + behavior; ability-forge structure card if a fixed function — ambiguous cases get BOTH cards linked, never neither |
 | Recurring non-sentient creature (mount, pet) | creature-forge + registration in state-board/character-arcs indexes (trackers key on `characters/`; a recurring creature must be findable there) |
@@ -313,7 +312,6 @@ If the author describes what they want instead of picking from the menu, interpr
 - "what happens next" / "plan the story" → Arc (plan)
 - "break the arc into phases" / "arc phases" / "phase plan" → Phases
 - "plan the chapter" / "chapter options" / "what should happen in this chapter" → Chapter plan
-- "render" / "render the chapter" / "dress the scenes" / "detail pass" / "render pack" / "renderer" → Chapter render
 - "what next" / "what should the next chapter be" / "best direction" / "director" / "pacing advice" / "when do we add a character" / "is the arc on track" → Story direction (runs automatically before every chapter plan anyway)
 - "plan a character" / "base character" / "character baseline" / "design the MC" / "new character plan" → Character plan
 - "get this ready to post" / "upload" / "publish chapter" → publish-prep MODE B
@@ -518,20 +516,20 @@ Category map (which skills lean on which shelves):
 
 | Library shelf | Primary consumers |
 |---|---|
-| creatures/, flora/ | creature-forge, chapter-writer, renderer |
-| power-systems/ | ability-forge, progression-tracker, chapter-writer, renderer (ability render-shapes) |
-| weapons/, armor-gear/, items/, materials/ | item-forge, action-forge, character-planner, renderer |
-| architecture/, settlements/ | location-forge, city-planner, map-forge, renderer (space geometry) |
-| economy/, organizations/ | org-forge, city-planner, renderer (supply-chain plausibility) |
-| characters/, emotions/, culture/, language/ | character-planner, personality-forge, relationship-forge, voice-forge, style-builder, chapter-writer, dialogue-check, renderer (channels/tells) |
+| creatures/, flora/ | creature-forge, chapter-writer |
+| power-systems/ | ability-forge, progression-tracker, chapter-writer |
+| weapons/, armor-gear/, items/, materials/ | item-forge, action-forge, character-planner |
+| architecture/, settlements/ | location-forge, city-planner, map-forge |
+| economy/, organizations/ | org-forge, city-planner |
+| characters/, emotions/, culture/, language/ | character-planner, personality-forge, relationship-forge, voice-forge, style-builder, chapter-writer, dialogue-check |
 | world-mechanics/ | calendar-forge, map-forge, tech-forge, chapter-writer (timeskip module) |
-| sensory/, food/, alchemy/ | chapter-writer, location-forge, nitpicker, **renderer** (the pack's primary texture source) |
+| sensory/, food/, alchemy/ | chapter-writer, location-forge, nitpicker (the scene-cards' primary texture source) |
 | lore/ | theme-forge, world-forge |
 | narrative/ | chapter-planner, chapter-writer, arc-planner, phase-planner, series-planner, story-health, consistency-check (the mechanics shelf — scene/sequel, PITQ, promise-ledger, psychic distance) |
 | prose-craft/ | chapter-writer, nitpicker, refiner, style-builder (line-level readability rules) |
 | relationships/ | relationship-forge, personality-forge, chapter-planner (relational-planning wave), chapter-writer |
 | scenes/ | chapter-planner, chapter-writer, action-forge |
-| terrain/, views/ | location-forge, map-forge, chapter-writer, renderer (distance-view) |
+| terrain/, views/ | location-forge, map-forge, chapter-writer |
 
 **Stocking rule:** when a session produces reusable reference-grade detail (a real
 price table, a bestiary entry), it may be written to the library — add the INDEX.md
@@ -594,12 +592,12 @@ formats (a printed copy here drifts from the scaffold).
 After each forge completes, suggest the next logical step. Present 2-3 options and let the author choose.
 
 **Pipeline parts (author-locked 2026-10-14):** the chapter pipeline runs in
-five parts — Direction (story-director) → Planning (chapter-planner) →
-Rendering (renderer) → Drafting (chapter-writer + post-sync) →
+four parts — Direction (story-director) → Planning (chapter-planner) →
+Drafting (chapter-writer + post-sync) →
 Closeout (chapter-gate → story-scorer → story-director). No part
-auto-invokes the next: Direction, Planning, Rendering, and Drafting
-each end by *asking* the author ("Plan the chapter?" / "Render the
-chapter?" / "Write the chapter?" / "Run the chapter-gate?"); only Closeout
+auto-invokes the next: Direction, Planning, and Drafting
+each end by *asking* the author ("Plan the chapter?" /
+"Write the chapter?" / "Run the chapter-gate?"); only Closeout
 chains internally (gate → scorer → director) and it ends at the filed
 brief — which is the Direction part's ask again. A declined handoff stops
 the run and reports state + the resume line; the ask moves the *when*,
@@ -629,9 +627,8 @@ never the *whether* (an ungated chapter is undelivered, not shipped).
 | world-forge | org-forge | "Create organizations for this world?" |
 | world-forge | theme-forge | "Define the themes for this world?" |
 | story-director | chapter-planner | "Plan the chapter from the filed brief?" — ask-first (pipeline parts); decline → stop, report state |
-| chapter-planner | renderer | "Render the chapter (render pack)?" — ask-first; decline → stop, report state |
 | chapter-planner | item-forge | "Create an item the plan's New Elements flagged?" |
-| renderer | chapter-writer | "Write the chapter from the render pack?" — ask-first; decline → stop, report state + `write ch.N` |
+| chapter-planner | chapter-writer | "Write the chapter?" — ask-first (pipeline parts); decline → stop, report state + `write ch.N` |
 | chapter-writer | chapter-gate | "Run the chapter-gate?" — ask-first (pipeline parts); the gate stays mandatory before the chapter counts as delivered — decline → stop, report state + `gate ch.N` |
 | chapter-gate | story-scorer → story-director | auto inside the Closeout part (score.md → next brief) — the chain ends at the filed brief; the planner is the next ask, not the next step |
 | chapter-editor | chapter-gate | "Re-run the gate after edits?" (mandatory) |
