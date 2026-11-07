@@ -126,6 +126,16 @@ finding-count is the metric, not the checklist's length.
 
 ## Step 2 — Fan-out (independent hostile subagents)
 
+**The check-bundle (v2.0, 2026-11-11):** before the fan-out, the
+gate-runner emits `work/chapters/ch-NNN/check-bundle.md` — the pinned
+load manifest: chapter-spec.md + canon-pins.md + the draft + the armed
+config rows + the prior chapter's `audit.md` tail + the tracker
+sections the spec's `## touched-files` row names. Each checker loads
+the bundle's set and **resolves-on-cite** — a thin pin opens the owning
+tracker section (cited in its ledger); the full ledgers are never
+pre-loaded whole. A starving-bundle pattern (repeated resolves past the
+manifest) is itself a ledger row — the bundle under-delivered.
+
 Spawn one subagent per checker **role** — consistency-check,
 prose-integrity, pipeline-integrity. They run in parallel and **never
 see each other's findings** — disagreement between checkers is signal,
@@ -141,7 +151,7 @@ gate-runner's suspicions or other checkers' output):
 | Checker | Finds-file | Hunts |
 |---------|-----------|-------|
 | consistency-check | `audit/consistency.md` | bible/tracker/claims-vs-page, clocks, quantities, registry-name leaks, knowledge limits, corpus register drift — **re-derive, don't trust**: open the corpus itself and set ≥3 draft lines beside it; the writer's register-diff.md is an allegation to spot-check, not evidence (CE-1/2/3/7/12/14 engine-fidelity — prose vs chapter-spec.md); **edge-state legality when a named edge-event runs** (RT-§ — bond promoted without credit, repaired edge missing its scar/flag, a betrayal species firing outside its preconditions) |
-| prose-integrity | `audit/nitpick.md` + `audit/dialogue.md` + `audit/emotion.md` | ONE hostile close-reader running the nitpicker → dialogue-check → emotion-check passes in order (`.devin/skills/prose-integrity/SKILL.md`; the three checker SKILL.mds remain the canonical hunt specs): line-level faults + CE-4/6/9/10/11/13/16 + LC/PC/SC/CM hunts · voice fingerprints/never-words/subtext/agenda-collision/unsaid/delivery/humor-lane · depth/goal/age/POV-register/variety/restraint axes + intensity floor + body-channel sourcing + CE-5/8/15 landing + edge-event landing rules. **Report-only in gate mode** — files all three ledgers (merged 2026-11-09: 53 combined FIXEDs in 7 chapters prove the hunts; three contexts did not add protection — checker independence vs the *writer* is what matters) |
+| prose-integrity | `audit/nitpick.md` + `audit/dialogue.md` + `audit/emotion.md` | ONE hostile close-reader running the nitpicker → dialogue-check → emotion-check passes in order (`.devin/skills/prose-integrity/SKILL.md`; the three checker SKILL.mds remain the canonical hunt specs): line-level faults + CE-4/6/9/10/11/13/16 + LC/PC/SC/CM hunts · voice fingerprints/never-words/subtext/agenda-collision/unsaid/delivery/humor-lane · depth/goal/age/POV-register/variety/restraint axes + intensity floor + body-channel sourcing + CE-5/8/15 landing + edge-event landing rules + **pull-manifest delivery (v2.0):** every `## Pull manifest` row in the spec → landed / cut-dispositioned — a pull declared-but-not-landed is a finding (conformance to the pull-plan; felt-success stays with the scorer/window/author, never this row). **Report-only in gate mode** — files all three ledgers (merged 2026-11-09: 53 combined FIXEDs in 7 chapters prove the hunts; three contexts did not add protection — checker independence vs the *writer* is what matters) |
 | pipeline-integrity | `audit/pipeline.md` | procedure: `.devin/skills/pipeline-integrity/SKILL.md` — loads-used vs claimed loads (incl. **corpus rows — a REGISTER LOAD claim with no corpus file in loads-used = the load never ran**; **director-brief + PLAN line present**), writer-runlog.md completeness (every mechanical history-claim row present, every quote verbatim-real — C-10's phantom-quote fault), `## beats` receipt existence, **chapter-spec.md presence + MANIFEST coverage + CONSTANTS block declared, register-diff.md presence + ≥3 verdict pairs**, sync-stamp rows actually in trackers, **audit completeness (every mandatory checker has a `## <c>` section in audit.md or an audit/<c>.md file — H7), battery-status of every entity card the chapter touches** |
 
 Conditional subagents:
@@ -229,7 +239,23 @@ echo/tic/naming-drift no diff-window catches (ch-010's L114 doubled-
 subject shipped exactly this way). A fix that fails draft-check gets
 re-fixed here — it does not reach the recheck.
 
+**Scorer concurrency (v2.0, 2026-11-11):** when the post-fix sweep
+returns clean, spawn the story-scorer **concurrently** with the
+recheck — it reads the fixed text while the re-hunt runs; its wall-time
+hides inside the recheck's instead of stacking after it. Recheck edits
+beyond fix-regions (the >30% rule) → re-score; edits inside them →
+score.md carries `score-basis: ±N lines` (the scored text predates the
+local fix by that window — honest basis, not a re-run).
+
 ## Step 5 — Recheck loop (mandatory, non-negotiable)
+
+**Findings-proportional depth (v2.0, 2026-11-11):** when the tally
+carried ≤15 findings AND every `FIXED` row is mechanical-enumerable,
+the recheck runs in the **gate-runner's own context** — same three
+steps below, no cold spawn (the fix-region re-hunt still runs in full;
+the gate-runner isn't the fixer). >15 findings, or any canon/semantic
+class in play → a cold recheck subagent, same steps. A mechanical-
+sweep-only recheck never happens while unfixed rows stand.
 
 After fixes:
 
@@ -254,6 +280,14 @@ After fixes:
 Loop until a full pass produces **zero new findings and zero
 regressions**. Cap at 3 iterations — if the chapter still isn't clean,
 stop and escalate to the author with the remaining rows.
+
+**Severity floor (v2.0, 2026-11-11):** at the cap, surviving rows
+carrying no canon/consistency/hard-gate/engine class — line-level
+micros only — escalate as **`SHIPS-WITH-RESIDUE`**: every row logged
+in the ledger, each a waiver-candidate, the author rules ship-or-fix.
+Canon/broken-class survivors escalate `NEEDS REVISION` as before.
+(ch-010 spent its cap-3 on micros — the loop had no "these don't
+block" tier.)
 
 ## Step 6 — Deliver the consolidated report
 
@@ -281,11 +315,11 @@ keeps re-missing the same axis.
 
 ## Step 7 — Handoff (auto, locked 2026-10-08; scorer inserted 2026-10-08)
 
-When the chapter counts as done (clean recheck), the chain runs in
-order:
+When the chapter counts as done (clean recheck), the chain completes —
+the scorer already spawned at fix-clean (Step 4's v2.0 concurrency):
 
-1. **story-scorer** (`.devin/skills/story-scorer/SKILL.md`) — a
-   fresh-eyes subagent reads the whole chapter and files
+1. **story-scorer** (`.devin/skills/story-scorer/SKILL.md`) — the
+   concurrent subagent files
    `work/chapters/ch-NNN/score.md` (the /100 judgement + weakest-3);
    at a phase close it also runs phase mode
    (`story-bible/scores/phase-NN.md`). The gate asked "is it broken" —
@@ -294,7 +328,9 @@ order:
    `<!-- KEY -->` footer in `blind-pairs.md`, score the scorer's
    pair-verdicts against it, and append `BLIND: draft won N/M —
    <classes lost>` to score.md's Calibration block + a row in
-   `story-bible/scores/first-pass-log.md`. Corpus-side wins carry
+   `story-bible/scores/first-pass-log.md` — plus `score-basis: ±N
+   lines` when the recheck edited text after the scorer's read (v2.0).
+   Corpus-side wins carry
    LOSS-ITEMIZATION-style rows naming what the corpus passage did
    that ours didn't.
 2. **story-director** (`.devin/skills/story-director/SKILL.md`) —
