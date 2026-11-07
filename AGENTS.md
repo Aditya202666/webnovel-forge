@@ -176,10 +176,11 @@ cannot contradict the chronology.
 Planner skills present options **incrementally in chat** — one dimension per
 wave, 3–5 options each; the author picks/mixes/modifies per wave; every wave
 carries a marked recommendation. Assemble the full result in chat for
-confirmation, then lock to the bible. (Chapter-planner: spine + beat-chain +
-engines stay per-wave; the ~17 chapter-dimension waves bundle into two
-option-table passes — the bundled rows each still carry the planner's
-recommendation.)
+confirmation, then lock to the bible. (Chapter-planner v2.0: the whole
+spine + both dimension bundles present as ONE decision-table — every
+row carries options + the planner's recommendation; a row unbundles on
+author demand. The hostile plan-review spawns at presentation and reads
+while the author picks.)
 
 **The choice advisory (author-locked 2026-10-16; batched 2026-11-10):** every
 locked plan/card/phase/arc/series artifact carries ONE `ADVISORY:` block from
@@ -205,10 +206,13 @@ agenda-toward + one unsaid topic) — keystone pairs get the full Dyad Spec via
 relationship-forge; personality-forge runs first for med+ characters.
 
 **Chapter-planner specifics:** Wave 0 loads owed beats / opening-from /
-must-nots → shape → anchor → beat-by-beat chain (therefore/but/meanwhile
-connectors, never and-then) → Engine Pass (every scene's engine card filled;
-unfillable = plan-gap) → Constants pinned → the two dimension bundles →
-`chapter-spec.md`. A wave touching an undefined mechanism stops and fleshes it
+must-nots → derive the spine in order: shape → anchor → beat-by-beat
+chain (therefore/but/meanwhile connectors, never and-then) → Engine
+Pass (every scene's engine card filled; unfillable = plan-gap) →
+Constants pinned → the two dimension bundles → candidate `chapter-spec.md`
+(STATUS: presented) → ONE decision-table + concurrent hostile review →
+pick-deltas + dispositions in one pass → verify → `STATUS: locked`. A wave
+touching an undefined mechanism stops and fleshes it
 out first. **The plan-gate is mandatory (author-locked 2026-10-05):** hostile
 review → disposition → verify loop before a locked plan hands downstream;
 edits after the gate re-run the gate on the delta. Planless drafting still

@@ -120,6 +120,16 @@ fi
 # ── 4. risk-register section ─────────────────────────────────────────────
 grep -qiE '^#{1,3}.*\brisk' "$f" || { echo "PLAN-CHECK: no risk-register section — the plan's own risk surface is unpinned"; fail=1; }
 
+# ── 4b. spec-size advisory (v2.0) — the spec is the writer's top-attention
+# context + every checker's diff-source; ch-011 measured 56KB vs 23KB
+# prose. Advisory only — over the budget the planner declares why.
+kb=$(( $(wc -c < "$f") / 1024 ))
+[ "$kb" -gt 35 ] && echo "   ! advisory: chapter-spec.md ${kb}KB > 35KB budget — compress Constants to derived tables / cap surface rows"
+
+# ── 4c. pull-manifest section (v2.0) — the declared pull-ledger the gate
+# diffs declared-vs-rendered; absent = the chapter ships unaudited intent.
+grep -qiE '^#{1,3}.*\bpull manifest' "$f" || echo "   ! advisory: no Pull manifest section — the chapter's pull intent is undeclared"
+
 # ── 5. --verify-fixes <receipt.md> — mechanical fix-row verification ─────
 # After dispositions land, the FIXED rows' quoted claims are greppable:
 # an "after"-string must resolve in chapter-spec.md, a "before"-string

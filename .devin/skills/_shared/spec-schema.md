@@ -7,6 +7,9 @@ PIN_GATE / NAMING_GATE verify it. One schema, cited — never re-taught.
 ```markdown
 # Chapter [N] Plan
 **world-threads:** <threads surfaced this chapter — or `none — <reason>`> — LOCKED [date]
+**STATUS:** presented | locked  *(v2.0 — the spec writes at `presented`
+for the decision-table + concurrent hostile review; `locked` only
+after pick-deltas + dispositions + verify land clean)*
 **SPEC:** chapter-planner as of <YYYY-MM-DD>  *(the skill-version the plan
 was built against — post-dated rules read as not-yet-required, never violations)*
 **PRE-LOAD:** <literal file list the planner actually opened — director-brief,
@@ -85,6 +88,15 @@ beat with no edge-emotion chosen is a beat that will render generic.]
 - Mid-chapter: [beat # — what the reader is paid — type (advancement / win /
   reveal / set-piece / candy)]
 - Ending hook: [from Ending — its own payoff]
+
+## Pull manifest
+[added 2026-11-11 (v2.0) — the chapter's declared pull-ledger, derived
+from the QUESTION fields + payoff rows + withhold map, NOT new design:
+| row | what the reader holds | opens beat | pays beat | landed-by |
+Each open-question raised, each payment promised, the [P+] delta, the
+hook owed. The gate diffs declared-vs-rendered: a pull declared but not
+landed is a finding (conformance to the pull-plan — felt-success stays
+with the scorer/window/author, never the gate).]
 
 ## New Elements
 [name — kind — needs card at [depth]? yes/no]

@@ -27,6 +27,12 @@ Spawn a **read-only subagent that never saw the planning session**.
 review audits "the plan + its self-audit"; a review that cites a
 not-yet-filed self-audit is a flag (the audit's content ran but its
 receipt landed late — same class as ch-008's substitution, milder).
+**v2.0 overlap (2026-11-11):** the review spawns at decision-table
+presentation on the `STATUS: presented` spec — it reads while the
+author picks; the author's pick-deltas and the review's findings
+disposit in ONE fix pass (a pick-delta gets the same stale-string +
+knock-on sweep as a fix). The spec locks only after dispositions +
+verify land clean.
 It reads `chapter-spec.md` + `canon-pins.md` (the artifact it
 audits) + **the full load-set the draft will use** —
 the writer's pre-chapter load scoped to what this chapter touches:

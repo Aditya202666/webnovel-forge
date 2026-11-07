@@ -1,12 +1,12 @@
 ---
 name: chapter-planner
 description: >
-  Plan the next chapter before writing it — incremental chat waves: anchor first,
-  then a beat-by-beat chain (who → where → talk/move/act/react/reveal/describe →
-  result → then-what), then two bundled dimension passes (on-page surface /
-  texture & structure) — 5 options per wave/row,
-  author picks per wave or bundle, then assemble + lock the plan and ask before
-  the chapter-writer runs (pipeline parts — never auto-invokes).
+  Plan the next chapter before writing it — the planner derives the spine
+  (shape → anchor → beat chain → engines) and presents ONE batched
+  decision-table (every row carries options + a marked recommendation;
+  author picks/edits/rebuilds) while the hostile plan-review runs
+  concurrently — then locks chapter-spec.md and asks before the
+  chapter-writer runs (pipeline parts — never auto-invokes).
   Use for "plan chapter", "chapter plan", "chapter options", "plan the next chapter",
   "chapter planner", "what should happen in this chapter".
 ---
@@ -61,7 +61,7 @@ description: >
   a stall can't absorb a bank run), the organ systems are the
 > chapter's machinery, and the failure modes are plan-gaps.
 
-# Chapter Planner: Context → Waves → Lock → Write
+# Chapter Planner: Context → Derive → Table → Lock → Write
 
 > **The image test (author-locked 2026-10-13 — hard bar, no silent
 > waivers; waiving needs an explicit author reconfirmation, never
@@ -97,14 +97,14 @@ description: >
 > **Novel root:** all `story-bible/`, `work/`, and `exports/` paths are relative to the
 > active novel in `novels/<slug>/` (pointer: `webnovel-forge/.active-novel`).
 
-Plans the chapter that's about to be written. Works **incrementally in chat** —
-one dimension per wave on the spine (shape, anchor, beat chain, engines),
-5 options per wave, **a marked recommendation per wave** (the planner's
-pick + one line of why), author picks before the next wave — then **two
-bundled dimension passes** (on-page surface / texture & structure, one
-option-table each) — then assembles the picks into a locked plan and
-asks before the chapter-writer runs (pipeline parts — author-locked
-2026-10-14).
+Plans the chapter that's about to be written. The planner **derives the
+spine itself** (shape → anchor → beat chain → engine pass — the §3 rules
+bind every decision) and presents **ONE batched decision-table** — every
+row carrying options and **a marked recommendation**. The author
+picks/edits/rebuilds in one interaction while the hostile plan-review
+runs concurrently (v2.0, 2026-11-11 — the ~15min cold context hides
+inside the author's decision latency), then locks the plan and asks
+before the chapter-writer runs (pipeline parts — author-locked 2026-10-14).
 
 This sits between the arc/phase plans and the draft: arc → phases → **chapter plan** →
 prose. A chapter written from a locked plan needs fewer revision rounds because the
@@ -114,15 +114,17 @@ direction was decided before a word of prose existed.
 
 ```
 Load chapter context (pre-chapter load + pipeline obligations)
-  → present the frame (what this chapter owes — not an option wave)
-  → run the spine waves (one dimension each, 5 options, pick before next)
-  → run the two bundled dimension passes (surface A + texture B, one
-    option-table each)
-  → assemble → whole-plan review (weaknesses + adjustments)
-  → confirm the merged shape in one chat paragraph
-  → lock → write work/chapters/ch-NNN/chapter-spec.md
-  → THE PLAN GATE (mandatory — hostile fresh-eyes review →
-    disposition → verify loop, capped at 3 iterations)
+  → present the frame (what this chapter owes — not an option table)
+  → derive the spine in order (shape → anchor → beat chain → engine
+    pass → constants → dimension bundles — §3's rules bind each)
+  → write the candidate spec (STATUS: presented) + §5.4 self-audit
+    + canon-pins.md + plan-check clean
+  → present ONE decision-table (all rows, options + recommendations)
+    AND spawn the §5.5 hostile review concurrently — it reads while
+    the author picks
+  → apply pick-deltas + disposition findings in one fix pass → verify
+    (mechanical; one cold round only on load-bearing fixes)
+  → lock (STATUS: locked)
   → ASK "Write the chapter?" (pipeline parts — never auto-invoke)
   → on yes: chapter-writer (chapter-spec.md + canon-pins.md)
 ```
@@ -186,24 +188,19 @@ binds the writer/checkers downstream, never the producer):
   post-revision state — position continuity (who was where, in what
   state) must trace to the text, not the tracker (ch-003 R1 M1: the
   plan anchored on a close the shipped text had revised away)
-- **Latest story-health report** — its Top 3 Priorities and flagged issues feed
-  Wave 0's owed-beats list; the report's recommendations nominate shapes and
-  beat-types (e.g., "rest chapter needed" → quiet/domestic shape; "thread going
-  stale" → a touch owed this chapter). If no report exists yet, run story-health
-  as part of this load.
+- **Latest story-health report** — its Top 3 Priorities feed Wave 0's
+  owed-beats; recommendations nominate shapes/beat-types. Missing → run
+  story-health as part of this load.
 - **story-bible/prose-window.md (mandatory — author-locked 2026-10-09):**
   the hostile fresh-eyes read of the last ~5–10 shipped chapters'
-  ACTUAL prose — felt progression, per-character felt reads,
-  sameness, genre-stock flags, dead bands, promised-not-felt,
-  register flatness, carried pressure. Its flags
-  land in the frame as owed-beats/constraints: a STALLING or DRIFTING
-  verdict is Wave 0 evidence that must be dispositioned (which beat
-  unstucks it), dead bands and sameness flags constrain Wave 0.5's
-  shape pick and the beat-class variety rule, and carried-pressure
-  rows name what the opening must acknowledge. **If the file is
-  missing or its window doesn't cover the last shipped chapter, STOP —
-  run story-director first** (its Step 0.5 owns the refresh); never
-  wave on a stale window.
+  ACTUAL prose — felt progression, per-character felt reads, sameness,
+  genre-stock flags, dead bands, promised-not-felt, register flatness,
+  carried pressure. Its flags land in the frame as owed-beats/
+  constraints: a STALLING or DRIFTING verdict is Wave 0 evidence that
+  must be dispositioned, dead-band/sameness flags constrain the shape
+  row and the beat-class variety rule, carried-pressure rows name what
+  the opening must acknowledge. **Missing or stale window → STOP — run
+  story-director first** (its Step 0.5 owns the refresh).
 
 ## 2. Present the Frame (Wave 0 — not an option)
 
@@ -212,40 +209,34 @@ Before any options, state the frame in chat — briefly:
 - **This chapter owes:** pipeline beats, threads due, cadence obligations
 - **Opens from:** last chapter's closing emotion/state
 - **Must not:** reveal-plan locks, phase boundaries, canon constraints
-- **Material audit (added 2026-10-09 — the planner's veto):** before
-  waving, run the missing-material table from
-  `design/editorial-diagnosis.md` §2 against the frame: does this
-  chapter carry a colliding want, an opposition with a move, a second
-  thread or counterweight, a closing door? If the brief's verdict was
-  **INSUFFICIENT-MATERIAL or WIPE** (the two blocking verdicts — quote
-  it verbatim from the brief's verdict section), its commissions must
-  have landed first — verified against the actual cards/files, not the
-  brief's word for it —
-  if they haven't, or if the audit finds the chapter can't be good
-  with the material on hand, **STOP and escalate to story-director**
-  (or ask the author) rather than waving on sand. A plan built on
-  insufficient material is a competent corpse — the planner's job is
-  to say so before the beats start, not after.
+- **Material audit (added 2026-10-09 — the planner's veto):** run the
+  missing-material table from `design/editorial-diagnosis.md` §2
+  against the frame: does this chapter carry a colliding want, an
+  opposition with a move, a second thread or counterweight, a closing
+  door? A brief verdict of **INSUFFICIENT-MATERIAL or WIPE** (quote it
+  verbatim) means its commissions must have landed first — verified
+  against the actual cards/files, not the brief's word. If they
+  haven't, or the audit finds the chapter can't be good with the
+  material on hand, **STOP and escalate to story-director** (or ask the
+  author) rather than waving on sand.
 
-Then begin the waves.
+Then derive the spine.
 
 ## 2.5. Wave 0.5 — Chapter Shape (mandatory, before the anchor)
 
-The chapter's *skeleton* is chosen before its beats. Present **3–5 shape
-options** — each a different macro-form (from `chapter-shapes.md`'s
-vocabulary or invented for the occasion) — each named with what it does to
-pacing and emotion, and **what content-types it invites**. Check the shape
-log first: never the same macro-shape twice running, never the same
-opening or closing skeleton three running — and mark which option best
-delivers this chapter's owed beats.
+The chapter's *skeleton* is chosen before its beats. The shape row
+offers **3–5 options** — different macro-forms (from
+`chapter-shapes.md`'s vocabulary or invented), each named with its
+pacing/emotion effect and **what content-types it invites**. Check the
+shape log first: never the same macro-shape twice running, never the
+same opening or closing skeleton three running — and mark which option
+best delivers this chapter's owed beats.
 
-**Also read the coverage ledger** (same file, second table): every row
-marked `OWED` / `thin` / `distant` is a nomination — territory the book
-should have covered by now and hasn't (world-building, the city, the
-system, downtime, joy, cost, a non-POV's ground…). Surface the overdue
-list *with* the shape options — the recommended shape must pay
-down the most-overdue territory. `drip` rows nominate only when their
-reveal-plan moment is scheduled.
+**Also read the coverage ledger** (same file, second table): `OWED` /
+`thin` / `distant` rows are nominations — territory the book should
+have covered by now. Surface them with the shape row — the recommended
+shape pays down the most-overdue territory; `drip` rows nominate only
+when their reveal-plan moment is scheduled.
 
 **SHAPE declaration is mandatory in the finished plan (author-locked
 2026-09-26):** chapter-spec.md must carry a `SHAPE:` line —
@@ -272,25 +263,23 @@ the content menu (pick what serves the owed beats, don't stuff):
   mechanism-probing, research beat (its own special-scene module)
 
 *Suggested by the trackers:* owed beats + cadences (soft-side, B-plots,
-tension band, theme touch) all nominate beat-types — surface the
-nominations so the author sees what's due, not just what's possible.
+tension band, theme touch) nominate beat-types — surface what's due.
 
 ## 3. The Waves — Frame → Anchor → Beat Chain → Chapter Dimensions
 
-Run the waves **in this order**, one at a time. **Mark a recommended option in
-every wave** — your pick plus one line of why; the author still decides. **Skip
-a wave only when canon already pins the answer** (e.g., the locked phase dictates
-the ending hook) — say "wave skipped, canon pins X" rather than offering fake
+Derive the spine **in this order** — every step's rules bind the
+decision-table row it produces (v2.0: decisions derive in order, present
+batched). **Every row carries options + a marked recommendation** — your
+pick plus one line of why; the author still decides. **Skip a row only
+when canon already pins the answer** (e.g., the locked phase dictates
+the ending hook) — mark it `canon pins X` rather than offering fake
 options.
 
 **The choice advisory (batched 2026-11-10):** one fresh-eyes advisory
-runs on the **assembled plan at lock** — never per wave
-(`_shared/choice-advisory.md`). Each presented wave still carries the
-planner's own marked recommendation + one line of why; the single
-lock-time advisory verdicts the whole (per-pick reversals, weakest
-joint, the case against). The locked plan's wave log records the
-advisory verdict + `advisory: followed / declined (<why>)` per changed
-pick.
+runs on the **assembled plan at lock** — never per row
+(`_shared/choice-advisory.md`): per-pick reversals, weakest joint, the
+case against. The locked plan's decision log records the advisory
+verdict + `advisory: followed / declined (<why>)` per changed pick.
 
 ### Wave 1 — Chapter Anchor
 
@@ -301,8 +290,9 @@ chapter's close. This is also the POV check for multi-POV novels.
 
 ### Wave 2+ — The Beat Chain
 
-The chapter's spine is planned **beat by beat**, each beat its own wave. For every
-beat ask, in order:
+The chapter's spine is derived **beat by beat** — each beat lands as a
+decision-table row (or bundled inside the chain row). For every beat, in
+order:
 
 1. **Who** — who's on page for this beat (present characters, or the anchor alone)
 2. **Where** — the location for this beat (or: they're moving — then the move itself
@@ -395,11 +385,10 @@ beat ask, in order:
    beats is the flat band the scorer keeps filing (ch-1's scan-middle,
    ch-2's frame-enumeration); fix it in the chain, at plan price.
 
-**Relational planning:** for every talk/react beat between named characters, the
-beat names the **edge** it runs on and which **palette emotion** it draws from
-(`relationships/<name>.md` — edge value sets intensity), plus which **agenda** each
-side is pursuing and which **unsaid topic** the dialogue navigates around (if any).
-A dialogue beat with no edge-emotion chosen is a beat that will render generic.
+**Relational planning:** every talk/react beat between named characters
+names its **edge** + **palette emotion** (`relationships/<name>.md` —
+edge value sets intensity), each side's **agenda**, and any **unsaid
+topic** navigated. No edge-emotion chosen = a beat that renders generic.
 
 **Carryover:** before Wave 1, read the previous chapter's closing residue
 (state-board) — the opening beat must acknowledge it (mood, body, first
@@ -426,9 +415,9 @@ The beat chain picked *what happens*; the engine pass proves it *pulls*.
 Group the chained beats into scenes (a scene = one continuous attempt
 in one place/time), and for each scene fill its **engine card** — the
 format chapter-writer's Step 0.9 renders from
-(`narrative/composition-engine.md` §1). Present the filled cards in
-chat as one wave — the author confirms or adjusts each engine before
-lock. Format per scene:
+(`narrative/composition-engine.md` §1). The filled cards land in the
+decision-table — the author confirms or adjusts each engine at the
+pick. Format per scene:
 
 ```
 SCENE <n> — <where> (<chars>)
@@ -498,11 +487,12 @@ transcribes; nobody improvises numbers mid-draft again.
 
 ### Chapter-dimension passes (after the engine pass — bundled 2026-11-10)
 
-The dimensions run as **two bundled passes, each presented as ONE
-option-table** — the author picks a recommended bundle or overrides
-rows singly. (~15–18 per-dimension waves → 2 author interactions;
-every dimension still gets decided and locked, none skipped silently.
-A dimension canon already pins is filled, not offered.)
+The dimensions derive as **two bundled passes** whose rows land in the
+ONE decision-table (v2.0: the spine table absorbs both bundles — the
+author picks a recommended bundle or overrides rows singly).
+(~15–18 per-dimension waves → table rows; every dimension still gets
+decided and locked, none skipped silently. A dimension canon already
+pins is filled, not offered.)
 
 **Pass A — On-page surface** (what shows up):
 
@@ -545,10 +535,10 @@ panels/skills; a battle chapter's Pass B may need extra act-type beats.
 Never fill a dimension the chapter can't use — but never skip one the
 chapter will need on-page.
 
-## 4. Wave Mechanics
+## 4. Decision-Table Mechanics
 
-Per wave:
-- **Present 5 options** — one dimension only, no bundling waves together
+Per decision-table row:
+- **Present up to 5 options** — one dimension per row
 - **Each option is concrete** — names, places, specific beats — not "he does something"
 - **Brief why** — one line each on what the option does for the chapter
 - **Vary the axis** — options must be genuinely different directions, not costume changes
@@ -556,21 +546,21 @@ Per wave:
   already locked (e.g., *"recommended: 3 — ch.1 opened slow-competence, this
   varies the register"*); the author can still override freely
 
-Author response handling:
-- **Pick** → note it, next wave
-- **Mix** → merge, note the merged pick, next wave
-- **Modify** → apply, confirm, next wave
+Author response handling (per row):
+- **Pick** → note it
+- **Mix** → merge, note the merged pick
+- **Modify** → apply, confirm
 - **Skip/defer** → only if canon or the author pins it — otherwise a decision is needed
-- **"Surprise me"** → pick the best risk/payoff option for that wave and say why
+- **"Surprise me"** → pick the best risk/payoff option for that row and say why
 
-Options must respect canon — check against the pre-chapter load each wave. An option
+Options must respect canon — check against the pre-chapter load. An option
 that contradicts state-board, reveal-plan, or locked phases isn't an option.
 
-## 5. Assemble → Lock
+## 5. Assemble → Present → Lock
 
-After the last wave:
+After the spine + bundles are derived:
 
-1. **Assemble** — show the merged chapter shape in one chat paragraph (anchor →
+1. **Assemble** — the merged chapter shape (anchor →
    beat chain → displays → reveal → closing → hook)
 2. **Stress-test the logic** — before locking, probe every load-bearing
    mechanism: for each notice/anomaly/reveal/deduction beat, answer *who
@@ -679,8 +669,17 @@ After the last wave:
    and the concrete adjustments. Apply accepted fixes to the picks before
    step 5. A plan that survives review unchanged still gets the review
    reported — the point is the hunt, not the verdict.
-5. **Confirm** — author approves the whole (or adjusts one wave back)
-6. **Write the locked plan:**
+5. **Write the candidate spec + self-audit** — `chapter-spec.md` at
+   `STATUS: presented` + §5.4 self-audit → `plan-notes.md` +
+   `canon-pins.md` + `plan-check.sh` clean.
+6. **Present the decision-table + spawn the review** (v2.0): ONE table
+   — spine + Pass A/B rows, options + marked recommendations — AND the
+   §5.5 hostile review spawns on the presented spec **concurrently**:
+   it reads while the author picks.
+7. **Apply pick-deltas + dispositions in one fix pass** — picks/edits
+   and findings land together; a pick-delta gets the same stale-string
+   + knock-on sweep as a fix.
+8. **Verify + lock** — §5.5's verify; then `STATUS: locked`.
 
 ```
 work/chapters/ch-NNN/chapter-spec.md
@@ -738,11 +737,12 @@ brief is a gate on both paths.
 
 ## 7. Rules
 
-- **Options live in chat, one wave at a time** for the spine (shape,
-  anchor, beat chain, engines); the chapter-dimensions run as the two
-  bundled passes (one option-table each — the author picks a bundle or
-  overrides rows). No option files.
-- **5 options per wave / per bundle row** unless canon pins the answer
+- **Options live in ONE decision-table** (v2.0, 2026-11-11) — the whole
+  spine + both dimension bundles presented together; the author picks a
+  bundle, overrides rows singly, or rebuilds. No option files. A row the
+  author wants walked beat-by-beat unbundles on demand — batching is
+  the default, never the wall.
+- **5 options per row** unless canon pins the answer
   (then say so, no fake options).
 - **The dimension list is exhaustive by default** — decide every
   applicable dimension; skip only what the chapter genuinely can't use
