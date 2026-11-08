@@ -438,7 +438,11 @@ against the trackers **and `prose-window.md`** — a STALLING/DRIFTING
 window verdict is an illness signature even when the tracker scan
 reads clean (felt-stall is the reader's middle sag, whatever the
 ledgers say); cite window rows as evidence lines. Every hit gets
-evidence + a prescription line.
+evidence + a prescription line. **Streak escalation (v2.0,
+2026-11-11):** ≥2 consecutive STALLING/DRIFTING verdicts is a named
+escalation IN the brief (`## Engagement flag — <streak>: <the
+prescription>`) — the author sees the felt-signal trend, not just
+the dispositions.
 Also read **arc position** (`arc-shapes.md`): slot % → what this slot
 demands.
 
@@ -507,7 +511,10 @@ on top, `## History` below (one compact row per past brief).
 streak, pressure posture, the reader's last meal> — plus the
 **score line**: last chapter's story-scorer total + weakest front
 (e.g. "ch.4 scored 81 — weakest: Character/22, Bond 3/5 — want
-landed late"), which the direction options must disposition.
+landed late"), which the direction options must disposition — plus
+the **window trend** (v2.0): the last ≥2 prose-window verdicts cited
+(e.g. "window: PROGRESSING → STALLING") — the streak is the
+engagement time-series, owed-beats evidence, not a footnote.
 
 ## BEST direction — ★ <type+modifier, one line>
 <the case in 3–5 lines: which pressures it pays, which flag it clears,

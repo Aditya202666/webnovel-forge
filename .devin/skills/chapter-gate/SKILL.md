@@ -353,10 +353,14 @@ class as a missing sync-stamp). A missing score, second-verdict,
 ledger row, or a stale brief = the chain didn't run — fire it, don't
 hand off without it.
 
-**The author's own read (added 2026-11-09 — the metric of record):**
-with the score filed, the chain asks the author for their own 1–10 —
-it fills the score file's `AUTHOR-SCORE:` row, the only rating that
-isn't self-assessment. Left blank, the /100 stays an engine's
+**The author's own read (added 2026-11-09 — the metric of record;
+enforced v2.0, 2026-11-11):** with the score filed, the chain asks the
+author for their own 1–10 — it fills the score file's `AUTHOR-SCORE:`
+row, the only rating that isn't self-assessment. **Chain-completion
+requires the row filled OR an explicit `author-deferred: <return-by
+ch.N>` stamp** — an unfilled placeholder is a dropped step, same class
+as a missing score (10 chapters shipped with the row blank — the
+metric of record was dark). Left blank, the /100 stays an engine's
 tripwire; the author's number is the floor. The ask rides the same
 breath as the next-part handoff — one question, not a new part.
 

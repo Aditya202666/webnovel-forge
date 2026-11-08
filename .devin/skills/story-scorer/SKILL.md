@@ -58,8 +58,9 @@ Three rules make it honest:
 ## Where it sits in the chain
 
 ```
-chapter-gate SHIPS → story-scorer (chapter mode; + phase mode at phase
-close) → story-director (reads score into the brief + maintains
+chapter-gate fix-clean → story-scorer **concurrent with the recheck**
+(v2.0, 2026-11-11 — chapter mode; + phase mode at phase close) →
+story-director (reads score into the brief + maintains
 director-notes.md)  [— one automatic part: Closeout —]
 then ASK "Plan the chapter?" (pipeline parts, 2026-10-14 — never
 auto-invoked) → chapter-planner Wave 0
@@ -75,7 +76,10 @@ re-opens the chapter: the score file's `LOSS-ITEMIZATION` +
 `WATCH-FLAGS` + weakest-3 become the **rework spec** — the writer
 revises against it, the gate re-verifies the touched surfaces, the
 scorer re-runs blind (the redo is a fresh verdict, not a patch-note
-review). The scorer still never edits the chapter.
+review). The scorer still never edits the chapter. **Re-score cap
+(v2.0):** two re-passes — a chapter that can't reach ≥90 in two
+revises escalates to the author with the score trail; it does not
+loop (same converge-or-escalate law as the gate's recheck cap).
 
 **Outcome-blind reporting + edge governance (author-ruled
 2026-10-11):**
@@ -286,7 +290,8 @@ removal does. Intent documents enter post-verdict only.
 **TOTAL: XX/100 ±4** — band: <excellent | strong | competent | weak>
 **AUTHOR-SCORE:** <author's 1–10, filled post-read — the metric of
 record; the /100 above is self-assessment, a tripwire for failures,
-not proof of quality>
+not proof of quality — or `author-deferred: <return-by ch.N>` — an
+unfilled placeholder fails chain-completion (v2.0, 2026-11-11)>
 <DECISION-EDGE flag if the ±4 interval contains a ship/no-ship
 threshold (floor or bar) — mandatory second scorer, see SI-4.7>
 <SECOND-PASS flag if within ±4 of a band edge — advisory>

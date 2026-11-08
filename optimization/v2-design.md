@@ -215,7 +215,8 @@ canonical; budgets live there.
 | `chapter-spec.md` | planner → writer/checkers/scorer | merged spec incl. PULL manifest + Constants; ≤~35KB advisory |
 | `canon-pins.md` | planner → writer/checkers | the fact-layer |
 | `plan-review.md` | plan-gate → writer (pins) | review + verify sections, one file |
-| `writer-runlog.md` | writer → gate | folds loads-used in (one receipt file) |
+| `writer-runlog.md` | writer → gate | the receipt file |
+| `loads-used` | writer → LOADS/DECL/DOMAIN/WAIVER gates + pipeline-integrity | **stays flat** — folding it into the runlog costs ~6 consumer refactors for one file; churn-negative |
 | `register-diff.md` | writer → checkers | corpus novels only |
 | `blind-pairs.md` | gate-runner → scorer | corpus novels only |
 | `sync.md` | writer → SYNC gate | tracker stamps |
@@ -357,6 +358,12 @@ budget creates.
 2. `chapter-gate` — check-bundle + proportional recheck + scorer
    concurrency
 3. `chapter-writer` — load budget + loads-used fold + residual receipts
+   (**landed as no-op 2026-11-11:** the writer already conforms —
+   pins-first loads, single-pass, 4 in-context rereads, receipts merged
+   11-10. loads-used stays a flat file: ~6 consumers grep it
+   (LOADS/DECL/DOMAIN/WAIVER gates + pipeline-integrity); the fold's
+   blast radius exceeded its saving. Load budgets land via load-index
+   step 6, not the writer skill.)
 4. `story-scorer`/`story-director` — concurrent spawn, tripwire docs,
    AUTHOR-SCORE closeout row, window-trend cite
 5. `tracker-spec` merge + dormant demotions (bible-merge archive,
