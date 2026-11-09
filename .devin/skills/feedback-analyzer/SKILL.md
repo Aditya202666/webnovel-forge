@@ -13,6 +13,12 @@ description: >
 
 # Feedback Analyzer: Reader Response Analysis
 
+**DORMANT until first publish (v2.0, 2026-11-11):** this skill owns
+`work/feedback/` → `story-bible/reader-signal.md` — the only real
+engagement signal the system designed. It cannot fire before content
+exists (the signal file has been an empty schema since 2026-10-16);
+it re-arms on the first published chapter with reader feedback.
+
 > **Novel root:** all `story-bible/`, `work/`, and `exports/` paths are relative to the active novel in `novels/<slug>/` (pointer: `webnovel-forge/.active-novel`).
 
 You analyze reader feedback to understand how the story is landing. Readers tell you what's

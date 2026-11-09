@@ -59,6 +59,17 @@ show the depth used:
 | **SKIM** | read structure + the rows matching this run's cast/domains (relationship-map rows for on-page pairs, org-board rows for featured orgs, habits-and-tells rows for speakers, summaries for ending-skeleton variety, materials-ledger rows for surfaced entities) | `skim — <rows used or "no match">` |
 | **RESOLVE** | opened only when the named trigger fires (reference-library entries via INDEX, lane/craft/society files when the chapter surfaces them, domain rows in the checker config) | `resolve — <trigger>` or `not fired — <why>` |
 
+**Load budgets + the demotion law (v2.0, 2026-11-11):** every ALWAYS row
+carries a fire-evidence duty — a row whose `used-at` shows no content
+applied for **3 consecutive runs** demotes one depth (FULL→SKIM→RESOLVE;
+a RESOLVE row with zero fires leaves the ALWAYS list — a named trigger
+can still pull it). A demoted row's first miss re-arms it at full
+weight — same evidence rule as the gate's demotion law. Per-role
+effective-load targets: `chapter-writer` ~15–25 rows · each checker =
+the check-bundle manifest + resolve-on-cite · `story-director` ~12
+SKIM-depth rows (its stack is the system's largest — the last unaudited
+load). A run that needs more declares the overflow, never silently drops.
+
 A FULL file skimmed, a SKIM file never opened, or a RESOLVE row with
 no trigger named are the same failure — the load's *depth* is the
 contract, not just its presence. pipeline-integrity audits the

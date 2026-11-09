@@ -318,8 +318,10 @@ Everything else is self-assessment and labeled as such.
 
 | Action | Items | Evidence basis |
 |---|---|---|
-| **MERGE** (Phase 3) | tracker skills ×5 → one `tracker-spec.md` (~300 ln); character quintet → jurisdiction review; macro-design trio; spatial trio | shared skeletons, ~830ln + 1,251ln + overlapping waves |
-| **DEMOTE** | bible-merge.sh → archive; feedback-analyzer → dormant-until-published; forge-optimizer → fold into v2 loop or dormancy | migration ran; no signal exists; superseded by this effort |
+| **MERGE** | **deferred 2026-11-11** — tracker skills ×5, character quintet, macro-design + spatial trios: none are on the per-chapter hot path (tracker specs resolve at sync-write only); the physical merge (5 ledgers) already landed. ~830+1,251 doctrine lines saved vs a real compression-risk on domain rules — revisit when a hot-path skill consumes them | shared skeletons, but low run-rate = low prize |
+| **DEMOTE** | feedback-analyzer → dormant-until-published (landed: SKILL header marks it; re-arms on first `work/feedback/` content) | no signal exists to analyze |
+| **KEEP (audit DEMOTE reversed)** | bible-merge.sh — selftest-covered, never on the hot path, future novels need it; deleting a working tool costs more than it saves | fixture-bearing, zero run-cost |
+| **KEEP** | forge-optimizer — produced the 11-09 corpus; the v2 loop may absorb its job but its telemetry consumer (session-logger) is already cheap | — |
 | **RESTRUCTURE** | wave serialization → one decision-table (§3.2); plan-verify loop → mechanical (§3.3); checker loads → bundle (§5.2); recheck → proportional (§5.3); scorer → concurrent (§1 row 6); closeout → async (§1 row 7) | §1 budget |
 | **KILL** | nothing item-level (audit §10) — all removals here are structural | the two prior sweeps burned the dead wood |
 | **ADD** | `PULL:` manifest rows + delivery-diff (§7.2); AUTHOR-SCORE enforcement row; load budgets + generalized demotion (§6); spec-size advisory (§3.4) | §7, §6 |
