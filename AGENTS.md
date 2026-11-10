@@ -132,13 +132,14 @@ renderer folded into the planner's engine-cards 2026-11-10):**
 four parts, no part auto-invokes the next:
 
 1. **Direction** — director files `director-brief.md` → asks *"Plan the chapter?"*
-2. **Planning** — chapter-planner (waves → plan-gate) locks `chapter-spec.md`
-   (beats + engines + per-scene surface rows — PAINT/BLOCKING/STATES/DISPLAYS
-   now live in the engine cards) → asks *"Write the chapter?"*
+2. **Planning** — chapter-planner (derive → ONE decision-table + concurrent
+   plan-gate) locks `chapter-spec.md` (beats + engines + per-scene surface
+   rows + Pull manifest — PAINT/BLOCKING/STATES/DISPLAYS live in the engine
+   cards) → asks *"Write the chapter?"*
 3. **Drafting** — chapter-writer drafts, self-revises, syncs → asks
    *"Run the chapter-gate?"*
-4. **Closeout** — gate → scorer → director, automatic → ends at the filed
-   brief (Part 1's ask again).
+4. **Closeout** — gate (scorer concurrent at fix-clean) → scorer files →
+   director, automatic → ends at the filed brief (Part 1's ask again).
 
 A "yes" invokes the next part; anything else **stops and reports state** with
 the resume line ("plan ch.N" / "write ch.N" / "gate ch.N"). A
@@ -146,6 +147,13 @@ declined handoff never softens a requirement — the ask moves the *when*, never
 the *whether*. Internal gates (plan-gate, checkers) run without
 asking; the same ask-rule binds the director's other zoom tiers (phase review
 → phase-planner, arc compass → arc-planner).
+
+**Pre-authorization (v2.0, 2026-11-11 — documented opt-in):** the author may
+say *"run ch.N through"* — plan→draft→gate execute unattended and the run
+stops at the ship checkpoint (gate verdict + score + `AUTHOR-SCORE:` ask)
+with state filed; the plan still presents its decision-table when reached —
+an unattended run waits there, it never self-picks. Same waiver discipline as
+`PLAN: none` — the ask moves the *when*, never the *whether*.
 
 **Register fidelity (author-locked 2026-10-02):** when a novel's style.md cites
 a reference text, the register is the CORPUS — the draft's sentences must be

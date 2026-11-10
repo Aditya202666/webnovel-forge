@@ -602,6 +602,10 @@ chains internally (gate → scorer → director) and it ends at the filed
 brief — which is the Direction part's ask again. A declined handoff stops
 the run and reports state + the resume line; the ask moves the *when*,
 never the *whether* (an ungated chapter is undelivered, not shipped).
+**Pre-authorization (v2.0, 2026-11-11):** *"run ch.N through"* executes
+plan→draft→gate unattended, stopping at the ship checkpoint — the plan's
+decision-table still presents and waits; an unattended run never
+self-picks.
 
 ### Chain Map
 
