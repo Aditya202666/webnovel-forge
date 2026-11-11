@@ -102,9 +102,9 @@ spine itself** (shape → anchor → beat chain → engine pass — the §3 rule
 bind every decision) and presents **ONE batched decision-table** — every
 row carrying options and **a marked recommendation**. The author
 picks/edits/rebuilds in one interaction while the hostile plan-review
-runs concurrently (v2.0, 2026-11-11 — the ~15min cold context hides
-inside the author's decision latency), then locks the plan and asks
-before the chapter-writer runs (pipeline parts — author-locked 2026-10-14).
+runs concurrently (v2.0 — cold context hides inside pick latency), then
+locks the plan and asks before the chapter-writer runs (pipeline parts —
+author-locked 2026-10-14).
 
 This sits between the arc/phase plans and the draft: arc → phases → **chapter plan** →
 prose. A chapter written from a locked plan needs fewer revision rounds because the
@@ -678,12 +678,9 @@ After the spine + bundles are derived:
    it reads while the author picks.
 7. **Apply pick-deltas + dispositions in one fix pass** — picks/edits
    and findings land together; a pick-delta gets the same stale-string
-   + knock-on sweep as a fix. **A delta that changes an
-   entity/power/date/constant re-derives the affected
-   `canon-pins.md` sections — pins regenerate, they don't sweep.**
-   A delta that invalidates another row (e.g., a shape change
-   obsoleting the hook options) re-presents that row's options before
-   lock.
+   + knock-on sweep as a fix (§5.5's sweep now also re-derives
+   `canon-pins.md` on entity/power/date/constant deltas and
+   re-presents rows a delta invalidates).
 8. **Verify + lock** — §5.5's verify; then `STATUS: locked`.
 
 ```
