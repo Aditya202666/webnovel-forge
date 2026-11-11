@@ -77,9 +77,10 @@ re-opens the chapter: the score file's `LOSS-ITEMIZATION` +
 revises against it, the gate re-verifies the touched surfaces, the
 scorer re-runs blind (the redo is a fresh verdict, not a patch-note
 review). The scorer still never edits the chapter. **Re-score cap
-(v2.0):** two re-passes — a chapter that can't reach ≥90 in two
-revises escalates to the author with the score trail; it does not
-loop (same converge-or-escalate law as the gate's recheck cap).
+(v2.0 — cap value author-flagged):** two re-passes — a chapter that
+can't reach ≥90 in two revises escalates to the author with the
+score trail; it does not loop (same converge-or-escalate law as the
+gate's recheck cap).
 
 **Outcome-blind reporting + edge governance (author-ruled
 2026-10-11):**

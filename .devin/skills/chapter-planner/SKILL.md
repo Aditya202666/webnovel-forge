@@ -678,7 +678,12 @@ After the spine + bundles are derived:
    it reads while the author picks.
 7. **Apply pick-deltas + dispositions in one fix pass** — picks/edits
    and findings land together; a pick-delta gets the same stale-string
-   + knock-on sweep as a fix.
+   + knock-on sweep as a fix. **A delta that changes an
+   entity/power/date/constant re-derives the affected
+   `canon-pins.md` sections — pins regenerate, they don't sweep.**
+   A delta that invalidates another row (e.g., a shape change
+   obsoleting the hook options) re-presents that row's options before
+   lock.
 8. **Verify + lock** — §5.5's verify; then `STATUS: locked`.
 
 ```

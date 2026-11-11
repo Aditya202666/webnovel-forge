@@ -107,7 +107,9 @@ not a blanket "handled."
 ### H4 — chapter-spec.md
 `chapter-spec.md` exists; the `MANIFEST` lists every scene; `CONSTANTS`
 block is declared; each card's engine fields are filled (an empty
-friction-axis is an unfilled card, not a stylistic choice).
+friction-axis is an unfilled card, not a stylistic choice). **A `STATUS:
+presented` row at draft/gate = a finding (v2.0, 2026-11-11) — the pick
+or verify never closed; an absent STATUS row = legacy spec, skip.**
 
 ### H4.2 — writer-runlog.md (added 2026-10-11; count updated 2026-11-09 — four passes R1/R2/R4/R6 + the 4.7/5.4 audit blocks)
 `writer-runlog.md` exists; ≥6 pass-blocks (the four re-reads + the 4.7

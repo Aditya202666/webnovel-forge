@@ -129,7 +129,11 @@ b. **Knock-on reference sweep** — for every fix that *moves,
    catches moved logic (learned from ch-004: re-siting the rule-seed
    field→report left a "seeded at the field" pointer, a stale
    "first-rendered at ~25%" payoff claim, and a temporal knot —
-   three of the R2 round's six findings).
+   three of the R2 round's six findings). **And when the element is
+   an entity/power/date/constant, re-derive the affected
+   `canon-pins.md` sections (v2.0) — pins are generated FROM the
+   spec; the sweep can't reach them. Stale pins = thin-pin faults at
+   gate, or worse, a pre-pick constant transcribed into the draft.**
 c. **Fix-at-cite** — each fix lands at the finding's *cited
    coordinate*; the disposition notes record the before→after quote
    at that cite. Repairing a parallel sentence while the flagged line

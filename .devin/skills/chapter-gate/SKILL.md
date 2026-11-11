@@ -252,10 +252,15 @@ local fix by that window — honest basis, not a re-run).
 **Findings-proportional depth (v2.0, 2026-11-11):** when the tally
 carried ≤15 findings AND every `FIXED` row is mechanical-enumerable,
 the recheck runs in the **gate-runner's own context** — same three
-steps below, no cold spawn (the fix-region re-hunt still runs in full;
-the gate-runner isn't the fixer). >15 findings, or any canon/semantic
-class in play → a cold recheck subagent, same steps. A mechanical-
-sweep-only recheck never happens while unfixed rows stand.
+steps below, no cold spawn; the fix-region re-hunt still runs in full.
+`shortcut: same-context KEEP/FP re-argue on this path — the
+deterministic re-sweep (chapter-check + draft-check + ±15-line
+re-hunt) verifies FIXED rows without trusting the fixer, but the
+KEEP/FP re-argue re-judges the runner's own calls; re-arms to a cold
+subagent the first time a KEEP/FP row is proven wrong here.` >15
+findings, or any canon/semantic class in play → a cold recheck
+subagent, same steps. A mechanical-sweep-only recheck never happens
+while unfixed rows stand.
 
 After fixes:
 
@@ -282,12 +287,14 @@ regressions**. Cap at 3 iterations — if the chapter still isn't clean,
 stop and escalate to the author with the remaining rows.
 
 **Severity floor (v2.0, 2026-11-11):** at the cap, surviving rows
-carrying no canon/consistency/hard-gate/engine class — line-level
-micros only — escalate as **`SHIPS-WITH-RESIDUE`**: every row logged
-in the ledger, each a waiver-candidate, the author rules ship-or-fix.
-Canon/broken-class survivors escalate `NEEDS REVISION` as before.
-(ch-010 spent its cap-3 on micros — the loop had no "these don't
-block" tier.)
+escalate as **`SHIPS-WITH-RESIDUE`** only when **every survivor is a
+prose-integrity row (nitpick/dialogue/emotion)** — line-level micros
+only. Any consistency-check, pipeline-integrity, or mechanical-FAIL
+survivor (a CHAPTER-tagged row can still be a canon fault — the tag
+names the fix site, not the severity) escalates `NEEDS REVISION` as
+before. Residue rows log in the ledger as waiver-candidates; the
+author rules ship-or-fix. (ch-010 spent its cap-3 on micros — the
+loop had no "these don't block" tier.)
 
 ## Step 6 — Deliver the consolidated report
 
