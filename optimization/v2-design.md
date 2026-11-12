@@ -215,7 +215,7 @@ canonical; budgets live there.
 | `chapter-spec.md` | planner → writer/checkers/scorer | merged spec incl. PULL manifest + Constants; ≤~35KB advisory |
 | `canon-pins.md` | planner → writer/checkers | the fact-layer |
 | `check-bundle.md` | gate-runner → checkers | the pinned load manifest (v2.0) |
-| `plan-review.md` | plan-gate → writer (pins) | review + verify sections, one file |
+| `plan-review-R*.md` (+`plan-verify-R*.md`) | plan-gate → writer (pins) | per-round evidence files (naming kept) |
 | `writer-runlog.md` | writer → gate | the receipt file |
 | `loads-used` | writer → LOADS/DECL/DOMAIN/WAIVER gates + pipeline-integrity | **stays flat** — folding it into the runlog costs ~6 consumer refactors for one file; churn-negative |
 | `register-diff.md` | writer → checkers | corpus novels only |
