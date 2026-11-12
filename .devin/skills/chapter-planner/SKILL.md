@@ -268,12 +268,11 @@ tension band, theme touch) nominate beat-types — surface what's due.
 ## 3. The Waves — Frame → Anchor → Beat Chain → Chapter Dimensions
 
 Derive the spine **in this order** — every step's rules bind the
-decision-table row it produces (v2.0: decisions derive in order, present
-batched). **Every row carries options + a marked recommendation** — your
-pick plus one line of why; the author still decides. **Skip a row only
-when canon already pins the answer** (e.g., the locked phase dictates
-the ending hook) — mark it `canon pins X` rather than offering fake
-options.
+decision-table row it produces. **Every row carries options + a marked
+recommendation** — your pick plus one line of why; the author still
+decides. **Skip a row only when canon already pins the answer** (e.g.,
+the locked phase dictates the ending hook) — mark it `canon pins X`
+rather than offering fake options.
 
 **The choice advisory (batched 2026-11-10):** one fresh-eyes advisory
 runs on the **assembled plan at lock** — never per row
@@ -387,8 +386,8 @@ order:
 
 **Relational planning:** every talk/react beat between named characters
 names its **edge** + **palette emotion** (`relationships/<name>.md` —
-edge value sets intensity), each side's **agenda**, and any **unsaid
-topic** navigated. No edge-emotion chosen = a beat that renders generic.
+edge value sets intensity), each side's **agenda**, and any **unsaid**
+navigated. No edge-emotion chosen = a beat that renders generic.
 
 **Carryover:** before Wave 1, read the previous chapter's closing residue
 (state-board) — the opening beat must acknowledge it (mood, body, first
@@ -402,12 +401,11 @@ best inverted (same line, changed context); never forced.
 beat is due, plan it as a beat (kids, ritual, confessor) — these scenes run
 unhurried and carry interiority, not plot load.
 
-Present **5 options per beat** when the direction is genuinely open; present a single
-proposed beat for confirmation when the pipeline/canon dictates it (e.g., "the anomaly
-interview is owed — the handler calls them in"). Keep chaining beats until the chapter's spine
-is complete — typically 4–8 beats — then continue to the engine pass.
-While chaining, note which beats *pay the reader* — the spine needs ≥1 payoff beat
-before the closing stretch (see the Payoffs wave).
+Present **5 options per beat** when the direction is genuinely open; a single
+proposed beat for confirmation when pipeline/canon dictates it. Keep chaining
+beats until the spine is complete — typically 4–8 — then the engine pass.
+While chaining, note which beats *pay the reader* — the spine needs ≥1 payoff
+beat before the closing stretch (see the Payoffs wave).
 
 ### Wave 2.5 — The Engine Pass (mandatory after the beat chain — added 2026-10-08)
 
