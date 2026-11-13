@@ -1619,6 +1619,11 @@ if [ "${PACK_GATE:-0}" -eq 1 ]; then
     grep -qiE 'inventions register' "$packfile" || echo "   ! chapter-spec.md missing Inventions register (advisory)"
   fi
 fi
+# run-log receipt (2026-11-11) — advisory-only: a skipped row is unmeasured
+# time, never a ship-blocker
+if [ -f "${f%.txt}/chapter-spec.md" ] && [ ! -f "${f%.txt}/run-log.md" ]; then
+  echo "   ! no run-log.md — the chapter's phase-timing receipt is unmeasured (advisory)"
+fi
 if [ "$REGDIFF_GATE" -eq 1 ]; then
   rdfile="${f%.txt}/register-diff.md"
   if [ ! -f "$rdfile" ]; then

@@ -155,6 +155,16 @@ with state filed; the plan still presents its decision-table when reached —
 an unattended run waits there, it never self-picks. Same waiver discipline as
 `PLAN: none` — the ask moves the *when*, never the *whether*.
 
+**Run-log (author-locked 2026-11-11 — every chapter, every run-mode):** the
+session appends a timestamped row to `work/chapters/ch-NNN/run-log.md` at
+each phase transition — `RUN: <run-through | attended>` · `plan: presented
+HH:MM → locked HH:MM` · `hostile-review: spawned → arrived` · `draft: start
+→ filed` · `gate: mechanical → fan-out → last-ledger` · `recheck:
+<in-context (N rows) | cold-spawn>` · `score: landed HH:MM` ·
+`ship-checkpoint: HH:MM` · `asks-fired: N`. The receipt is how chapter-cost
+and audits measure the pipeline — a skipped row is unmeasured time, and the
+gate advisories on its absence.
+
 **Register fidelity (author-locked 2026-10-02):** when a novel's style.md cites
 a reference text, the register is the CORPUS — the draft's sentences must be
 able to sit next to its sentences. Before delivery: ≥3 reference paragraphs

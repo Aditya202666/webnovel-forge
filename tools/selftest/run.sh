@@ -444,7 +444,16 @@ out=$(gate_ch3); rc=$?
 { [ $rc -eq 0 ]; } \
   && ok "PAINT-carrying spec passes" \
   || { bad "PAINT spec FAILs"; echo "$out" | tail -6 | sed 's/^/       /'; }
-rm -f "$nov/work/chapters/ch-003/chapter-spec.md" "$nov/work/tools/checks.local.conf"
+# run-log advisory — spec without run-log advisories, never FAILs
+{ echo "$out" | grep -q 'no run-log.md'; } \
+  && ok "missing run-log advisories" \
+  || { bad "missing run-log silent"; echo "$out" | grep -i 'run-log' | sed 's/^/       /'; }
+printf 'RUN: run-through\n' > "$nov/work/chapters/ch-003/run-log.md"
+out=$(gate_ch3)
+{ ! echo "$out" | grep -q 'no run-log.md'; } \
+  && ok "run-log present silences advisory" \
+  || bad "run-log still advisories"
+rm -f "$nov/work/chapters/ch-003/chapter-spec.md" "$nov/work/chapters/ch-003/run-log.md" "$nov/work/tools/checks.local.conf"
 
 # 25. bible-merge — merged tracker layout + TRACKER_MAP resolution
 nov2="$tmp/novel2"
