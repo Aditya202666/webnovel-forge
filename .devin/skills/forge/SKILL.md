@@ -186,6 +186,7 @@ Each option maps to a procedure. All forges live in sibling skill files
 | Arc (plan) | `.devin/skills/arc-planner/SKILL.md` — Pass A skeleton → phase-planner → Pass B breakdown |
 | Phases | `.devin/skills/phase-planner/SKILL.md` |
 | Chapter plan | `.devin/skills/chapter-planner/SKILL.md` — includes the **plan-gate** (§5.5, mandatory hostile review before handoff) |
+| Chapter run (the phase-runner — tracker knows what's next; authority normal/auto × length next/complete) | `.devin/skills/run-chapter/SKILL.md` |
 | Sentient item (a will, an agenda) | item-forge **+ personality-forge + voice-forge** — the mind half is an NPC, never a prop |
 | Powered construct that acts (golem, ward-tower) | creature-forge if it has a body + behavior; ability-forge structure card if a fixed function — ambiguous cases get BOTH cards linked, never neither |
 | Recurring non-sentient creature (mount, pet) | creature-forge + registration in state-board/character-arcs indexes (trackers key on `characters/`; a recurring creature must be findable there) |
@@ -312,6 +313,7 @@ If the author describes what they want instead of picking from the menu, interpr
 - "what happens next" / "plan the story" → Arc (plan)
 - "break the arc into phases" / "arc phases" / "phase plan" → Phases
 - "plan the chapter" / "chapter options" / "what should happen in this chapter" → Chapter plan
+- "run ch.N" / "run the chapter" / "next phase" / "continue the chapter" / "run through" / "chapter run" → Chapter run
 - "what next" / "what should the next chapter be" / "best direction" / "director" / "pacing advice" / "when do we add a character" / "is the arc on track" → Story direction (runs automatically before every chapter plan anyway)
 - "plan a character" / "base character" / "character baseline" / "design the MC" / "new character plan" → Character plan
 - "get this ready to post" / "upload" / "publish chapter" → publish-prep MODE B
