@@ -262,5 +262,10 @@ PYV
 [ $? -eq 1 ] && fail=1
 fi
 
+# ── pins ban-enforcement (v2.0) — canon-pins.md's never:/reserved-terms
+# classes are machine-checkable at draft price (ch-001: ~5 of 11
+# consistency rows were pin-classes the gate paid a subagent to find).
+bash "$TOOLS_DIR/pins-check.sh" "$f" || fail=1
+
 [ $fail -eq 0 ] && echo "DRAFT-CHECK: clean"
 exit $fail

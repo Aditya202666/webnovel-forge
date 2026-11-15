@@ -197,7 +197,12 @@ or whitelisted-in-`echo-ok.conf` (audited — one row per intentional
 callback) before the gate sees the file; `draft-check: clean` lands as
 a row in the runlog's `## conventions`. Then `work/tools/chapter-check.sh` itself runs
 early for the same reason — its FAILs are cheaper at writer-time than
-gate-time.
+gate-time. (draft-check now enforces canon-pins.md's `never:`/
+reserved-terms rows too — v2.0.) **Every numeric cap the spec
+declares (Constants/Deviations "at most N" rows) gets a `grep -c`
+receipt, not an eyeballed count** — the cap surface, the real count,
+and the cap, logged in the runlog (ch-001's runlog claimed "afraid ×2"
+against a ×3 page — an un-receipted count is a claim the gate convicts).
 
 The writer never checks its own draft beyond the steps above — the
 four re-reads (4.5), the earned-page audit (4.7), and the

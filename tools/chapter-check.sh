@@ -1754,6 +1754,11 @@ PYV
   elif [ -f "$pinf" ]; then
     echo "   ! advisory: canon-pins.md present but no chapter-spec.md — the pins' parent spec is missing"
   fi
+  # pins ban-enforcement (v2.0) — never:/reserved-terms rows are
+  # machine-checkable; the same pin family, armed with PIN_GATE.
+  if [ -f "$pinf" ]; then
+    bash "$(dirname "$0")/pins-check.sh" "$f" || fail=1
+  fi
 fi
 if [ "$WORLD_THREADS_GATE" -eq 1 ]; then
   planf="$(spec_file "${f%.txt}" plan)"

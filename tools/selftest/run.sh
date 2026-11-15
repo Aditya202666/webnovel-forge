@@ -299,6 +299,31 @@ out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$
   && ok "draft-check passes a clean draft" \
   || { bad "clean draft FAILs"; echo "$out" | sed 's/^/       /'; }
 
+# 22c. pins-check.sh — the pins' ban classes enforced at draft price:
+#      never: forms FAIL; reserved-terms advise per occurrence
+mkdir -p "$nov/work/chapters/ch-003"
+cat > "$nov/work/chapters/ch-003/canon-pins.md" <<'EOF'
+## names/forms      <entity → pinned page-form>
+- Aldric Vane → "Aldric" (never on-page: "the heir", "the dead boy")
+- Sylvie Vane → "Sylvie" (never: "the girl")
+## reserved-terms   <forms that must not leak outside their entity>
+- "the corridor" — reserved for the western trade-route; not hallways.
+EOF
+printf 'The boy watched. The heir had been in a cold cellar. A lamp went past in the corridor.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../pins-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'bans "the heir"'; } \
+  && ok "pins-check convicts a never: form" \
+  || { bad "never: form passed"; echo "$out" | sed 's/^/       /'; }
+{ echo "$out" | grep -q 'reserved-term "the corridor"'; } \
+  && ok "pins-check locates a reserved-term hit" \
+  || { bad "reserved-term silent"; echo "$out" | sed 's/^/       /'; }
+printf 'The heirship ran on results. The corridor contract was due.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../pins-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$?
+{ [ $rc -eq 0 ] && ! echo "$out" | grep -q 'FAIL'; } \
+  && ok "pins-check passes legal carriers (heirship ≠ the heir)" \
+  || { bad "legal carriers convicted"; echo "$out" | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/canon-pins.md"
+
 # 22b. echo calibration — a 5-word DISTINCTIVE run flags (the class the
 #      nitpicker actually hunts); a generic 5-word run stays silent
 printf 'line one. His chin stayed up like a fencepost through the whole levy.\nThe middle of it all sat quiet. The middle of it all sat quiet. The middle of it all sat quiet. The middle of it all sat quiet.\n' > "$nov/work/chapters/ch-001.txt"
