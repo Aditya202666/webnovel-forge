@@ -45,7 +45,11 @@ nitpicker/consistency/prose-integrity.)*
 - [ ] **Canon walls held** — POV knowledge, custody, dates, counts,
   and named-vs-metonym forms consistent with the loaded state; every
   `## conventions` declaration is TRUE of the shipped text (naming-map,
-  custody, interior count, never-words, tics).
+  custody, interior count, never-words, tics). **And every
+  `canon-pins.md` row the draft touches renders the pinned form —
+  not a neighboring one** (v2.0: the staged-state class — a pinned
+  "work-table under the south window" rendered at "the west window"
+  is a pins breach, not a style choice; ch-001 CC-06/07).
 - [ ] **Plan-vs-page** — every locked beat landed or dispositioned in
   writer-runlog.md's `## notes`; the draft is the chapter the plan specified (shape, open,
   close); deviations logged.
