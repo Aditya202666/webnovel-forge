@@ -322,6 +322,12 @@ out=$(bash "$here/../pins-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$?
 { [ $rc -eq 0 ] && ! echo "$out" | grep -q 'FAIL'; } \
   && ok "pins-check passes legal carriers (heirship ≠ the heir)" \
   || { bad "legal carriers convicted"; echo "$out" | sed 's/^/       /'; }
+# draft-check wiring — the writer's pre-gate runs pins-enforcement
+printf 'The boy watched. The heir had been in a cold cellar.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'bans "the heir"'; } \
+  && ok "draft-check wires pins-enforcement" \
+  || { bad "draft-check missed the banned form"; echo "$out" | sed 's/^/       /'; }
 rm -f "$nov/work/chapters/ch-003/canon-pins.md"
 
 # 22b. echo calibration — a 5-word DISTINCTIVE run flags (the class the
@@ -453,6 +459,17 @@ out=$(gate_ch3); rc=$?
   && [ $rc -eq 0 ] \
   && ok "pins-without-spec advisories, no crash" \
   || { bad "pins-without-spec crashed or silently passed"; echo "$out" | tail -5 | sed 's/^/       /'; }
+# pins ban-enforcement through the gate (v2.0) — a never: form in the
+# draft FAILs under PIN_GATE; the same draft clean passes
+printf '# canon-pins\n## names/forms\n- Vern → the headman (never: "the chief")\n- Posy → the little girl\n- Osric → the foreman\n' > "$nov/work/chapters/ch-003/canon-pins.md"
+printf 'Fresh prose. The chief counted the lane-rows.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(gate_ch3); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'pins §names/forms bans "the chief"'; } \
+  && ok "gate convicts a pins-banned form" \
+  || { bad "banned form passed the gate"; echo "$out" | grep -i pin | sed 's/^/       /'; }
+printf 'Fresh prose. The headman counted the lane-rows.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(gate_ch3); rc=$?
+[ $rc -eq 0 ] && ok "legal pins pass the gate" || { bad "legal pins FAIL"; echo "$out" | tail -6 | sed 's/^/       /'; }
 rm -f "$nov/work/chapters/ch-003/writer-runlog.md" "$nov/work/chapters/ch-003/chapter-spec.md" \
       "$nov/work/chapters/ch-003/canon-pins.md" "$nov/work/tools/checks.local.conf"
 
