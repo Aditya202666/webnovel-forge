@@ -333,7 +333,27 @@ out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$
 { [ $rc -ne 0 ] && echo "$out" | grep -q 'bans "the heir"'; } \
   && ok "draft-check wires pins-enforcement" \
   || { bad "draft-check missed the banned form"; echo "$out" | sed 's/^/       /'; }
-rm -f "$nov/work/chapters/ch-003/canon-pins.md"
+
+# 22e. --from/--to window — a banned form inside the window fires via the
+#      chapter-dir pins resolution; outside the window it stays silent
+printf 'The boy watched, clean.\nThe heir stood in the doorway.\nThe boy left, clean.\n' > "$nov/work/chapters/ch-003.txt"
+mkdir -p "$nov/work/chapters/ch-003"
+cat > "$nov/work/chapters/ch-003/canon-pins.md" <<'EOF'
+## names/forms      <entity → pinned page-form>
+- Aldric Vane → "Aldric" (never on-page: "the heir")
+EOF
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" --from 2 --to 2 2>&1); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'bans "the heir"'; } \
+  && ok "window check convicts a banned form inside it" \
+  || { bad "window missed the ban"; echo "$out" | sed 's/^/       /'; }
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" --from 3 --to 3 2>&1); rc=$?
+{ [ $rc -eq 0 ] && ! echo "$out" | grep -q 'bans "the heir"'; } \
+  && ok "window check stays silent outside it" \
+  || { bad "window convicted outside its range"; echo "$out" | sed 's/^/       /'; }
+ls "$nov/work/chapters/ch-003/" | grep -q 'draft-window' \
+  && bad "window temp file leaked" \
+  || ok "window temp file cleans up"
+rm -f "$nov/work/chapters/ch-003/canon-pins.md" "$nov/work/chapters/ch-003.txt"
 
 # 22b. echo calibration — a 5-word DISTINCTIVE run flags (the class the
 #      nitpicker actually hunts); a generic 5-word run stays silent

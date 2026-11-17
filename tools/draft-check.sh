@@ -29,7 +29,7 @@ if [ "$FROM" -gt 0 ] || [ "$TO" -gt 0 ]; then
   total=$(wc -l < "$f")
   { [ "$TO" -lt 1 ] || [ "$TO" -gt "$total" ]; } && TO="$total"
   [ "$FROM" -le "$TO" ] || { echo "DRAFT-CHECK: bad window --from $FROM --to $TO"; exit 2; }
-  DRAFT_FILE="$f.window.$$"
+  DRAFT_FILE="${f%.txt}/draft-window-$$.txt"
   sed -n "${FROM},${TO}p" "$f" > "$DRAFT_FILE"
   trap 'rm -f "$DRAFT_FILE"' EXIT
 fi

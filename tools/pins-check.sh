@@ -18,6 +18,9 @@ set -u
 f="$1"
 [ -f "$f" ] || { echo "PINS-CHECK: no draft at $f"; exit 2; }
 pins="${f%.txt}/canon-pins.md"
+# window files land inside the chapter dir (draft-check --from/--to) —
+# pins resolve one level up, not beside the window name
+[ -f "$pins" ] || pins="$(dirname "${f%.txt}")/canon-pins.md"
 [ -f "$pins" ] || exit 0
 
 python3 - "$f" "$pins" <<'PY'
