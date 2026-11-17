@@ -490,6 +490,13 @@ POV's voice profile in monologue + dialogue, micro-details per the
 pack, pacing per the declared dial. Engines draft one at a time to
 their turns — the chapter is the chain of engines, never one pour.
 
+**Per-scene mechanical check (v2.1, 2026-11-11):** when a scene's prose
+lands, run `draft-check.sh --from <scene-start> --to <scene-end>` on it
+and fix what fires before the next scene — a tic caught at scene 2
+stops being written into scenes 3-6 (the post-draft full run still owns
+the cross-scene classes). The card's `CAPS:` row is the bound the check
+measures — compose inside it.
+
 ### Step 3: The Turn
 
 Built to, not sprung (seeds planted if shock); the chapter's most

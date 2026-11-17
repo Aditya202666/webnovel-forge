@@ -14,6 +14,7 @@
 # Exit: 1 when any FAIL row fires; 0 otherwise (no pins = nothing to enforce).
 
 set -u
+[ $# -ge 1 ] || { echo "usage: pins-check.sh <draft.txt>"; exit 2; }
 f="$1"
 [ -f "$f" ] || { echo "PINS-CHECK: no draft at $f"; exit 2; }
 pins="${f%.txt}/canon-pins.md"
@@ -33,7 +34,7 @@ if sec:
     for row in re.finditer(r'(?m)^\s*-\s+([^→\n]+?)\s*→(.*?)(?=\n\s*-\s|\Z)', sec.group(0), re.S):
         entity = re.sub(r'\s+', ' ', row.group(1)).strip()
         right  = row.group(2)
-        for grp in re.findall(r'\(never[^)]*\)', right):
+        for grp in re.findall(r'\(never(?:\s+on-page)?\s*:[^)]*\)', right):
             for form in re.findall(r'"([^"]+)"', grp):
                 rx = re.compile(r'\b' + re.escape(form) + r'\b', re.I)
                 for i, ln in enumerate(lines, 1):
@@ -48,8 +49,10 @@ if sec:
         term, scope = m.group(1), m.group(2).strip()
         rx = re.compile(r'\b' + re.escape(term) + r'\b', re.I)
         hits = [i for i, ln in enumerate(lines, 1) if rx.search(ln)]
-        for i in hits:
+        for i in hits[:3]:
             print(f'   ! advisory: reserved-term "{term}" (→ {scope}) at L{i} — confirm the carrier is {scope}: {lines[i-1].strip()[:80]}')
+        if len(hits) > 3:
+            print(f'   ! advisory: reserved-term "{term}" — {len(hits)-3} further occurrences')
 
 sys.exit(1 if fails else 0)
 PY

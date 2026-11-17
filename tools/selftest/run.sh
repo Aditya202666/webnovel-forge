@@ -304,8 +304,10 @@ out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$
 mkdir -p "$nov/work/chapters/ch-003"
 cat > "$nov/work/chapters/ch-003/canon-pins.md" <<'EOF'
 ## names/forms      <entity → pinned page-form>
-- Aldric Vane → "Aldric" (never on-page: "the heir", "the dead boy")
+- Aldric Vane → "Aldric" (never on-page: "the heir",
+  "the dead boy", "the stranger")
 - Sylvie Vane → "Sylvie" (never: "the girl")
+- Old Keeper → "the keeper" (never lands until ch.5 — "the keeper" debuts then)
 ## reserved-terms   <forms that must not leak outside their entity>
 - "the corridor" — reserved for the western trade-route; not hallways.
 EOF
@@ -314,6 +316,9 @@ out=$(bash "$here/../pins-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$?
 { [ $rc -ne 0 ] && echo "$out" | grep -q 'bans "the heir"'; } \
   && ok "pins-check convicts a never: form" \
   || { bad "never: form passed"; echo "$out" | sed 's/^/       /'; }
+{ echo "$out" | grep -q 'bans "the keeper"'; } \
+  && bad "descriptive (never lands...) paren produced a phantom ban" \
+  || ok "descriptive never-paren is not a ban"
 { echo "$out" | grep -q 'reserved-term "the corridor"'; } \
   && ok "pins-check locates a reserved-term hit" \
   || { bad "reserved-term silent"; echo "$out" | sed 's/^/       /'; }

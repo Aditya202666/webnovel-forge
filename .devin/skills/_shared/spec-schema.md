@@ -51,6 +51,10 @@ SCENE <n> — <where> (<chars>)
   CHARGE:    ...
   MANIFEST:  ...
   MODE-MIX:  ...
+  CAPS:      <armed numeric caps the scene sits inside — resolved from
+             checks.conf + tics.conf + checker-config.md (2026-11-11:
+             compose-inside-locks; the cap binds at write-time, not just
+             at conventions-ok receipt-time)>
 
 ## Constants
 [added 2026-10-08 — every number the chapter will assert: distances,

@@ -10,8 +10,29 @@
 # Output: DRAFT-CHECK rows; exit 1 when any row fires (fix before filing).
 
 set -u
-f="$1"
+f="$1"; shift || true
+FROM=0; TO=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --from) FROM="${2:?--from needs N}"; shift 2 ;;
+    --to)   TO="${2:?--to needs M}";   shift 2 ;;
+    *) echo "DRAFT-CHECK: unknown arg $1"; exit 2 ;;
+  esac
+done
 [ -f "$f" ] || { echo "DRAFT-CHECK: no draft at $f"; exit 2; }
+# --from/--to (2026-11-11): per-scene window — the writer runs one check per
+# scene inside the draft loop so a tic dies at ~2 uses, not 16 post-draft.
+# $f stays canonical for receipt-resolution; $DRAFT_FILE is what checks read.
+DRAFT_FILE="$f"
+if [ "$FROM" -gt 0 ] || [ "$TO" -gt 0 ]; then
+  [ "$FROM" -ge 1 ] || FROM=1
+  total=$(wc -l < "$f")
+  { [ "$TO" -lt 1 ] || [ "$TO" -gt "$total" ]; } && TO="$total"
+  [ "$FROM" -le "$TO" ] || { echo "DRAFT-CHECK: bad window --from $FROM --to $TO"; exit 2; }
+  DRAFT_FILE="$f.window.$$"
+  sed -n "${FROM},${TO}p" "$f" > "$DRAFT_FILE"
+  trap 'rm -f "$DRAFT_FILE"' EXIT
+fi
 d=$(cd "$(dirname "$f")" && pwd)
 NOVEL=$(cd "$d/../../.." 2>/dev/null && pwd || true)
 [ -d "$NOVEL/story-bible" ] || NOVEL=$(cd "$d/../.." 2>/dev/null && pwd || true)
@@ -26,7 +47,7 @@ fail=0
 # image-phrases like "chin up like a fencepost"), while generic voice-idioms
 # ("didn't make it worse or better") stay suppressed. Whitelisted callbacks
 # live in work/tools/echo-ok.conf (audited, one row per intentional reuse).
-python3 - "$f" "$d" "$NOVEL" "$TOOLS_DIR" <<'PYV'
+python3 - "$DRAFT_FILE" "$d" "$NOVEL" "$TOOLS_DIR" <<'PYV'
 import re, sys, glob, os
 from collections import Counter
 draftf, d, novel, tools_dir = sys.argv[1:5]
@@ -105,7 +126,7 @@ PYV
 # ── 2. arithmetic-derivation — on-page numbers near tracker-keywords must
 # trace to a derived value in chapter-spec.md or a bible tracker ─────────────────
 # a number that can't show its derivation is a guess (CS-02's rule)
-python3 - "$f" "$d" "$BIBLE" <<'PYV'
+python3 - "$DRAFT_FILE" "$d" "$BIBLE" <<'PYV'
 import re, sys, glob, os
 draftf, d, bible = sys.argv[1:4]
 draft = open(draftf, encoding='utf-8', errors='replace').read()
@@ -156,7 +177,7 @@ PYV
 # receipt-truth fault: the "the way" ×7>cap-6 and em-dash-25.5-vs-~20 classes)
 CONVTEXT=$(receipt_text "${f%.txt}" conventions conventions-ok)
 if [ -n "$CONVTEXT" ]; then
-CONVTEXT="$CONVTEXT" python3 - "$f" <<'PYV'
+CONVTEXT="$CONVTEXT" python3 - "$DRAFT_FILE" <<'PYV'
 import re, sys, os
 draft = open(sys.argv[1], encoding='utf-8', errors='replace').read()
 conv = os.environ['CONVTEXT']
@@ -205,7 +226,7 @@ fi
 # Reads only DECLARED reserved-rows — no inference; no reserved-rows = no-op.
 reg="$(resolve_tracker "$NOVEL" narration-names.md)"
 if [ -f "$reg" ]; then
-python3 - "$f" "$reg" <<'PYV'
+python3 - "$DRAFT_FILE" "$reg" <<'PYV'
 import re, sys
 draft = open(sys.argv[1], encoding='utf-8', errors='replace').read()
 reg = re.sub(r'\s+', ' ', open(sys.argv[2], encoding='utf-8', errors='replace').read())
@@ -231,7 +252,7 @@ fi
 # ── 5. naming-map re-attestation — every pin conventions-ok declares must
 # actually appear on the page (a declared-but-absent pin is a stale lock)
 if [ -n "$CONVTEXT" ]; then
-CONVTEXT="$CONVTEXT" python3 - "$f" <<'PYV'
+CONVTEXT="$CONVTEXT" python3 - "$DRAFT_FILE" <<'PYV'
 import re, sys, os
 draft = open(sys.argv[1], encoding='utf-8', errors='replace').read().lower()
 conv = os.environ['CONVTEXT']
@@ -265,7 +286,11 @@ fi
 # ── pins ban-enforcement (v2.0) — canon-pins.md's never:/reserved-terms
 # classes are machine-checkable at draft price (ch-001: ~5 of 11
 # consistency rows were pin-classes the gate paid a subagent to find).
-bash "$TOOLS_DIR/pins-check.sh" "$f" || fail=1
+if [ -f "$TOOLS_DIR/pins-check.sh" ]; then
+  bash "$TOOLS_DIR/pins-check.sh" "$DRAFT_FILE" || fail=1
+else
+  echo "   ! advisory: pins-check.sh absent — ban-enforcement unarmed (stale engine?)"
+fi
 
 [ $fail -eq 0 ] && echo "DRAFT-CHECK: clean"
 exit $fail

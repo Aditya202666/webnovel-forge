@@ -430,6 +430,10 @@ SCENE <n> — <where> (<chars>)
   CHARGE:    <the value that turns: X(-) → Y(+)>
   MANIFEST:  <the plan beats this scene covers>
   MODE-MIX:  <dialogue / action / description / interiority / summary>
+  CAPS:      <the armed numeric caps the scene sits inside — resolved
+             from checks.conf + tics.conf + checker-config.md
+             (compose-inside-locks 2026-11-11 — the cap binds at
+             write-time, not just receipt-time)>
   PAINT:     <time/light → space → props → sensory floor → crowd →
              distance-view → anchor — image-test specifics, not
              mood-words (merged from the renderer 2026-11-10)>
