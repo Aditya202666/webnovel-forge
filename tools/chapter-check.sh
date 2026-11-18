@@ -1714,7 +1714,7 @@ if [ "${PIN_GATE:-0}" -eq 1 ]; then
     # section presence — the pin-set's five coverage surfaces must
     # exist (a missing section is a coverage hole, not a thin pin:
     # thin pins are allowed, absent sections are not)
-    for sec in names/forms numbers dates/clock state direction; do
+    for sec in names/forms numbers dates/clock state direction texture; do
       grep -qE "^## ${sec}([^a-zA-Z0-9_-]|$)" "$pinf" \
         || echo "   ! advisory: canon-pins.md has no ## $sec section — a coverage hole the writer may RESOLVE over"
     done

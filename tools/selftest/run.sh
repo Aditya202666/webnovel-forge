@@ -467,6 +467,9 @@ out=$(gate_ch3)
 { echo "$out" | grep -q 'no ## state section'; } \
   && ok "missing pin section advisories" \
   || bad "missing ## state silently passed"
+{ echo "$out" | grep -q 'no ## texture section'; } \
+  && ok "missing texture section advisories" \
+  || bad "missing ## texture silently passed"
 { echo "$out" | grep -q 'manifest entities unpinned'; } \
   && ok "unpinned manifest entity FAILs" \
   || { bad "manifest entity unpinned passed"; echo "$out" | grep -i pin | sed 's/^/       /'; }

@@ -154,6 +154,11 @@ plan without it is a plan that never priced its own fragility.]
                        habits, prior uses, named claims it relies on>
    ## direction        <the direction-ledger row(s) this chapter
                        advances — name it, the direction-check binds>
+   ## texture          <the layer the fact-pins don't carry — voice-channel,
+                       tells, edge-values, arc-state, dyad-unsaid rows for
+                       the touched entities only (2026-11-11: covers
+                       habits-and-tells, pov/emotional maps,
+                       character-arcs, relationship-map at resolve-depth)>
    ## touched-files    <the tracker/cards the sync will write — so the
                        gate knows which registries this chapter owns>
    ```

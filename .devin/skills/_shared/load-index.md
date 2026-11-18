@@ -124,12 +124,15 @@ ALWAYS — **FULL** (read completely, every run — they bind every line):
 `director-brief.md` (**never waivable**) ·
 `work/chapters/ch-NNN/chapter-spec.md` (beats + surfaces + engines —
 the merged spec, 2026-11-10) ·
-`work/chapters/ch-NNN/canon-pins.md` (**the fact-layer, distilled —
+`work/chapters/ch-NNN/canon-pins.md` (**the distilled load-layer —
 names/forms, derived numbers, reserved-terms, dates, mechanics-rows,
 contract rows, pending-due, inherited state, armed lookahead,
-asserted facts, the direction row; the trackers behind it —
-narration-names, pending-ledger, calendar/timeline, mechanics-ledger,
-state-board, lookahead, established-facts, direction-ledger — move to
+asserted facts, the direction row, **texture** (voice/tells/
+edge-values/arc-state/dyad-unsaid for touched entities); the trackers
+behind it — narration-names, pending-ledger, calendar/timeline,
+mechanics-ledger, state-board, lookahead, established-facts,
+direction-ledger, habits-and-tells, pov/emotional maps,
+character-arcs, relationship-map — move to
 RESOLVE: opened at sync-write or when a pin proves thin, never
 pre-loaded whole**) ·
 `checker-config.md` · `style.md` · `chapter-shapes.md` ·
@@ -139,12 +142,10 @@ are this draft's named counters; declared in PRE-LOAD as
 `REPEAT-OFFENDERS:`)
 
 ALWAYS — **SKIM** (read the structure + the rows matching this
-chapter's cast and domains): `relationship-map.md` (on-page pairs) ·
-`progression-log.md` (recent rows) · `reveal-plan.md` (armed /
+chapter's cast and domains): `progression-log.md` (recent rows) ·
+`reveal-plan.md` (armed /
 near-due rows) · `chapter-pipeline.md` (this chapter's row +
-neighbors) · `character-arcs.md` (on-page characters) ·
-`characters/habits-and-tells.md` (speaking characters) ·
-`pov-map.md` · `emotional-map.md` (recent rows) · `foreshadowing.md`
+neighbors) · `foreshadowing.md`
 (armed / near-due rows) · `b-plots.md` (active rows) · `callbacks.md`
 (owed rows) · `org-board.md` (featured orgs) · `glossary.md` (terms
 the chapter uses) · `ledger.md` (recent rows) · `materials-ledger.md`
@@ -152,6 +153,14 @@ the chapter uses) · `ledger.md` (recent rows) · `materials-ledger.md`
 needed-depth against it) · the last ~4 chapter summaries
 (`chapter-summaries/` — the ending-type variety check needs the run,
 not just the last one)
+
+**The texture layer resolves through `canon-pins.md` `## texture`
+(2026-11-11):** `relationship-map.md` · `character-arcs.md` ·
+`characters/habits-and-tells.md` · `pov-map.md` · `emotional-map.md`
+move to RESOLVE — the pins' texture section carries the touched
+entities' voice-channels, tells, edge-values, arc-states, dyad-unsaid
+rows at the same scope SKIM read them; open the tracker only when a
+texture row proves thin.
 
 ALWAYS — **RESOLVE** (open when the named trigger fires):
 `index/INDEX.md` (resolve the chapter's entity cards through it —
