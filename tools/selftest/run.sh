@@ -369,6 +369,34 @@ out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1)
   && ok "draft-check suppresses a generic 5-gram" \
   || { bad "generic 5-gram flagged"; echo "$out" | sed 's/^/       /'; }
 
+# 22d. spec-declared diffs — connector-chain / object-tease / paint-anchor
+cat > "$nov/work/chapters/ch-003/chapter-spec.md" <<'EOF'
+SCENE 1 — the sickroom (Aldric)
+  PAINT: night — the west gable spills grey; but the coals hold; but
+  the lamp stays dark, and therefore the audit reads by spill
+## Withhold
+- What the model-book says — unreadable by design; withheld to phase-2
+EOF
+printf 'He lifted the clasp. He opened the model-book.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1)
+{ echo "$out" | grep -q 'object-tease breach'; } \
+  && ok "draft-check convicts an object-tease breach" \
+  || { bad "tease breach passed"; echo "$out" | sed 's/^/       /'; }
+{ echo "$out" | grep -q 'connector-chain unrendered'; } \
+  && ok "draft-check flags an unrendered connector-chain" \
+  || { bad "zero-connectors passed"; echo "$out" | sed 's/^/       /'; }
+printf 'The workroom held the night. The west gable spilled grey across the workroom bench.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1)
+{ echo "$out" | grep -q 'paint-anchor "west gable"'; } \
+  && ok "draft-check convicts a paint-anchor misassignment" \
+  || { bad "paint-anchor passed"; echo "$out" | sed 's/^/       /'; }
+printf 'The sickroom held the night. The west gable spilled grey, but the bench stayed dark, therefore the ledger waited.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$?
+{ [ $rc -eq 0 ]; } \
+  && ok "lawful anchor + rendered connectors pass" \
+  || { bad "lawful anchor/connector FAILs"; echo "$out" | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/chapter-spec.md"
+
 # 22c. tic over-cap + em-dash band-drift + naming-map absent-pin
 printf 'tics (armed caps):\n  "the way" ≤6\nem-dash: operative band ~20–26/1k\n' > "$nov/work/chapters/ch-003/conventions-ok"
 printf 'The way water finds the low seam. The way a scar tells its weather. The way the lanes take arithmetic. The way cold climbs a fence. The way a man counts a debt. The way reeds lean before rain. The way silence prices a room. Quiet filler here, plain words carrying nothing.\n' > "$nov/work/chapters/ch-003.txt"

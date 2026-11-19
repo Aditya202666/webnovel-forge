@@ -283,6 +283,83 @@ PYV
 [ $? -eq 1 ] && fail=1
 fi
 
+# ── spec-declared diffs (v2.1, 2026-11-11) — classes the spec declares
+# and a grep can convict: connector-chain, object-tease, paint-anchors.
+specf="${f%.txt}/chapter-spec.md"
+if [ -f "$specf" ]; then
+
+# ── 6. connector-chain — the beat-chain declares therefore/but/meanwhile
+# connective marks; a draft rendering zero connectives is the flat-register
+# class (ch-001: 0 → 4 fixed). Zero-tolerance: prose with no therefore/but/
+# meanwhile at all is genuinely off-register, no fuzz needed.
+python3 - "$DRAFT_FILE" "$specf" <<'PYV'
+import re, sys
+draft = open(sys.argv[1], encoding='utf-8', errors='replace').read().lower()
+spec = open(sys.argv[2], encoding='utf-8', errors='replace').read()
+decl = len(re.findall(r'\b(therefore|but|meanwhile)\b', spec))
+hits = len(re.findall(r'\b(therefore|but|meanwhile)\b', draft))
+if decl >= 3 and hits == 0:
+    print(f'DRAFT-CHECK: connector-chain unrendered — spec declares {decl} therefore/but/meanwhile marks, draft renders zero')
+    sys.exit(1)
+PYV
+[ $? -eq 1 ] && fail=1
+
+# ── 7. object-tease — Withhold rows naming an un-openable thing
+# (unreadable/tease/withheld markers) vs draft open/reveal/read verbs
+# (ch-001: model-book opened + first page read vs its OBJECT-tease row).
+python3 - "$DRAFT_FILE" "$specf" <<'PYV'
+import re, sys
+draft_lines = open(sys.argv[1], encoding='utf-8', errors='replace').read().lower().splitlines()
+spec = open(sys.argv[2], encoding='utf-8', errors='replace').read()
+verbs = re.compile(r'\b(opened|opening|unclasped|cracked open|read the first|read its first|revealed)\b')
+hits = 0
+for m in re.finditer(r'(?im)^\s*[-*]?\s*.*?(?:unreadable|tease|withheld|un-openable|never opened)[^\n]*', spec):
+    for obj in re.findall(r'\bthe\s+([a-z][\w\'-]{3,30})\b', m.group(0).lower()):
+        for i, line in enumerate(draft_lines, 1):
+            if obj in line and verbs.search(line):
+                print(f'DRAFT-CHECK: object-tease breach — "{obj}" opened/revealed at L{i} vs its Withhold row')
+                hits += 1
+                break
+sys.exit(1 if hits else 0)
+PYV
+[ $? -eq 1 ] && fail=1
+
+# ── 8. paint-anchor position — PAINT rows bind directional anchors
+# (west gable, south window) to a scene's room; the anchor landing beside a
+# different room-name on the same draft line is the misassigned-light class
+# (ch-001: "west gable" [sickroom] lighting the workroom).
+python3 - "$DRAFT_FILE" "$specf" <<'PYV'
+import re, sys
+draft_lines = open(sys.argv[1], encoding='utf-8', errors='replace').read().lower().splitlines()
+spec = open(sys.argv[2], encoding='utf-8', errors='replace').read()
+cur_rooms, bindings, rooms_seen = [], [], set()
+for line in spec.splitlines():
+    sm = re.match(r'\s*SCENE\s+\d+\s*[-—]\s*(.+?)\s*(?:\(|$)', line)
+    if sm:
+        cur_rooms = []
+        for part in re.split(r',|\+|→|and', sm.group(1).lower()):
+            rm = re.search(r"\b([a-z'\-]*room|cellar|hall|yard|study|garden|kitchen|orchard)\b", part)
+            if rm: cur_rooms.append(rm.group(1))
+        rooms_seen.update(cur_rooms)
+    pm = re.match(r'\s*PAINT:', line)
+    if pm and cur_rooms:
+        for a in re.findall(r'\b((?:west|east|north|south)(?:ern)?\s+(?:gable|window|wall|door|gable-window)s?)\b', line.lower()):
+            bindings.append((a, cur_rooms))
+room_pat = re.compile(r"\b([a-z'\-]*room|cellar|hall|yard|study|garden|kitchen|orchard)\b")
+hits = 0
+for i, dl in enumerate(draft_lines, 1):
+    for a, own_rooms in bindings:
+        if a in dl:
+            for m in room_pat.finditer(dl):
+                if m.group(1) not in own_rooms:
+                    print(f'DRAFT-CHECK: paint-anchor "{a}" ({"/".join(own_rooms)}) beside "{m.group(1)}" at L{i}')
+                    hits += 1
+                    break
+sys.exit(1 if hits else 0)
+PYV
+[ $? -eq 1 ] && fail=1
+fi
+
 # ── pins ban-enforcement (v2.0) — canon-pins.md's never:/reserved-terms
 # classes are machine-checkable at draft price (ch-001: ~5 of 11
 # consistency rows were pin-classes the gate paid a subagent to find).
