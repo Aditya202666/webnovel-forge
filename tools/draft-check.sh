@@ -24,14 +24,17 @@ done
 # scene inside the draft loop so a tic dies at ~2 uses, not 16 post-draft.
 # $f stays canonical for receipt-resolution; $DRAFT_FILE is what checks read.
 DRAFT_FILE="$f"
+WINDOWED=0
 if [ "$FROM" -gt 0 ] || [ "$TO" -gt 0 ]; then
   [ "$FROM" -ge 1 ] || FROM=1
   total=$(wc -l < "$f")
   { [ "$TO" -lt 1 ] || [ "$TO" -gt "$total" ]; } && TO="$total"
   [ "$FROM" -le "$TO" ] || { echo "DRAFT-CHECK: bad window --from $FROM --to $TO"; exit 2; }
+  [ -d "${f%.txt}" ] || { echo "DRAFT-CHECK: no chapter dir ${f%.txt} — the window file has nowhere to land"; exit 2; }
   DRAFT_FILE="${f%.txt}/draft-window-$$.txt"
   sed -n "${FROM},${TO}p" "$f" > "$DRAFT_FILE"
   trap 'rm -f "$DRAFT_FILE"' EXIT
+  WINDOWED=1
 fi
 d=$(cd "$(dirname "$f")" && pwd)
 NOVEL=$(cd "$d/../../.." 2>/dev/null && pwd || true)
@@ -47,10 +50,10 @@ fail=0
 # image-phrases like "chin up like a fencepost"), while generic voice-idioms
 # ("didn't make it worse or better") stay suppressed. Whitelisted callbacks
 # live in work/tools/echo-ok.conf (audited, one row per intentional reuse).
-python3 - "$DRAFT_FILE" "$d" "$NOVEL" "$TOOLS_DIR" <<'PYV'
+python3 - "$DRAFT_FILE" "$d" "$NOVEL" "$TOOLS_DIR" "$f" <<'PYV'
 import re, sys, glob, os
 from collections import Counter
-draftf, d, novel, tools_dir = sys.argv[1:5]
+draftf, d, novel, tools_dir, originf = sys.argv[1:6]
 
 def toks(s):
     return re.findall(r"[a-z']+", s.lower())
@@ -67,7 +70,7 @@ if os.path.isfile(okp):
             okph.add(' '.join(toks(l)))
 
 shipped = [sp for sp in sorted(glob.glob(os.path.join(novel, 'work/chapters/ch-*.txt')))
-           if os.path.abspath(sp) != os.path.abspath(draftf)]
+           if os.path.abspath(sp) != os.path.abspath(originf)]
 freq = Counter()
 seen7, seen5 = {}, {}
 for sp in shipped:
@@ -176,7 +179,7 @@ PYV
 # and cadence-band conventions-ok declares (declared-vs-measured drift is a
 # receipt-truth fault: the "the way" ×7>cap-6 and em-dash-25.5-vs-~20 classes)
 CONVTEXT=$(receipt_text "${f%.txt}" conventions conventions-ok)
-if [ -n "$CONVTEXT" ]; then
+if [ -n "$CONVTEXT" ] && [ "$WINDOWED" -eq 0 ]; then
 CONVTEXT="$CONVTEXT" python3 - "$DRAFT_FILE" <<'PYV'
 import re, sys, os
 draft = open(sys.argv[1], encoding='utf-8', errors='replace').read()
@@ -251,7 +254,7 @@ fi
 
 # ── 5. naming-map re-attestation — every pin conventions-ok declares must
 # actually appear on the page (a declared-but-absent pin is a stale lock)
-if [ -n "$CONVTEXT" ]; then
+if [ -n "$CONVTEXT" ] && [ "$WINDOWED" -eq 0 ]; then
 CONVTEXT="$CONVTEXT" python3 - "$DRAFT_FILE" <<'PYV'
 import re, sys, os
 draft = open(sys.argv[1], encoding='utf-8', errors='replace').read().lower()
@@ -292,6 +295,9 @@ if [ -f "$specf" ]; then
 # connective marks; a draft rendering zero connectives is the flat-register
 # class (ch-001: 0 → 4 fixed). Zero-tolerance: prose with no therefore/but/
 # meanwhile at all is genuinely off-register, no fuzz needed.
+# (chapter-level verdict — a scene legitimately runs connective-free; skip
+# under window)
+if [ "$WINDOWED" -eq 0 ]; then
 python3 - "$DRAFT_FILE" "$specf" <<'PYV'
 import re, sys
 draft = open(sys.argv[1], encoding='utf-8', errors='replace').read().lower()
@@ -303,6 +309,7 @@ if decl >= 3 and hits == 0:
     sys.exit(1)
 PYV
 [ $? -eq 1 ] && fail=1
+fi
 
 # ── 7. object-tease — Withhold rows naming an un-openable thing
 # (unreadable/tease/withheld markers) vs draft open/reveal/read verbs
@@ -313,7 +320,11 @@ draft_lines = open(sys.argv[1], encoding='utf-8', errors='replace').read().lower
 spec = open(sys.argv[2], encoding='utf-8', errors='replace').read()
 verbs = re.compile(r'\b(opened|opening|unclasped|cracked open|read the first|read its first|revealed)\b')
 hits = 0
-for m in re.finditer(r'(?im)^\s*[-*]?\s*.*?(?:unreadable|tease|withheld|un-openable|never opened)[^\n]*', spec):
+# scope to the ## Withhold section — a marker-word elsewhere in the spec
+# (Constants, Constants-adjacent prose) must not forge a phantom object
+wh = re.search(r'(?ims)^##\s*Withhold\s*\n(.*?)(?=^##|\Z)', spec)
+for m in re.finditer(r'(?im)^\s*[-*]?\s*.*?(?:unreadable|tease|withheld|un-openable|never opened)[^\n]*',
+                    wh.group(1) if wh else ''):
     for obj in re.findall(r'\bthe\s+([a-z][\w\'-]{3,30})\b', m.group(0).lower()):
         for i, line in enumerate(draft_lines, 1):
             if obj in line and verbs.search(line):
@@ -332,20 +343,20 @@ python3 - "$DRAFT_FILE" "$specf" <<'PYV'
 import re, sys
 draft_lines = open(sys.argv[1], encoding='utf-8', errors='replace').read().lower().splitlines()
 spec = open(sys.argv[2], encoding='utf-8', errors='replace').read()
-cur_rooms, bindings, rooms_seen = [], [], set()
+ROOMS = r"([a-z'\-]*room|cellar|hall|study|kitchen|attic|gallery|chapel)"
+cur_rooms, bindings = [], []
 for line in spec.splitlines():
     sm = re.match(r'\s*SCENE\s+\d+\s*[-—]\s*(.+?)\s*(?:\(|$)', line)
     if sm:
         cur_rooms = []
         for part in re.split(r',|\+|→|and', sm.group(1).lower()):
-            rm = re.search(r"\b([a-z'\-]*room|cellar|hall|yard|study|garden|kitchen|orchard)\b", part)
+            rm = re.search(r"\b" + ROOMS + r"\b", part)
             if rm: cur_rooms.append(rm.group(1))
-        rooms_seen.update(cur_rooms)
     pm = re.match(r'\s*PAINT:', line)
     if pm and cur_rooms:
         for a in re.findall(r'\b((?:west|east|north|south)(?:ern)?\s+(?:gable|window|wall|door|gable-window)s?)\b', line.lower()):
             bindings.append((a, cur_rooms))
-room_pat = re.compile(r"\b([a-z'\-]*room|cellar|hall|yard|study|garden|kitchen|orchard)\b")
+room_pat = re.compile(r"\b" + ROOMS + r"\b")
 hits = 0
 for i, dl in enumerate(draft_lines, 1):
     for a, own_rooms in bindings:

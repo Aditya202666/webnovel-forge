@@ -397,6 +397,21 @@ out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$
   || { bad "lawful anchor/connector FAILs"; echo "$out" | sed 's/^/       /'; }
 rm -f "$nov/work/chapters/ch-003/chapter-spec.md"
 
+# windowed runs skip chapter-level checks — a naming-map pin landing in a
+# later scene is legal inside an earlier window (the FP class review found)
+printf 'tics (armed caps):\n  "the way" ≤6\nnaming-map:\n  Posy → the little girl — metonym\n' > "$nov/work/chapters/ch-003/conventions-ok"
+printf 'Scene one, nothing pinned here.\nScene two also quiet.\nScene three the little girl waved.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" --from 1 --to 2 2>&1); rc=$?
+{ [ $rc -eq 0 ] && ! echo "$out" | grep -q 'naming-map pin never lands'; } \
+  && ok "windowed run skips chapter-level checks" \
+  || { bad "windowed run fired a chapter-level check"; echo "$out" | sed 's/^/       /'; }
+printf 'Scene one, nothing pinned here.\n' > "$nov/work/chapters/ch-003.txt"
+out=$(bash "$here/../draft-check.sh" "$nov/work/chapters/ch-003.txt" 2>&1); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -q 'naming-map pin never lands'; } \
+  && ok "unwindowed still catches an absent pin" \
+  || { bad "absent pin passed unwindowed"; echo "$out" | sed 's/^/       /'; }
+rm -f "$nov/work/chapters/ch-003/conventions-ok"
+
 # 22c. tic over-cap + em-dash band-drift + naming-map absent-pin
 printf 'tics (armed caps):\n  "the way" ≤6\nem-dash: operative band ~20–26/1k\n' > "$nov/work/chapters/ch-003/conventions-ok"
 printf 'The way water finds the low seam. The way a scar tells its weather. The way the lanes take arithmetic. The way cold climbs a fence. The way a man counts a debt. The way reeds lean before rain. The way silence prices a room. Quiet filler here, plain words carrying nothing.\n' > "$nov/work/chapters/ch-003.txt"
