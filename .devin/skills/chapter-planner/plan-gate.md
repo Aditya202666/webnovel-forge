@@ -140,6 +140,12 @@ c. **Fix-at-cite** — each fix lands at the finding's *cited
    stands is not FIXED (learned from ch-004: the "all day" flag at
    :156 was "fixed" on the :31 parallel — a whole verify round spent
    catching one word).
+d. **Re-read before write (2026-11-11 — the 10:48 stomp class):** the
+   fix-pass applies deltas to the file it just re-read — never a
+   whole-buffer overwrite from earlier state. ch-001's spec was stomped
+   by a stale-copy write mid-fix; a write landing content older than
+   the on-disk file is a stomp. Re-read, then apply the delta — same
+   rule binds canon-pins.md.
 
 ### Step 3 — Verify (one cold round, then mechanical — re-capped 2026-11-10)
 
@@ -160,10 +166,11 @@ defect the 2026-11-09 latency audit named. Writes
 scope land in a `## Writer-notes` section (each dispositioned
 `deferred-to-draft: <reason>` — they don't re-trigger the loop).
 
-**A second cold round fires only when a fix touched a load-bearing
-surface** — an engine card's fields, the `## Constants` table, a canon
-pin, the beat chain's connectors, or the PRE-LOAD/PAYS declarations.
-Word-level and site-level fixes don't buy another cold context.
+**A second cold round fires only when a fix touched a constants/mechanics
+row** — the `## Constants` table, a canon-pins numbers/mechanics row, or
+a PRE-LOAD/PAYS declaration (2026-11-11 — narrowed from "an engine
+card's fields"; a QUESTION/PAINT row doesn't buy a cold context, and
+the connector class is now owned mechanically at draft-check §6).
 
 **Round 2+ — mechanical:** the planner runs
 `bash work/tools/plan-check.sh chapter-spec.md --verify-fixes plan-verify-R1.md`
