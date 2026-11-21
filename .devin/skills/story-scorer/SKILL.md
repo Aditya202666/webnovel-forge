@@ -91,10 +91,20 @@ gate's recheck cap).
   a measurement, not a decision. A `90 ±4` contains both ship and
   redo — it reports as an interval, not a clearance.
 - **DECISION-EDGE (SI-4.7):** if the ±4 interval contains the ship
-  floor or the author's bar (currently [84,94]), a second
-  independent fresh-eyes scorer run is **mandatory** before the
-  chapter counts as done — `score-second.md`; agreement validates,
-  >±5 divergence stamps `DISPUTED` and the author decides.
+  floor or the author's bar (currently [84,94]), the edge needs an
+  adjudicating second read. **First check the filed blind win-rate
+  (Pass-0's `BLIND REVEAL: draft won N/4`):** ≥3/4 resolves the edge
+  UP — the caller files `score-second.md` as a receipt
+  (`EDGE-RESOLVED: blind 3/4+ — decisive instrument read, no second
+  scorer`); ≤1/4 resolves DOWN — revise before ship. **2/4, or
+  `BLIND: unanchored`/missing pairs = no tiebreak** — a second
+  independent fresh-eyes scorer run is then **mandatory** before the
+  chapter counts as done — `score-second.md` (a real score, not a
+  receipt); agreement validates, >±5 divergence stamps `DISPUTED` and
+  the author decides. (2026-11-11 — the blind read is a different
+  instrument's decisive answer to the same edge-question; it is
+  instrument-diversity, not context-independence — that's the trade
+  this rule makes, and why a 2/4 can't substitute.)
 - **First-pass ledger:** every chapter's first post-gate score
   appends a row to `story-bible/scores/first-pass-log.md`
   (`date | ch | text-state | total | weakest-3`) — append-only,
@@ -294,7 +304,9 @@ record; the /100 above is self-assessment, a tripwire for failures,
 not proof of quality — or `author-deferred: <return-by ch.N>` — an
 unfilled placeholder fails chain-completion (v2.0, 2026-11-11)>
 <DECISION-EDGE flag if the ±4 interval contains a ship/no-ship
-threshold (floor or bar) — mandatory second scorer, see SI-4.7>
+threshold (floor or bar) — the blind win-rate adjudicates it first
+(≥3/4 up · ≤1/4 down); only a 2/4 or unanchored pairs runs the
+mandatory second scorer — see SI-4.7>
 <SECOND-PASS flag if within ±4 of a band edge — advisory>
 <CALIBRATION-DEVIATION flag if Pass 0 anchors offset >±5>
 <This file never frames the verdict against thresholds — no

@@ -352,8 +352,11 @@ chain complete**: `work/chapters/ch-NNN/score.md` non-empty with the
 weakest-3 named, and `story-bible/director-brief.md` re-filed with a
 date/scope covering ch.N+1. **Plus (added 2026-10-11):** if score.md
 carries `DECISION-EDGE`, `work/chapters/ch-NNN/score-second.md` must
-exist — agreement validates the total; >±5 divergence = `DISPUTED`
-and the author rules before the chain closes. And
+exist — either a real second score (agreement validates; >±5
+divergence = `DISPUTED`, the author rules) **or an
+`EDGE-RESOLVED: blind` receipt** where the filed blind win-rate was
+decisive (≥3/4 up, ≤1/4 down; 2/4 or unanchored pairs still require
+the scorer — SI-4.7). And
 `story-bible/scores/first-pass-log.md` must carry this chapter's row
 (the survivorship ledger — a missing row is a dropped step, same
 class as a missing sync-stamp). A missing score, second-verdict,
