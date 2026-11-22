@@ -165,6 +165,17 @@ HH:MM → locked HH:MM` · `hostile-review: spawned → arrived` · `draft: star
 and audits measure the pipeline — a skipped row is unmeasured time, and the
 gate advisories on its absence.
 
+**Phase-note (2026-11-11 — self-report, not evidence):** at each phase
+boundary the session appends a `## phase-note — <planning|drafting|gate>`
+block — five terse rows, no prose: `span: <real minutes, cited from the
+timestamp rows / mtimes — never invented>` · `went-wrong: <what failed or
+needed recovery>` · `hard/confusing: <which instruction, artifact, or load
+was ambiguous or slow to resolve>` · `easier-if: <what the agent believes
+would make the next run faster or clearer>` · `skipped/unloaded: <anything
+it didn't load or couldn't run>`. This is the agent's own difficulty report
+— feed for the next optimization round, not audit evidence: the log rows
+carry the facts, the phase-note carries the friction.
+
 **Register fidelity (author-locked 2026-10-02):** when a novel's style.md cites
 a reference text, the register is the CORPUS — the draft's sentences must be
 able to sit next to its sentences. Before delivery: ≥3 reference paragraphs
