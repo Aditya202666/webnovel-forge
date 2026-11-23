@@ -129,15 +129,87 @@ probe is a *detector* (empty ledger / unquoted stake / nothing-awaited
 = kill-signals), not a grader — detection has right answers; grading
 doesn't.
 
+## What actually changes the generated prose
+
+*Added on review: the four moves above are declaration + detection —
+necessary (the probe needs a declared target) but not sufficient. The
+author's challenge is correct: a `PRICE:` field does not by itself make
+prose render a price. These are the mechanisms that change what comes
+out of the model — the generation-pressure layer.*
+
+**A. Candidates + cold selection at divergent beats** (02.A1/A2 —
+verbalized sampling 1.6–2.1×; best-of-N beats single-shot). The model's
+first answer is the flattened-distribution answer — alignment collapsed
+the branching factor before word one. For the beats where pull is made
+or lost — the **opening, the hook, each scene's turn** — the writer
+generates **2–3 candidates with stated differences** (different hook
+placement, different entry moment, different question opened) and a
+cold reader selects by continuation-desire. This doesn't rely on
+instruction at all — it exploits the distribution's own breadth. The
+opening is where this pays most: ch-001's "wake in a room" opening was
+the safe-mode answer; a candidate set would have surfaced the cold-
+cellar cold-open the chapter needed.
+
+**B. Reader-state scaffolding — the drafting spec is the reader's
+model, not the event log** (02.A2 DOC mechanism: decide the
+interesting thing before prose, when the model isn't locked into a
+register). The engine card carries not just what happens but what the
+*reader* holds:
+
+```
+SCENE <n> —
+  READER-ENTRY: <questions/beliefs the reader holds at scene open>
+  READER-EXIT:  <what's changed — new question, shifted belief, paid
+                curiosity, new debt>
+  (then the existing WANT/FRICTION/... fields)
+```
+
+"Sylvie probes him" is an event — a writer can render it complete and
+correct and cold. "Reader-entry: wondering if he's him; exit: *certain*
+he isn't, and now wondering what Sylvie does with that" is a generation
+constraint — every paragraph is written under pressure toward a
+declared reader-state delta. That's the difference between drafting
+*what happens* and drafting *what the reader experiences*. The probe's
+question-ledger verifies the delta landed (entry-state vs exit-state
+vs what the cold reader actually reports — the disagreement IS the
+metric).
+
+**C. Pull-exemplar priming — register-with-pull, shown not told**
+(02.A2: few-shot ≈23× instruction). Ch-001 copied the corpus's
+register and dropped its pull mechanics (PTO's pull lives in event-
+density + dialogue-dominance — the parts that don't show up in a
+register fingerprint). At Step 0.75 the writer loads **2–3 annotated
+pull-exemplars**: flat-declarative passages from the corpus marked
+with *where the pull lives* ("the reader is holding X here; this line
+is why"). Priming sets the register-with-pull distribution; instruction
+invokes the aligned-flat one.
+
+**D. Structural revision, not polish revision** (02.A4: self-revision
+fixes legible rules, sands idiosyncrasy — unless it targets structure).
+The probe's findings drive revisions shaped like *"scene 2's ledger
+is empty → reopen the question or fold the scene"*, never *"make it
+better."* The probe provides the structural target the self-critique
+literature says reflection needs.
+
+The four moves give the system a **target** (priced pulls) and a
+**sensor** (the probe). This section gives the drafting the **actuator**
+— the mechanisms that push generation toward the target. A field
+creates a must-render TODO (weak but real pressure); a candidate set
+exploits the model's own latent breadth (strong); a reader-state spec
+makes felt-experience the thing being drafted (structural); exemplars
+set the distribution the prose is sampled from (deepest lever).
+
 ## The staged rollout
 
 | Stage | Change | Cost | Evidence it works |
 |---|---|---|---|
-| 1 | Engine card `PRICE:`/`TEMP:` + `OPENING-PULL` + R4 temperature map + self-verify felt rows + directive-18 temperature row | doc-level, today | ch-002's spec carries priced pulls |
+| 1 | Engine card `PRICE:`/`TEMP:`/`READER-ENTRY`/`READER-EXIT` + `OPENING-PULL` + R4 temperature map + self-verify felt rows + directive-18 temperature row | doc-level, today | ch-002's spec carries priced pulls + reader-state deltas |
 | 2 | `reader-probe` skill + question-ledger artifact at draft price | one new skill ~120 lines | probe ledger on ch-002 — compare its scene-coverage to the author's own read |
-| 3 | pull-manifest `price:` column + gate diff extension | spec-schema + gate | declared-price-vs-rendered-price finding class |
-| 4 | scorer re-based on probe input; blind-pairs seeded as pairwise opponent shelf | scorer + probe | score-basis transparency; pairwise > absolute per research |
-| 5 | Calibration: human spot-check vs probe output every N chapters | author time | probe drift detection |
+| 3 | **Candidates + cold selection** at opening/hook/turns — the generation actuator | +1–2 subagent calls at draft | the candidate set itself is evidence (does single-shot flatten vs sampled breadth?) |
+| 4 | Pull-exemplar priming at Step 0.75 (annotated corpus passages) | small — curate ~3 passages once | register-diff stays green while pull density rises |
+| 5 | pull-manifest `price:` column + gate diff extension | spec-schema + gate | declared-price-vs-rendered-price finding class |
+| 6 | scorer re-based on probe input; blind-pairs seeded as pairwise opponent shelf | scorer + probe | score-basis transparency; pairwise > absolute per research |
+| 7 | Calibration: human spot-check vs probe output every N chapters | author time | probe drift detection |
 
 ## The success metric — how we know it worked
 
