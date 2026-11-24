@@ -90,7 +90,8 @@ skill dirs. The author never interacts with the sub-skills directly.
   blurb-forge/SKILL.md        — the novel's pitch + story promise
 
   Writing & planning:
-  chapter-writer/SKILL.md     — full chapter drafting + scene modules
+  chapter-drafter/SKILL.md    — full chapter drafting (engagement-first)
+  chapter-drafter/writer-contract.md — the inherited canon contract + scene modules
   arc-planner/SKILL.md        — arc → chapter breakdown (owns the closure
                                gate — absorbed arc-completion)
   phase-planner/SKILL.md      — arc → sequential locked phases

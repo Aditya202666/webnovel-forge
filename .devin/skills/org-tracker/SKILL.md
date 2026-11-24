@@ -124,7 +124,7 @@ This feeds the reveal plan (org knowledge = potential reveals) and creates story
   org→org relationships tracked here
 - **Reveal plan** — org knowledge and hidden operations are reveal material
 - **Timeline** — operations and wars must fit the chronology
-- **chapter-writer** — pre-chapter load reads this board when orgs are involved
+- **chapter-drafter** — pre-chapter load reads this board when orgs are involved
 - **Story-health** — frozen factions and operation drift feed the health report
 
 ## 6. Rules

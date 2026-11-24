@@ -33,6 +33,8 @@ WORD_HARD_FLOOR=1500
 WORD_FLOOR=2000
 INTERIORITY_FLOOR=0        # marked-thought floor (0 = off)
 RHETORIC_FLOOR=0           # question-mark floor (0 = off)
+DANGLE_AUDIT=0             # C-3 spoken-question dangle heuristic (advisory; cohesion-classes.md)
+DANGLE_WINDOW=2            # paragraphs of no response/marked wait before a "?" flags
 BODY_DENSITY_FLOOR=0       # body words per 1k (0 = off)
 SCAFFOLD_FLOOR=0           # explainer-scaffold count floor (0 = off)
 SCAFFOLD_PER_1K=0
@@ -214,6 +216,23 @@ if [ "$RHETORIC_FLOOR" -gt 0 ]; then
   printf "%-42s %6d %5s\n" "question marks (rhetoric floor)" "$rhetoric" "≥$RHETORIC_FLOOR"
 fi
 
+# ── DANGLE audit (C-3 — a spoken "?" with no response or marked wait —
+# cohesion-classes.md; heuristic: any following dialogue or a delay-word
+# narration discharges it; advisory only)
+if [ "${DANGLE_AUDIT:-0}" -gt 0 ]; then
+  awk -v win="${DANGLE_WINDOW:-2}" '
+    /\?"/ { qline=NR; qtext=$0; pending=1; gap=0; next }
+    pending {
+      if ($0 ~ /^[[:space:]]*$/) next
+      gap++
+      if ($0 ~ /"/) { pending=0; next }
+      if (tolower($0) ~ /(answer|replied|response|response|silence|waited|unanswered|no reply)/) { pending=0; next }
+      if (gap > win) { printf "   ? dangle: L%d: %.70s — no response or marked wait inside %d nonblank paras\n", qline, qtext, gap; pending=0 }
+    }
+    END { if (pending) printf "   ? dangle: L%d: %.70s — question still open at chapter end\n", qline, qtext }
+  ' "$f"
+fi
+
 echo
 echo "== measured counts: $(basename "$f") =="
 printf "%-42s %6s %5s\n" "rule" "n" "cap"
@@ -286,7 +305,7 @@ fi
 
 # LOADS-USED gate — the mandatory load/usage log
 loadsfile="${f%.txt}/loads-used"  # sidecars live in the chapter folder
-enginesfile="$(spec_file "${f%.txt}" engines)" # scene-engine declaration (chapter-writer Step 0.9) — falls back to engines.md pre-merge
+enginesfile="$(spec_file "${f%.txt}" engines)" # scene-engine declaration (chapter-drafter Step 0.9) — falls back to engines.md pre-merge
 if [ "$LOADS_GATE" -eq 1 ]; then
   echo "-- loads-used log:"
   if [ ! -f "$loadsfile" ]; then
@@ -1603,7 +1622,7 @@ fi
 [ "${namebad:-0}" -gt 0 ] && { echo "FAIL: $namebad narration-names violations (unlanded canon-name / dialogue-only noun / bible-term in narration)"; fail=1; }
 if [ "$ENGINES_GATE" -eq 1 ]; then
   if [ -z "$enginesfile" ]; then
-    echo "FAIL: no spec carrying a scene-engine declaration (chapter-spec.md or engines.md) — chapter-writer Step 0.9"; fail=1
+    echo "FAIL: no spec carrying a scene-engine declaration (chapter-spec.md or engines.md) — chapter-drafter Step 0.9"; fail=1
   else
     grep -qE 'SCENE .+WANT|WANT:' "$enginesfile" || { echo "FAIL: $enginesfile missing SCENE engine cards (WANT:)"; fail=1; }
     grep -qE 'CONSTANTS' "$enginesfile" || { echo "FAIL: $enginesfile missing CONSTANTS block"; fail=1; }

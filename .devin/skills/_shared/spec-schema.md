@@ -42,6 +42,19 @@ reviewer checks this list against the plan's claims.
 the writer's Step 0.9 seeds work/chapters/ch-NNN/chapter-spec.md from
 these. SEQUEL and texture blocks carry QUESTION only.]
 SCENE <n> — <where> (<chars>)
+  [reader-side block — OPTIONAL from the planner (v2.1, 2026-11-11);
+   chapter-drafter derives any absent field at its Step 0.9 and a spec
+   that ships all of them is strictly better — semantics:
+   _shared/reader-model.md §2. The event-side card below is unchanged.]
+  READER-ENTRY: <questions/beliefs the reader holds at scene open —
+                page-state only, never plan-secrets>
+  READER-EXIT:  <the felt delta — new question / shifted belief / paid
+                curiosity / new debt>
+  PRICE:        <what's lost if the want fails> — visible at: <the beat>
+  ESCAPE:       <exits the reader counts on> — closes/narrows: <which>
+  TEMP:         <hot|warm|cold> (prev: <temp>)
+  SPIKE:        "<the highest-charge line — verbatim>"
+  LOOP:         opens: <q> · pays: <q> · holds: <q>
   WANT:      ...
   FRICTION:  ...
   ESCALATION:...
@@ -100,7 +113,11 @@ from the QUESTION fields + payoff rows + withhold map, NOT new design:
 Each open-question raised, each payment promised, the [P+] delta, the
 hook owed. The gate diffs declared-vs-rendered: a pull declared but not
 landed is a finding (conformance to the pull-plan — felt-success stays
-with the scorer/window/author, never the gate).]
+with the scorer/window/author, never the gate).
+Amended 2026-11-11 (v2.1): rows may carry a `price:` column — what the
+reader stands to lose / not-know for that pull (the reader-model.md
+PRICE semantics). Optional from the planner; chapter-drafter derives
+absent prices at Step 0.9.]
 
 ## New Elements
 [name — kind — needs card at [depth]? yes/no]

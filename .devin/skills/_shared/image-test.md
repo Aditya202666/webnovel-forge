@@ -63,7 +63,7 @@ rotating pairs, bleeds red when cut" passes.
 - **chapter-planner:** the engine-cards' PAINT/BLOCKING rows are the test's input — every
   render-line it produces must pass the bar before the writer sees
   it; below-bar rows fail the pack audit (added 2026-10-14).
-- **chapter-writer / chapter-planner:** on-page description must
+- **chapter-drafter / chapter-planner:** on-page description must
   carry the spec; plans must name the image-beats owed.
 - **story-director:** prescribes the spec; flags below-bar drafts.
 - **story-scorer / checkers / nitpicker:** below-bar description

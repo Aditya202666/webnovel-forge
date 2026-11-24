@@ -65,7 +65,7 @@ applied for **3 consecutive runs** demotes one depth (FULL→SKIM→RESOLVE;
 a RESOLVE row with zero fires leaves the ALWAYS list — a named trigger
 can still pull it). A demoted row's first miss re-arms it at full
 weight — same evidence rule as the gate's demotion law. Per-role
-effective-load targets: `chapter-writer` ~15–25 rows · each checker =
+effective-load targets: `chapter-drafter` ~15–25 rows · each checker =
 the check-bundle manifest + resolve-on-cite · `story-director` ~12
 SKIM-depth rows (its stack is the system's largest — the last unaudited
 load). A run that needs more declares the overflow, never silently drops.
@@ -117,7 +117,7 @@ THROUGH the bible's index files, not by inventing lists:
 
 ## Role rows
 
-### `chapter-writer` — Step 0 (pre-chapter load)
+### `chapter-drafter` — Step 0 (pre-chapter load — the writer stack + the pull layer; consolidated 2026-11-11 — chapter-writer retired, its row merged here)
 
 ALWAYS — **FULL** (read completely, every run — they bind every line):
 `contract.md` (locked tags, reader contract, pacing sensibility) ·
@@ -206,7 +206,29 @@ CONDITIONAL `GROWTH`: `growth-ledger.md` (**SKIM** — recent rows)
 
 CONDITIONAL `MULTI-POV`: pov-cards for each POV that opens a scene (**FULL**)
 
-Declare literally: `PRE-LOAD: <files>` + `SHAPE:` (opens/macro/closes).
+ALWAYS — **FULL**: `.devin/skills/_shared/reader-model.md` (the pull
+grammar — loaded adjacent to Step 0.9, not buried in the stack; the
+position law is the point) · `.devin/skills/_shared/cohesion-classes.md`
+(FULL — the comprehension taxonomy; Step 0.9's INTRODUCTIONS ledger +
+skeleton positions/perceiver rows + the draft-rules cohesion tail all
+bind from it; added 2026-11-11) · the last chapter's `reader-probe.md` +
+pull findings + confusion-ledger rows (the repeat-offender watch now
+spans both ledgers — SKIM) · the
+spec's `## Pull manifest` + `## Withhold` (FULL when present; absent
+→ the drafter derives the loop-ledger at Step 0.9)
+
+Declare literally: `PRE-LOAD:` + `SHAPE:` + `PULL-LOAD:` (reader-model
+depth · last-probe findings count · pull-manifest rows · loop-seed).
+
+### `reader-probe` — the cold-reader load (added 2026-11-11)
+
+**Anti-load is the contract:** `work/chapters/ch-NNN.txt` (or the
+named span) — and NOTHING else. Optional: `chapter-summaries/`
+through ch-(N-1) when the invoker marks `+summaries`. No spec, pins,
+engine cards, pull manifest, ledger, directives, checker configs, or
+runlog — any of those in context = `PROBE-CONTAMINATED`, flagged in
+the report. The strip is the instrument (intent-known judging scores
+conformance, not experience).
 
 ### `story-director` — the director's Step-0 load (the showrunner stack — added 2026-11-10; the skill cited this row before it existed — the skill's rendered list is the canonical text)
 
@@ -220,7 +242,7 @@ CONDITIONAL `SPAN` (arc/phase runs — author-flagged 2026-10-08): every span ca
 
 ### `chapter-planner` — Wave 0
 
-ALWAYS: the chapter-writer Step-0 stack MINUS `work/chapter-spec.md` (it writes
+ALWAYS: the chapter-drafter Step-0 stack MINUS `work/chapter-spec.md` (it writes
 that) — `contract.md` is inherited from that stack — PLUS: `prose-window.md` (**mandatory — a missing/stale window
 blocks the waves**) · `materials-ledger.md` · `arcs/<arc>/arc-outline.md`
 + `arcs/<arc>/phase-NN.md` (the phase plan this chapter lives in) ·
@@ -299,6 +321,13 @@ chapter-summaries as needed for fact-chains
 
 `nitpicker` adds: `established-facts.md` (armed) · the
 no-abstraction/register rules from `checker-config.md` + `style.md`
+
+`cohesion-check` (Pass D inside prose-integrity — added 2026-11-11)
+adds: `_shared/cohesion-classes.md` (**FULL — the canonical hunt spec**)
+· `writer-runlog.md` `## introductions` + `## skeletons` (the
+declared-vs-rendered diff material) · the armed `INTRO_WINDOW` /
+`DANGLE_WINDOW` / `EVAL_RUN` keys from `checks.conf` (the class
+thresholds are config-owned)
 
 ### `story-scorer` — the verdict load
 

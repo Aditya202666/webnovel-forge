@@ -185,7 +185,7 @@ Rules for the tracker:
   context only — reader signal anchors what audiences reward, it never
   scores the chapter.
 - Feed insights into the **arc planner** (adjust pacing based on reader feedback)
-- Feed insights into the **chapter-writer** (strengthen what readers love, address what confuses them)
+- Feed insights into the **chapter-drafter** (strengthen what readers love, address what confuses them)
 - Feed insights into the **chapter-planner** (emotional-arc wave — adjust emotional beats based on what resonated)
 - Feed insights into the **reveal plan** (clarify what confused readers, accelerate what they're waiting for)
 - Feed insights into the **optimizer** (reader feedback patterns reveal forge gaps)

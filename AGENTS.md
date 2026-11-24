@@ -41,7 +41,7 @@ fingerprints). **Register output off → flesh out the template, never fork it.*
 ## Chapter Discipline (non-negotiable)
 
 **Before writing or editing any chapter** — run the pre-chapter load
-(chapter-writer Step 0; the canonical depth map is `load-index.md`):
+(chapter-drafter Step 0; the canonical depth map is `load-index.md`):
 
 - **contract.md** — the draft declares `PAYS:` rows against it.
 - **`work/chapters/ch-NNN/chapter-spec.md`** + **`canon-pins.md`** — the spec and
@@ -136,7 +136,7 @@ four parts, no part auto-invokes the next:
    plan-gate) locks `chapter-spec.md` (beats + engines + per-scene surface
    rows + Pull manifest — PAINT/BLOCKING/STATES/DISPLAYS live in the engine
    cards) → asks *"Write the chapter?"*
-3. **Drafting** — chapter-writer drafts, self-revises, syncs → asks
+3. **Drafting** — chapter-drafter drafts, self-revises, syncs → asks
    *"Run the chapter-gate?"*
 4. **Closeout** — gate (scorer concurrent at fix-clean) → scorer files →
    director, automatic → ends at the filed brief (Part 1's ask again).

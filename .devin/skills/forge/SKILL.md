@@ -164,14 +164,14 @@ Each option maps to a procedure. All forges live in sibling skill files
 | Power system (the system itself — source/economy/ladder/counterplay/MC's-edge) | `.devin/skills/power-system-forge/SKILL.md` |
 | Scene | `.devin/skills/chapter-planner/SKILL.md` (scene design lives there) |
 | Plot Hook | `.devin/skills/arc-planner/SKILL.md` + `.devin/skills/chapter-planner/SKILL.md` (hooks are designed inside the planners) |
-| Dialogue | `.devin/skills/chapter-writer/SKILL.md` (the dialogue engine) — audit via `.devin/skills/dialogue-check/SKILL.md` |
+| Dialogue | `.devin/skills/chapter-drafter/writer-contract.md` (the dialogue engine) — audit via `.devin/skills/dialogue-check/SKILL.md` |
 | Emotional Arc | `.devin/skills/chapter-planner/SKILL.md` (chapter-level wave) + `.devin/skills/arc-planner/SKILL.md` Pass A (arc-level) |
 | World Element (macro-frame) | `.devin/skills/world-forge/SKILL.md` |
 | World detail (single element) | `.devin/skills/world-forge/SKILL.md` |
 | Tech Tree | `.devin/skills/tech-forge/SKILL.md` |
 | Calendar | `.devin/skills/calendar-forge/SKILL.md` |
 | Name | the owning forge's name wave (each creation skill owns it) |
-| Chapter (write) | `.devin/skills/chapter-writer/SKILL.md` |
+| Chapter (write) | `.devin/skills/chapter-drafter/SKILL.md` |
 | Antagonist | `.devin/skills/antagonist-forge/SKILL.md` |
 | Relationship | `.devin/skills/relationship-forge/SKILL.md` |
 | Personality / psyche | `.devin/skills/personality-forge/SKILL.md` |
@@ -192,10 +192,10 @@ Each option maps to a procedure. All forges live in sibling skill files
 | Recurring non-sentient creature (mount, pet) | creature-forge + registration in state-board/character-arcs indexes (trackers key on `characters/`; a recurring creature must be findable there) |
 | Character plan | `.devin/skills/character-planner/SKILL.md` |
 | Action scene | `.devin/skills/action-forge/SKILL.md` |
-| Flashback | chapter-writer §Special Scene Modules (flashback module) |
-| Time skip | chapter-writer §Special Scene Modules (timeskip module) |
-| Death scene | chapter-writer §Special Scene Modules (death module) |
-| Reveal scene | chapter-planner §Reveals wave + chapter-writer §reveal module (merged — reveal-scene-forge retired) |
+| Flashback | chapter-drafter/writer-contract.md §Special Scene Modules (flashback module) |
+| Time skip | chapter-drafter/writer-contract.md §Special Scene Modules (timeskip module) |
+| Death scene | chapter-drafter/writer-contract.md §Special Scene Modules (death module) |
+| Reveal scene | chapter-planner §Reveals wave + chapter-drafter/writer-contract.md §reveal module (merged — reveal-scene-forge retired) |
 | Chapter gate | `.devin/skills/chapter-gate/SKILL.md` |
 | Chapter/phase score (post-gate judgement — fresh-eyes full read, /100 rubric, feeds the director) | `.devin/skills/story-scorer/SKILL.md` |
 | Consistency | `.devin/skills/consistency-check/SKILL.md` |
@@ -203,7 +203,7 @@ Each option maps to a procedure. All forges live in sibling skill files
 | Emotion check | `.devin/skills/emotion-check/SKILL.md` |
 | Pipeline integrity (did the process run — loads/claims/engines/sync artifacts) | `.devin/skills/pipeline-integrity/SKILL.md` |
 | Lookahead | `.devin/skills/lookahead/SKILL.md` |
-| POV | chapter-planner §POV&knowledge wave + chapter-writer §POV discipline (merged — pov-manager retired; pov-map.md stays) |
+| POV | chapter-planner §POV&knowledge wave + chapter-drafter/writer-contract.md §POV discipline (merged — pov-manager retired; pov-map.md stays) |
 | Chapter (edit) | `.devin/skills/chapter-editor/SKILL.md` |
 | Chapter (refine) | `.devin/skills/refiner/SKILL.md` |
 | Summarize | `.devin/skills/chapter-summarizer/SKILL.md` |
@@ -220,7 +220,7 @@ Each option maps to a procedure. All forges live in sibling skill files
 | Design gate (premise-level hostile review — foundation lock + volume boundaries) | `.devin/skills/design-gate/SKILL.md` |
 | Bible audit (reverse sweep — trackers re-derived against shipped prose; phase-close + pre-compaction) | `.devin/skills/bible-audit/SKILL.md` |
 | Relationship map | `.devin/skills/relationship-tracker/SKILL.md` |
-| Opening chapters | chapter-writer §Special Scene Modules (opening/hook-phase module) |
+| Opening chapters | chapter-drafter/writer-contract.md §Special Scene Modules (opening/hook-phase module) |
 | Blurb / title / tagline / packaging | `.devin/skills/blurb-forge/SKILL.md` — the whole conversion unit (title waves → platform variants → batteries) |
 | Progression | `.devin/skills/progression-tracker/SKILL.md` |
 | State board | `.devin/skills/state-tracker/SKILL.md` |
@@ -518,20 +518,20 @@ Category map (which skills lean on which shelves):
 
 | Library shelf | Primary consumers |
 |---|---|
-| creatures/, flora/ | creature-forge, chapter-writer |
-| power-systems/ | ability-forge, progression-tracker, chapter-writer |
+| creatures/, flora/ | creature-forge, chapter-drafter |
+| power-systems/ | ability-forge, progression-tracker, chapter-drafter |
 | weapons/, armor-gear/, items/, materials/ | item-forge, action-forge, character-planner |
 | architecture/, settlements/ | location-forge, city-planner, map-forge |
 | economy/, organizations/ | org-forge, city-planner |
-| characters/, emotions/, culture/, language/ | character-planner, personality-forge, relationship-forge, voice-forge, style-builder, chapter-writer, dialogue-check |
-| world-mechanics/ | calendar-forge, map-forge, tech-forge, chapter-writer (timeskip module) |
-| sensory/, food/, alchemy/ | chapter-writer, location-forge, nitpicker (the scene-cards' primary texture source) |
+| characters/, emotions/, culture/, language/ | character-planner, personality-forge, relationship-forge, voice-forge, style-builder, chapter-drafter, dialogue-check |
+| world-mechanics/ | calendar-forge, map-forge, tech-forge, chapter-drafter (timeskip module) |
+| sensory/, food/, alchemy/ | chapter-drafter, location-forge, nitpicker (the scene-cards' primary texture source) |
 | lore/ | theme-forge, world-forge |
-| narrative/ | chapter-planner, chapter-writer, arc-planner, phase-planner, series-planner, story-health, consistency-check (the mechanics shelf — scene/sequel, PITQ, promise-ledger, psychic distance) |
-| prose-craft/ | chapter-writer, nitpicker, refiner, style-builder (line-level readability rules) |
-| relationships/ | relationship-forge, personality-forge, chapter-planner (relational-planning wave), chapter-writer |
-| scenes/ | chapter-planner, chapter-writer, action-forge |
-| terrain/, views/ | location-forge, map-forge, chapter-writer |
+| narrative/ | chapter-planner, chapter-drafter, arc-planner, phase-planner, series-planner, story-health, consistency-check (the mechanics shelf — scene/sequel, PITQ, promise-ledger, psychic distance) |
+| prose-craft/ | chapter-drafter, nitpicker, refiner, style-builder (line-level readability rules) |
+| relationships/ | relationship-forge, personality-forge, chapter-planner (relational-planning wave), chapter-drafter |
+| scenes/ | chapter-planner, chapter-drafter, action-forge |
+| terrain/, views/ | location-forge, map-forge, chapter-drafter |
 
 **Stocking rule:** when a session produces reusable reference-grade detail (a real
 price table, a bestiary entry), it may be written to the library — add the INDEX.md
@@ -551,7 +551,7 @@ for world-agnostic material.
 
 The old inline forge procedures lived here as "reference for dimension
 ideas." They were already extracted to real skills (character-forge,
-location-forge, power-system-forge, world-forge, chapter-writer,
+location-forge, power-system-forge, world-forge, chapter-drafter,
 chapter-planner); the bodies stayed anyway. Deleted — the dimension
 ideas live in the owning skills; this file's git history keeps the
 originals.
@@ -563,11 +563,11 @@ originals.
 | 5 Power System Forge | `power-system-forge/SKILL.md` |
 | 6 Scene Forge | `chapter-planner/SKILL.md` (beat chain + engines) |
 | 7 Plot Hook Forge | arc-planner / chapter-planner + `narrative/serial-craft.md` |
-| 8 Dialogue Forge | `chapter-writer/SKILL.md` + `dialogue-check/SKILL.md` |
+| 8 Dialogue Forge | `chapter-drafter/writer-contract.md` + `dialogue-check/SKILL.md` |
 | 9 Emotional Arc Forge | chapter-planner emotional-arc row / arc-planner |
 | 10 World-Building Forge | `world-forge/SKILL.md` |
 | 11 Naming Forge | the owning forge's name wave |
-| 12 Chapter Forge | `chapter-writer/SKILL.md` |
+| 12 Chapter Forge | `chapter-drafter/SKILL.md` |
 
 
 ## 13. Reading Experience Layer
@@ -595,7 +595,7 @@ After each forge completes, suggest the next logical step. Present 2-3 options a
 
 **Pipeline parts (author-locked 2026-10-14):** the chapter pipeline runs in
 four parts — Direction (story-director) → Planning (chapter-planner) →
-Drafting (chapter-writer + post-sync) →
+Drafting (chapter-drafter + post-sync) →
 Closeout (chapter-gate → story-scorer → story-director). No part
 auto-invokes the next: Direction, Planning, and Drafting
 each end by *asking* the author ("Plan the chapter?" /
@@ -634,8 +634,8 @@ self-picks.
 | world-forge | theme-forge | "Define the themes for this world?" |
 | story-director | chapter-planner | "Plan the chapter from the filed brief?" — ask-first (pipeline parts); decline → stop, report state |
 | chapter-planner | item-forge | "Create an item the plan's New Elements flagged?" |
-| chapter-planner | chapter-writer | "Write the chapter?" — ask-first (pipeline parts); decline → stop, report state + `write ch.N` |
-| chapter-writer | chapter-gate | "Run the chapter-gate?" — ask-first (pipeline parts); the gate stays mandatory before the chapter counts as delivered — decline → stop, report state + `gate ch.N` |
+| chapter-planner | chapter-drafter | "Write the chapter?" — ask-first (pipeline parts); decline → stop, report state + `write ch.N` |
+| chapter-drafter | chapter-gate | "Run the chapter-gate?" — ask-first (pipeline parts); the gate stays mandatory before the chapter counts as delivered — decline → stop, report state + `gate ch.N` |
 | chapter-gate | story-scorer → story-director | auto inside the Closeout part (score.md → next brief) — the chain ends at the filed brief; the planner is the next ask, not the next step |
 | chapter-editor | chapter-gate | "Re-run the gate after edits?" (mandatory) |
 | chapter-editor | chapter-summarizer | "Update the chapter summary?" |
@@ -709,7 +709,7 @@ they never type another command.
 5. **Always log foreshadowing** when a setup is planted.
 6. **Always update the reveal plan** when information is revealed or withheld.
 7. **Always update the emotional map** after a chapter is written.
-8. **Always run the writer self-audit** after a chapter is written (chapter-writer Step 5).
+8. **Always run the writer self-audit** after a chapter is written (chapter-drafter post-draft).
 9. **Always run the style consistency check** after a chapter is written.
 10. **Never proceed if required inputs are missing** — ask for them first.
 11. **Always log the session** after any forge procedure completes — write a session log to

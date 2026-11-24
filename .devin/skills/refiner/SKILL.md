@@ -69,7 +69,7 @@ checks green."
 - Optionally before publish-prep, when the chapter is about to be locked.
 - NOT a replacement for the write-time passes — it's the audit layer above
   them. If the chapter has never had its writer-side checks, say so and route
-  back to chapter-writer first.
+  back to chapter-drafter first.
 
 ## The One Rule
 

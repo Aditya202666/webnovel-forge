@@ -507,7 +507,7 @@ orphaned by definition.
 The planning ladder: **arc concept → arc-planner Pass A (skeleton +
 arc-scale design) → phase-planner (locked phases) → arc-planner Pass B
 (movement breakdown + checks) → chapter-planner (locked chapter plan)
-→ chapter-writer (draft)**.
+→ chapter-drafter (draft)**.
 If phases already exist for this arc, resume at Pass B — expand them
 into movements, don't re-derive the structure.
 
@@ -515,7 +515,7 @@ After arc planning, suggest:
 - (a) "Break this arc into phases?" → phase-planner (the Pass A→B handoff)
 - (b) "Plan the next chapter?" → chapter-planner
 - (c) "Create a character for this arc?" → character-planner
-- (d) "Write the first chapter?" → chapter-writer
+- (d) "Write the first chapter?" → chapter-drafter
 - (e) At the arc's last chapter: "Run the arc closure gate?" → Step 5
   (absorbed arc-completion 2026-09-30)
 - (f) **After the closure gate: the story-director's arc compass runs

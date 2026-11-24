@@ -222,7 +222,7 @@ Generate **3 action concepts**, each covering:
 ## 8. Chaining
 
 After action scene creation, suggest:
-- (a) "Write the full chapter containing this action scene?" → chapter-writer
+- (a) "Write the full chapter containing this action scene?" → chapter-drafter
 - (b) "Design the chapter's emotional arc?" → chapter-planner (emotional-arc wave)
 - (c) "Create the antagonist they're fighting?" → antagonist-forge
 - (d) "Plan the arc where this fight happens?" → arc-planner

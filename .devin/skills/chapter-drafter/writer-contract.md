@@ -1,16 +1,12 @@
----
-name: chapter-writer
-description: >-
-  Write a full chapter draft from a locked plan or outline — the forge's most
-  important step. Loads canon state first (Step 0), locks assets, mechanics,
-  and constants (Step 0.5), declares each scene's engine — want, friction,
-  turn, cost, question, beat-manifest (Step 0.9) — drafts one engine at a
-  time at full effective density — an attention hierarchy, not a flat
-  mandate (Step 0.75), then self-revises through four receipted
-  re-reads (Step 4.5 — writer-runlog.md's `## rereads` is the evidence) before the
-  self-audit and the chapter-gate handoff. Use for "write chapter",
-  "draft ch.N", "write the chapter", "chapter writer".
----
+# Writer Contract — the canon contract chapter-drafter inherits
+
+> **Consolidated 2026-11-11:** formerly `chapter-writer/SKILL.md`. The
+> chapter-writer skill is retired — `chapter-drafter/SKILL.md` is the
+> drafting procedure; this file is the canon contract it inherits (the
+> pre-load, locks, conventions, scene modules, engine-card formats,
+> self-revision discipline). Step numbers below are cited as
+> "writer-contract.md Step N" (or `chapter-drafter` Step N where the
+> drafter's step delegates here). Everything binds as written.
 
 > **Contract header (added 2026-11-10):** this file is a PROCEDURE — inputs,
 > steps, filed outputs, hard gates. Doctrine (why the steps work) lives in
@@ -41,8 +37,6 @@ description: >-
 > **Load when a re-read flags a composition fault:** `prose-craft/draft-exemplars.md`
 > — the before/after bank (the "stupid" version vs the engine version, per CE-#).
 > Relevant here too: `sensory/, emotions/, food/, language/, economy/currencies-prices`.
-
-# Chapter Writer (Full Chapter Writing)
 
 > **The image test (author-locked 2026-10-13 — hard bar, no silent
 > waivers; waiving needs an explicit author reconfirmation, never
@@ -87,7 +81,7 @@ contradiction. Never invent what a question would pin.
 
 ## Step 0: Pre-Chapter Load (mandatory — before any prose is written)
 
-**Canonical list:** `.devin/skills/_shared/load-index.md` §`chapter-writer`
+**Canonical list:** `.devin/skills/_shared/load-index.md` §`chapter-drafter`
 — the index row is the binding list; this template renders it. When the
 bible adds a mandatory file, the INDEX updates, never this skill — a list
 here that disagrees with the index is a drift bug to file, not a fork to
@@ -181,7 +175,7 @@ depth named is a ceremonial row — the depth is the contract, not
 just the presence.
 
 Load the current state of everything the chapter will touch — the *files*
-resolve per load-index's `chapter-writer` row (pins first; trackers are
+resolve per load-index's `chapter-drafter` row (pins first; trackers are
 RESOLVE depth — open one only on a thin pin, citing the pin that failed).
 The *contracts* the load buys still bind:
 
@@ -724,12 +718,12 @@ Rules for the re-reads:
   pre-gate spot-check — a pass with no block in `## rereads` is a pass
   that never ran.
 
-### Steps 4.7→5.5: Self-verify + deliver — `chapter-writer/self-verify.md`
+### Steps 4.7→5.5: Self-verify + deliver — `self-verify.md`
 
 The post-draft phase (earned-page audit 4.7, self-audit Step 5, check
 output, reader-satisfaction, sync stamp, chapter output, chapter
 summary, gate handoff 5.4, revision-propagation 5.5) lives in
-`chapter-writer/self-verify.md` — extracted 2026-11-10 (god-file
+`self-verify.md` (same folder — extracted 2026-11-10, god-file
 split by job: draft → verify → deliver). Run it in order after the
 four re-reads; its section names are unchanged.
 

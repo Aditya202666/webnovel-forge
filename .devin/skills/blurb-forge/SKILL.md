@@ -4,7 +4,7 @@ description: >
   Forge the novel's packaging surface — title, tagline, blurb/synopsis, and
   the per-platform variants (Royal Road / KU / Webnovel) — as ONE conversion
   unit. Also distills the story's promise statement: the north star every
-  chapter must deliver on, consumed by the opening module, chapter-writer,
+  chapter must deliver on, consumed by the opening module, chapter-drafter,
   and story-health.
   Use for "blurb", "synopsis", "pitch", "story description", "novel
   description", "tagline", "title", "novel name", "book description",
@@ -35,7 +35,7 @@ You forge the whole packaging surface — **title + tagline + blurb +
 platform variants** — because the reader meets them as ONE conversion
 unit read in ~3 seconds (title-craft §0). The blurb is also the story's
 **promise**: every chapter either delivers on it or breaks it. The locked
-package becomes the north star that the opening module, chapter-writer,
+package becomes the north star that the opening module, chapter-drafter,
 and story-health check against.
 
 **Generation discipline (author-locked 2026-10-07; extended):** every wave
@@ -195,7 +195,7 @@ After lock, distill the promise into `meta.md`:
 Consumers:
 - **Opening module (chapter-planner's Opening wave)** — the opening must
   deliver a taste of the core pleasure
-- **chapter-writer** — chapters are checked against the delivery cadence
+- **chapter-drafter** — chapters are checked against the delivery cadence
 - **story-health** — "is the story still delivering its promise?" is a
   core health metric
 - **arc-planner §5 (closure gate)** — each arc should advance the
@@ -207,7 +207,7 @@ Consumers:
 ## 9. Chaining
 
 After the package is forged:
-- "Write the opening?" → chapter-planner Opening wave → chapter-writer
+- "Write the opening?" → chapter-planner Opening wave → chapter-drafter
   (the opening must cash the blurb's promise)
 - "Define the target reader?" → refine the promise's reader section
 - "Plan arc 1?" → arc-planner (the arc must serve the promise)

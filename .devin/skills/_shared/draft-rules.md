@@ -1,4 +1,4 @@
-# Draft rules (extracted from chapter-writer 2026-11-10 — god-file split)
+# Draft rules (extracted from chapter-writer 2026-11-10 — god-file split; the contract now lives in chapter-drafter/writer-contract.md)
 
 The draft-time compliance layer — writer applies it through Steps 1–4;
 chapter-editor honors it on edits; checkers verify against it. One
@@ -47,6 +47,38 @@ fidelity) are not style and are not waivable.
   sentence at first touch. Every new object: **object → position →
   details** — what it is + where it sits before how it looks; gloss
   jargon visually on first touch.
+- **The cohesion tail (added 2026-11-11 — the ch-001 run-2 escape set;
+  classes: `_shared/cohesion-classes.md` — the reader's accumulated
+  model is the only ledger that counts):**
+  - **First-touch law (C-1/C-2):** every named referent — prop, term,
+    person, collective — is painted, glossed, or context-resolved
+    **within one paragraph** of its first use (the grounding hunt's
+    distance term). Implication is not introduction: a fact the plot
+    leans on gets **stated**, and premise-critical facts (the POV's
+    condition, the world-rule the scene runs on) are stated plainly
+    inside the first ~500 words — never assembled from props.
+  - **Bridge rule (C-5):** every paragraph-level subject change
+    carries its one-line bridge — a connector, a beat, or a marked
+    shift. A cut the narration doesn't mark reads as a jump, not a
+    move ("She was quiet a moment." / "Then she changed the subject.")
+  - **Dangle rule (C-3):** a spoken question, offer, or greeting left
+    unanswered past `DANGLE_WINDOW` (default 2 paragraphs) gets a
+    marked beat — the question noted hanging, the silence counted.
+    Deliberate delay is legal **only when the page marks it**
+    (the marked-withhold rule, cohesion-classes §0).
+  - **Perceiver rule (C-4/C-11):** every description or perception
+    block attaches to a declared perceiver — eyes, hands, or mind —
+    named in the scene's skeleton. Paint that arrives through no one's
+    attention reads as teleporting.
+  - **Eval-run re-anchor (C-12):** evaluative/monologue runs re-anchor
+    to the concrete every `EVAL_RUN` blocks (default ≤2) — an object,
+    a position, a sense. Braided interiority is legal register;
+    a run of it with no anchor is cumulative fog.
+  - **Positions chain (C-7):** characters and load-bearing props
+    change place/posture only through rendered or compressed-with-
+    cause transitions — the generalization of the body-state gate to
+    NPCs and objects (a prop teleporting between paragraphs is the
+    same fault as a body doing it).
 - **Descriptive over abstract (novel-scoped):** render the concrete
   thing, not the category; judgments arrive through physical detail
   and decision. Where style.md pins a named-interior quota, named

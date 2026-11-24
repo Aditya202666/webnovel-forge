@@ -1,8 +1,8 @@
-# Line Energy — prose-mechanics bank (chapter-writer + nitpicker)
+# Line Energy — prose-mechanics bank (chapter-drafter + nitpicker)
 
 Converts "good prose" into enforceable line-level rules. Every rule gets an
 ID (`LE-n`) — nitpicker audit rows cite the ID in their `rule` column;
-chapter-writer drafts against the same numbers. Thresholds marked **TUNE**
+chapter-drafter drafts against the same numbers. Thresholds marked **TUNE**
 are craft conventions grounded in the cited research, not measured laws —
 a novel's `checker-config.md` may re-set them; the rule fires on whatever
 threshold stands. **Stronger (added 2026-10-11):** every rule here —

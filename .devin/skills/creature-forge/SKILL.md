@@ -86,7 +86,7 @@ Choose by what the story must render — e.g., a city's golem garrison is
 often **low–medium**: seen daily, fought rarely, never dissected. Cards
 upgrade later via the remaining waves. Every card records `**Detail
 level:** low|medium|full` (boundary grades allowed) — chapters check it
-(chapter-writer Step 0.5 flesh check + consistency-check).
+(chapter-drafter Step 0.5 flesh check + consistency-check).
 
 **Sub-category:**
 - **Race** — a sentient people: elves, demi-humans, beastfolk, constructs. Culture,

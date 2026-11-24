@@ -1,4 +1,4 @@
-<!-- extracted from chapter-writer/SKILL.md 2026-11-10 — the post-draft phase: earned-page audit, self-audit, check output, satisfaction, sync stamp, chapter output, summary, gate handoff, revision-propagation. The SKILL.md cites section names unchanged — the matrix/registry cites update to this path. -->
+<!-- extracted from chapter-writer/SKILL.md 2026-11-10 — the post-draft phase: earned-page audit, self-audit, check output, satisfaction, sync stamp, chapter output, summary, gate handoff, revision-propagation. Moved under chapter-drafter/ 2026-11-11 (writer retired); the contract it documents lives in writer-contract.md, cites resolve to this path. -->
 
 ### Step 4.7: Earned-page audit (author-locked 2026-10-03 — distilled
 from ch.3 revision notes; novel-agnostic, applies to every draft)
@@ -67,6 +67,12 @@ nitpicker/consistency/prose-integrity.)*
   required); the named-interior count meets the floor.
 - [ ] **The kicker** — the last line satisfies the novel's ending
   rule (pointing-concrete where pinned).
+- [ ] **Cohesion surface** — the `INTRODUCTIONS` ledger landed (every
+  declared referent resolves in-window; premise-critical rows stated
+  in the first ~500 words), skeleton `positions:`/`perceiver:` rows
+  honored, and every probe confusion-row dispositioned — the
+  row-level contract lives in `post-draft.md` (the drafter file;
+  `_shared/cohesion-classes.md` is the doctrine).
 - [ ] **Reader-satisfaction floor** — the mandatory score block below
   is filed; <80 revises before delivery.
 

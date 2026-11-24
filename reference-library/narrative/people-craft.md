@@ -8,7 +8,7 @@ Kowal (text/subtext/context), Lisle (contradiction), Gottman
 (bid/turn research), Swain/Bickham (MRU), Maass (*Emotional Craft*).
 Synthesized 2026-10-09.
 
-Use pattern: chapter-writer loads this when drafting people-heavy
+Use pattern: chapter-drafter loads this when drafting people-heavy
 chapters; dialogue-check, emotion-check, and the nitpicker hunt from
 its failure-mode tables. `composition-engine.md` covers tell-pools and
 perception-as-characterization; this file is the deeper apparatus.

@@ -4,7 +4,7 @@ description: >
   Build a character's voice fingerprint — speech derived from goals,
   lived experience, class, education, age, and place (not a syntax
   menu). Wave-driven derivation; outputs the Voice Spec consumed by
-  dialogue-check, emotion-check, and chapter-writer. Use for "voice",
+  dialogue-check, emotion-check, and chapter-drafter. Use for "voice",
   "how do they talk", "speech pattern", "voice fingerprint", "dialogue
   voice", "voice forge".
 ---

@@ -129,7 +129,7 @@ Every arc moves through these stages (flat arcs cycle through Pressure repeatedl
 
 - **Character-forge / backstory-forge** — define the lie, wound, truth, and arc type at
   creation. The arc board reads these; if missing, flag "arc undefined."
-- **chapter-writer** — pre-chapter load reads the POV character's arc stage. Scenes should
+- **chapter-drafter** — pre-chapter load reads the POV character's arc stage. Scenes should
   pressure the current stage — a character in Crack needs doubt moments, not more setup.
 - **Arc-planner** — align character Crisis beats with plot climaxes. The best arcs peak
   when the plot does.
@@ -138,7 +138,7 @@ Every arc moves through these stages (flat arcs cycle through Pressure repeatedl
 - **Relationship-tracker** — arc movement often shows in relationships first (the lie
   damages them; the truth heals them).
 - **Story-health** — flat arcs and unearned transformations feed the health report.
-- **Chapter-planner Reveals wave + chapter-writer reveal module** — wound
+- **Chapter-planner Reveals wave + chapter-drafter reveal module** — wound
   reveals are arc beats; coordinate timing (the retired reveal-scene-forge
   merged into those two).
 

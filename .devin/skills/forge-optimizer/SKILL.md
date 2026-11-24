@@ -22,7 +22,7 @@ for patterns the author uses repeatedly. Your job is to detect these gaps and pr
 improvements to the skill files.
 
 **Scope: all the skills, not just forge/SKILL.md.** A reader experience issue can trace to any
-skill — chapter-editor, chapter-writer's modules, state-tracker, map-forge. When you trace an issue, identify
+skill — chapter-editor, chapter-drafter's modules, state-tracker, map-forge. When you trace an issue, identify
 which skill file owns the fix and propose the change there.
 
 ### Skill-Change Wiring Checklist
@@ -110,21 +110,21 @@ rule true for every novel (skill), every adopter of this register
 - Emotional arc flat or unearned → chapter-planner's emotional-arc wave needs better beat variation or turn options
 - Missing sensory anchors → the novel's checker-config needs its texture-density rule pinned (per-novel fix); chapter-planner only needs a check that *reads* that rule
 - Info-dumps → chapter-planner needs an "exposition risk" flag on describe/intel beats
-- Weak hooks or cliffhangers → chapter-writer's opening/ending rules need better options (serial-craft §2–§3) — or the novel's ending rules need pinning
+- Weak hooks or cliffhangers → chapter-drafter's opening/ending rules need better options (serial-craft §2–§3) — or the novel's ending rules need pinning
 - Pacing issues (all fast or all slow) → chapter-planner needs better pacing rhythm in the beat chain
 - Scenes without purpose → chapter-planner's engine pass needs a "purpose check" before generating structure
 
 **Pass 2 (Line-Level) issues — trace back to forge:**
-- Grammar errors → chapter-writer needs a grammar pass or the style profile needs grammar rules
-- Flow issues (run-ons, awkward phrasing, jarring transitions) → chapter-writer needs a flow check
-- Readability issues (purple prose, clichés, filter words, weak verbs) → the novel's checker-config needs those classes pinned; chapter-writer enforces whatever is armed
-- Repetition issues (echo words, repeated structures, redundant phrases) → chapter-writer needs a repetition check
-- Clarity issues (ambiguous pronouns, confusing action, unclear attribution) → chapter-writer needs a clarity pass
-- Named-vs-shown mismatches → the novel's checker-config pins the convention (naming register vs. shown register); chapter-writer enforces the pinned rule — never a canned table
+- Grammar errors → chapter-drafter needs a grammar pass or the style profile needs grammar rules
+- Flow issues (run-ons, awkward phrasing, jarring transitions) → chapter-drafter needs a flow check
+- Readability issues (purple prose, clichés, filter words, weak verbs) → the novel's checker-config needs those classes pinned; chapter-drafter enforces whatever is armed
+- Repetition issues (echo words, repeated structures, redundant phrases) → chapter-drafter needs a repetition check
+- Clarity issues (ambiguous pronouns, confusing action, unclear attribution) → chapter-drafter needs a clarity pass
+- Named-vs-shown mismatches → the novel's checker-config pins the convention (naming register vs. shown register); chapter-drafter enforces the pinned rule — never a canned table
 
 **Pass 3 (Style) issues — trace back to forge:**
 - Voice inconsistencies → the voice spec (voice-forge) needs more specific patterns
-- Tense/person deviations → the novel's checker-config needs its tense/person pinned; chapter-writer enforces what's pinned
+- Tense/person deviations → the novel's checker-config needs its tense/person pinned; chapter-drafter enforces what's pinned
 - Style fingerprint mismatches → style.md needs more detailed fingerprint data
 
 **Cross-pass patterns:**
@@ -237,7 +237,7 @@ build the missing machinery or update the limits list.
 | Info-dumps in chapters | 15% of chapters | chapter-planner doesn't flag exposition risk | Add "exposition risk" check to chapter-planner | High |
 | Voice inconsistency | 10% of chapters | Voice profile lacks specific enough patterns | Add more voice profile dimensions to voice-forge | High |
 | Flat emotional arcs | 8% of chapters | chapter-planner's emotional-arc wave generates beats that are too similar | Add "beat variation" requirement to chapter-planner | Medium |
-| Weak cliffhangers | 12% of chapters | chapter-writer cliffhanger options too generic | Add genre-specific cliffhanger types | Medium |
+| Weak cliffhangers | 12% of chapters | chapter-drafter cliffhanger options too generic | Add genre-specific cliffhanger types | Medium |
 | Missing sensory anchors | 20% of scenes | the novel's checker-config has no texture-density rule pinned | Pin the sensory-anchor rule in the novel's checker-config (per-novel fix); chapter-planner enforces whatever it pins — never hardcode a count into the skill | High |
 ```
 
@@ -315,7 +315,7 @@ usage. The optimizer reads session logs from all novels but writes its analysis 
 | Date | Proposal | Priority | Status |
 |------|----------|----------|--------|
 | 2026-09-18 | Add "tech relationship" to fantasy template | Medium | Awaiting author review |
-| 2026-09-18 | Add genre-specific cliffhanger types to chapter-writer | Medium | Awaiting author review |
+| 2026-09-18 | Add genre-specific cliffhanger types to chapter-drafter | Medium | Awaiting author review |
 
 ## Changes Rejected
 

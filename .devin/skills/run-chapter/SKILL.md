@@ -75,11 +75,12 @@ rows. → tracker `planned`.
 
 ## Phase B — Drafting (→ `drafted`)
 
-Follow `.devin/skills/chapter-writer/SKILL.md` Steps 0–5 in full.
+Follow `.devin/skills/chapter-drafter/SKILL.md` in full.
 No safety-stop is waived in any mode.
 
 **Done when all exist:** `ch-NNN.txt` · `loads-used` ·
-`writer-runlog.md` · `conventions-ok` · `register-diff.md` · `sync.md` ·
+`writer-runlog.md` (with `## conventions` + `## pulls` + `## skeletons`) ·
+`register-diff.md` · `reader-probe.md` · `sync.md` ·
 run-log rows. → tracker `drafted`.
 
 ## Phase C — Closeout (→ `gated`)

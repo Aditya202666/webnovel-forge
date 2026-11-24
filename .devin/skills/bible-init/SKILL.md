@@ -242,7 +242,7 @@ Then scaffold the mechanical gate:
    | blurb-forge | packages these tags/promise exactly |
    | story-director | prescribes direction that PAYS it |
    | chapter-planner | waves inside it; plan carries **PAYS:** rows |
-   | chapter-writer | renders it; PRE-LOAD re-declares PAYS |
+   | chapter-drafter | renders it; PRE-LOAD re-declares PAYS |
    | story-scorer | scores delivery (C3 + contract table) |
    | checkers/refiner | police the register half |
    | arc/phase planners | hold the cadence |

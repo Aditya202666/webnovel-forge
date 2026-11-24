@@ -7,7 +7,7 @@ community consensus, plotwrite.ink, Andrew Rowe, pirateaba, Seosa,
 Niemeier, translated-genre craft analyses. Synthesized 2026-10-09.
 
 Use pattern: chapter-planner reads §1–§3 for openings/endings/arc
-shapes; chapter-writer reads §4 for chapter-scale rhythm; the
+shapes; chapter-drafter reads §4 for chapter-scale rhythm; the
 story-director holds §5–§7 for arc and system discipline. Everything
 here is serial-native — it assumes no purchased goodwill, only the
 next-chapter click.

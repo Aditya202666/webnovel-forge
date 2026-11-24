@@ -194,7 +194,7 @@ chases, explorations):
 - **State-tracker** — travel validation uses map times; "teleportation" flags check
   against routes
 - **Location-forge** — a new location card should get a map cell (chain: "add to map?")
-- **chapter-writer** — pre-chapter load reads the relevant map for travel/spatial scenes
+- **chapter-drafter** — pre-chapter load reads the relevant map for travel/spatial scenes
 - **Action-forge** — fight choreography uses building/terrain layout
 - **Timeline** — travel time must fit the chronology
 - **Consistency-check** — geographic references verified against maps

@@ -112,7 +112,7 @@ entity is — a critical entity can stay low if nobody ever learns its
 internals. A card can be **upgraded later** by running the remaining waves.
 Every card records `**Detail level:** low|medium|full` (boundary grades like
 `low–medium` allowed when coverage is uneven) — chapters check it
-(chapter-writer Step 0.5 flesh check + consistency-check).
+(chapter-drafter Step 0.5 flesh check + consistency-check).
 
 ## Waves
 

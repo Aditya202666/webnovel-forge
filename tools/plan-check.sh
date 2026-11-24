@@ -97,7 +97,7 @@ if [ -f "$li" ]; then
 import re, sys
 li = open(sys.argv[1], encoding='utf-8', errors='replace').read()
 pre = sys.argv[2]
-m = re.search(r'###?\s+`chapter-writer`.*?(?=\n###?\s+`)', li, re.S)
+m = re.search(r'###?\s+`chapter-drafter`.*?(?=\n###?\s+`)', li, re.S)
 sec = m.group(0) if m else ''
 # unconditional rows only — ALWAYS—FULL/SKIM blocks before RESOLVE/CONDITIONAL
 sec = re.split(r'ALWAYS — \*\*RESOLVE|CONDITIONAL', sec)[0]

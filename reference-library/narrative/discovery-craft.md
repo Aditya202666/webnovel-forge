@@ -1,6 +1,6 @@
 # Discovery Craft — how mechanisms get *found* on-page
 
-> The shelf for the **discovery module** (chapter-writer §Special Scene
+> The shelf for the **discovery module** (chapter-drafter/writer-contract.md §Special Scene
 > Modules) and the discovery option in chapter-planner's dimension
 > waves. Every ability card can carry a `Discovery path:` field —
 > this file is the vocabulary that field draws from.

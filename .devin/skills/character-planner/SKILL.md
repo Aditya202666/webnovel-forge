@@ -73,7 +73,7 @@ Load context (genre, world, role, author's seed)
     and major players.
   Cards can be **upgraded later** by running the remaining waves. Every card
   records `**Detail level:** low|medium|full` (boundary grades allowed) —
-  chapters check it (chapter-writer Step 0.5 entity-flesh check +
+  chapters check it (chapter-drafter Step 0.5 entity-flesh check +
   consistency-check's card-vs-page audit).
 - **Genre + target reader** — shapes what the baseline emphasizes (progression
   fantasy needs skill levels and a build lane; romance needs the physical and

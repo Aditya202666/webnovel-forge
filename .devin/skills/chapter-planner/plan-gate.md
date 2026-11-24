@@ -4,7 +4,7 @@
 
 A locked plan is verified like a draft is — the planner never
 self-certifies. After `chapter-spec.md` is written and **before** the
-chapter-writer handoff, the plan runs the same hostile fresh-eyes
+chapter-drafter handoff, the plan runs the same hostile fresh-eyes
 doctrine as chapter-gate, in miniature. The failure mode this kills:
 a plan that "looked right" to the context that built it shipping a
 load-fault, a knowledge leak, or an unflagged forge-debt into the
@@ -41,7 +41,7 @@ checker-config, pending-ledger, lookahead, calendar + timeline,
 established-facts, narration-names, emotional-map, chapter-shapes,
 prose-window, callbacks, b-plots, reveal-plan, habits-and-tells,
 every entity/power card the plan touches — and for a mechanics-heavy
-plan, the chapter-writer's gate rules. **The review file declares
+plan, the chapter-drafter's gate rules. **The review file declares
 the literal file list it read; a skipped file is named with its
 reason — and a skipped file the plan's content depends on
 invalidates the review**: re-run the reviewer on the complete set,
@@ -197,7 +197,7 @@ off dirty.
 
 ### Step 5 — Handoff
 
-Only a plan-gate-clean plan hands downstream (chapter-writer). The
+Only a plan-gate-clean plan hands downstream (chapter-drafter). The
 `plan-review-*.md` / `plan-verify-*.md` files stay in the chapter
 folder as evidence — later checkers (chapter-gate, refiner) may read
 them to trace what the plan meant to deliver.

@@ -97,7 +97,7 @@ a destroyed org that leaves no ruin-plot.
   lane — pick by yield-class + domain
 - `arc-planner`/`phase-planner`: INDEX.md always at skeleton/
   span time; domain files resolve per committed type
-- `chapter-planner`/`chapter-writer`: conditional load when the
+- `chapter-planner`/`chapter-drafter`: conditional load when the
   plan/brief names an org type or org-event
 - `chapter-gate`: checkers hunt the named failure modes
 - `org-forge`/`city-planner`/`antagonist-forge`: the entity-

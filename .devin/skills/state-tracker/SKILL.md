@@ -132,7 +132,7 @@ shown and the healing must be *established* in the power system.
 - **Maps** — travel validation uses `maps/world.md` routes and travel times; teleportation
   flags check against mapped routes. A journey the map says takes 5 days can't happen in 2.
 - **Action-forge** — injuries and available items constrain fight choreography
-- **chapter-writer** — before writing, load the state board for every character in the chapter
+- **chapter-drafter** — before writing, load the state board for every character in the chapter
 
 ## 7. Rules
 

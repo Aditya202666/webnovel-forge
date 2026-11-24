@@ -94,7 +94,7 @@ Choose by what the story must render — a signature skill the POV uses daily
 with numbers on-page needs full; an ability glimpsed once needs low. Cards
 upgrade later via the remaining waves. Every card records `**Detail level:**
 low|medium|full` (boundary grades allowed) — chapters check it
-(chapter-writer Step 0.5 flesh check + consistency-check).
+(chapter-drafter Step 0.5 flesh check + consistency-check).
 
 **Every card also carries a `Discovery path:` field** (author-locked
 2026-10-08) — how the mechanism is *learned on-page*, drawn from
@@ -105,7 +105,7 @@ plus the intended **wrong-first-model** and iteration cost. If the
 holder already knows it at story-open, the field records
 `pre-known (established)` — but for anything the MC will learn during
 the story, the path is designed HERE, at forge-time — never improvised
-mid-draft (the chapter-writer's discovery module renders it).
+mid-draft (the chapter-drafter's discovery module renders it).
 - **Either way**, check `powers/` first — the design must fit the locked system
   (source, cost model, tier rules). An ability that ignores the system's cost model
   is a continuity bug, not a cool idea.
@@ -298,7 +298,7 @@ character card and progression-log baseline.
 - **Holder integration** → add to the character's card + progression-log; if it's
   a copied/learned ability, log the provenance
 - **Structure placement** → location card + map entry if it's a place
-- **Scene use** → chapter-writer / action-forge renders it on-page using the locked
+- **Scene use** → chapter-drafter / action-forge renders it on-page using the locked
   mechanics — the signature stays consistent because the design is locked
 
 ## 6. Rules

@@ -76,8 +76,8 @@ That mirror drifted twice — a stale density rule and stale re-read count
 on 2026-10-08, then stale PRE-LOAD/pass/checklist/gate text on 2026-10-09 —
 each time silently arming the checker with superseded rules. **The copy is
 retired: this file names WHAT to verify; the canonical rule text lives in
-`.devin/skills/chapter-writer/SKILL.md` — load it at run time.** On any
-divergence, chapter-writer wins.
+`.devin/skills/chapter-drafter/writer-contract.md` — load it at run time.** On any
+divergence, chapter-drafter wins.
 
 What this file itself owns (the checker-side material, kept in full):
 
@@ -115,8 +115,8 @@ For each writer step, verify the artifact exists AND the evidence holds.
 Then spot-verify the draft against the step's canonical rules by
 re-derivation — pick ≥3 rules per pass from the writer's text and re-check
 them against the prose yourself (don't trust the writer's checklist
-marks). Canonical text: `.devin/skills/chapter-writer/SKILL.md` (Steps 0–4.5) +
-`chapter-writer/self-verify.md` (4.7→5.5) + `_shared/draft-rules.md`
+marks). Canonical text: `.devin/skills/chapter-drafter/writer-contract.md` (Steps 0–4.5) +
+`chapter-drafter/self-verify.md` (4.7→5.5) + `_shared/draft-rules.md`
 (the compliance tail).
 
 | Writer step | Evidence to verify |
@@ -297,7 +297,7 @@ box-ticking — the checklist passed but the chapter didn't.
 ## The hard-gate registry
 
 The draft must satisfy every armed gate. Canonical rule text lives in
-`chapter-writer/self-verify.md` + `.devin/skills/_shared/draft-rules.md`
+`chapter-drafter/self-verify.md` + `.devin/skills/_shared/draft-rules.md`
 (load them for the current wording); `checker-config.md` scopes each gate's reach and may waive or
 narrow it; `checks.conf` (template-resolved — `templates/<name>/`
 + `checks.local.conf`) arms the mechanical proxies. Verify compliance —

@@ -150,7 +150,7 @@ Run these passes in order. Each pass is focused — don't try to fix everything 
   in as a "fix," is a registry fault); every conventions-declared
   surface the edit touched (naming-map rows, custody holders, quota
   counts) still holds — an edit that moves one updates the receipt in
-  the same pass (the writer's Step 5.5 evidence-artifact sweep — `chapter-writer/self-verify.md` — applies
+  the same pass (the writer's Step 5.5 evidence-artifact sweep — `chapter-drafter/self-verify.md` — applies
   to editor deltas too).
 - Cross-reference the surfaces the edit TOUCHED against the story
   bible — the entities, claims, and tracker rows inside the edited
@@ -310,7 +310,7 @@ work/chapters/ch-X/
   while violating a rule is a failed edit.
 - **Compliance report at delivery** — if `chapter-pipeline.md` defines a
   compliance report, the edited draft is delivered WITH it (same as
-  chapter-writer Step 5.6): measured counts + evidence items. Edits are
+  chapter-drafter Step 5.6): measured counts + evidence items. Edits are
   deliveries too.
 
 ## Pending-ledger integration (mandatory)

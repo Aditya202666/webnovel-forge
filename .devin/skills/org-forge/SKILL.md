@@ -103,7 +103,7 @@ The level is **knowledge depth** — how well the card knows the org:
 Choose by what the story will need to render — a critical org can stay low
 if nobody ever sees inside it. Cards upgrade later via the remaining waves.
 Every card records `**Detail level:** low|medium|full` (boundary grades like
-`low–medium` allowed) — chapters check it (chapter-writer Step 0.5
+`low–medium` allowed) — chapters check it (chapter-drafter Step 0.5
 flesh check + consistency-check).
 
 ## Waves

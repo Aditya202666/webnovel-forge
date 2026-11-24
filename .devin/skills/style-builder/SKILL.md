@@ -23,7 +23,7 @@ SHARED across every adopting novel. Mode A fingerprints from one novel's chapter
 to the novel's pointer-stub `## Novel deltas` section; writing into `templates/<name>/style.md`
 requires the author's explicit confirmation that it's a template-level improvement. See
 `_shared/load-index.md` §style-bundle-resolution.)
-chapter-writer uses it to match style; the consistency checker uses it to flag deviations;
+chapter-drafter uses it to match style; the consistency checker uses it to flag deviations;
 the optimizer uses it to detect drift.
 
 **Generation discipline (author-locked 2026-10-07):** style options vary

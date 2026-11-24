@@ -6,7 +6,7 @@ description: >
   decision-table (every row carries options + a marked recommendation;
   author picks/edits/rebuilds) while the hostile plan-review runs
   concurrently — then locks chapter-spec.md and asks before the
-  chapter-writer runs (pipeline parts — never auto-invokes).
+  chapter-drafter runs (pipeline parts — never auto-invokes).
   Use for "plan chapter", "chapter plan", "chapter options", "plan the next chapter",
   "chapter planner", "what should happen in this chapter".
 ---
@@ -87,7 +87,7 @@ description: >
 > card** is fillable honestly (measurable want, named friction-axes,
 > escalation, yes-but/no-and turn, cost, reader-formulable question,
 > value that turns). The Engine Pass (Wave 2.5) derives the cards from
-> the picked beats and writes them to chapter-spec.md; chapter-writer's Step 0.9
+> the picked beats and writes them to chapter-spec.md; chapter-drafter's Step 0.9
 > seeds `chapter-spec.md` from them. Beats chain by **therefore/but/
 > meanwhile**, never and-then; intel beats carry a **landing** (what
 > the information costs and which behavior it changes); numeric beats
@@ -103,7 +103,7 @@ bind every decision) and presents **ONE batched decision-table** — every
 row carrying options and **a marked recommendation**. The author
 picks/edits/rebuilds in one interaction while the hostile plan-review
 runs concurrently (v2.0 — cold context hides inside pick latency), then
-locks the plan and asks before the chapter-writer runs (pipeline parts —
+locks the plan and asks before the chapter-drafter runs (pipeline parts —
 author-locked 2026-10-14).
 
 This sits between the arc/phase plans and the draft: arc → phases → **chapter plan** →
@@ -126,7 +126,7 @@ Load chapter context (pre-chapter load + pipeline obligations)
     (mechanical; one cold round only on load-bearing fixes)
   → lock (STATUS: locked)
   → ASK "Write the chapter?" (pipeline parts — never auto-invoke)
-  → on yes: chapter-writer (chapter-spec.md + canon-pins.md)
+  → on yes: chapter-drafter (chapter-spec.md + canon-pins.md)
 ```
 
 ## 1. Inputs — Load Before Planning
@@ -412,7 +412,7 @@ beat before the closing stretch (see the Payoffs wave).
 The beat chain picked *what happens*; the engine pass proves it *pulls*.
 Group the chained beats into scenes (a scene = one continuous attempt
 in one place/time), and for each scene fill its **engine card** — the
-format chapter-writer's Step 0.9 renders from
+format chapter-drafter's Step 0.9 renders from
 (`narrative/composition-engine.md` §1). The filled cards land in the
 decision-table — the author confirms or adjusts each engine at the
 pick. Format per scene:
@@ -506,7 +506,7 @@ pins is filled, not offered.)
 | **Panel displays** | Status windows / system panels / mark-readouts shown on-page (if the novel uses them) — which panels, in which beat, displaying what. Skip for no-panel novels. **Confirm-don't-teach (author-locked 2026-10-06):** a panel line about a mechanic the POV hasn't yet met must be planned as *confirmation* — the discovery/action beat precedes the readout. A panel that teaches a rule before the world showed it is an info-dump planned. |
 | **POV & knowledge** | (merged from pov-manager 2026-10-07 — MANDATORY when >1 POV exists or a glimpse runs) Which POV(s) own this chapter's blocks + WHY this head (does it add what no other POV can?). Run the knowledge check: what does the POV know / not know that the chapter touches — flag anything it can't legally know; name the dramatic irony if the reader knows more. Check pov-map.md recency — a POV gone quiet too long is a balance flag; a transition needs its type named (chapter break / scene break / `***` glimpse). |
 | **New elements** | Anything appearing for the first time across the beats — new characters, creatures, flora species, locations/environments, props/items, organizations. Each flagged: **needs card? at what depth?** (feeds the entity-flesh check). **Speaker/psyche debt (2026-09-30):** a character gaining recurring dialogue flags voice-forge; one gaining a `***` block flags personality-forge — the plan names the owed forge so Step 0.5 can enforce it. |
-| **Special scenes** | If a beat is a **death**, **flashback**, **timeskip**, or **discovery/research** (the MC learns/tests a mechanism on-page), pick its module dimensions here (chapter-writer §Special Scene Modules): death → type/final-moment/gut-punch/arc; flashback → type/trigger/content/reliability/entry-exit; timeskip → duration/changed/anchored/reorientation/off-screen; discovery → pattern (from `narrative/discovery-craft.md` — hypothesis-loop/anomaly-drive/instrument-gate/learn-by-breaking/distributed-synthesis/…) + the wrong-first-model + iteration cost + what the panel/system withholds. Hook-phase chapters (1–3) check the opening module's requirements **and pin the event budget (added 2026-10-08):** position of the first state-change event (~≤30% of target length), the first voice that isn't the POV's, and the first payoff — the retention gauntlet prices these. An author-locked exception (e.g. a locked-room opening) must be *priced*, not just waived — the plan states what the slow stretch buys and what carries the reader through it. Skip for chapters without one. |
+| **Special scenes** | If a beat is a **death**, **flashback**, **timeskip**, or **discovery/research** (the MC learns/tests a mechanism on-page), pick its module dimensions here (chapter-drafter/writer-contract.md §Special Scene Modules): death → type/final-moment/gut-punch/arc; flashback → type/trigger/content/reliability/entry-exit; timeskip → duration/changed/anchored/reorientation/off-screen; discovery → pattern (from `narrative/discovery-craft.md` — hypothesis-loop/anomaly-drive/instrument-gate/learn-by-breaking/distributed-synthesis/…) + the wrong-first-model + iteration cost + what the panel/system withholds. Hook-phase chapters (1–3) check the opening module's requirements **and pin the event budget (added 2026-10-08):** position of the first state-change event (~≤30% of target length), the first voice that isn't the POV's, and the first payoff — the retention gauntlet prices these. An author-locked exception (e.g. a locked-room opening) must be *priced*, not just waived — the plan states what the slow stretch buys and what carries the reader through it. Skip for chapters without one. |
 | **Life-glimpse** | Which character gets the chapter's `***`-fenced micro-POV — pick the subject + the moment (their own life/weather, not MC-adjacent), matching their card's register. Mandatory ≥1 per 2–3 chapters (track last-glimpse chapter in pipeline), ≥3–4 paragraphs on-page; first para must anchor who/where. |
 
 **Pass B — Texture & structure** (how it lands):
@@ -713,8 +713,8 @@ without its clean review; run it after §5.4.
 Tell the author the plan is locked **and plan-gate-clean**, then **ask —
 never auto-invoke**: *"Write the chapter?"*
 
-- **Yes** → the **chapter-writer** runs
-  (`.devin/skills/chapter-writer/SKILL.md`) — its Step 0.5 asset &
+- **Yes** → the **chapter-drafter** runs
+  (`.devin/skills/chapter-drafter/SKILL.md`) — its Step 0.5 asset &
   mechanic lock applies: the spec fixes direction, not props; the
   `## Scene Engines` + `## Constants` + the per-scene surface rows
   (PAINT/BLOCKING/STATES/DISPLAYS — merged from the renderer
@@ -730,7 +730,7 @@ never auto-invoke**: *"Write the chapter?"*
   before drafting.
 
 If the author skips planning and goes straight to Chapter (write) — an
-explicit waiver — the chapter-writer works from the arc/phase plan +
+explicit waiver — the chapter-drafter works from the arc/phase plan +
 pipeline, but the director-brief load is still mandatory (the writer's
 PRE-LOAD requires it; `PLAN: none (author-waived, W-NN)` is recorded in
 loads-used — the waiver cites its `story-bible/waivers.md` row, and
@@ -753,7 +753,7 @@ brief is a gate on both paths.
   or what canon already decided.
 - **Owed beats are obligations.** Waves that ignore the pipeline must flag the
   deferral explicitly, with reason.
-- **Locked plan feeds the draft.** The chapter-writer treats chapter-spec.md as the outline —
+- **Locked plan feeds the draft.** The chapter-drafter treats chapter-spec.md as the outline —
   deviation mid-draft needs a reason, not drift.
 - **New elements always flagged for depth** — this is what makes the entity-flesh
   check catch gaps before prose exists.
@@ -779,7 +779,7 @@ brief is a gate on both paths.
   the missing thing, risk register. The review reports even when the
   plan passes clean.
 - **The plan gate is mandatory** (author-locked 2026-10-05; re-capped
-  2026-11-10) — no plan hands to the chapter-writer without the hostile
+  2026-11-10) — no plan hands to the chapter-drafter without the hostile
   fresh-eyes review → disposition → verify loop (§5.5). Reviewer and
   verifier are separate subagents; nothing is flag-only; the cold
   verify runs **one round** (a second only on load-bearing fixes) —

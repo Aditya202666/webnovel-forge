@@ -105,10 +105,10 @@ When triggered, ask:
   the record survives even when the caution doesn't prevail.
 
 ### Step 10: Write the First Chapter
-- Route to chapter-planner → chapter-writer (the parts
+- Route to chapter-planner → chapter-drafter (the parts
   ask at each boundary — "Render?" / "Write?")
 - Write the chapter following chapter-spec.md (the merged plan + surfaces)
-- Run the writer self-audit + four re-reads (chapter-writer Steps 4.5/5)
+- Run the writer self-audit + four re-reads (chapter-drafter Step 4.5 + post-draft)
 - Save to `work/chapters/ch-1/`
 
 ### Completion
@@ -125,7 +125,7 @@ When triggered, ask:
 ✓ First chapter written
 
 Your story is ready. What's next?
-  (a) Write chapter 2 → chapter-writer
+  (a) Write chapter 2 → chapter-drafter
   (b) Create another character → character-planner
   (c) Create another location → location-forge
   (d) Review the story bible → Story Health
@@ -165,7 +165,7 @@ Your story is ready. What's next?
 Your story is in the system. What's next?
   (a) Review inconsistencies → Consistency Check
   (b) Plan the next arc → arc-planner
-  (c) Write the next chapter → chapter-writer
+  (c) Write the next chapter → chapter-drafter
   (d) Flesh out character stubs → character-planner
 ```
 
@@ -213,7 +213,7 @@ drafts are material to consult, never to merge wholesale.
 - Always ask "new or existing" first — the paths are completely different
 - For new novels, always build the world before the characters — characters need a world to live in
 - For existing novels, always import before planning — the bible needs to reflect what's already written
-- Don't skip the style profile — chapter-writer needs it to match the author's voice
+- Don't skip the style profile — chapter-drafter needs it to match the author's voice
 - Don't skip the theme — it's the story's compass; without it, the story drifts
 - The first chapter should be written last — after the world, characters, and plan are in place
 - If the author wants to skip a step, let them — but note what's missing and how it affects the output

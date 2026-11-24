@@ -14,7 +14,7 @@ here), Swain's MRU doctrine, Maass's micro-tension, McKee's value-
 change, Parker/Stone causality. Rules cited as `CE-#` →
 `narrative/composition-engine.md`.
 
-Use pattern: chapter-writer loads this when a re-read flags a shape
+Use pattern: chapter-drafter loads this when a re-read flags a shape
 it's struggling to fix, and when composing in a fault-prone mode
 (intel-heavy chapters, bridge chapters, multi-speaker scenes).
 Checkers cite the entry names alongside the CE-#.

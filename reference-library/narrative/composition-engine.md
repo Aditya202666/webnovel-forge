@@ -20,7 +20,7 @@ decides *how a declared beat becomes sentences that pull*. The audit
 record (ch-6/ch-7 gate tallies) shows the gap: scenes drafted as events
 instead of engines, intel rendered without landings, faces drawn from a
 shared template, numbers invented per-line. Every section below exists
-because a recurring fault traces to it. Load every chapter-writer run.
+because a recurring fault traces to it. Load every chapter-drafter run.
 
 **Config sovereignty (added 2026-10-11):** the structural grammar here
 (engines, causality, ordering laws, effect-before-cause, dead zones,

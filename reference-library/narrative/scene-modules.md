@@ -1,9 +1,9 @@
-# Special Scene Modules (extracted from chapter-writer 2026-11-10)
+# Special Scene Modules (extracted from chapter-writer 2026-11-10; the contract now lives in chapter-drafter/writer-contract.md)
 
 Conditional craft doctrine the writer applies when a chapter contains one —
 dimensions are chosen at plan time (chapter-planner) or at draft time;
 distilled from the retired death-scene-forge and flashback-forge. The
-chapter-writer cites this file; it does not carry it.
+chapter-drafter cites this file; it does not carry it.
 
 ## Modules
 
