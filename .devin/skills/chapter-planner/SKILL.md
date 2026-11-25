@@ -2,11 +2,13 @@
 name: chapter-planner
 description: >
   Plan the next chapter before writing it — the planner derives the spine
-  (shape → anchor → beat chain → engines) and presents ONE batched
-  decision-table (every row carries options + a marked recommendation;
-  author picks/edits/rebuilds) while the hostile plan-review runs
-  concurrently — then locks chapter-spec.md and asks before the
-  chapter-drafter runs (pipeline parts — never auto-invokes).
+  (shape → anchor → beat chain → PULL PASS → engines) and presents ONE
+  batched decision-table (every row carries options + a marked
+  recommendation; the pull-spine — chapter-question, pull-curve, opening-
+  pull, exit-state — sits as visible rows the author picks like any
+  other) while the hostile plan-review runs concurrently — then locks
+  chapter-spec.md and asks before the chapter-drafter runs (pipeline
+  parts — never auto-invokes).
   Use for "plan chapter", "chapter plan", "chapter options", "plan the next chapter",
   "chapter planner", "what should happen in this chapter".
 ---
@@ -16,6 +18,19 @@ description: >
 > `reference-library/` and `.devin/skills/_shared/` — cite it, don't paste it.
 > A rule that accretes here without an enforcement row in AGENTS.md's gate
 > contract is a convention — name it so or delete it (the new-rule protocol).
+
+> **Rebuild note (2026-11-11 — the pull rebuild):** evidence
+> `optimization/engagement-rnd/08` — ch-001's spec carried pull *intent*
+> (PITQs, a pull manifest, [P+] deltas) and still shipped flat (engine
+> 89–92, author 60): the plan **audited** pull in review hunts and
+> **derived** it nowhere — every reader-facing decision (what the scene
+> costs the reader, where the price shows, the temperature curve, the
+> opening's landing bound, which loops stay open) was left to draft-time
+> invention. The rebuild inserts the **Pull Pass** (Wave 2.4) between
+> the beat chain and the engine pass: pull is now *derived at plan
+> price* into the same fields the chapter-drafter's Step-0.9 declares —
+> seed-and-confirm replaces derive-when-absent. Every audit verdict
+> (KEEP / REWORK / KILL) is logged in 08 §5.
 
 
 > **Reference library:** check `reference-library/INDEX.md` for ideas and details
@@ -58,8 +73,13 @@ description: >
 > army / city / org-craft for shared engine + specialist orgs) —
 > the entry's lifecycle stage and scale-ladder tier are hard
 > preconditions (a Tier-2 sect can't run a succession war arc;
-  a stall can't absorb a bank run), the organ systems are the
+>  a stall can't absorb a bank run), the organ systems are the
 > chapter's machinery, and the failure modes are plan-gaps.
+> **`_shared/reader-model.md` — FULL, adjacent to the Pull Pass
+> (added 2026-11-11):** the pull grammar the plan writes in — the
+> field semantics, loop economics, suspense geometry, temperature
+> rule, and RM-checklist the gate cites. Load it at Wave 2.4, not at
+> the stack's bottom (the position law).
 
 # Chapter Planner: Context → Derive → Table → Lock → Write
 
@@ -71,24 +91,34 @@ description: >
 
 > **The mechanics base (author-locked 2026-10-07):** every chapter is
 > built from Swain's two units — **scenes** (goal → conflict → disaster:
-  the POV wants a measurable thing, opposition escalates, the outcome
-  is yes-but or no-and) and **sequels** (reaction → dilemma → decision:
-  the POV metabolizes, faces a best-bad-choice, decides into the next
-  goal). Every tension beat names its **PITQ** — the binary question
-  the reader can formulate ("will she tell him / won't she") — because
-  suspense is the reader holding a question, not an atmosphere. Every
-  chapter carries its **question-stack** (scene/chapter/phase/arc-radius
-  open questions) and pays the reader ≥1 mid-chapter payoff on a
-  specific beat (the promise-ledger math: open threads are liabilities
-  with interest rates; long threads need progress payments). See
-  `narrative/scene-and-tension.md` for the full mechanics.
+>  the POV wants a measurable thing, opposition escalates, the outcome
+>  is yes-but or no-and) and **sequels** (reaction → dilemma → decision:
+>  the POV metabolizes, faces a best-bad-choice, decides into the next
+>  goal). Every tension beat names its **PITQ** — the binary question
+>  the reader can formulate ("will she tell him / won't she") — because
+>  suspense is the reader holding a question, not an atmosphere. Every
+>  chapter carries its **question-stack** (scene/chapter/phase/arc-radius
+>  open questions) and pays the reader ≥1 mid-chapter payoff on a
+>  specific beat (the promise-ledger math: open threads are liabilities
+>  with interest rates; long threads need progress payments). See
+>  `narrative/scene-and-tension.md` for the full mechanics.
+> **The pull layer (added 2026-11-11):** a chapter is also a **reader-
+> state sequence** — the question the chapter is about, what the reader
+> holds entering each scene, what each scene's failure costs them,
+> which exit visibly closes, the temperature the scene runs, and what
+> stays open at the close. Those are PLAN decisions (discourse order,
+> knowledge-mode, peak placement, withhold scheduling are decided by
+> where information sits, not by how sentences are written) — the Pull
+> Pass derives them before the engine pass fills event-physics.
+> See `_shared/reader-model.md` + `optimization/engagement-rnd/08`.
 > **The engine layer (added 2026-10-08):** a plan is not complete when
 > its beats are picked — it's complete when every scene's **engine
 > card** is fillable honestly (measurable want, named friction-axes,
 > escalation, yes-but/no-and turn, cost, reader-formulable question,
 > value that turns). The Engine Pass (Wave 2.5) derives the cards from
-> the picked beats and writes them to chapter-spec.md; chapter-drafter's Step 0.9
-> seeds `chapter-spec.md` from them. Beats chain by **therefore/but/
+> the picked beats *under the Pull Pass's reader-side declarations* and
+> writes them to chapter-spec.md; chapter-drafter's Step 0.9 seeds
+> `chapter-spec.md` from them. Beats chain by **therefore/but/
 > meanwhile**, never and-then; intel beats carry a **landing** (what
 > the information costs and which behavior it changes); numeric beats
 > pin their **constants** in the plan — the plan-gate verifies numbers
@@ -98,28 +128,34 @@ description: >
 > active novel in `novels/<slug>/` (pointer: `webnovel-forge/.active-novel`).
 
 Plans the chapter that's about to be written. The planner **derives the
-spine itself** (shape → anchor → beat chain → engine pass — the §3 rules
-bind every decision) and presents **ONE batched decision-table** — every
-row carrying options and **a marked recommendation**. The author
-picks/edits/rebuilds in one interaction while the hostile plan-review
-runs concurrently (v2.0 — cold context hides inside pick latency), then
-locks the plan and asks before the chapter-drafter runs (pipeline parts —
-author-locked 2026-10-14).
+spine itself** (shape → anchor → beat chain → **pull pass** → engine
+pass — the §3 rules bind every decision) and presents **ONE batched
+decision-table** — every row carrying options and **a marked
+recommendation**, the pull-spine rows visible as picks like every
+other. The author picks/edits/rebuilds in one interaction while the
+hostile plan-review runs concurrently (v2.0 — cold context hides
+inside pick latency), then locks the plan and asks before the
+chapter-drafter runs (pipeline parts — author-locked 2026-10-14).
 
 This sits between the arc/phase plans and the draft: arc → phases → **chapter plan** →
 prose. A chapter written from a locked plan needs fewer revision rounds because the
-direction was decided before a word of prose existed.
+direction was decided before a word of prose existed — and a chapter whose pull was
+*decided* before a word of prose existed doesn't inherit a flat skeleton.
 
 ## The Core Loop
 
 ```
-Load chapter context (pre-chapter load + pipeline obligations)
-  → present the frame (what this chapter owes — not an option table)
-  → derive the spine in order (shape → anchor → beat chain → engine
-    pass → constants → dimension bundles — §3's rules bind each)
+Load chapter context (pre-chapter load + pipeline obligations
+    + the pull layer: last probe/pulls, promise-board, reader-model)
+  → present the frame (what this chapter owes + its tension debt —
+    not an option table)
+  → derive the spine in order (shape → anchor → beat chain →
+    PULL PASS → engine pass → constants → dimension bundles —
+    §3's rules bind each)
   → write the candidate spec (STATUS: presented) + §5.4 self-audit
     + canon-pins.md + plan-check clean
-  → present ONE decision-table (all rows, options + recommendations)
+  → present ONE decision-table (all rows — spine, pull-spine band,
+    engines, bundles; options + recommendations)
     AND spawn the §5.5 hostile review concurrently — it reads while
     the author picks
   → apply pick-deltas + disposition findings in one fix pass → verify
@@ -167,10 +203,13 @@ binds the writer/checkers downstream, never the producer):
   scene agrees with it; on-page ages derive from card `Born:` + current date.
   Every pipeline role (planner/writer/editor/refiner/checker) keeps both
   files current — a chapter without a dated calendar row fails the hard gate.
-- **state-board.md** — where everyone is, condition, possessions, knowledge
+- **state-board.md** — where everyone is, condition, possessions, knowledge.
+  The knowledge rows now feed two consumers: canon walls AND the K-MODE
+  pass (where the reader sits relative to what each character knows).
 - **The arc/phase plan** — `story-bible/arcs/<arc>/phase-NN.md` if phases exist, else
   the arc's arc-outline.md — what this chapter's slot is meant to accomplish
-- **reveal-plan.md** — what this chapter may reveal, what stays hidden
+- **reveal-plan.md** — what this chapter may reveal, what stays hidden —
+  the withholding budget the Pull Pass's awareness-modes draw against
 - **emotional-map.md** — the previous chapter's closing emotion (this chapter's opening
   must connect to it)
 - **foreshadowing.md** — setups due for payoff or planting
@@ -184,10 +223,25 @@ binds the writer/checkers downstream, never the producer):
   hold none — **cadence: max 2 consecutive hold-chapters, every 3rd
   must evidence a lane**
 - **Last chapter's summary + shipped .txt tail (~last 60 lines)** —
-  continuity anchor. Summaries/trackers record *planned* state, not
+  continuity anchor + **the page-state base for READER-ENTRY** (added
+  2026-11-11): the reader's model is built from the page, not the
+  trackers. Summaries/trackers record *planned* state, not
   post-revision state — position continuity (who was where, in what
   state) must trace to the text, not the tracker (ch-003 R1 M1: the
   plan anchored on a close the shipped text had revised away)
+- **The last chapter's `reader-probe.md` + `writer-runlog.md ## pulls`
+  (added 2026-11-11 — the delivered-pull truth):** what the cold
+  reader actually held per scene + the filed loop-ledger — which
+  declared pulls *landed*, which scenes ran empty-ledger, which
+  stakes went unpriced. This is the LOOP-SEED's ground truth and the
+  engagement repeat-offender watch: a scene-class the probe found
+  dead last chapter is a named counter in this plan. Absent (first
+  chapter / pre-drafter chapters) → derive LOOP-SEED from the prior
+  spec's pull manifest + pending-ledger and mark the probe row `none`.
+- **director-state.md — the promise-board rows** (2026-11-11 — pulled
+  out of the SKIM stack to named use): the cross-chapter loop-ledger —
+  each promise's kind, age, last-touched, and what this chapter owes
+  it. Feeds LOOP-SEED due-bys and the pull manifest's `due-by` column.
 - **Latest story-health report** — its Top 3 Priorities feed Wave 0's
   owed-beats; recommendations nominate shapes/beat-types. Missing → run
   story-health as part of this load.
@@ -199,8 +253,14 @@ binds the writer/checkers downstream, never the producer):
   constraints: a STALLING or DRIFTING verdict is Wave 0 evidence that
   must be dispositioned, dead-band/sameness flags constrain the shape
   row and the beat-class variety rule, carried-pressure rows name what
-  the opening must acknowledge. **Missing or stale window → STOP — run
+  the opening must acknowledge — **and promised-not-felt rows are
+  pull-debts the Pull Pass must disposition** (added 2026-11-11: a
+  promise the prose never made felt is a loop-ledger row due).
+  **Missing or stale window → STOP — run
   story-director first** (its Step 0.5 owns the refresh).
+- **`_shared/reader-model.md` (added 2026-11-11 — FULL, adjacent to the
+  Pull Pass):** the field semantics this plan writes in — loaded at
+  Wave 2.4 so the grammar is live at derivation, not decayed mid-stack.
 
 ## 2. Present the Frame (Wave 0 — not an option)
 
@@ -209,6 +269,14 @@ Before any options, state the frame in chat — briefly:
 - **This chapter owes:** pipeline beats, threads due, cadence obligations
 - **Opens from:** last chapter's closing emotion/state
 - **Must not:** reveal-plan locks, phase boundaries, canon constraints
+- **Tension debt (added 2026-11-11 — the pull inventory):** the
+  loops the chapter inherits — LOOP-SEED candidates from the last
+  spec's manifest + `## pulls` ledger + promise-board rows due or
+  aging (each named with its due-state: fresh / owing / souring) ·
+  last-probe dead zones and unpriced-stakes flags (the classes this
+  plan must not repeat) · prose-window promised-not-felt rows ·
+  the armed pulls the brief names. The frame now states what the
+  reader is already holding, not just what the bible owes.
 - **Material audit (added 2026-10-09 — the planner's veto):** run the
   missing-material table from `design/editorial-diagnosis.md` §2
   against the frame: does this chapter carry a colliding want, an
@@ -265,20 +333,31 @@ the content menu (pick what serves the owed beats, don't stuff):
 *Suggested by the trackers:* owed beats + cadences (soft-side, B-plots,
 tension band, theme touch) nominate beat-types — surface what's due.
 
-## 3. The Waves — Frame → Anchor → Beat Chain → Chapter Dimensions
+## 3. The Waves — Frame → Anchor → Beat Chain → Pull Pass → Chapter Dimensions
 
 Derive the spine **in this order** — every step's rules bind the
 decision-table row it produces. **Every row carries options + a marked
 recommendation** — your pick plus one line of why; the author still
 decides. **Skip a row only when canon already pins the answer** (e.g.,
 the locked phase dictates the ending hook) — mark it `canon pins X`
-rather than offering fake options.
+rather than offering fake options. **On pull-bearing rows, options must
+differ on the pull axis** (2026-11-11 — different question opened,
+different peak placement, different knowledge-mode, different held
+loop — not costume changes; the modal option is the flat one).
 
 **The choice advisory (batched 2026-11-10):** one fresh-eyes advisory
 runs on the **assembled plan at lock** — never per row
 (`_shared/choice-advisory.md`): per-pick reversals, weakest joint, the
 case against. The locked plan's decision log records the advisory
 verdict + `advisory: followed / declined (<why>)` per changed pick.
+
+**The missing-tension stop-rule (added 2026-11-11 — parallel to the
+unfleshed-mechanics rule):** a wave or beat whose pull can't be
+derived — no formulable question, no nameable price, no reader delta —
+stops the line. Fix the beat at plan price (fold / merge / re-cause /
+escalate to the author), never delegate flatness to prose. An owed
+beat that can't carry a pull is a *material* finding, not a texture
+slot.
 
 ### Wave 1 — Chapter Anchor
 
@@ -341,10 +420,12 @@ order:
      a growth, a decision executed, a verdict rendered, a cost
      landed — same definition the scorer counts in SI-6).
    - `[T]` = texture — interiority, description, rest, procession,
-     talk that doesn't re-price. **Every `[T]` names its live pull**
-     (open question / clock / friction / withheld info) — pressure-
-     bearing texture isn't slow; a `[T]` with no pull declared is a
-     dead zone at plan price.
+     talk that doesn't re-price. **Every `[T]` names its live pull** —
+     and since the Pull Pass (2026-11-11), that pull is a **named
+     row of the chapter's loop-ledger** (the held question it carries)
+     **or a clock / ambient friction / withheld info it keeps
+     alive** — pressure-bearing texture isn't slow; a `[T]` with no
+     pull to hold is a dead zone at plan price.
    Scene-units are usually P; sequels usually T; a describe/move beat
    is P only if its result re-prices. The P-count is what the
    `**PACE:**` budget and the whole-plan review measure against —
@@ -374,7 +455,9 @@ order:
    complicates this one) / **MEANWHILE** (a `***`-fenced thread whose landing
    lands because of where the main thread is). A beat that only connects by
    "and then" is an unpowered joint — re-cause it in the chain now; don't let
-   the draft paper over adjacency.
+   the draft paper over adjacency. *(2026-11-11 scope note: the connector
+   tests causality, never pull — a caused beat with no reader delta is
+   still unpowered; the Pull Pass applies the second test.)*
 
 **Beat-class variety (added 2026-10-09):** no more than 2 consecutive
    beats of the same content-class (survey-slice, window-view,
@@ -403,22 +486,135 @@ unhurried and carry interiority, not plot load.
 
 Present **5 options per beat** when the direction is genuinely open; a single
 proposed beat for confirmation when pipeline/canon dictates it. Keep chaining
-beats until the spine is complete — typically 4–8 — then the engine pass.
+beats until the spine is complete — typically 4–8 — then the Pull Pass.
 While chaining, note which beats *pay the reader* — the spine needs ≥1 payoff
 beat before the closing stretch (see the Payoffs wave).
 
-### Wave 2.5 — The Engine Pass (mandatory after the beat chain — added 2026-10-08)
+### Wave 2.4 — The Pull Pass (mandatory after the beat chain — added 2026-11-11)
 
-The beat chain picked *what happens*; the engine pass proves it *pulls*.
-Group the chained beats into scenes (a scene = one continuous attempt
-in one place/time), and for each scene fill its **engine card** — the
-format chapter-drafter's Step 0.9 renders from
-(`narrative/composition-engine.md` §1). The filled cards land in the
-decision-table — the author confirms or adjusts each engine at the
-pick. Format per scene:
+*The beat chain picked what happens; the Pull Pass decides what the
+reader holds. Grammar: `_shared/reader-model.md` (loaded FULL at this
+step). Evidence: `optimization/engagement-rnd/08` — discourse order,
+knowledge-mode, peak placement, and loop scheduling are decided by
+where information sits, not by how sentences are written — so they
+are plan decisions, and the spec must carry them as declared fields.
+A plan whose pulls are derived here hands the drafter pull-cards to
+confirm; a plan that skips this wave hands the drafter a flat
+skeleton to rescue at draft price.*
+
+Group the chained beats into scenes **now** (a scene = one continuous
+attempt in one place/time — the engine pass reuses this grouping).
+Then derive, in order:
+
+1. **`CQUESTION:` — the chapter-question.** What the chapter is
+   *about* in question form — resolves or pivots by the close
+   (question-stack: the chapter pays at its own radius). Present 3–5
+   candidate questions as the pull-spine's first table row — different
+   candidates frame different chapters over the same beat chain. A
+   chain that yields no chapter-question is a connective-tissue
+   design: sometimes correct (bridges), always flagged — the author
+   accepts it in writing or the chain gets another beat.
+2. **`LOOP-SEED:` — the inherited ledger.** From the last spec's pull
+   manifest + last `## pulls` + promise-board + pending-ledger: which
+   loops the reader holds entering this chapter, each with due-state
+   (fresh / owing / souring) and this chapter's disposition —
+   `resolve / progress-pay / re-declare hold`. An inherited loop the
+   plan never mentions is a dropped thread, not a choice.
+3. **`K-MODE:` per scene — where the reader sits.** For each scene
+   (and each load-bearing thread inside it), name the reader-vs-POV
+   knowledge position: **reader < POV** (curiosity-structure — the
+   gap is *visible*; never a mystery-without-awareness) · **reader =
+   POV** (joint discovery) · **reader > POV** (irony/suspense —
+   requires the privileged info was installed earlier; check the
+   reader actually holds it, via page-state). The mode is a
+   discourse-order decision — the same events pull differently by
+   where the information sits; declare it or it defaults to whatever
+   the draft drifts into.
+4. **Per-scene reader deltas — the pull-cards.** For every scene —
+   including `***` glimpse blocks (own head, own card):
+
+   ```
+   SCENE <n> —
+     READER-ENTRY: <questions/beliefs the reader holds at open —
+                   cited from page-state only (prior pages, prior
+                   chapters' summaries), never the plan's secrets>
+     READER-EXIT:  <the felt delta — new question / shifted belief /
+                   paid curiosity / new debt — ≠ entry restated>
+     PRICE:        <what the reader stands to lose / not-know if the
+                   want fails — concrete, not "he fails"> — visible
+                   at: <the beat where the cost shows>
+     ESCAPE:       <exits the reader counts on> — closes/narrows:
+                   <which — and was the door ever shown open? an
+                   unseen close is a cheat> (or "holds all — marked")
+     TEMP:         <hot|warm|cold> (prev: <temp>) — marked rest-beat?
+                   y/n — a same-temp run needs the mark
+     SPIKE:        <the apex beat + the charge it lands — the
+                   highest-charge moment this scene exists for; the
+                   verbatim line is the drafter's commit at skeleton>
+     LOOP:         opens: <q> · pays: <q> · holds: <q>
+   ```
+
+   Rules: `READER-ENTRY` cites only what a reader has actually seen —
+   a card that smuggles plan-knowledge manufactures taught-not-found
+   scenes (the RM-1 fault at plan price). A scene whose `READER-EXIT`
+   restates entry and whose `LOOP` rows are all empty is a postcard —
+   fold it here, don't let it ride a THEREFORE connector to page.
+   `PRICE` must be concrete *and placed* — an unplaceable price is an
+   asserted stake.
+5. **`PULL-CURVE:` — the chapter's felt shape.** One declared row:
+   `first priced question lands by <¶/% bound> · peak scene <n> at
+   ~<% position> · rests marked: <scenes> · temp sequence: <hot/warm/
+   cold per scene>`. The peak is *declared* — LLM drafting mis-places
+   climaxes early by default; a plan that doesn't name its peak has
+   none. A uniform temp sequence with no marked rest is the ch-001
+   fault declared in advance: fix the curve or the chain.
+6. **`OPENING-PULL:` + `READER-GROUND:`** — the first priced question
+   the reader holds + the line/¶ it lands by (every chapter — the
+   hook-phase event-budget was the ch-1–3 instance of this rule) ·
+   and what the reader can state by ¶3: the POV's condition + one
+   live question. Premise-critical facts the chapter deploys are
+   scheduled into the first ~500 words — stated plainly, never only
+   implied (the T-1 comprehension fault is a *plan* decision: what
+   must be plain is pinned here).
+7. **`EXIT-STATE:` — what stays open.** The ≥1 loop the chapter
+   exits holding + the hook type (rotation-checked against the last
+   2–3 closes) + the kicker's job (which open question it points at).
+   A fully-closed chapter is a stop-reading invitation.
+8. **`## Pull manifest` — the chapter ledger, written from the
+   cards.** Derived, never free-styled: one row per live pull —
+   `| # | what the reader holds | mode | opens | pays | due-by | price |`
+   — plus the `[P+]` delta and the hook owed. `due-by` binds against
+   reveal-plan/pending-ledger/promise-board; `price` is the reader's
+   stake in that pull (the same field, ledger granularity).
+
+**The stop-rule applies here hardest:** an underivable pull-field —
+no question, no price, no delta, no visible close — is a plan-gap.
+Fix the chain (fold / merge / re-cause / escalate), at plan price.
+
+### Wave 2.5 — The Engine Pass (mandatory after the Pull Pass — added 2026-10-08; re-ordered 2026-11-11)
+
+The Pull Pass decided what the reader holds; the engine pass proves
+the scenes *run* — the event-physics the reader-side fields ride.
+Using the Pull Pass's scene grouping, fill each scene's **engine
+card** — the format chapter-drafter's Step 0.9 renders from
+(`narrative/composition-engine.md` §1) — **reader-block first, event-
+block second** (the card's object is the reader delta; the engine is
+its engine). The filled cards land in the decision-table — the author
+confirms or adjusts each engine at the pick. Format per scene:
 
 ```
 SCENE <n> — <where> (<chars>)
+  [reader-side block — from the Pull Pass, verbatim]
+  READER-ENTRY: ...
+  READER-EXIT:  ...
+  PRICE:        ... — visible at: <beat>
+  ESCAPE:       ... — closes/narrows: <which>
+  TEMP:         <hot|warm|cold> (prev: <temp>) — rest? y/n
+  SPIKE:        <apex beat + charge>
+  LOOP:         opens: <q> · pays: <q> · holds: <q>
+  K-MODE:       <reader<POV | reader=POV | reader>POV — + per-thread
+                note where a thread's mode differs>
+  [event-side block — derived now, under the pull constraints]
   WANT:      <measurable on-page goal — or "texture (marked)" if the
              spine designates a breath-beat>
   FRICTION:  <axes live: external / interpersonal / internal —
@@ -447,18 +643,31 @@ Derivation rules:
   disaster: promote to WANT/FRICTION/TURN, then *name the friction's
   axes*, the escalation, the COST, and the CHARGE — the fields the
   typing doesn't carry. The beat's PITQ becomes QUESTION.
-- **Sequel-unit beats** → not engines; they carry QUESTION only (the
-  reader waits while the POV metabolizes) — mark `SEQUEL: <dilemma>`.
+- **Sequel-unit beats** → not engines; the event-side collapses to
+  QUESTION + `SEQUEL: <dilemma>` — **but the pull-card still stands**
+  (the reader waits while the POV metabolizes): LOOP rows + TEMP
+  (the marked rest it is) + READER-ENTRY/EXIT (a sequel's delta is
+  usually the dilemma sharpening). Skipping the reader-side block on
+  a sequel fails the pull-card hunt — every scene card carries it.
 - **Texture beats** (describe/dwell with no attempt) → mark `texture
-  (marked)`; they must still name the open question they carry — a
-  scene with no engine AND no question is a postcard: cut or merge it
-  here, at plan price, not at draft price.
+  (marked)` on the event side; the pull-card still stands — it names
+  the pull the texture carries. A scene with no engine AND no pull
+  is a postcard: cut or merge it here, at plan price, not at draft
+  price.
 - **Intel-payload scenes** (a scene whose spine is the POV learning
   something) → COST must name **what the information costs and which
   behavior it changes** (the landing rule — intel that changes no
   behavior was filed, not felt; Mamet: information is not drama).
 - **`***` glimpse/cutaway blocks** are scenes too — their own head,
-  their own engine (the owner's want, not MC-adjacent watching).
+  their own engine (the owner's want, not MC-adjacent watching),
+  their own pull-card.
+
+- **The cross-check (added 2026-11-11):** the event-side card must
+  *serve* the pull-card — a `QUESTION` that isn't the `LOOP`'s opened
+  question, a `TURN` that doesn't produce the `READER-EXIT` delta, a
+  `COST` unrelated to `PRICE`, or a `CHARGE` flip that doesn't land
+  the `SPIKE` beat = misaligned engine, plan-gap. The two blocks
+  describe one machine, not two.
 
 - **Surface rows (PAINT/BLOCKING/STATES/DISPLAYS)** — the renderer's
   unique rows folded in (2026-11-10; CHANNELS/ENTITIES/STAGING died —
@@ -469,7 +678,9 @@ Derivation rules:
   (`## Inventions register`), never at draft price.
 
 **The unfillable-field rule:** an engine card that can only be filled
-dishonestly (no real want, no friction, no flip, no cost) is a
+dishonestly (no real want, no friction, no flip, no cost) — **or a
+pull-card that can only be filled dishonestly** (price asserted,
+entry=exit, loops empty, no visible close) — is a
 **plan-gap — fix the beat chain now**, while the fix is a wave, not a
 rewrite. This is the writer's Step-0.9 stop-rule moved upstream: gaps
 are cheapest here.
@@ -500,26 +711,25 @@ pins is filled, not offered.)
 
 | Dimension | What it decides |
 |---
-
 --------|-----------------|
 | **Skill displays** | Which abilities/skills appear on-page within the chained beats — which ones, used how, rendered how (shown-in-action vs. felt vs. observed). Skills from the progression log + first-time displays. |
 | **Panel displays** | Status windows / system panels / mark-readouts shown on-page (if the novel uses them) — which panels, in which beat, displaying what. Skip for no-panel novels. **Confirm-don't-teach (author-locked 2026-10-06):** a panel line about a mechanic the POV hasn't yet met must be planned as *confirmation* — the discovery/action beat precedes the readout. A panel that teaches a rule before the world showed it is an info-dump planned. |
-| **POV & knowledge** | (merged from pov-manager 2026-10-07 — MANDATORY when >1 POV exists or a glimpse runs) Which POV(s) own this chapter's blocks + WHY this head (does it add what no other POV can?). Run the knowledge check: what does the POV know / not know that the chapter touches — flag anything it can't legally know; name the dramatic irony if the reader knows more. Check pov-map.md recency — a POV gone quiet too long is a balance flag; a transition needs its type named (chapter break / scene break / `***` glimpse). |
+| **POV & knowledge** | (merged from pov-manager 2026-10-07 — MANDATORY when >1 POV exists or a glimpse runs) Which POV(s) own this chapter's blocks + WHY this head (does it add what no other POV can?). Run the knowledge check: what does the POV know / not know that the chapter touches — flag anything it can't legally know; **this is now also the K-MODE check (2026-11-11): where the reader sits vs that knowledge — name the dramatic irony if the reader knows more, and verify the privileged info was actually installed on prior pages.** Check pov-map.md recency — a POV gone quiet too long is a balance flag; a transition needs its type named (chapter break / scene break / `***` glimpse). |
 | **New elements** | Anything appearing for the first time across the beats — new characters, creatures, flora species, locations/environments, props/items, organizations. Each flagged: **needs card? at what depth?** (feeds the entity-flesh check). **Speaker/psyche debt (2026-09-30):** a character gaining recurring dialogue flags voice-forge; one gaining a `***` block flags personality-forge — the plan names the owed forge so Step 0.5 can enforce it. |
-| **Special scenes** | If a beat is a **death**, **flashback**, **timeskip**, or **discovery/research** (the MC learns/tests a mechanism on-page), pick its module dimensions here (chapter-drafter/writer-contract.md §Special Scene Modules): death → type/final-moment/gut-punch/arc; flashback → type/trigger/content/reliability/entry-exit; timeskip → duration/changed/anchored/reorientation/off-screen; discovery → pattern (from `narrative/discovery-craft.md` — hypothesis-loop/anomaly-drive/instrument-gate/learn-by-breaking/distributed-synthesis/…) + the wrong-first-model + iteration cost + what the panel/system withholds. Hook-phase chapters (1–3) check the opening module's requirements **and pin the event budget (added 2026-10-08):** position of the first state-change event (~≤30% of target length), the first voice that isn't the POV's, and the first payoff — the retention gauntlet prices these. An author-locked exception (e.g. a locked-room opening) must be *priced*, not just waived — the plan states what the slow stretch buys and what carries the reader through it. Skip for chapters without one. |
-| **Life-glimpse** | Which character gets the chapter's `***`-fenced micro-POV — pick the subject + the moment (their own life/weather, not MC-adjacent), matching their card's register. Mandatory ≥1 per 2–3 chapters (track last-glimpse chapter in pipeline), ≥3–4 paragraphs on-page; first para must anchor who/where. |
+| **Special scenes** | If a beat is a **death**, **flashback**, **timeskip**, or **discovery/research** (the MC learns/tests a mechanism on-page), pick its module dimensions here (chapter-drafter/writer-contract.md §Special Scene Modules): death → type/final-moment/gut-punch/arc; flashback → type/trigger/content/reliability/entry-exit; timeskip → duration/changed/anchored/reorientation/off-screen; discovery → pattern (from `narrative/discovery-craft.md` — hypothesis-loop/anomaly-drive/instrument-gate/learn-by-breaking/distributed-synthesis/…) + the wrong-first-model + iteration cost + what the panel/system withholds. Hook-phase chapters (1–3) check the opening module's requirements **and pin the event budget (added 2026-10-08):** position of the first state-change event (~≤30% of target length), the first voice that isn't the POV's, and the first payoff — the retention gauntlet prices these; **since 2026-11-11 these pins are instances of `OPENING-PULL`/`PULL-CURVE`, which every chapter carries.** An author-locked exception (e.g. a locked-room opening) must be *priced*, not just waived — the plan states what the slow stretch buys and what carries the reader through it. Skip for chapters without one. |
+| **Life-glimpse** | Which character gets the chapter's `***`-fenced micro-POV — pick the subject + the moment (their own life/weather, not MC-adjacent), matching their card's register. Mandatory ≥1 per 2–3 chapters (track last-glimpse chapter in pipeline), ≥3–4 paragraphs on-page; first para must anchor who/where. **Its own pull-card + K-MODE (2026-11-11):** the glimpse head holds different knowledge than the main-POV reader — name the irony it creates or the loop it opens. |
 
 **Pass B — Texture & structure** (how it lands):
 
 | Dimension | What it decides |
 |-----------|-----------------|
-| **Reveals** | What the reader learns this chapter — within the reveal-plan budget. What's revealed, in which beat, and what's still withheld. **Reveal mechanics (merged from reveal-scene-forge 2026-10-07):** when a beat IS a reveal, pick its type (identity / motivation / betrayal / alliance / world / power / past / future / self / dead-alive), its mechanism (discovery / confession / confrontation / deduction / accident / action / environmental), and run the fairness check before locking: **planted?** (the clues exist in foreshadowing.md — a reveal the reader couldn't have figured out is a cheat) · **consistent?** · **earned?** (buildup ≥ payoff) · **creates new questions?** · **respects the reader?** |
+| **Reveals** | What the reader learns this chapter — within the reveal-plan budget. What's revealed, in which beat, and what's still withheld. **Reveal mechanics (merged from reveal-scene-forge 2026-10-07):** when a beat IS a reveal, pick its type (identity / motivation / betrayal / alliance / world / power / past / future / self / dead-alive), its mechanism (discovery / confession / confrontation / deduction / accident / action / environmental), and run the fairness check before locking: **planted?** (the clues exist in foreshadowing.md — a reveal the reader couldn't have figured out is a cheat) · **consistent?** · **earned?** (buildup ≥ payoff) · **creates new questions?** · **respects the reader?** **+ its awareness-mode (2026-11-11):** does the reader know there's a question here (declared-gap / curiosity-structure) or is the omission silent (surprise-structure)? A reveal aimed at a gap the reader never knew existed lands flat — that's the mystery-without-awareness anti-pattern, decided here not at draft. |
 | **Payoffs** | Where the reader gets *paid* inside the chapter — wins, reveals, advancements, set-pieces, genre candy delivered **before** the ending hook. Plan ≥1 mid-chapter payoff on a specific beat (promise → progress → payoff; a chapter whose only reward is the hook plans a ~7/10). 5 options: micro-advancement / clever win / small reveal / set-piece moment / genre-candy beat — each placed on a specific beat. |
-| **Emotional arc** | Opening emotion → turn → closing emotion — 3 different emotional shapes over the locked beats. **Mandatory (2026-09-26 — novel-scoped):** pick the chapter's **spike beat** — where an emotion peaks per the novel's intensity floor (checker-config/style.md own the floor and the render channels) — plus its floor (the quiet it lands against), its residue (what still shakes after), **and its legible stakes** (the why rendered concrete — a spike whose stakes aren't legible is noise; amended 2026-09-30). Intensity at felt-size per the novel's pinned floor. **Want-timing (added 2026-10-08 — the bond is a budgeted beat):** name the beat where the POV's driving want lands on-page in the reader's ear (not just the plan's notes — a line or act the reader can point to). Readers bond to wanting; a want first landing past ~70% of the chapter is a late-bond flag — move it earlier or consciously accept the cost with a stated reason. |
-| **Withhold map** | (author-locked 2026-09-30 — MANDATORY; renamed + rescoped 2026-10-11) Plan what the chapter does NOT *give away*: ≥2 beats whose full meaning stays withheld at the **information** level — the question left open past its scene, the read the reader must build themselves. How each withheld beat renders on-page is the novel's checker-config/style.md call — a shown-register leaves the image uninterpreted; a didactic register annotates what the loaded beat meant while still withholding the larger answer. The plan names what stays open, never dictates the render convention. |
+| **Emotional arc** | Opening emotion → turn → closing emotion — 3 different emotional shapes over the locked beats. **Mandatory (2026-09-26 — novel-scoped):** pick the chapter's **spike beat** — where an emotion peaks per the novel's intensity floor (checker-config/style.md own the floor and the render channels) — plus its floor (the quiet it lands against), its residue (what still shakes after), **and its legible stakes** (the why rendered concrete — a spike whose stakes aren't legible is noise; amended 2026-09-30). **Wire to the curve (2026-11-11):** the arc's spike beat *is* the pull-curve's peak — cite it, don't re-derive a second apex. Intensity at felt-size per the novel's pinned floor. **Want-timing (added 2026-10-08 — the bond is a budgeted beat):** name the beat where the POV's driving want lands on-page in the reader's ear (not just the plan's notes — a line or act the reader can point to). Readers bond to wanting; a want first landing past ~70% of the chapter is a late-bond flag — move it earlier or consciously accept the cost with a stated reason. |
+| **Withhold map** | (author-locked 2026-09-30 — MANDATORY; renamed + rescoped 2026-10-11; awareness-mode added 2026-11-11) Plan what the chapter does NOT *give away*: ≥2 beats whose full meaning stays withheld at the **information** level — the question left open past its scene, the read the reader must build themselves. **Each row names its awareness-mode + due-by:** `declared-gap` (the reader knows a question exists — curiosity-structure, it pulls) or `silent-omission` (the reader isn't told anything is missing — surprise-structure, it detonates) + where/when it's owed. How each withheld beat renders on-page is the novel's checker-config/style.md call — a shown-register leaves the image uninterpreted; a didactic register annotates what the loaded beat meant while still withholding the larger answer. The plan names what stays open + what the reader knows about the hiding, never dictates the render convention. |
 | **Theme touch** | Which thematic thread(s) this chapter echoes (themes.md) + where the resonance lands — and whether a dark-mirror beat is planned. |
 | **B-plot touches** | Which secondary plots surface this chapter (check b-plots.md cadences — anything past due must surface or get a `held` note), via which instrument (ripple / cutaway), and where a cutaway sits in a low-load stretch if used. |
-| **Ending** | Cliffhanger type + the hook — check variety against the last 3-5 chapters (don't repeat the same type). Picked from the `narrative/serial-craft.md` §3 taxonomy: the ending lands on one of the four-hook stack (unanswered-question / raised-stake / revealed-secret / status-change — best endings stack 2–3) **cut before release, at maximum imbalance**; the closing line follows the novel's ending rule in checker-config/style.md (e.g. a pointing-concrete where pinned — CE-16); every hook is a ledgered debt due within 1–2 chapters. |
+| **Ending** | Cliffhanger type + the hook — check variety against the last 3-5 chapters (don't repeat the same type). Picked from the `narrative/serial-craft.md` §3 taxonomy: the ending lands on one of the four-hook stack (unanswered-question / raised-stake / revealed-secret / status-change — best endings stack 2–3) **cut before release, at maximum imbalance**; the closing line follows the novel's ending rule in checker-config/style.md (e.g. a pointing-concrete where pinned — CE-16); every hook is a ledgered debt due within 1–2 chapters. **`EXIT-STATE:` (2026-11-11) names the ≥1 loop the chapter exits holding** — the live question the next chapter opens on — declared at Wave 2.4, confirmed here. |
 
 **Mandatory checks folded into Pass B (not optional waves — the plan
 must answer them in its bundle rows):**
@@ -529,7 +739,7 @@ must answer them in its bundle rows):**
 | **Joy cadence** | (author-locked 2026-09-26) Every 50–60 chapters the book owes a **pure-joy chapter** — a whole chapter of warmth/delight/earned rest with *safe* stakes (nothing irreversible at risk). Check the counter in chapter-pipeline.md; at 50+ since last, this chapter is a candidate — flag it in Wave 0.5 shape-pick. |
 | **Direction check** | (author-locked 2026-09-27 — MANDATORY) Wave 0 reads `direction-ledger.md`: this chapter must name which character's logged direction it advances and how — stated in the plan (`DIRECTION: <char> — <want> advances via <this chapter's engine>`). A chapter that advances nobody's direction is a failed plan before it's a failed draft. |
 | **Character-lock check** | (author-locked 2026-10-06 — MANDATORY for bridge/system chapters and any progression beat) When the chapter's spine is waiting/farming/economy/system-management, or a power-up lands, apply the novel's Author Directives for these stretches — checker-config.md's directive block + _shared/author-directives.md's rows own the specifics (felt-stake, collective-stakes anchor, role-performance cost, power-up price). The plan names — in text, on the relevant beats — how each pinned directive lands. A system chapter planned calm-and-optimal is a locked character planned. |
-| **Phase-close intensity** | (author-locked 2026-09-26 — MANDATORY) **A phase's final chapter IS its highest-intensity chapter** — the phase closes at max voltage in ONE register (tense/sad/action/scheme/dread/pursuit), rotating registers across phases. Wave 0 checks chapter-pipeline.md: if this chapter is the phase's LAST, it must be planned at peak intensity — the shape-pick is locked to high-voltage shapes. The 2–3 chapters before the close ramp toward it. A phase may not close quiet. |
+| **Phase-close intensity** | (author-locked 2026-09-26 — MANDATORY) **A phase's final chapter IS its highest-intensity chapter** — the phase closes at max voltage in ONE register (tense/sad/action/scheme/dread/pursuit), rotating registers across phases. Wave 0 checks chapter-pipeline.md: if this chapter is the phase's LAST, it must be planned at peak intensity — the shape-pick is locked to high-voltage shapes **and the pull-curve's peak is pinned to the close** (2026-11-11 — a phase-close whose apex lands mid-chapter is a mis-placed peak). The 2–3 chapters before the close ramp toward it. A phase may not close quiet. |
 | **Register check** | (author-locked 2026-09-26) Flag any beat touching a domain that pushes technical vocabulary — siege/court/craft/medicine/architecture scenes. For each, pre-decide the words the novel's vocabulary ceiling allows (checker-config owns the ceiling + its fix-idiom — plain descriptive words under a plain ceiling, taught glosses where allowed; slang/dialect policy is the config's). Cards may be technical; narration follows the pinned register. |
 
 **Chapter size scales the bundles.** A quiet chapter's Pass A skips
@@ -543,10 +753,28 @@ Per decision-table row:
 - **Present up to 5 options** — one dimension per row
 - **Each option is concrete** — names, places, specific beats — not "he does something"
 - **Brief why** — one line each on what the option does for the chapter
-- **Vary the axis** — options must be genuinely different directions, not costume changes
+- **Vary the axis** — options must be genuinely different directions, not costume changes.
+  **On pull-spine rows the axis is the pull structure itself** (added
+  2026-11-11): candidate CQUESTIONs frame different chapters over the
+  same beats; peak-placement options move the apex; exit-state options
+  hold different loops open; opening-pull options plant different first
+  questions. A pull row whose options differ only in content is a fake
+  option row.
 - **Always recommend** — mark the option that best fits the frame and the picks
   already locked (e.g., *"recommended: 3 — ch.1 opened slow-competence, this
   varies the register"*); the author can still override freely
+
+**Table order (2026-11-11 — the pull-spine band):** the ONE table
+lands in four bands so the author watches pull get decided like
+everything else:
+
+1. **Spine rows** — shape · anchor · beat-chain
+2. **Pull-spine rows** — `CQUESTION` · `PULL-CURVE` (peak + rests +
+   temp sequence) · `OPENING-PULL` (+READER-GROUND) · `EXIT-STATE`
+   (+hook type) · `LOOP-SEED` dispositions
+3. **Scene cards** — reader-block + engine-block per scene (the pair
+   reads as one machine)
+4. **Dimension bundles** — Pass A + Pass B rows
 
 Author response handling (per row):
 - **Pick** → note it
@@ -560,10 +788,11 @@ that contradicts state-board, reveal-plan, or locked phases isn't an option.
 
 ## 5. Assemble → Present → Lock
 
-After the spine + bundles are derived:
+After the spine + pull pass + bundles are derived:
 
 1. **Assemble** — the merged chapter shape (anchor →
-   beat chain → displays → reveal → closing → hook)
+   beat chain → pull-cards → engines → displays → reveal → closing →
+   hook → loop-ledger)
 2. **Stress-test the logic** — before locking, probe every load-bearing
    mechanism: for each notice/anomaly/reveal/deduction beat, answer *who
    notices, from what evidence, and does that evidence distinguish the target
@@ -589,19 +818,31 @@ After the spine + bundles are derived:
      no agenda collision).
    - **The sag zone** — where will the reader's attention dip? Every chain
      has one; name it and check whether a payoff/candy sits near enough to
-     carry it.
+     carry it. **Since 2026-11-11 the answer is read off the pull-curve:**
+     the predicted sag is the longest un-priced stretch — check it against
+     the declared curve, not vibes.
    - **Payment curve** — plot the reader's gets across the chapter
      (delight/reveal/win/warmth). A chapter that withholds everything until
      the hook is a bridge, not a chapter.
    - **Question-stack audit (2026-10-07):** name the open question at
      each radius the chapter touches — ≥1 scene-question (the live PITQ),
-     the chapter-question, and which phase/arc threads get progress
-     payments. A chapter that opens no question AND pays nothing is a
-     connective-tissue chapter — sometimes correct, always flagged.
+     the chapter-question (**now declared as `CQUESTION:` — this hunt
+     diffs the declaration against the assembled spine**), and which
+     phase/arc threads get progress payments. A chapter that opens no
+     question AND pays nothing is a connective-tissue chapter —
+     sometimes correct, always flagged.
    - **Scene/sequel sanity (2026-10-07):** count the units — is the
      ratio right for the register? Check for amputated reactions
      (a disaster with no sequel) and clean wins (a goal reached with
      no yes-but).
+   - **Pull-curve sanity (added 2026-11-11):** read the declared
+     `PULL-CURVE` — does the peak land where the owed beats need it
+     (phase-close chapters pin apex-to-close)? Is the temp sequence
+     uniform-unmarked anywhere? Does `OPENING-PULL`'s bound hold
+     against the beat chain's actual front-stretch, or does inventory
+     precede the first priced question (the ch-001 fault — ~130 lines
+     before the priced question assembled)? Does `EXIT-STATE` hold ≥1
+     named loop?
    - **Pace-budget check (added 2026-10-11):** count the chain's
      marked `[P]`/`[P+]` events against the `**PACE:**` budget —
      declared P-count ÷ target words × 1000 must land inside the
@@ -610,7 +851,9 @@ After the spine + bundles are derived:
      (≈400w — the scorer's dead-band). **Plus (same date, research-
      grounded):** the **delta rule** — ≥1 `[P+]` irreversible
      exists and is named; **the pull audit** — every `[T]` beat
-     names its live pull or gets a pull seeded/folded; **hook
+     names its live pull — a **loop-ledger row it carries, or a
+     clock / friction / withheld info it keeps alive** — or gets a
+     pull seeded/folded; **hook
      rotation** — the declared hook-type differs from the last two
      chapters' (the tempo log's closes column); **tempo variance** —
      the declared profile visits ≥3 NT/ST settings. A chain that
@@ -621,20 +864,33 @@ After the spine + bundles are derived:
      engine card is honestly filled — measurable want, ≥2 named
      friction-axes (load-bearing scenes), a raise before the turn, a
      yes-but/no-and flip, a nameable cost, a formulable question, a
-     named charge. Any field that can only be faked = plan-gap —
+     named charge. **And every pull-card honestly filled (2026-11-11):**
+     reader-entry cited from page-state, an exit delta ≠ entry, a
+     concrete price with a named visibility beat, a declared
+     escape-status, a temp + rest-mark, a spike assignment, loop rows. Any field that can only be faked = plan-gap —
      revise the chain, don't ship the gap.
    - **Causal-chain integrity (added 2026-10-08):** read the beat
      chain's connectors aloud — therefore/but/meanwhile. Any
      and-then-only joint is an unpowered beat: re-cause or fold.
+     **Second test (2026-11-11):** a *caused* beat whose reader delta
+     is empty is also unpowered — check the pull-cards' deltas, not
+     just the joints.
    - **Pull-map (added 2026-10-08):** mark every stretch longer than
      ~1 scene-equivalent and name what the reader is waiting for
      there — a question, a threat, a clock, friction. A stretch with
      nothing planned is a dead zone built into the spine: seed a loop
-     or compress the stretch now. **Event-position probe:** name where
+     or compress the stretch now. **Now read off the loop-ledger
+     (2026-11-11):** a stretch with no held loop row is the same dead
+     zone, mechanically. **Event-position probe:** name where
      the first state-change lands and where the first non-POV voice
      lands — a live question is a pull, but it doesn't excuse a
      front-half with no event (for hook-phase chapters this is the
      priced budget from the special-scenes wave).
+   - **Knowledge-mode audit (added 2026-11-11):** every scene's
+     K-MODE declared and *legal* — a reader>POV mode whose privileged
+     info was never installed on prior pages is an unearned irony;
+     a reader<POV mode whose gap is invisible is mystery-without-
+     awareness. Withhold rows carry awareness-mode + due-by.
    - **Landing plan (added 2026-10-08):** every intel/reveal beat
      names its landing — what the information costs and which POV
      behavior it changes. An intel beat with no planned landing is
@@ -665,7 +921,10 @@ After the spine + bundles are derived:
      ground/material per canon?
    - **Risk register** — the top 2–3 ways this plan fails at draft time
      (e.g., "the montage eats the contact scene's voltage," "the crowd
-     renders as wallpaper"), each with its mitigation.
+     renders as wallpaper"), each with its mitigation. **Pull-risks
+     belong here (2026-11-11):** a price that exists only as a card
+     field, a peak the word-budget can't reach, a held loop the close
+     forgets to re-point at.
 
    Deliver: a **verdict** (ships / adjust-first), the named weaknesses,
    and the concrete adjustments. Apply accepted fixes to the picks before
@@ -675,7 +934,8 @@ After the spine + bundles are derived:
    `STATUS: presented` + §5.4 self-audit → `plan-notes.md` +
    `canon-pins.md` + `plan-check.sh` clean.
 6. **Present the decision-table + spawn the review** (v2.0): ONE table
-   — spine + Pass A/B rows, options + marked recommendations — AND the
+   — spine + pull-spine + scene cards + Pass A/B rows, options +
+   marked recommendations — AND the
    §5.5 hostile review spawns on the presented spec **concurrently**:
    it reads while the author picks.
 7. **Apply pick-deltas + dispositions in one fix pass** — picks/edits
@@ -695,10 +955,11 @@ work/chapters/ch-NNN/chapter-spec.md
 ```
 ## 5.4. The pre-gate self-audit (mandatory — added 2026-10-09)
 
-The ten hunts + their plan-notes.md receipt contract live in
+The thirteen hunts + their plan-notes.md receipt contract live in
 `.devin/skills/_shared/plan-review.md` — extracted 2026-11-10
 (god-file split: the hunts serve planner, reviewer, and
-pipeline-integrity — one canonical list). Run all ten before
+pipeline-integrity — one canonical list; hunts 11–13, the pull
+audits, added 2026-11-11). Run all thirteen before
 §5.5; every result lands in `work/chapters/ch-NNN/plan-notes.md`.
 
 ## 5.5. The Plan Gate (mandatory — author-locked 2026-10-05)
@@ -718,10 +979,14 @@ never auto-invoke**: *"Write the chapter?"*
   mechanic lock applies: the spec fixes direction, not props; the
   `## Scene Engines` + `## Constants` + the per-scene surface rows
   (PAINT/BLOCKING/STATES/DISPLAYS — merged from the renderer
-  2026-11-10) **seed the writer's Step 0.9 `chapter-spec.md`** —
-  the writer confirms/refines the cards (ticks MANIFEST as beats
-  land), and escalates spec-vs-page conflicts to the author instead
-  of silently re-planning.
+  2026-11-10) **seed the writer's Step 0.9 `chapter-spec.md`** — and
+  since 2026-11-11 the reader-side pull-cards seed with them:
+  **the writer confirms/refines the cards (ticks MANIFEST as beats
+  land, re-derives READER-ENTRY against shipped page-state, commits
+  the SPIKE verbatim at skeleton), and escalates spec-vs-page
+  conflicts to the author instead of silently re-planning.** A
+  pull-card that can't survive the load is a plan-gap, same class as
+  an unfillable engine.
 - **Anything else** → stop and report state: chapter-spec.md is locked and
   plan-gate-clean at `work/chapters/ch-NNN/chapter-spec.md`; resume with
   "write ch.N". A
@@ -735,14 +1000,16 @@ pipeline, but the director-brief load is still mandatory (the writer's
 PRE-LOAD requires it; `PLAN: none (author-waived, W-NN)` is recorded in
 loads-used — the waiver cites its `story-bible/waivers.md` row, and
 the cost is stated before it's accepted: planless drafting means no
-pinned constants, no engine manifest, no plan-gate). This skill is an
+pinned constants, no engine manifest, no pull-cards, no plan-gate).
+This skill is an
 accelerator, not a gate; the director
 brief is a gate on both paths.
 
 ## 7. Rules
 
 - **Options live in ONE decision-table** (v2.0, 2026-11-11) — the whole
-  spine + both dimension bundles presented together; the author picks a
+  spine + pull-spine band + scene cards + both dimension bundles
+  presented together; the author picks a
   bundle, overrides rows singly, or rebuilds. No option files. A row the
   author wants walked beat-by-beat unbundles on demand — batching is
   the default, never the wall.
@@ -752,7 +1019,9 @@ brief is a gate on both paths.
   applicable dimension; skip only what the chapter genuinely can't use
   or what canon already decided.
 - **Owed beats are obligations.** Waves that ignore the pipeline must flag the
-  deferral explicitly, with reason.
+  deferral explicitly, with reason. **Inherited loops are obligations
+  too (2026-11-11)** — every LOOP-SEED row is resolved / progress-
+  paid / re-declared-held, never silently dropped.
 - **Locked plan feeds the draft.** The chapter-drafter treats chapter-spec.md as the outline —
   deviation mid-draft needs a reason, not drift.
 - **New elements always flagged for depth** — this is what makes the entity-flesh
@@ -761,11 +1030,22 @@ brief is a gate on both paths.
   mid-chapter payoff beat (promise → progress → payoff). Even a connective
   chapter needs *a* candy — a small win, a reveal, a set-piece — not just the
   hook. Skipping it requires a stated reason, not drift.
+- **Pull is declared, not hoped for (added 2026-11-11).** Every locked
+  plan carries: `CQUESTION` · `PULL-CURVE` (opening bound + peak +
+  rests + temp sequence) · `LOOP-SEED` dispositions · `OPENING-PULL` +
+  `READER-GROUND` · `EXIT-STATE` ≥1 held loop · a pull-card per scene
+  (reader-block honestly filled) · the pull manifest with
+  mode/price/due-by columns. A spec without them is an unaudited
+  intent, not a plan.
 - **Plan prose is functional, not a register model (added 2026-10-08).**
   Write the plan plainly — compressed, workmanlike. The plan is the
   writer's highest-attention context: a lyric line in the plan is a
   style suggestion the draft inherits by accident. Save the register
-  for the corpus; the plan carries decisions, not cadence.
+  for the corpus; the plan carries decisions, not cadence. **Reader-
+  side fields name beats and deltas, never lines (2026-11-11):** the
+  plan assigns the spike's beat + charge; the verbatim is the
+  drafter's at skeleton — a plan that writes the line is prose
+  cosplay and a spec-size violation both.
 - **Plans are closed sets (added 2026-10-11).** `optional`, `if any`,
   `may cut`, `if rendered`, `as needed` are banned in chapter-spec.md — every
   element is IN, OUT, or DEFERRED-WITH-REASON. A maybe can't be
@@ -775,7 +1055,8 @@ brief is a gate on both paths.
   priced it).
 - **The whole-plan review is mandatory** — no plan locks without the
   weakness hunt (step 4, §5): load vs. budget, weakest beat, sag zone,
-  payment curve, character load, knowledge walls, mechanic completeness,
+  payment curve, pull-curve sanity, knowledge-mode audit, character load,
+  knowledge walls, mechanic completeness,
   the missing thing, risk register. The review reports even when the
   plan passes clean.
 - **The plan gate is mandatory** (author-locked 2026-10-05; re-capped
@@ -796,9 +1077,16 @@ brief is a gate on both paths.
   a ritual works — stop and flesh it out first (chat wave or the owning forge:
   ability-forge, org-forge, etc.). Never let the draft invent a mechanism the
   plan didn't specify — an assumed mechanic becomes tomorrow's contradiction.
+- **Underivable pull stops the line (added 2026-11-11 — the parallel
+  rule).** A wave or beat whose pull can't be derived — no question a
+  reader could formulate, no price that could show on-page, no delta
+  between entry and exit — stops the spine at plan price. Fix the
+  beat (fold / merge / re-cause / escalate to the author); never hand
+  the drafter a scene whose pull has to be invented mid-pour.
 
 ## Pending-ledger integration (mandatory)
 - Read `story-bible/pending-ledger.md` + `lookahead.md` + `story-bible/established-facts.md` + `story-bible/characters/habits-and-tells.md` + `story-bible/mechanics-ledger.md` (novels with a mechanics layer — rule 19: undiscovered mechanics plan as anomaly/ignorance, never as knowledge) alongside chapter-pipeline when
-  loading a chapter's owed items; mark paid/opened items in post-
+  loading a chapter's owed items; **these plus the promise-board feed
+  LOOP-SEED due-bys**; mark paid/opened items in post-
   chapter sync. Refiner/consistency-check: verify the draft addressed
   its ledger rows or consciously deferred them.

@@ -247,9 +247,20 @@ that) — `contract.md` is inherited from that stack — PLUS: `prose-window.md`
 blocks the waves**) · `materials-ledger.md` · `arcs/<arc>/arc-outline.md`
 + `arcs/<arc>/phase-NN.md` (the phase plan this chapter lives in) ·
 `arcs/<arc>/character-growth.md` · `arcs/trajectory.md` ·
-`arcs/growth-trajectory.md` · `director-state.md` · `themes.md`
+`arcs/growth-trajectory.md` · `director-state.md` (**the promise-board
+rows at FULL — the cross-chapter loop-ledger that feeds LOOP-SEED
+due-bys**, 2026-11-11) · `themes.md`
 (theme-touch is a planner wave) ·
-`chapter-summaries/` last ~3 · the latest `work/chapters/*/score.md`
+`chapter-summaries/` last ~3 · the latest `work/chapters/*/score.md` ·
+**`.devin/skills/_shared/reader-model.md` (FULL — the pull grammar the
+Pull Pass writes in; load adjacent to Wave 2.4, not mid-stack —
+the position law, added 2026-11-11)** ·
+**the last chapter's `reader-probe.md` + `writer-runlog.md ## pulls`
+(SKIM — the delivered-pull truth: which declared pulls landed, which
+scenes ran empty-ledger — the LOOP-SEED ground truth and the
+engagement repeat-offender watch; absent → derive LOOP-SEED from the
+prior spec's manifest + pending-ledger and mark the probe row `none`,
+added 2026-11-11)**
 
 CONDITIONAL `READER-SIGNAL` (added 2026-10-16 — if `story-bible/
 reader-signal.md` exists): **SKIM** — its trends nominate wave options;

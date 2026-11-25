@@ -127,6 +127,9 @@ SCENE <n> — <where> (<chars>)
   TEMP:         <hot|warm|cold> (prev: <temp>) — marked rest-beat? y/n
   SPIKE:        "<the highest-charge line — verbatim, committed>"
   LOOP:         opens: <q> · pays: <q> · holds: <q>
+  K-MODE:       <reader<POV | reader=POV | reader>POV — carried from
+                the spec's pull-card when present; derived when absent
+                (2026-11-11 — the pull rebuild)>
   WANT:  FRICTION:  ESCALATION:  TURN:  COST:  QUESTION:  CHARGE:
   MANIFEST:  MODE-MIX:  CAPS:       (event side — unchanged format)
   SURFACES:  PAINT / BLOCKING / STATES / DISPLAYS — carried verbatim

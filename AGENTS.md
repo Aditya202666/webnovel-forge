@@ -133,9 +133,9 @@ four parts, no part auto-invokes the next:
 
 1. **Direction** — director files `director-brief.md` → asks *"Plan the chapter?"*
 2. **Planning** — chapter-planner (derive → ONE decision-table + concurrent
-   plan-gate) locks `chapter-spec.md` (beats + engines + per-scene surface
-   rows + Pull manifest — PAINT/BLOCKING/STATES/DISPLAYS live in the engine
-   cards) → asks *"Write the chapter?"*
+   plan-gate) locks `chapter-spec.md` (beats + per-scene pull-cards +
+   engines + surface rows + Pull manifest — the reader-side layer is
+   derived at the Pull Pass, 2026-11-11) → asks *"Write the chapter?"*
 3. **Drafting** — chapter-drafter drafts, self-revises, syncs → asks
    *"Run the chapter-gate?"*
 4. **Closeout** — gate (scorer concurrent at fix-clean) → scorer files →
@@ -236,13 +236,18 @@ relationship-forge; personality-forge runs first for med+ characters.
 
 **Chapter-planner specifics:** Wave 0 loads owed beats / opening-from /
 must-nots → derive the spine in order: shape → anchor → beat-by-beat
-chain (therefore/but/meanwhile connectors, never and-then) → Engine
-Pass (every scene's engine card filled; unfillable = plan-gap) →
+chain (therefore/but/meanwhile connectors, never and-then) → **Pull
+Pass (the reader-side layer — CQUESTION, LOOP-SEED, K-MODE, per-scene
+pull-cards, PULL-CURVE, OPENING-PULL, EXIT-STATE; underivable pull =
+plan-gap, added 2026-11-11)** → Engine
+Pass (every scene's engine card filled under the pull-cards; unfillable
+= plan-gap) →
 Constants pinned → the two dimension bundles → candidate `chapter-spec.md`
 (STATUS: presented) → ONE decision-table + concurrent hostile review →
 pick-deltas + dispositions in one pass → verify → `STATUS: locked`. A wave
 touching an undefined mechanism stops and fleshes it
-out first. **The plan-gate is mandatory (author-locked 2026-10-05):** hostile
+out first — and a wave whose pull can't be derived stops and fixes the
+beat (the parallel rule). **The plan-gate is mandatory (author-locked 2026-10-05):** hostile
 review → disposition → verify loop before a locked plan hands downstream;
 edits after the gate re-run the gate on the delta. Planless drafting still
 requires the director brief (`PLAN: none (author-waived, W-NN)`); the brief

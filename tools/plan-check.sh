@@ -128,7 +128,31 @@ kb=$(( $(wc -c < "$f") / 1024 ))
 
 # ── 4c. pull-manifest section (v2.0) — the declared pull-ledger the gate
 # diffs declared-vs-rendered; absent = the chapter ships unaudited intent.
-grep -qiE '^#{1,3}.*\bpull manifest' "$f" || echo "   ! advisory: no Pull manifest section — the chapter's pull intent is undeclared"
+# 2026-11-11 (pull rebuild): now FAIL-class — the manifest is required,
+# not advisory, and the pull header rows join the schema.
+grep -qiE '^#{1,3}.*\bpull manifest' "$f" || { echo "PLAN-CHECK: no Pull manifest section — the chapter's pull intent is undeclared"; fail=1; }
+
+# ── 4d. pull-layer presence (2026-11-11 — the pull rebuild; presence
+# only — the gate hunts honesty, this greps absence) ─────────────────
+for row in 'CQUESTION:' 'PULL-CURVE:' 'LOOP-SEED:' 'OPENING-PULL:' 'EXIT-STATE:'; do
+  grep -q "$row" "$f" || { echo "PLAN-CHECK: missing $row — the spec carries no declared pull layer"; fail=1; }
+done
+grep -q 'READER-ENTRY:' "$f" || { echo "PLAN-CHECK: no READER-ENTRY rows — the scene cards carry no reader-side block"; fail=1; }
+grep -q 'K-MODE:' "$f" || { echo "PLAN-CHECK: no K-MODE rows — reader-vs-POV knowledge positions undeclared"; fail=1; }
+
+# ── 4e. pull-layer completeness — manifest columns + per-scene blocks ──
+# (same date): one honest card among empty scenes is the common fake.
+pm=$(sed -n '/^#\{1,3\}.*[Pp]ull [Mm]anifest/,/^#\{1,3\} /p' "$f")
+if [ -n "$pm" ]; then
+  for col in 'due-by' 'price' 'mode'; do
+    printf '%s' "$pm" | grep -qi "$col" || { echo "PLAN-CHECK: Pull manifest missing '$col' — ledger rows unpriced/unscheduled"; fail=1; }
+  done
+fi
+scenes=$(grep -cE '^\s*SCENE +[0-9]+' "$f")
+entries=$(grep -c 'READER-ENTRY:' "$f")
+if [ "$scenes" -gt 0 ] && [ "$entries" -lt "$scenes" ]; then
+  echo "PLAN-CHECK: $scenes SCENE cards but only $entries READER-ENTRY rows — reader-side block missing on some scenes"; fail=1
+fi
 
 # ── 5. --verify-fixes <receipt.md> — mechanical fix-row verification ─────
 # After dispositions land, the FIXED rows' quoted claims are greppable:

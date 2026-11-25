@@ -21,15 +21,22 @@ not copied")>. An undeclared load is an unproven one — the plan-gate
 reviewer checks this list against the plan's claims.
 
 **Premise:** [...]
-**POV:** [...]  **Tension:** [1-10]  **Target length:** [...]
+**POV:** [...]  **Target length:** [...]
 **SHAPE:** opens=<opening>, macro=<form>, closes=<closing>  *(author-locked — validated against chapter-shapes.md: macro <3x run, closing never 2x)*
 **DIRECTION:** <char> — <want> advances via <this chapter's engine>  *(author-locked)*
+**CQUESTION:** <the chapter-question — what the chapter is about in question form; resolves or pivots by the close>  *(added 2026-11-11 — the pull rebuild; the question-stack's chapter radius as a declared row, not a review hunt)*
+**PULL-CURVE:** first priced question lands by <¶/% bound> · peak scene <n> at ~<%> · rests marked: <scenes> · temp sequence: <hot|warm|cold per scene>  *(added 2026-11-11 — the declared felt shape the drafter renders against; a uniform sequence with no marked rest is the ch-001 fault declared in advance. Replaces the unconsumed `Tension: 1-10` scalar.)*
+**LOOP-SEED:** <loops inherited open from the last chapter — each named with due-state: fresh / owing / souring → disposition: resolve / progress-pay / re-declare hold; or "none — <reason>">  *(added 2026-11-11 — derived from the prior spec's pull manifest + last `## pulls` + promise-board + pending-ledger; a loop the plan doesn't mention is a dropped thread)*
+**OPENING-PULL:** <the first priced question the reader holds + the line/¶ it lands by> · READER-GROUND: <what the reader can state by ¶3 — the POV's condition + one live question; premise-critical facts scheduled ≤~500 words, stated plainly>  *(added 2026-11-11 — every chapter, not just hook-phase; the T-1 comprehension fault is a plan decision)*
 **PAYS:** <the `contract.md` rows this chapter delivers — which tag(s)/promise it pays on-page; a plan paying zero contract rows fails the plan-gate>  *(contract-mapped, author-ruled 2026-10-10)*
 **PACE:** dial <N> · `band: <quoted verbatim> @<contract changelog date>` · budget: <P-events ~X (≈X/1k at ~Y target words, of which ≥1 `[P+]`: <the irreversible named>) · T-share ~Z% · pressure ~P pulls/1k · elapsed ~H story-hrs · tempo-profile <movement sequence — summary/scene/stretch/pause/iterative, 3–4 settings> · hook-type <question/stake/reveal/status-change — rotated from last 2> · dead-band cap 400w> · material: <~M P-events supplied by owed beats — covered / PACE-THIN (fix carried: lowered dial / pulled <thread> / split / pay <droughted currency>) / PACE-STUFFED (deferred <material>)>  *(author-ruled 2026-10-11 — designed per pacing-and-tempo.md §pace-budget + pace-craft.md §P-4; the scorer measures delivery against this; a dial with no counted budget is a vibe)*
 **GROWTH:** <lane(s) evidenced — knowledge/emotion/character-direction — or "none (marked hold)">  *(max 2 consecutive holds)*
 
 ## Anchor
-[who opens the chapter / where / moment — connecting line to last chapter]
+[who opens the chapter / where / moment — connecting line to last chapter.
+READER-GROUND details land here when they need more than the header
+row: the premise-facts scheduled into the first ~500 words and the
+¶3 state-able answer.]
 
 ## Beat Chain
 1. [P|T] [who / where / talk|move|act|react|reveal|describe: what / result /
@@ -40,21 +47,33 @@ reviewer checks this list against the plan's claims.
 ## Scene Engines
 [added 2026-10-08 — one engine card per scene from the Engine Pass;
 the writer's Step 0.9 seeds work/chapters/ch-NNN/chapter-spec.md from
-these. SEQUEL and texture blocks carry QUESTION only.]
+these. SEQUEL and texture blocks carry the reader-side pull-card
+(LOOP + TEMP at minimum — the marked rest they are) with only
+QUESTION + `SEQUEL: <dilemma>` / `texture (marked)` on the event
+side — the reader-side block is never skipped: a sequel is a scene
+too, and the pull-card is what marks its rest legal.
+Amended 2026-11-11 (the pull rebuild): the reader-side block is
+**required from the planner** — derived at the Pull Pass (Wave 2.4);
+the drafter's derive-when-absent becomes confirm-and-refine. A spec
+missing the reader-side block isn't invalid — it's an engagement
+blind-spot the plan-gate's pull-card hunt will flag as a plan-gap.]
 SCENE <n> — <where> (<chars>)
-  [reader-side block — OPTIONAL from the planner (v2.1, 2026-11-11);
-   chapter-drafter derives any absent field at its Step 0.9 and a spec
-   that ships all of them is strictly better — semantics:
-   _shared/reader-model.md §2. The event-side card below is unchanged.]
   READER-ENTRY: <questions/beliefs the reader holds at scene open —
                 page-state only, never plan-secrets>
   READER-EXIT:  <the felt delta — new question / shifted belief / paid
-                curiosity / new debt>
-  PRICE:        <what's lost if the want fails> — visible at: <the beat>
-  ESCAPE:       <exits the reader counts on> — closes/narrows: <which>
-  TEMP:         <hot|warm|cold> (prev: <temp>)
-  SPIKE:        "<the highest-charge line — verbatim>"
+                curiosity / new debt — ≠ entry restated>
+  PRICE:        <what's lost if the want fails — concrete> — visible
+                at: <the beat where the cost shows>
+  ESCAPE:       <exits the reader counts on> — closes/narrows: <which —
+                the door must have been shown open> (or "holds all —
+                marked")
+  TEMP:         <hot|warm|cold> (prev: <temp>) — rest? y/n
+  SPIKE:        <the apex beat + the charge it lands — the planner
+                assigns; the drafter commits the verbatim at skeleton>
   LOOP:         opens: <q> · pays: <q> · holds: <q>
+  K-MODE:       <reader<POV (curiosity) | reader=POV (joint discovery)
+                | reader>POV (irony/suspense) — + per-thread note where
+                a thread's mode differs>
   WANT:      ...
   FRICTION:  ...
   ESCALATION:...
@@ -114,10 +133,15 @@ Each open-question raised, each payment promised, the [P+] delta, the
 hook owed. The gate diffs declared-vs-rendered: a pull declared but not
 landed is a finding (conformance to the pull-plan — felt-success stays
 with the scorer/window/author, never the gate).
-Amended 2026-11-11 (v2.1): rows may carry a `price:` column — what the
-reader stands to lose / not-know for that pull (the reader-model.md
-PRICE semantics). Optional from the planner; chapter-drafter derives
-absent prices at Step 0.9.]
+Amended 2026-11-11 (the pull rebuild): the manifest is written FROM
+the Pull Pass's scene pull-cards — required columns:
+| # | what the reader holds | mode | opens | pays | due-by | price |
+`mode` = the awareness-structure (declared-gap / irony / silent-
+omission) · `due-by` binds against reveal-plan / pending-ledger /
+promise-board · `price` = what the reader stands to lose / not-know
+for that pull (the reader-model.md PRICE semantics at ledger
+granularity). A row with no due-by decays untracked; a row with no
+price is an unpriced stake — the class ch-001 shipped nine of.]
 
 ## New Elements
 [name — kind — needs card at [depth]? yes/no]
@@ -128,10 +152,17 @@ absent prices at Step 0.9.]
 ## Withhold
 [beats whose full meaning stays withheld (≥2) / questions kept open
 past their scene / ending register — render convention per
-checker-config.md/style.md]
+checker-config.md/style.md.
+Amended 2026-11-11: each row names its awareness-mode + due-by —
+`declared-gap` (reader knows a question exists — curiosity-structure)
+or `silent-omission` (reader isn't told — surprise-structure) +
+where/when it's owed. A withhold with no mode defaults to whatever
+the draft drifts into — the mystery-without-awareness class.]
 
 ## Ending
-[cliffhanger type + hook]
+[cliffhanger type + hook + `EXIT-STATE:` — the ≥1 loop the chapter
+exits holding + the hook's type + the kicker's job (added 2026-11-11 —
+a fully-closed chapter is a stop-reading invitation)]
 
 ## Owed Beats Delivered
 [pipeline obligations fulfilled — or deferred, with reason]

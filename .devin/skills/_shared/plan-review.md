@@ -1,14 +1,16 @@
 # The plan self-audit (extracted from chapter-planner §5.4 2026-11-10 — god-file split)
 
-The ten pre-gate hunts — the planner runs them, the hostile plan-gate
-reviewer uses them as its own checklist, pipeline-integrity verifies
-the plan-notes.md rows. One home, three consumers.
+The thirteen pre-gate hunts — the planner runs them, the hostile
+plan-gate reviewer uses them as its own checklist, pipeline-integrity
+verifies the plan-notes.md rows. One home, three consumers.
+(Hunts 11–13 added 2026-11-11 — the pull rebuild: they audit the
+reader-side declarations Wave 2.4 writes.)
 
 ## 5.4. The pre-gate self-audit (mandatory — added 2026-10-09)
 
 Before the hostile pass, the planner convicts its own plan — the gate
-exists to catch what survives this, not to do this work. Ten hunts,
-each mapped to a fault-class the gate kept finding. Every check's
+exists to catch what survives this, not to do this work. Thirteen
+hunts, each mapped to a fault-class the gate kept finding. Every check's
 result lands in `work/chapters/ch-NNN/plan-notes.md` — one row
 per hunt (`<hunt>: <what ran> → <finding, or "clean — hunted: X">`);
 an unrecorded check is an unrun check, and a hunt with no file-row
@@ -77,4 +79,28 @@ is one the reviewer assumes never ran.
    price. Every engine has a cost — attention, position, exposure,
    time, a resource, or a relationship. A card that can only be
    filled falsely is a scene that can't pay for itself.
+11. **Pull-card diff** *(added 2026-11-11 — the pull rebuild)* — every
+   scene's reader-side block present and honest: `READER-ENTRY` cites
+   page-state only (a plan-secret in an entry is the RM-1 class at
+   plan price) · `READER-EXIT` ≠ entry restated (a postcard declared
+   in advance) · `PRICE` concrete *and placed* at a named beat
+   (`PRICE: abstract` / no visibility beat = reader-side fake-fill) ·
+   `ESCAPE` status named · `TEMP` + rest-marks present · `SPIKE`
+   assigned to a beat · `LOOP` rows not all-empty outside marked
+   rests · `K-MODE` declared and legal (a reader>POV mode needs the
+   privileged info installed on prior pages).
+12. **Curve diff** *(added 2026-11-11)* — `PULL-CURVE` names a peak
+   scene + position and its temp sequence isn't uniform-unmarked
+   (the ch-001 241-line band declared in advance = plan-gap);
+   `OPENING-PULL` carries a landing bound the beat chain can actually
+   meet (inventory before the first priced question = the fault
+   reproduced); `EXIT-STATE` holds ≥1 named loop; `CQUESTION`
+   present and actually a question.
+13. **Loop-seed diff** *(added 2026-11-11)* — `LOOP-SEED` accounts
+   for every row of the prior spec's pull manifest + the last
+   `## pulls` ledger: each inherited loop dispositioned resolve /
+   progress-pay / re-declare-hold. A held loop that vanishes between
+   specs is a dropped thread, not a plan choice — and every `[T]`
+   beat in the chain names the pull it carries (a ledger row, or a
+   clock / friction / withheld info it keeps alive).
 

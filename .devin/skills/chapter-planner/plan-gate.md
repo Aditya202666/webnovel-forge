@@ -33,6 +33,10 @@ author picks; the author's pick-deltas and the review's findings
 disposit in ONE fix pass (a pick-delta gets the same stale-string +
 knock-on sweep as a fix). The spec locks only after dispositions +
 verify land clean.
+**Legacy specs (added 2026-11-11):** a spec locked before the pull
+schema fails the new `plan-check.sh` pull rows by definition — a
+re-gated legacy spec runs the planner's Pull Pass to fill the layer
+first, then gates. That's intended, not a checker bug.
 It reads `chapter-spec.md` + `canon-pins.md` (the artifact it
 audits) + **the full load-set the draft will use** —
 the writer's pre-chapter load scoped to what this chapter touches:
@@ -93,9 +97,41 @@ Standing prompt contract (state all of it):
   that could cost ≥2 dims needs a written reason, not a vibe
   (learned from ch-004: a 4-round gate-clean plan scored 82 —
   ~10 of 18 lost points itemized as plan-level structural debt no
-  hunt asked about)**,
+  hunt asked about))**,
   draftability — anything the draft would have to invent that the plan
-  didn't pin.
+  didn't pin,
+  **pull-structure (added 2026-11-11 — the engagement hunts at plan
+  price; structural preconditions, never felt judgment — the gate
+  checks that pull is declared and shaped, not that it lands):**
+  (a) **pull-card honesty** — every SCENE card carries the reader-side
+  block and the fields are honest: `PRICE` concrete + placed at a
+  named beat (an abstract or beat-less price = the ch-001 class),
+  `READER-EXIT` ≠ entry restated, `LOOP` rows not all-empty outside
+  marked rests — reader-side fake-fill is the same class as
+  `COST: none`;
+  (b) **page-state legality (RM-1 at plan price)** — a `READER-ENTRY`
+  that cites plan-secrets / unshipped knowledge = an omniscient spec;
+  the scene will explain what the reader doesn't doubt;
+  (c) **the declared curve** — `PULL-CURVE` present and shaped: a
+  named peak scene + position, rests marked, no uniform-TEMP run
+  unmarked; `OPENING-PULL` present with a landing bound — missing or
+  back-loaded = the ~130-lines-of-inventory class;
+  (d) **the exit** — `EXIT-STATE` holds ≥1 named loop; a fully-closed
+  chapter is a tidy-closure plan;
+  (e) **K-MODE legality** — every scene's mode declared; a reader>POV
+  mode whose privileged info was never installed on prior pages =
+  unearned irony; a reader<POV mode with an invisible gap =
+  mystery-without-awareness; withhold rows missing awareness-mode or
+  due-by = undecided hiding;
+  (f) **loop-ledger continuity** — `LOOP-SEED` accounts for every row
+  of the prior spec's pull manifest + the last `## pulls` ledger (a
+  held loop that vanishes is a dropped thread, not a plan choice);
+  every `[T]` beat in the chain names the pull it carries (a
+  ledger row, or a clock / friction / withheld info it keeps
+  alive);
+  (g) **CQUESTION honesty** — present, and it actually questions
+  (a topic named is not a question asked; "can X survive being Y"
+  formulates, "the contest" doesn't).
 - Output: a /10 score + per-dimension subscores; every fault gets a
   severity + a fix-direction; strengths named briefly.
 - "Every issue — however small — goes in the report. Borderline =
