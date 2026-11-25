@@ -97,6 +97,7 @@ BRIEF_GATE=0              # director-brief.md exists; 'for ch.N' target not olde
 WAIVER_GATE=0             # 'author-waived' claims must cite a live W-NN row in story-bible/waivers.md
 # --- declared-late switches (previously honored via ${VAR:-default} only) ---
 SYNC_GATE=0               # sync.md must disposition every sync-set.conf member
+RUNLOG_GATE=0             # run-log.md must carry transition rows + phase-notes (advisory)
 CAL_HEADER_GATE=0         # calendar.md 'post-ch.N' header must not lag the gated chapter
 REGISTER_AUDIT=0          # corpus-cadence metrics (em-dash/simile density, drift constructions)
 EMDASH_PER_1K=15
@@ -561,10 +562,6 @@ try:
         # verification — scanned like plan-review files, never blocking.
         adv_files += [(os.path.join(chdir, n), 'pool') for n in
                       ('notes.md', 'rereads.md', 'claims-ok')]
-        # blind-pairs.md — the gate-runner writes it, nobody re-derives it:
-        # its draft passage must resolve (draft pool) and its corpus passage
-        # must be real canon (pool) — a fabricated pair poisons SI-10.
-        adv_files.append((os.path.join(chdir, 'blind-pairs.md'), 'pool'))
         if chnum:
             summ = os.path.join(ROOT, 'story-bible', 'chapter-summaries',
                                 'ch-%03d.md' % int(chnum))
@@ -1484,10 +1481,34 @@ PY8
   [ "${antithesis:-0}" -gt "$ANTITHESIS_CAP" ] && echo "$antiout" | tail -n +2
 fi
 
-# DUP_WORD audit — adjacent duplicated words ("the the", "had had")
+# DUP_WORD audit — adjacent duplicated words/n-grams ("the the",
+# "the word came out The word came out") — the surgical-edit corruption
+# class (ch-001's escape set, 2026-11-11). Advisory: comma-separated
+# stutters ("yes, yes") don't match; bare "had had" (past perfect) and
+# the corpus's repeated-word signatures are KEEP-dispositions.
 if [ "${DUP_WORD_AUDIT:-0}" -eq 1 ]; then
-  dupw=$(grep -nEi '\b([a-zA-Z]+)[[:space:]]+\1\b' "$f" || true)
-  [ -n "$dupw" ] && { echo "-- adjacent duplicated words:"; echo "$dupw" | head -20 | sed 's/^/   ! /'; }
+python3 - "$f" <<'PYV'
+import re, sys
+LEGAL = {'had','that','very','ha','ho','no','so','la','well','long','go','blah'}
+# 1-grams: space-only separator (comma'd stutters "yes, yes" are register-legal)
+# 2-4 grams: punct-tolerant separator — "something like relief, something
+# like relief" is never a stutter (CON-02's exact class)
+pat1 = re.compile(r"\b([a-zA-Z']+) +\1\b", re.I)
+patN = re.compile(r"\b((?:[a-zA-Z']+ ){1,3}[a-zA-Z']+)[,;:.!? ]+\1\b", re.I)
+out = []
+for i, line in enumerate(open(sys.argv[1], encoding='utf-8', errors='replace').read().split('\n'), 1):
+    m = patN.search(line)
+    if not m:
+        m = pat1.search(line)
+        if m and m.group(1).lower() in LEGAL:
+            m = None
+    if m:
+        out.append((i, m.group(1), line.strip()[:70]))
+for i, g, snip in out[:12]:
+    print(f'   ! dup-ngram L{i}: "{g}" ×2 — {snip}')
+if out:
+    print(f'   (DUP_WORD: {len(out)} adjacent n-gram duplication(s) — surgical-edit corruption class)')
+PYV
 fi
 
 # DOUBLE_TAG audit — the glimpse owner self-tagging inside their own
@@ -1552,6 +1573,15 @@ if [ "$CORRUPTION_FAMILY" -eq 1 ]; then
   [ "$corr4" -gt 0 ] && echo "   ! advisory: $corr4 possible is-adv-V2 corruption (or legal passive) — eyeball"
   poss=$(grep -cE "\b(someone|nobody|everyone|anyone) is (a |an |the )?[a-z]+\b" "$f" || true)
   [ "$poss" -gt 0 ] && echo "   ! advisory: $poss possible 's→is possessive corruption — eyeball"
+  # splice family (2026-11-11 — ch-001's surgical-edit escape set): the
+  # punctuation artifacts a regex-surgery pass produces and no wordlist
+  # names. `,word` glue and space-before-punct are never legal prose.
+  sp1=$(grep -cE ',[a-zA-Z]' "$f" || true)
+  sp2=$(grep -cE ' +[,.;:]' "$f" || true)
+  sp3=$(grep -cE '[a-z][!?] [a-z]' "$f" || true)
+  [ "$sp1" -gt 0 ] && { echo "FAIL: glued-punctuation splice ($sp1 ,word hits) — surgical-edit corruption"; fail=1; }
+  [ "$sp2" -gt 0 ] && { echo "FAIL: space-before-punctuation ($sp2)"; fail=1; }
+  [ "$sp3" -gt 0 ] && echo "   ! advisory: $sp3 mid-sentence !/? + lowercase (ATG rage-fragments are dialogue-legal — narration sites eyeball)"
 fi
 
 [ "$ABSTRACTION_BAN" -eq 1 ] && [ "$abstot" -gt 0 ] && { echo "FAIL: abstraction patterns ($abstot)"; fail=1; }
@@ -1909,9 +1939,41 @@ if [ "${SYNC_GATE:-0}" -eq 1 ] && [ -n "$chnum" ]; then
       esac
       tgt="$BIBLE/$req"
       [ -f "$tgt" ] || { echo "FAIL: sync.md stamps '$req' but $req does not exist in story-bible"; fail=1; continue; }
+      # verbatim-mark check (2026-11-11 — the stamp-overclaim class): a
+      # `quoted mark` in the stamped row must resolve inside the target.
+      # The loose ch.N grep below stays as the floor for unquoted rows —
+      # a stamp that quotes nothing is a claim nobody can verify.
+      mbad=0
+      while IFS= read -r mk; do
+        grep -qF "$mk" "$tgt" || { echo "FAIL: sync.md stamps '$req' with mark \`$mk\` — not found inside it (stamp without write)"; fail=1; mbad=1; }
+      done < <(printf '%s' "$line" | grep -oE '`[^`]+`' | sed 's/`//g')
+      [ "$mbad" -eq 1 ] && continue
+      [ -z "$(printf '%s' "$line" | grep -oE '`[^`]+`')" ] && \
+        echo "   ! advisory: sync.md '$req' stamp carries no \`verbatim mark\` — the write isn't mechanically verifiable"
       grep -qE "ch\.? *${chnum}([^0-9]|$)|ch-0*${chnum}([^0-9]|$)|^\| *${chnum}([^0-9]|$)|Chapter +${chnum}([^0-9]|$)" "$tgt" \
         || { echo "FAIL: sync.md stamps '$req' but no ch.${chnum} mark found inside it"; fail=1; }
     done < "$SYNCSET"
+  fi
+fi
+
+# RUNLOG_GATE — the run-log/phase-note receipt (added 2026-11-11 — the
+# ch-001 drafting phase-note dropped silently; checker C-22 caught the
+# gate's own absence only mid-flight). Advisory weight: a receipt gate,
+# not a correctness gate — promote to FAIL after 2 clean chapters.
+if [ "${RUNLOG_GATE:-0}" -eq 1 ] && [ -n "$chnum" ]; then
+  runlog="${f%.txt}/run-log.md"
+  if [ ! -f "$runlog" ]; then
+    echo "   ! advisory: no run-log.md — the phase-transition receipt is absent"
+  else
+    grep -qE 'RUN:' "$runlog" || echo "   ! advisory: run-log.md carries no 'RUN:' row — the run-mode isn't declared"
+    grep -qE 'asks-fired' "$runlog" || echo "   ! advisory: run-log.md carries no 'asks-fired:' row"
+    for ph in planning drafting gate; do
+      grep -qiE "phase-note.{0,20}${ph}" "$runlog" || echo "   ! advisory: run-log.md carries no 'phase-note — ${ph}' block — the ${ph} friction report never landed"
+    done
+    { [ -f "${f%.txt}/writer-runlog.md" ] || [ -f "${f%.txt}/runlog.md" ]; } && \
+      ! grep -qE 'draft:' "$runlog" && echo "   ! advisory: draft artifacts exist but run-log.md carries no 'draft:' transition row"
+    [ -f "${f%.txt}/audit.md" ] && ! grep -qE 'gate:' "$runlog" && echo "   ! advisory: gate ledger exists but run-log.md carries no 'gate:' transition row"
+    [ -f "${f%.txt}/score.md" ] && ! grep -qE 'score:' "$runlog" && echo "   ! advisory: score exists but run-log.md carries no 'score:' transition row"
   fi
 fi
 
@@ -1936,7 +1998,8 @@ if [ "${CHAIN_GATE:-0}" -eq 1 ] && [ -n "$chnum" ] && [ "$chnum" -gt 1 ]; then
   [ -d "$prevd" ] || prevd=$(printf "%s/ch-%d" "$(dirname "$f")" "$((chnum - 1))")
   if [ -d "$prevd" ]; then
     [ -f "$prevd/score.md" ] || { echo "FAIL: ch.$((chnum-1)) has no score.md — the scorer link of the post-gate chain never ran"; fail=1; }
-    [ -f "$prevd/score.md" ] && ! grep -q 'BLIND:' "$prevd/score.md" && { echo "FAIL: ch.$((chnum-1)) score.md carries no BLIND: verdict — the blind-pairs prep/reveal chain (SI-10) left no evidence"; fail=1; }
+    # (BLIND: verdict check retired 2026-11-11 — the sit-test instrument
+    # was removed from the scorer; score.md no longer carries the row)
     # consolidated audit.md (post-collapse) or the audit/ dir (pre-collapse)
     { [ -f "$prevd/audit.md" ] || [ -f "$prevd/audit/TALLY.md" ]; } || { echo "FAIL: ch.$((chnum-1)) has no gate ledger (audit.md or audit/TALLY.md)"; fail=1; }
     for c in consistency dialogue emotion nitpick pipeline; do
@@ -1994,13 +2057,8 @@ if [ -n "$chnum" ]; then
     echo "   ! advisory: ch.$chnum is a 4th-chapter — the refiner standing-sample trigger fires (chapter-gate conditional fan-out)"
 fi
 
-# blind-pairs presence — corpus novels owe ch-NNN/blind-pairs.md (SI-10;
-# the scorer files 'BLIND: unanchored' honestly so absence never fails —
-# an unanchored sit-test is a skipped prep, not a clean one)
-if [ -n "$CORPUS_HINT" ] && [ -f "$loadsfile" ] && grep -qiE "$CORPUS_HINT" "$loadsfile" \
-   && [ ! -f "${f%.txt}/blind-pairs.md" ]; then
-  echo "   ! advisory: corpus loads declared but no blind-pairs.md — the SI-10 sit-test prep was skipped (chapter-gate Step 1)"
-fi
+# (blind-pairs presence advisory retired 2026-11-11 — the SI-10 sit-test
+# was removed from the scorer; the gate no longer writes blind-pairs.md)
 
 # INDEX audit — the card registry is data, not prose: every index row's
 # file cell must resolve, and every card file under an indexed dir must

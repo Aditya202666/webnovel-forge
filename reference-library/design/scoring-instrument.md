@@ -34,7 +34,7 @@ the judgment. Directors consult §5–§6 when reading a score file.
 | Rubric-order bias | arXiv 2506.22316 — dim order shifts distributions | One canonical rubric order across all chapters — never shuffled (comparability > randomization for a single artifact) |
 | Assimilation | Attali 2011 — the previous artifact contaminates the next score | Scorer never sees prior chapter scores pre-verdict. Pairwise rank-check happens in the calibration tail, post-verdict |
 | Pairwise surface-bias | "Comparative Trap" — pairwise calls amplify surface features (35% vs 9% flip under distractors) | **Pointwise primary; pairwise only as post-verdict cross-check.** Never present two chapters for joint scoring |
-| Consequence anchoring | ch-005/ch-006 evidence — verdicts framed as "clears the bar / zero headroom" cluster at decision thresholds (a dial landing exactly at band-max under two different bands on the same text) | **Outcome-blind reporting:** the score file reports the number + band only — never "clears," "headroom," or ship status; the CALLER compares to thresholds. At decision edges the mitigation is the mandatory second scorer (SI-4.7), not trust |
+| Consequence anchoring | ch-005/ch-006 evidence — verdicts framed as "clears the bar / zero headroom" cluster at decision thresholds (a dial landing exactly at band-max under two different bands on the same text) | **Outcome-blind reporting:** the score file reports the number + band only — never "clears," "headroom," or ship status; the CALLER compares to thresholds. At decision edges the file stamps an `EDGE` note and the author decides (SI-4.7) |
 
 **CoT caveat:** reasoning-first is proven, but CoT does not debias
 anchoring and can collapse distributions — it grounds, it doesn't
@@ -42,13 +42,6 @@ exonerate. The protection is load hygiene, not prompt prayer.
 
 ## SI-2. The two-pass discipline
 
-- **Pass 0 — Calibration (when anchors exist):** score each anchor
-  excerpt in `story-bible/scores/anchors.md` on the 4 core dims
-  (A1/A2/B2/D1) + the anchor's pinned weak dim — blind; the pins live
-  in `anchor-pins.md` (never scorer-loaded). The caller diffs:
-  per-dim deviation ≥2 or anchor dim-total >3 → `CALIBRATION-DEVIATION`
-  stamped on the filed score. Consistent same-direction drift across
-  anchors = recalibrate the prompt, don't adjust the scores.
 - **Pass 1 — Cold reader pass (chapter file ONLY, no context):**
   read as a platform reader who has no plan, no cards, no contract.
   Mark: attention sag/spike lines · drop-moments (where a tired
@@ -187,7 +180,7 @@ mechanism)*
 **C3 Contract meter** *(contract-slot — the dim's content derives from
 `story-bible/contract.md` — the locked tags + reader contract + cadence;
 older novels without the file derive it from meta.md/blurb.md "reader is
-here for"; instantiated in anchors.md at the novel's first score run)*
+here for")*
 - LitRPG/progression → countable progress · romance → relationship-
   progress legibility · mystery → clue economy · cozy → mastery/
   community deltas
@@ -278,22 +271,16 @@ literature). The overlay runs AFTER the sum:
    lift the weak and flatten the strong).
 6. **Spread flag** — all 17 dims within 1 pt = halo suspect, flag it.
    A named weakness with no dim ≤2 = flag it.
-7. **Decision-edge double-score (rewritten 2026-10-11 — the edge
-   moved to where the consequences live).** Two tiers:
-   - **Mandatory — `DECISION-EDGE`:** the total's ±4 interval
-     *contains a ship/no-ship threshold* (the novel's ship floor or
-     the author's bar — currently 88/90; totals in **[84,94]** always
-     fire). The verdict cannot stand on one scorer: a second
-     independent fresh-eyes scorer MUST run before the chain
-     completes; agreement validates, divergence >±5 stamps
-     `DISPUTED` + both scores, and the author decides. A total that
-     could be a redo reported as a ship — or a ship reported as a
-     redo — is the instrument's worst single failure mode; the
-     band-edge check never guarded it because the consequences sit
-     at 88/90, not at 85.
-   - **Advisory — `SECOND-PASS`:** total within ±4 of a *band* edge
-     (85/75/65) with no decision edge in range — an independent
-     re-run is recommended; the director decides whether to spend it.
+7. **Decision-edge note (rewritten 2026-11-11 — the second-scorer
+   machinery removed: a same-instrument re-run shares the
+   instrument's bias, and the proven author-vs-scorer divergence
+   (~30 pts on the 2026-11-11 run-1 evidence) makes ±4 edge
+   adjudication false precision).** The total's ±4 interval
+   *containing a ship/no-ship threshold* (the novel's ship floor or
+   the author's bar — currently 88/90; totals in **[84,94]** always
+   fire) stamps `EDGE: threshold inside interval — author decides`
+   on the score file. The AUTHOR-SCORE — the metric of record —
+   resolves the edge, not a second blinded run of the same judge.
 
 ## SI-5. The reader model (drop-risk + platform calibration)
 
@@ -511,56 +498,35 @@ Every score file carries these beside the number:
   archive is left-truncated by design (redo until ≥90); the ledger
   is what keeps "everything reads excellent" honest — first scores
   stay visible.
-- **Multi-run governance (added 2026-10-11):** the first canonical
-  post-gate verdict owns `score.md`. Instrument re-runs (pace
-  probes, calibration checks, audits) are advisory-only: they file
-  as `score-<purpose>.md`, declare "does not overwrite score.md"
-  in the header, and name their run-order. A later run diverging
-  >±5 from the canonical total doesn't replace it — it stamps
-  `DISPUTED` on the canonical file and the author decides which
-  stands. Three score files beside each other with no rule for
-  which governs is a shopping surface, not redundancy.
+- **Re-runs (simplified 2026-11-11):** the first canonical post-gate
+  verdict owns `score.md`. Advisory re-runs file as
+  `score-<purpose>.md`, declare "does not overwrite score.md" in the
+  header, and never govern — a divergent run is noted for the
+  author, not adjudicated.
 
-## SI-8. Calibration & drift control
+## SI-8. Drift control
 
-- **Anchor set** — `story-bible/scores/anchors.md`: 2–4 excerpt
-  pointers (chapter file + line range) spanning the scale, each with
-  pinned dim-scores + one-line rationale. Seeded from the first scored
-  chapters; grown as chapters ship. Anchors are facts, not anchors to
-  match — the scorer scores them blind at Pass 0.
-- **Recalibration triggers** — every scorer change (prompt/model),
-  every ~5 chapters, or on a flagged divergence: re-run the anchor
-  set; per-dim ≥2 or dim-total >3 = CALIBRATION-DEVIATION, surfaced
-  in the score file.
 - **Distribution monitoring** — the director tracks per-dim means and
   3-share over time in director-notes; rising 3-share = central
-  tendency creep; rising mean = leniency drift. Both = anchors stale.
+  tendency creep; rising mean = leniency drift.
   **Insensitivity audit (added 2026-10-11):** the phase file reports
   each dim's 5-rate across the phase; a dim at ≥90% 5-rate over a
   phase isn't excellence — it's a dim that can't see losses (the
   dataset's losses concentrate in countable dims — D2 register, B5
   peak position — while vibe dims never dip below 4). A dim that
   never fails is a detector that never fires.
-- **Anchor self-reference warning (added 2026-10-11):** anchors are
-  excerpts from the novel's OWN chapters — the instrument measures
-  *relative* quality ("as good as the best this book has written"),
-  not absolute. If the whole book sits at a real-world 80, the
-  anchor set can't detect it. Mitigation: pin anchors once and do
-  NOT re-pin upward as chapters improve (a rising anchor silently
-  re-baselines "5"); consider seeding one external published excerpt
-  per scale point when a suitable corpus exists.
+- **The only real calibration is author agreement** — the
+  calibration tail's `author-delta` line (scorer − author) is the
+  drift signal that can't be gamed from inside the instrument. A
+  sustained same-direction delta = recalibrate the rubric's
+  engagement axis, not the scores.
 - **Assimilation rule** — the scorer never sees prior scores
   pre-verdict; the rank-check runs post-verdict.
-- **Second-pass rule (rewritten 2026-10-11):** decision-edge
-  ±4 → `DECISION-EDGE` — mandatory second scorer before the chain
-  completes (see SI-4.7); band-edge ±4 → advisory `SECOND-PASS`.
-  The second scorer is a different fresh-eyes run; agreement
-  validates, disagreement >±5 reports both scores + `DISPUTED`.
 
 ## SI-9. Honest limits
 
-- One scorer over one corpus = no true inter-rater reliability; all
-  validity rests on anchors + seeds. Accept and monitor.
+- One scorer over one corpus = no true inter-rater reliability.
+  Accept and monitor via author-delta (SI-8).
 - Reader-state instruments (NES/TS/SWAS) were validated for reader
   self-report; as text-probes they're justified heuristics, not
   psychometrics — treat dim scores as argued judgments with evidence,
@@ -575,62 +541,25 @@ Every score file carries these beside the number:
   factor (Messick). The Overall front + divergence flag are the
   partial corrective; after ~30 scored chapters, a factor check on
   dim intercorrelations is owed.
-- **±4 vs point-decisions (added 2026-10-11):** the instrument's
-  honest uncertainty (±4) is coarser than the decisions it feeds
-  (a 2-point window between floor and bar). Inside the uncertainty
-  band it cannot certify ship/no-ship — the mandatory second scorer
-  is the resolution mechanism, not a confidence nicety.
-- **Anchor scope (added 2026-10-11):** self-anchored calibration
-  detects drift *within* the book, never the book's absolute level.
-  "Excellent" means excellent-for-this-instrument; the reader model
-  (SI-5) and external anchors are the only bridges to absolute.
+- **±4 vs point-decisions (added 2026-10-11; resolution rewritten
+  2026-11-11):** the instrument's honest uncertainty (±4) is coarser
+  than the decisions it feeds (a 2-point window between floor and
+  bar). Inside the uncertainty band it cannot certify ship/no-ship —
+  the score file stamps `EDGE` and the author decides; a second run
+  of the same instrument doesn't add information.
+- **Instrument scope (rewritten 2026-11-11 — anchors removed):**
+  the instrument detects drift *within* the book, never the book's
+  absolute level. "Excellent" means excellent-for-this-instrument;
+  the reader model (SI-5), reader-signal.md, and AUTHOR-SCORE are
+  the only bridges to absolute. Proven 2026-11-11: an 89/92 verdict
+  on a chapter the author scored 60 — instrument-internal agreement
+  measures consistency, not engagement.
 
-## SI-10. The blind sit-test (added 2026-10-16 — the external bridge SI-9 names)
+## SI-10. Retired (2026-11-11 — the blind sit-test removed)
 
-Absolute scoring can't be gamed deliberately, but it *drifts* —
-anchors are self-drawn, dims are self-defined, and the judge learned
-to write in the same house style it's judging. The blind sit-test
-converts the question from "how good is this chapter (by our
-instrument)" to **"can the judge tell our prose from the corpus's
-published prose, and which does it prefer"** — comparative, unlabeled,
-unfakable by the rubric.
-
-**Mechanics:**
-
-1. **The caller prepares the pairs** — the scorer never sees labels.
-   Before the judge pass, the spawning run (the chapter-gate) writes
-   `work/chapters/ch-NNN/blind-pairs.md`: **3–4 passage pairs**
-   (draft vs. a corpus chapter the register card cites), matched by
-   beat-class — one quiet/texture stretch, one spike/peak beat, one
-   dialogue exchange, +1 free choice. Each pair is two unlabeled
-   passages of comparable length, order randomized. The label key
-   sits in a `<!-- KEY -->` footer at the file's tail, below an
-   explicit do-not-read line.
-2. **The scorer judges blind** — for each pair: which passage pulls
-   harder (more specific, more alive, more *there*) + one line why.
-   Verdicts file into score.md's `## Blind sit-test` block. The
-   scorer is told the passages are "two candidates" — not which is
-   ours. Pair-judgments must precede reading the key; a score file
-   whose sit-test section shows knowledge of the labels (a
-   verdict that argues "ours" or "corpus") is non-conformant —
-   re-run it.
-3. **The reveal is the caller's** — after the scorer files, the
-   gate-runner appends the reveal to score.md: `BLIND: draft won
-   N/M — <which classes lost>`. The scorer never self-reveals.
-4. **What it feeds** — the win-rate is NOT part of the /100 (it's a
-   different instrument reading a different question). It lands in
-   the score file's Calibration block + `first-pass-log.md`, and the
-   director reads it in its State read: a draft losing its quiet-beat
-   pair three chapters running is a register-ceiling signal no dim
-   carries. Corpus wins get LOSS-ITEMIZATION rows naming what the
-   corpus passage did that ours didn't — the most honest diff the
-   system owns.
-
-**Scope:** fires where `CORPUS` is armed (style.md cites a reference
-text). Novels without a corpus report `BLIND: unanchored` — an
-honest gap, never a pretend verdict.
-
-**Why it's safe where anchors aren't:** the anchors calibrate *within*
-the book; the sit-test measures *against* the field. A whole-book
-drift that lifts every anchor still loses pairs it can't see coming —
-the corpus doesn't drift with us.
+Draft-vs-corpus blind passage pairs were deleted after one live run:
+the KEY footer contaminated the scorer's read and corpus passages
+self-identified by proper nouns — a truly blind sit-test cannot strip
+identity without stripping the prose it measures. The absolute-level
+gap it guarded now sits with SI-9's instrument-scope limit +
+author-delta.

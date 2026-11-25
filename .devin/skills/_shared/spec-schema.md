@@ -200,6 +200,18 @@ plan without it is a plan that never priced its own fragility.]
    ## lookahead        <armed/due lookahead rows this chapter surfaces>
    ## facts            <established-facts rows the chapter asserts —
                        habits, prior uses, named claims it relies on>
+   ## surfaces         <the carded physical facts of each scene-set the
+                       chapter touches — floor/material, window
+                       orientation + light direction, colors/livery,
+                       furniture + prop form & count, wear-marks,
+                       mechanism details — verbatim from the touched
+                       location/character cards (2026-11-11 — the
+                       card-conflict class: 14 findings where cards
+                       carried the fact and the draft invented through
+                       it). PAINT rows name the chosen surface; this
+                       section names the legal fact-set — inside carded
+                       territory the card wins, invent-space is what
+                       the cards don't carry>
    ## direction        <the direction-ledger row(s) this chapter
                        advances — name it, the direction-check binds>
    ## texture          <the layer the fact-pins don't carry — voice-channel,
@@ -215,4 +227,7 @@ plan without it is a plan that never priced its own fragility.]
    naming needs must resolve against these pins, or the writer
    invents. The gate's pin-coverage row diffs spec-entities vs
    pin-rows — **a spec touching an unpinned entity is a FAIL, not a
-   gap to improvise around.**
+   gap to improvise around.** The same contract holds for surfaces: a
+   scene set whose location/person cards carry physical facts the
+   pins don't is a draft-invention license — distill them, don't
+   discover them at gate.

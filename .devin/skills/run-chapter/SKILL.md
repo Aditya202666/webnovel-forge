@@ -71,7 +71,7 @@ pick the marked recommendation per row (the never-guess rule above).
 **Done when all exist:** `chapter-spec.md` (`STATUS: locked` + PULL
 manifest + scene-card PAINT rows) · `canon-pins.md` · `plan-notes.md` ·
 `plan-review-R*.md` (+ verify file if a verify round fired) · run-log
-rows. → tracker `planned`.
+rows + `## phase-note — planning`. → tracker `planned`.
 
 ## Phase B — Drafting (→ `drafted`)
 
@@ -81,7 +81,7 @@ No safety-stop is waived in any mode.
 **Done when all exist:** `ch-NNN.txt` · `loads-used` ·
 `writer-runlog.md` (with `## conventions` + `## pulls` + `## skeletons`) ·
 `register-diff.md` · `reader-probe.md` · `sync.md` ·
-run-log rows. → tracker `drafted`.
+run-log rows + `## phase-note — drafting`. → tracker `drafted`.
 
 ## Phase C — Closeout (→ `gated`)
 
@@ -90,7 +90,8 @@ check-bundle → hostile checkers → fixes → findings-proportional
 recheck → scorer → director.
 
 **Done when all exist:** `check-bundle.md` · `audit.md` (with `## TALLY`)
-· `score.md` · updated `director-brief.md` · run-log rows.
+· `score.md` · updated `director-brief.md` · run-log rows +
+`## phase-note — gate`.
 → tracker `gated`, then present the ship checkpoint (below).
 
 ## The ship checkpoint
@@ -106,7 +107,9 @@ separately — until then this is the end of every run.)
    undefined mechanism, image-test silent-waiver → STOP and report.
 2. A phase is not done until every artifact on its list exists on disk.
 3. `run-log.md` gets a timestamped row at every transition, plus
-   `RUN: <authority>+<length>` and `asks-fired: N`.
+   `RUN: <authority>+<length>` and `asks-fired: N` — and one
+   `## phase-note — <planning|drafting|gate>` block per boundary
+   (the five-row friction report; RUNLOG_GATE advises its absence).
 4. In `normal`, any answer that is not "yes" = stop, report state, give
    the resume line.
 5. A failed gate → stop and report. No mode ships a failed gate.

@@ -147,7 +147,13 @@ Reference fingerprints (two characters whose lines could swap = FLAG):
 ## Narration Discipline
 
 - **Naming:** narration names registry in `story-bible/narration-names.md` —
-  tag/card names never leak into narration.
+  tag/card names never leak into narration. **Row grammar (NAMING_GATE
+  parses this — a table format is unreadable to the gate, 2026-11-11):**
+  landing-protocol bullets `- <entity> → <form/status>` where status is
+  `lawful since ch.N` (narration-legal) · `dialogue-only` (role-nouns
+  banned in narration) · `never on-page|bible-term` (banned anywhere);
+  any other capitalized left-token stays narration-banned until a
+  shipped carrier speaks it.
 - **Cadence:** ATG connector-family marks pivots — "However,"
   (the corpus's #1) · "Suddenly," · "Even if" · "After all," ·
   "At this moment," · "At this time," · "In fact," · "In other

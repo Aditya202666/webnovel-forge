@@ -93,6 +93,12 @@ Prop lock · term lock · mechanic lock · skill lock · constant lock ·
 convention lock (`## conventions` to writer-runlog.md) · number-landing
 · entity-flesh hard block — per writer-contract.md Step 0.5, unmodified.
 The flesh-check reads the spec's Touch-Manifest when present.
+**The convention lock carries the armed fingerprint (2026-11-11):** the
+register metrics checks.conf enforces — em-dash band, bang/trail
+floors, connector family, simile cap — are named in `## conventions`
+as pre-draft commitments, not only measured post-draft. A metric the
+lock doesn't name is a drift the draft will manufacture (ch-001 ran
+~30 em-dashes/1k against a declared ≤5).
 
 ## Step 0.75: Craft rules
 
@@ -225,7 +231,14 @@ Per scene, in order:
    `S<n> — opened: <q> · paid: <q> · held: <q> · net: ±N live · temp:
    <delivered> · spike: landed`.
 4. **Mechanical scene check** — `draft-check.sh --from/--to` per
-   writer-contract.md v2.1 (unchanged).
+   writer-contract.md v2.1 (unchanged). **Scene-1 register checkpoint
+   (added 2026-11-11 — the retrofit-class fix):** after scene 1 (or the
+   first scene after a register/POV change), run the R6 corpus
+   side-by-side at scene scale — ≥2 draft paragraphs beside ≥2 corpus
+   paragraphs — before scene 2 proceeds. A register that fails at
+   scene 1 never compounds to scene 4; ch-001's 173→8 em-dash surgery
+   is what skipping this costs (the per-1k rows now fire inside
+   windows too — same catch, cheaper).
 5. **Ledger discipline at the boundary** — if the ledger would hit zero
    and the next scene isn't a marked rest, the skeleton's `opens:` was
    wrong: fix the spec, not the prose.

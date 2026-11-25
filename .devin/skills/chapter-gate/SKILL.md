@@ -100,17 +100,6 @@ chapter — the diff is the memory that makes that impossible.
 Run `bash work/tools/chapter-check.sh work/chapters/ch-NNN.txt` and save
 the full output verbatim to `work/chapters/ch-NNN/audit/mechanical.txt`.
 
-**Blind-pairs prep (CORPUS novels — added 2026-10-16, SI-10):** while
-the mechanical gate runs, the gate-runner writes
-`work/chapters/ch-NNN/blind-pairs.md` — 3–4 passage pairs, each one
-draft passage vs one corpus passage matched by beat-class (one quiet
-stretch, one spike beat, one dialogue exchange, +1 free choice),
-comparable length, labels stripped, order randomized. The label key
-sits in a `<!-- KEY -->` footer below an explicit do-not-read line —
-the key is the gate-runner's, never the scorer's. No corpus armed =
-write `BLIND: unanchored` and move on (the scorer files the gap, not
-a pretend verdict).
-
 Then **convert every advisory into a ledger row**: each `!` and `?`
 line is a finding that must be dispositioned (verified-clean rows get
 `KEEP — traced to <file>` with the trace written). A hard-gate FAIL
@@ -130,7 +119,15 @@ finding-count is the metric, not the checklist's length.
 gate-runner emits `work/chapters/ch-NNN/check-bundle.md` — the pinned
 load manifest: chapter-spec.md + canon-pins.md + the draft + the armed
 config rows + the prior chapter's `audit.md` tail + the tracker
-sections the spec's `## touched-files` row names. Each checker loads
+sections the spec's `## touched-files` row names. **The bundle pins the
+draft of record — `draft: md5 <hash> · <words>` — and the draft is
+FROZEN at bundle-emission:** every checker ledger is stamped against
+that hash; a mutation between bundle and last-ledger is a protocol-
+violation row (ch-001's 21:19 mid-audit edit introduced a corruption
+and left mechanical.txt predating the audited text). Gate-prep touch-
+ups are legal only BEFORE `audit/mechanical.txt` is written — they
+re-run mechanical, then the bundle hashes the post-fix text; after the
+bundle, edits land only via Step-4 fix-pass. Each checker loads
 the bundle's set and **resolves-on-cite** — a thin pin opens the owning
 tracker section (cited in its ledger); the full ledgers are never
 pre-loaded whole. A starving-bundle pattern (repeated resolves past the
@@ -331,15 +328,10 @@ the scorer already spawned at fix-clean (Step 4's v2.0 concurrency):
    at a phase close it also runs phase mode
    (`story-bible/scores/phase-NN.md`). The gate asked "is it broken" —
    the scorer asks "how good is it." **After the scorer files, the
-   gate-runner appends the blind-pairs reveal** (SI-10): open the
-   `<!-- KEY -->` footer in `blind-pairs.md`, score the scorer's
-   pair-verdicts against it, and append `BLIND: draft won N/M —
-   <classes lost>` to score.md's Calibration block + a row in
+   gate-runner appends** the chapter's row to
    `story-bible/scores/first-pass-log.md` — plus `score-basis: ±N
-   lines` when the recheck edited text after the scorer's read (v2.0).
-   Corpus-side wins carry
-   LOSS-ITEMIZATION-style rows naming what the corpus passage did
-   that ours didn't.
+   lines` on score.md when the recheck edited text after the
+   scorer's read (v2.0).
 2. **story-director** (`.devin/skills/story-director/SKILL.md`) —
    reads the score file into its State read, dispositions the weak
    fronts in the brief, updates its private `director-notes.md`
@@ -350,18 +342,14 @@ A chapter isn't fully shipped until its score and its successor's
 brief exist — and the gate **verifies both files before declaring the
 chain complete**: `work/chapters/ch-NNN/score.md` non-empty with the
 weakest-3 named, and `story-bible/director-brief.md` re-filed with a
-date/scope covering ch.N+1. **Plus (added 2026-10-11):** if score.md
-carries `DECISION-EDGE`, `work/chapters/ch-NNN/score-second.md` must
-exist — either a real second score (agreement validates; >±5
-divergence = `DISPUTED`, the author rules) **or an
-`EDGE-RESOLVED: blind` receipt** where the filed blind win-rate was
-decisive (≥3/4 up, ≤1/4 down; 2/4 or unanchored pairs still require
-the scorer — SI-4.7). And
+date/scope covering ch.N+1. And
 `story-bible/scores/first-pass-log.md` must carry this chapter's row
 (the survivorship ledger — a missing row is a dropped step, same
-class as a missing sync-stamp). A missing score, second-verdict,
-ledger row, or a stale brief = the chain didn't run — fire it, don't
-hand off without it.
+class as a missing sync-stamp). A missing score, ledger row, or a
+stale brief = the chain didn't run — fire it, don't hand off without
+it. A score.md carrying an `EDGE` stamp rides to the author as-is —
+no second-verdict file is owed (edge governance simplified
+2026-11-11).
 
 **The author's own read (added 2026-11-09 — the metric of record;
 enforced v2.0, 2026-11-11):** with the score filed, the chain asks the

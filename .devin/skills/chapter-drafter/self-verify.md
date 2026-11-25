@@ -148,7 +148,11 @@ grep writer-runlog.md for the block header.
 The post-chapter sync isn't done until `ch-NNN/writer-runlog.md`'s `## notes` carries the
 SYNC STAMP — one line per tracker (`updated` / `unchanged (why)`),
 covering the full tracker list from chapter-pipeline.md's GATE STACK.
-A chapter without the stamp isn't delivered.
+A chapter without the stamp isn't delivered. **Ordering (2026-11-11 —
+the stamp-overclaim class):** the manifest is written LAST — tracker
+writes land first, then sync.md records what exists, each stamped row
+carrying a `verbatim mark` from the target it wrote. A stamp whose
+mark isn't on disk is an overclaim (SYNC_GATE verifies marks now).
 
 ## Chapter Output
 
@@ -251,7 +255,12 @@ revisions breed their own faults and stale evidence (ch-002: the
 CS-18 fix added a corpus-banned line no check re-ran; the 83→92
 revision left chapter-spec.md contradicting the shipped text and trackers
 recording the pre-revision close — which is what ch-003's plan then
-inherited as M1).
+inherited as M1). **Scope (2026-11-11):** the rule binds ANY mutation
+after the pre-gate `draft-check`/`chapter-check` pass — gate-prep
+touch-ups included (ch-001's 21:19 comma-space→em-dash edit landed in
+that window: new corruption + stale mechanical). Between the check-
+bundle's draft-freeze and the gate's own fix-pass, mutation is a
+protocol violation — not just a re-hunt trigger.
 
 1. **Delta re-hunt** — the changed surface re-runs the check-types it
    can interact with: register-card banned shapes, never-words,

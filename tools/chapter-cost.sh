@@ -45,10 +45,10 @@ cost_one() {
   declare -A P
   local plan_t draft_t sync_t gate_t score_t dir_t brief_t
   plan_t=($(span "$d/chapter-spec.md" "$d/plan.md" "$d/plan-notes.md" "$d/plan-self-audit.md" "$d"/plan-review-R*.md "$d"/plan-verify-R*.md "$d/plan-vs-draft-verify.md"))
-  draft_t=($(span "$d/ch-"*.txt "$d/loads-used" "$d/conventions-ok" "$d/engines.md" "$d/writer-runlog.md" "$d/rereads.md" "$d/claims-ok" "$d/beats-ok" "$d/register-diff.md" "$d/notes.md" "$d/blind-pairs.md"))
+  draft_t=($(span "$d/ch-"*.txt "$d/loads-used" "$d/conventions-ok" "$d/engines.md" "$d/writer-runlog.md" "$d/rereads.md" "$d/claims-ok" "$d/beats-ok" "$d/register-diff.md" "$d/notes.md"))
   sync_t=($(span "$d/sync.md" "$d/bible-updates.md" "$d/summary.md"))
   gate_t=($(span "$d/audit/"*.md "$d/audit/"*.txt "$d/audit.md"))
-  score_t=($(span "$d/score.md" "$d/score-second.md"))
+  score_t=($(span "$d/score.md"))
   dir_t=($(span "$d"/* "$d/audit/"* 2>/dev/null))
   brief_t=($(span "$bible/story-bible/director-brief.md"))
 

@@ -178,36 +178,44 @@ PYV
 # ── 3. tic-counts + band-conformance — the draft must sit inside the caps
 # and cadence-band conventions-ok declares (declared-vs-measured drift is a
 # receipt-truth fault: the "the way" ×7>cap-6 and em-dash-25.5-vs-~20 classes)
+# Window note (2026-11-11): count-caps are chapter-wide and stay skipped
+# under --from/--to; the per-1k density rows are scale-free and run inside
+# windows — register drift dies at scene price, not full-file surgery price.
 CONVTEXT=$(receipt_text "${f%.txt}" conventions conventions-ok)
-if [ -n "$CONVTEXT" ] && [ "$WINDOWED" -eq 0 ]; then
-CONVTEXT="$CONVTEXT" python3 - "$DRAFT_FILE" <<'PYV'
+if [ -n "$CONVTEXT" ]; then
+CONVTEXT="$CONVTEXT" WINDOWED="$WINDOWED" python3 - "$DRAFT_FILE" <<'PYV'
 import re, sys, os
 draft = open(sys.argv[1], encoding='utf-8', errors='replace').read()
 conv = os.environ['CONVTEXT']
+windowed = os.environ.get('WINDOWED', '0') == '1'
 
 hits = 0
 # literal-quoted caps: "the way" ≤6 — count word-boundary occurrences;
 # "the way" excludes path-uses (the way down/to/out/home…), its cap counts
 # the comparison-idiom "the way <subject> <verb>"
-path_words = {'down','to','out','home','back','up','in','of','through',
-              'toward','over','off','around','along','across','beyond',
-              'behind','ahead','aside','forward'}
-for m in re.finditer(r'"([^"\n|]{3,40})"\s*≤~?\s*(\d+)', conv):
-    phrase, cap = m.group(1).lower(), int(m.group(2))
-    if phrase == 'the way':
-        n = sum(1 for mm in re.finditer(r'\bthe way\s+(\w+)', draft.lower())
-                if mm.group(1) not in path_words)
-    else:
-        n = len(re.findall(r'\b' + re.escape(phrase) + r'\b', draft.lower()))
-    if n > cap:
-        print(f'DRAFT-CHECK: tic over cap — "{phrase}" ×{n} > cap {cap}')
-        hits += 1
+if not windowed:
+    path_words = {'down','to','out','home','back','up','in','of','through',
+                  'toward','over','off','around','along','across','beyond',
+                  'behind','ahead','aside','forward'}
+    for m in re.finditer(r'"([^"\n|]{3,40})"\s*≤~?\s*(\d+)', conv):
+        phrase, cap = m.group(1).lower(), int(m.group(2))
+        if phrase == 'the way':
+            n = sum(1 for mm in re.finditer(r'\bthe way\s+(\w+)', draft.lower())
+                    if mm.group(1) not in path_words)
+        else:
+            n = len(re.findall(r'\b' + re.escape(phrase) + r'\b', draft.lower()))
+        if n > cap:
+            print(f'DRAFT-CHECK: tic over cap — "{phrase}" ×{n} > cap {cap}')
+            hits += 1
 
-# em-dash cadence band: `em-dash: … ~LO–HI/1k` or `~N/1k`
+# em-dash cadence band: `em-dash: … ~LO–HI/1k` or `~N/1k` — scale-free,
+# runs inside --from/--to windows (drift at scene price, not chapter price)
 bm = re.search(r'em-dash[^\n]*?~?\s*(\d+)\s*[-–]\s*(\d+)\s*/1k', conv)
 sm = re.search(r'em-dash[^\n]*?~\s*(\d+)\s*/1k', conv) if not bm else None
 words = len(re.findall(r"\S+", draft))
-per1k = draft.count('—') / max(words / 1000, 1)
+# floor guards empty input only — under --from/--to the window's real
+# divisor keeps per-1k honest (a 300w scene isn't a 1k sample)
+per1k = draft.count('—') / max(words / 1000, 0.05)
 if bm:
     lo, hi = int(bm.group(1)), int(bm.group(2))
     if not (lo - 1 <= per1k <= hi + 1):
@@ -285,6 +293,37 @@ sys.exit(1 if hits else 0)
 PYV
 [ $? -eq 1 ] && fail=1
 fi
+
+# ── 5b. splice-corruption family — the ch-001 escape set (2026-11-11):
+# glued punctuation, space-before-punct, adjacent duplicated n-grams.
+# Mirrors chapter-check.sh's CORRUPTION_FAMILY extension; corruptions are
+# line-local so it runs inside --from/--to windows too.
+python3 - "$DRAFT_FILE" <<'PYV'
+import re, sys
+LEGAL = {'had','that','very','ha','ho','no','so','la','well','long','go','blah'}
+# 1-grams: space-only separator (comma'd stutters are register-legal);
+# 2-4 grams: punct-tolerant separator — "something like relief,
+# something like relief" is never a stutter (CON-02's exact class)
+pat1 = re.compile(r"\b([a-zA-Z']+) +\1\b", re.I)
+patN = re.compile(r"\b((?:[a-zA-Z']+ ){1,3}[a-zA-Z']+)[,;:.!? ]+\1\b", re.I)
+out = []
+for i, line in enumerate(open(sys.argv[1], encoding='utf-8', errors='replace').read().split('\n'), 1):
+    if re.search(r',[a-zA-Z]', line):
+        out.append((i, 'glued-punctuation splice (,word)', line.strip()[:70])); continue
+    if re.search(r' +[,.;:]', line):
+        out.append((i, 'space-before-punctuation', line.strip()[:70])); continue
+    m = patN.search(line)
+    if not m:
+        m = pat1.search(line)
+        if m and m.group(1).lower() in LEGAL:
+            m = None
+    if m:
+        out.append((i, f'adjacent duplicated n-gram "{m.group(1)}"', line.strip()[:70]))
+for i, what, snip in out[:8]:
+    print(f'DRAFT-CHECK: {what} L{i} — {snip}')
+sys.exit(1 if out else 0)
+PYV
+[ $? -eq 1 ] && fail=1
 
 # ── spec-declared diffs (v2.1, 2026-11-11) — classes the spec declares
 # and a grep can convict: connector-chain, object-tease, paint-anchors.

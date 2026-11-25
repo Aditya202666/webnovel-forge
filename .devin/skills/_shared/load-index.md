@@ -289,9 +289,7 @@ ALWAYS: `chapter-pipeline.md` · `checker-config.md` · `meta.md`
 `tics.conf` (resolved) · `director-brief.md` · the chapter file + `chapter-spec.md` +
 `writer-runlog.md` + `loads-used` in `work/chapters/ch-NNN/` · `style.md`
 
-The gate also **writes** `work/chapters/ch-NNN/blind-pairs.md`
-(CORPUS novels — the SI-10 sit-test input; label key held in the
-`<!-- KEY -->` footer, scorer never reads it) and fires the
+The gate also fires the
 **bible-audit** subagent at phase-close chapters (chapter→phase map
 via `chapter-pipeline.md`).
 
@@ -344,19 +342,17 @@ thresholds are config-owned)
 
 ALWAYS (cold): `work/chapters/ch-NNN.txt` · `contract.md` (the
 reader contract it scores delivery against) ·
-`reference-library/design/scoring-instrument.md`
-· `scores/anchors.md` (Pass-0 pointers; `anchor-pins.md` NEVER) ·
-`style.md` · `_register-card.md` + corpus sit-test where cited
-(`CORPUS`) · `meta.md` + `blurb.md` · CONTEXT-CARD facts · cards of
+`reference-library/design/scoring-instrument.md` ·
+`style.md` · `_register-card.md` + corpus where cited
+(`CORPUS` — D2's sit-test corpus) · `meta.md` + `blurb.md` ·
+CONTEXT-CARD facts · cards of
 every on-page character (`index/characters.md`) · `relationship-map.md`
-
-Standalone — **Pass 1.5 only, never the verdict tail:**
-`work/chapters/ch-NNN/blind-pairs.md` (SI-10 — judged blind, labels
-stripped; the `<!-- KEY -->` footer is never read by the scorer)
 
 Calibration tail only: `chapter-spec.md`
 (when present — declared-vs-delivered surfaces) · gate TALLY · prior
-scores · `writer-runlog.md` · `story-bible/reader-signal.md` (if exists —
+scores · `writer-runlog.md` · `reader-probe.md` (the draft-price
+reader-sim — its continuation ledger vs the scorer's CONTINUE verdict
+files a converged/diverged line) · `story-bible/reader-signal.md` (if exists —
 calibration context only: what real readers reward; never a score input)
 
 ### `refiner`

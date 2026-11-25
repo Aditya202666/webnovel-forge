@@ -698,6 +698,14 @@ canonically wrong, forced a mid-draft deviation). The plan-gate
 re-runs the rate-simulation, not just the subtraction; the writer
 transcribes; nobody improvises numbers mid-draft again.
 
+**The length pin derives the same way (added 2026-11-11 — ch-001's
++51% was arithmetic, not craft):** the target-length row shows its
+work — `beats × ~per-beat-cost(register) ≈ target` (ATG texture runs
+~250–350w/manifest-tick; PTO clipped ran lighter). A beat-count the
+band can't price is a plan-gap resolved here — fewer beats, the
+band's upper end, or a declared deviation — never a drift discovered
+at gate.
+
 ### Chapter-dimension passes (after the engine pass — bundled 2026-11-10)
 
 The dimensions derive as **two bundled passes** whose rows land in the
@@ -811,6 +819,9 @@ After the spine + pull pass + bundles are derived:
    - **Load vs. budget** — does the beat chain fit the target length? Flag
      overstuffed plans (a 7-beat chapter in 1,800 words is a failed draft
      wearing a plan) and starved ones (2 beats in 3,000 words = a sag plan).
+     **Run the arithmetic, not the vibe (2026-11-11):** beats × the
+     register's per-beat cost vs the locked band — the Constants row's
+     derivation is what this hunt verifies.
    - **Shape integrity** — does the picked macro-shape survive the beats, or
      did the chain quietly become a different chapter? Name drift.
    - **The weakest beat** — which beat earns its place least? Say which and

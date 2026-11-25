@@ -24,7 +24,7 @@ description: >-
 > scoring law**, loaded every run), the conjunctive overlay (SI-4),
 > the reader model + drop-risk checklist (SI-5), the unscored
 > verdicts (SI-6), dual-reporting + machine-tail spec (SI-7),
-> calibration & drift protocol (SI-8), honest limits (SI-9).
+> drift-monitoring protocol (SI-8), honest limits (SI-9).
 
 # Story Scorer — the independent judge
 
@@ -82,38 +82,28 @@ can't reach ≥90 in two revises escalates to the author with the
 score trail; it does not loop (same converge-or-escalate law as the
 gate's recheck cap).
 
-**Outcome-blind reporting + edge governance (author-ruled
-2026-10-11):**
+**Outcome-blind reporting (author-ruled 2026-10-11; edge rule
+simplified 2026-11-11):**
 
 - The score file reports number + band + interval — **never**
   ship-status framing ("clears," "headroom," "SHIPS at NN"). The
   caller compares the interval to the thresholds; the verdict stays
   a measurement, not a decision. A `90 ±4` contains both ship and
   redo — it reports as an interval, not a clearance.
-- **DECISION-EDGE (SI-4.7):** if the ±4 interval contains the ship
-  floor or the author's bar (currently [84,94]), the edge needs an
-  adjudicating second read. **First check the filed blind win-rate
-  (Pass-0's `BLIND REVEAL: draft won N/4`):** ≥3/4 resolves the edge
-  UP — the caller files `score-second.md` as a receipt
-  (`EDGE-RESOLVED: blind 3/4+ — decisive instrument read, no second
-  scorer`); ≤1/4 resolves DOWN — revise before ship. **2/4, or
-  `BLIND: unanchored`/missing pairs = no tiebreak** — a second
-  independent fresh-eyes scorer run is then **mandatory** before the
-  chapter counts as done — `score-second.md` (a real score, not a
-  receipt); agreement validates, >±5 divergence stamps `DISPUTED` and
-  the author decides. (2026-11-11 — the blind read is a different
-  instrument's decisive answer to the same edge-question; it is
-  instrument-diversity, not context-independence — that's the trade
-  this rule makes, and why a 2/4 can't substitute.)
+- **EDGE note (2026-11-11):** if the ±4 interval contains the ship
+  floor or the author's bar (totals in [84,94]), the score file
+  stamps `EDGE: threshold inside interval — author decides`. No
+  second scorer — a same-instrument re-run shares the instrument's
+  bias; the author (AUTHOR-SCORE, the metric of record) resolves the
+  edge.
 - **First-pass ledger:** every chapter's first post-gate score
   appends a row to `story-bible/scores/first-pass-log.md`
   (`date | ch | text-state | total | weakest-3`) — append-only,
   never rewritten; re-scores append new rows. The shipped archive
   is survivorship; the ledger keeps it honest.
-- **Multi-run rule:** the first canonical post-gate verdict owns
-  `score.md`. Advisory re-runs file as `score-<purpose>.md`, declare
-  "does not overwrite score.md" in the header, and never govern —
-  a divergence >±5 stamps `DISPUTED` on the canonical file instead.
+- **Re-runs:** advisory re-runs file as `score-<purpose>.md`,
+  declare "does not overwrite score.md" in the header, and never
+  govern.
 
 ## The rubric — chapter mode (100 points)
 
@@ -152,7 +142,7 @@ descriptor, never against the adjective alone.**
 |---|---|---|
 | C1 Presence & imagery | /5 | NES narrative presence + TS/SWAS imagery — inhabited scenes + imageable concrete density |
 | C2 Mechanics-as-experience | /5 | rescoped 2026-10-09 — not "is it consistent" (the gate owns that, post-gate it's always 5) but does rule-discovery produce pleasure: discover-first ordering, learning-by-watching |
-| C3 Contract meter | /5 | contract-slot — derived per-novel from `story-bible/contract.md` (locked tags + reader contract + cadence; older novels: meta.md/blurb.md "reader is here for") — LitRPG → countable progress; romance → relationship-progress legibility; mystery → clue economy; instantiation pinned in anchors.md |
+| C3 Contract meter | /5 | contract-slot — derived per-novel from `story-bible/contract.md` (locked tags + reader contract + cadence; older novels: meta.md/blurb.md "reader is here for") — LitRPG → countable progress; romance → relationship-progress legibility; mystery → clue economy |
 | C4 Seed economy | /5 | planted details earn presence — ≥1 same-chapter payment beats all-forward planting |
 
 ### Front D — Prose /15
@@ -177,8 +167,8 @@ every sub-70 dimension in the next brief). **The overlay (SI-4) runs
 after the sum:** core-dim ≤2 caps at competent (core =1 caps at
 weak); any front <55% caps the band one below; a CRITICAL drop-flag
 caps at strong; a below-excellent ceiling verdict caps at strong.
-Totals report `NN/100 ±4`; a total within ±4 of a band edge flags
-SECOND-PASS.
+Totals report `NN/100 ±4`; a total whose interval contains a
+ship/no-ship threshold stamps EDGE (author decides — SI-4.7).
 
 ## Chapter mode — procedure
 
@@ -195,18 +185,7 @@ removal does. Intent documents enter post-verdict only.
    a line. Reason before you score — evidence, then verdict. If every
    front comes back ≥4, you weren't reading — name the soft spot and
    re-derive."*
-2. **Pass 0 — Anchor calibration** (skipped only when
-   `story-bible/scores/anchors.md` doesn't exist yet — the novel's
-   first runs): read `anchors.md` (excerpt pointers ONLY — the pinned
-   gold values live in `anchor-pins.md`, which the scorer NEVER
-   loads) and score each anchor excerpt on the four core dims
-   (A1/A2/B2/D1) + its flagged weak dim. File the anchor scores in
-   the score file's `Anchor run` block. **The caller** (the skill
-   run that spawned it) then diffs anchor-scores vs anchor-pins.md:
-   **per-dim deviation ≥2 on any scored dim, or an anchor's
-   dim-total deviation >3** → stamp `CALIBRATION-DEVIATION` +
-   signed offset onto the filed score.
-3. **Pass 1 — Cold reader pass (the chapter file ALONE):** read
+2. **Pass 1 — Cold reader pass (the chapter file ALONE):** read
    `work/chapters/ch-NNN.txt` top to bottom with NO other context —
    the reader has no plan, no cards, no contract. Mark: attention
    sag/spike lines · drop-moments (where a tired reader closes the
@@ -214,21 +193,13 @@ removal does. Intent documents enter post-verdict only.
    is still reader-cost) · the click-next instinct · the predicted
    top comment. This pass is the only reader simulation the
    instrument owns — protect its blindness.
-4. **Pass 1.5 — Blind sit-test** (CORPUS-flagged novels; the external
-   anchor per SI-10): read `work/chapters/ch-NNN/blind-pairs.md` —
-   3–4 passage pairs, labels stripped. For each pair: which passage
-   pulls harder + one line why, filed per-pair. **Do not read the
-   `<!-- KEY -->` footer** — the test is only honest blind; a verdict
-   that shows label-knowledge is non-conformant and re-runs. Missing
-   file = `BLIND: unanchored` in the score file's Calibration block.
-5. **The context load** (declare literally — judge pass only —
+3. **The context load** (declare literally — judge pass only —
    canonical list `.devin/skills/_shared/load-index.md` §`story-scorer`;
    cards resolve via `story-bible/index/characters.md`):
    ```
    LOADED: work/chapters/ch-NNN.txt (already read cold) ·
      design/scoring-instrument.md (the doctrine — anchors, caps,
-     reader model) · story-bible/scores/anchors.md (Pass 0 excerpt
-     pointers — anchor-pins.md is NEVER loaded) ·
+     reader model) ·
      style.md · the register corpus/_register-card.md where cited ·
      meta.md + blurb.md (reader contract — feeds E2/C3) ·
      contract.md (the shared steering layer — C3's slot, the
@@ -248,15 +219,15 @@ removal does. Intent documents enter post-verdict only.
      an unpublished novel ships with `reader-signal: none` honestly.*
    ```
    It does **not** load before the verdict: `chapter-spec.md`, writer `writer-runlog.md`, the audit TALLY, prior
-   scores — anchoring vectors, proven. Those enter at step 6.
-6. **Pass 2 — Judge pass:** each dim gets its own independent block —
+   scores — anchoring vectors, proven. Those enter at step 5.
+4. **Pass 2 — Judge pass:** each dim gets its own independent block —
    evidence quote → reasoning → score (reason-before-verdict order;
    ComplexEval: joint scoring collapses to one impression). Canonical
    rubric order, always — never shuffled. Then **Pass 3 — caps &
    verdicts:** apply SI-4's overlay (core/front/drop-flag/ambition
    caps), dual-report capped dims, file the SI-6 verdicts (CEILING /
    DROP-RISK / CONTINUE / WATCH-FLAGS / PREDICTED-TOP-COMMENT).
-7. **Calibration tail — now it may read** chapter-spec.md
+5. **Calibration tail — now it may read** chapter-spec.md
    (when present — the declared-vs-delivered surface
    read: which plan rows the draft rendered, which it cut, whether
    the cuts paid) + gate
@@ -290,8 +261,12 @@ removal does. Intent documents enter post-verdict only.
    (e) **author-delta** — when prior score files carry filled
    `AUTHOR-SCORE:` rows, file `author-delta: scorer − author` for the
    scored chapter. The scorer's only real calibration is agreement
-   with the author — anchors it co-parented are a weaker signal.
-8. **Write `work/chapters/ch-NNN/score.md`** (format below).
+   with the author; (f) **probe-vs-score** — when
+   `work/chapters/ch-NNN/reader-probe.md` exists, its continuation
+   ledger vs this file's CONTINUE verdict: two reader-sims on the
+   same question — convergence is signal, divergence files with the
+   why named (absent probe → `probe: none`).
+6. **Write `work/chapters/ch-NNN/score.md`** (format below).
 
 ### Chapter score file
 
@@ -303,12 +278,9 @@ removal does. Intent documents enter post-verdict only.
 record; the /100 above is self-assessment, a tripwire for failures,
 not proof of quality — or `author-deferred: <return-by ch.N>` — an
 unfilled placeholder fails chain-completion (v2.0, 2026-11-11)>
-<DECISION-EDGE flag if the ±4 interval contains a ship/no-ship
-threshold (floor or bar) — the blind win-rate adjudicates it first
-(≥3/4 up · ≤1/4 down); only a 2/4 or unanchored pairs runs the
-mandatory second scorer — see SI-4.7>
-<SECOND-PASS flag if within ±4 of a band edge — advisory>
-<CALIBRATION-DEVIATION flag if Pass 0 anchors offset >±5>
+<EDGE flag if the ±4 interval contains a ship/no-ship threshold
+(floor or bar — totals in [84,94]): `EDGE: threshold inside interval
+— author decides`>
 <This file never frames the verdict against thresholds — no
 "clears the bar," "headroom," "SHIPS at NN." The caller compares;
 the scorer reports the interval.>
@@ -403,24 +375,13 @@ one more sighting = pipeline fix under the two-sighting rule">
 1. …
 2. …
 
-## Blind sit-test (Pass 1.5 — CORPUS novels; per SI-10)
-| Pair | Class | Picked | Why it pulled harder |
-|---|---|---|---|
-| 1 | quiet | A/B | <one line> |
-(<caller appends the reveal line: `BLIND: draft won N/M — <classes lost>`>)
-
 ## Calibration (post-verdict)
 - Plan-fidelity: <deviations from plan/engines + whether they paid — informational, not scored>
 - Gate TALLY overlap: <which weak spots were already dispositioned>
 - New signal: <what the gate never saw>
 - Rank-check: <"better/worse than ch.N−1" — flag if contradicts totals by >±4>
 - Writer self-score vs this score: <divergence, if writer-runlog.md has one>
-- Blind reveal: <win-rate vs corpus; losing classes named — filed by the caller after the verdict, never by the scorer>
-
-## Anchor run (Pass 0 — blind)
-| anchor | A1 | A2 | B2 | D1 | weak-dim (name) | score |
-|--------|----|----|----|----|------------------|-------|
-| high   |    |    |    |    |                  |       |
+- Probe-vs-score: <reader-probe.md's continuation ledger vs CONTINUE — converged | diverged (why) | probe: none>
 ```
 
 ## Phase mode — procedure (the slow pass)
@@ -442,7 +403,7 @@ phase as a reader experiences it, in order.
    5-rate across the phase's chapter scores and report the table in
    the phase file. A dim at ≥90% 5-rate is filed as **insensitive**
    — a detector that never fires — with the suspected cause named
-   (descriptor too soft / anchor drift / untestable dim). This is
+   (descriptor too soft / instrument drift / untestable dim). This is
    the distribution-monitoring instrument SI-8 prescribes.
 5. **Write `story-bible/scores/phase-NN.md`** + append the phase row
    to `story-bible/scores/INDEX.md` (create on first use).
@@ -541,8 +502,7 @@ with them:
 ## Rules
 
 - **Fresh-eyes subagent or it didn't happen.** Never the writer, never
-  the gate-runner, never shared context — and never the same model
-  lineage as the writer where avoidable (self-preference captures
+  the gate-runner, never shared context (self-preference captures
   ~0% of achievable judgment quality).
 - **Cold context is absolute.** chapter-spec.md, writer-runlog.md, the
   gate TALLY, and prior scores are proven anchoring vectors (d≈0.71)

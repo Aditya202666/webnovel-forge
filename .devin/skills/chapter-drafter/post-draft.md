@@ -90,7 +90,10 @@ measured, not hypothetical). <80 → revise before delivery.
 ## Sync stamp (unchanged)
 
 `ch-NNN/writer-runlog.md`'s `## notes` carries the SYNC STAMP — one
-line per tracker (updated / unchanged-why) covering the sync-set.
+line per tracker (updated / unchanged-why) covering the sync-set —
+each stamped row carrying a `verbatim mark` from the target, written
+LAST after the writes land (a stamp quoting nothing on disk is an
+overclaim; SYNC_GATE verifies marks).
 Plus `loop-ledger final state` — the live loops the NEXT chapter's
 `LOOP-SEED` inherits.
 

@@ -139,7 +139,7 @@ printf 'CHAIN_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
 out=$(gate_ch3); rc=$?
 { [ $rc -ne 0 ] && echo "$out" | grep -q 'sidecar dir'; } && ok "missing prev-chapter sidecar dir FAILs" || bad "chain gate passed with no prev artifacts"
 mkdir -p "$nov/work/chapters/ch-002/audit"
-printf '# score\n**BLIND: unanchored**\n' > "$nov/work/chapters/ch-002/score.md"; touch "$nov/work/chapters/ch-002/audit/TALLY.md"
+printf '# score\n**TOTAL: 90/100 ±4**\n**AUTHOR-SCORE:** 9\n' > "$nov/work/chapters/ch-002/score.md"; touch "$nov/work/chapters/ch-002/audit/TALLY.md"
 out=$(gate_ch3); rc=$?
 [ $rc -eq 0 ] && ok "chain gate passes with score+audit" || { bad "chain gate still FAILs with artifacts"; echo "$out" | tail -6 | sed 's/^/       /'; }
 
@@ -264,7 +264,7 @@ out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/chapter-spec.md" 
 { echo "$out" | grep -q 'risk-register'; } \
   && ok "plan-check catches missing risk-register" \
   || { bad "missing risk-register passed"; echo "$out" | sed 's/^/       /'; }
-printf '# plan\n**PRE-LOAD:** contract.md state-board.md direction-ledger.md pending-ledger.md established-facts.md lookahead.md calendar.md timeline.md director-brief.md narration-names.md chapter-spec.md canon-pins.md checker-config.md style.md chapter-shapes.md audit.md score.md relationship-map.md progression-log.md reveal-plan.md chapter-pipeline.md character-arcs.md habits-and-tells.md pov-map.md emotional-map.md foreshadowing.md b-plots.md callbacks.md org-board.md glossary.md ledger.md materials-ledger.md chapter-summaries\n## Risk register\n- rows\npending-#61 paid.\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
+printf '# plan\n**PRE-LOAD:** contract.md state-board.md direction-ledger.md pending-ledger.md established-facts.md lookahead.md calendar.md timeline.md director-brief.md narration-names.md chapter-spec.md canon-pins.md checker-config.md style.md chapter-shapes.md audit.md score.md relationship-map.md progression-log.md reveal-plan.md chapter-pipeline.md character-arcs.md habits-and-tells.md pov-map.md emotional-map.md foreshadowing.md b-plots.md callbacks.md org-board.md glossary.md ledger.md materials-ledger.md chapter-summaries\nCQUESTION: will he keep the room?\nPULL-CURVE: temp ladder\nLOOP-SEED: the niche\nOPENING-PULL: the door\nEXIT-STATE: contest open\nREADER-ENTRY: knows the wake\nK-MODE: dramatic irony\n## Pull manifest\n| pull | due-by | price | mode |\n| loop | ch.1 | memory | K |\n## Risk register\n- rows\npending-#61 paid.\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
 out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/chapter-spec.md" 2>&1); rc=$?
 { [ $rc -eq 0 ] && echo "$out" | grep -q 'PLAN-CHECK: clean'; } \
   && ok "plan-check passes a complete plan" \
@@ -774,6 +774,31 @@ bash "$here/../novel-git-init.sh" "$NG" >/dev/null 2>&1
 [ -d "$NG/.git" ] && ok "novel-git-init creates repo" || bad "novel-git-init: no .git"
 ngout=$(bash "$here/../novel-git-init.sh" "$NG" 2>&1)
 echo "$ngout" | grep -q 'already a repo' && ok "novel-git-init idempotent" || bad "novel-git-init re-run: $ngout"
+
+# 33. splice-corruption family + dup-ngram (2026-11-11 — ch-001's escape set:
+#     `,and` glue + space-before-punct FAIL hard; adjacent 1-4-gram repeats and
+#     comma'd repeats advise; legal stutters + "had had" stay clean)
+SP="$tmp/sp"
+mkdir -p "$SP/work/tools" "$SP/work/chapters/ch-001" "$SP/story-bible"
+printf -- '- **Template:** none\n' > "$SP/story-bible/meta.md"
+cat > "$SP/work/tools/checks.conf" <<'EOF'
+CORRUPTION_FAMILY=1
+DUP_WORD_AUDIT=1
+WORD_HARD_FLOOR=5
+WORD_FLOOR=5
+ABSTRACTION_BAN=0
+EOF
+printf 'something like relief, something like relief, unaccountably.\nThe word came out The word came out thin. He waited ,and turned.\n' > "$SP/work/chapters/ch-001.txt"
+outs=$(FORGE_TOOLS_DIR="$SP/work/tools" bash "$GATE" "$SP/work/chapters/ch-001.txt" 2>&1); rcs=$?
+{ [ $rcs -ne 0 ] && echo "$outs" | grep -q 'glued-punctuation splice' \
+               && echo "$outs" | grep -q 'space-before-punctuation' \
+               && echo "$outs" | grep -q 'dup-ngram'; } \
+  && ok "splice family + dup-ngram catch the escape classes" \
+  || { bad "splice family missed its classes: rc=$rcs"; echo "$outs" | tail -8 | sed 's/^/       /'; }
+printf '"Yes, yes!" she said. "Right, right!" He had had enough.\n' > "$SP/work/chapters/ch-001.txt"
+outs=$(FORGE_TOOLS_DIR="$SP/work/tools" bash "$GATE" "$SP/work/chapters/ch-001.txt" 2>&1)
+echo "$outs" | grep -q 'dup-ngram' \
+  && bad "comma'd stutters / 'had had' false-flagged" || ok "legal stutters + 'had had' stay clean"
 
 echo "---- $pass passed, $failn failed"
 [ $failn -eq 0 ]
