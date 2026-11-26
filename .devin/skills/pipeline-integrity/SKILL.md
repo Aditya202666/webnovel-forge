@@ -160,15 +160,14 @@ The contract chain is now a measured artifact, not a posture:
   tag, a promise-row, the cadence) — a PAYS citing a row the
   contract doesn't carry is a phantom promise.
 - **Delivered vs declared:** read the chapter for the declared rows —
-  a row declared but undelivered on-page is drift the scorer's
-  contract table should also see (cross-filed with `score.md`'s
-  Contract delivery section when it exists).
+  a row declared but undelivered on-page is drift = a finding.
 - **PACE declared vs delivered (author-ruled 2026-10-10):** `chapter-spec.md`
   carries `**PACE:**` (target dial vs the contract's band); the
-  writer's `PRE-LOAD:` re-declares it; the score file's `PACE: N/10`
-  verdict is the delivered read. Missing declaration in either =
-  chain bypassed. A declared-in-band plan scoring over-band (≥
-  band+2) = plan-execution divergence — the director reads whether
+  writer's `PRE-LOAD:` re-declares it. Missing declaration in either =
+  chain bypassed. Nothing measures the dial numerically post-hoc —
+  the delivered read is the prose-window's evidence (dead bands,
+  sameness): a declared-in-band plan whose window shows dead-band
+  drift = plan-execution divergence — the director reads whether
   the plan's levers failed or the writer's texture-share overran.
 
 ### H5 — register-diff.md (where armed)
@@ -215,10 +214,10 @@ to the owning forge or the director's creation audit. (Cards locked
 before 2026-10-09 predate the line — flag them once, run the battery,
 record the verdict.)
 
-### H9 — Reader-satisfaction block
-`writer-runlog.md` carries the `READER SATISFACTION` /100 block with per-
-dimension evidence cites — a missing block or bare numbers = the
-mandatory self-score was skipped.
+### H9 — Grades ledger
+`story-bible/grades.md` exists (the author-issued grade ledger — append-
+only, engine never writes grades). **It always may be empty — a missing
+grade is never a finding**; only a missing FILE is a finding.
 
 ### H10 — Director-artifact honesty (added 2026-10-11)
 The director's artifacts sit ABOVE the gate's fan-out — nothing in the
@@ -232,8 +231,8 @@ chapter loop re-derives them by default, so this hunt does it:
   pick two prose claims with `ch:line` cites and confirm the cited
   line supports the claim, not just contains the words.
 - **director-brief.md** — beyond BRIEF_GATE staleness: **re-derive
-  every provenance claim** — "two scorers converged on 89" → the
-  score files exist and say that; "N findings dispositioned" →
+  every provenance claim** — "last author grade: B (ch.6)" →
+  grades.md carries the row; "N findings dispositioned" →
   audit.md's count; "cast-clock: Osric courier-drifting" → the
   tracker row exists. A brief asserting state it can't point to is a
   prescription built on sand.
@@ -244,14 +243,9 @@ chapter loop re-derives them by default, so this hunt does it:
   (MISSING→❌ · THIN→🟡 · SUFFICIENT→✅). Re-derive by diffing the
   brief's entity list against the tracker — an unrowed demand is a
   commitment with no deadline and no sweep: a filing fault.
-- **score.md** — beyond the cite layer: the /100 arithmetic sums, the
-  weakest-3/LOSS-ITEMIZATION name real surfaces, the floor logic
-  (<88 → redo, 88–89 → learning-protocol) was applied to what
-  happened next. A score file whose verdict doesn't match its own
-  numbers is a finding.
-- **director-notes.md** — spot-check its "what raised scores" claims
-  against the score files it cites; a lesson recorded from a chapter
-  that didn't score the way it says is corrupted playbook data.
+- **director-notes.md** — spot-check its "what moved the read" claims
+  against the window verdicts / grade rows it cites; a lesson recorded
+  from a chapter whose evidence doesn't match is corrupted playbook data.
 - **Skipped-window check** — a chapter shipped while the window was
   missing/stale (the rule says it blocks planner AND director): the
   block must show in the chain, or the bypass is itself a finding.

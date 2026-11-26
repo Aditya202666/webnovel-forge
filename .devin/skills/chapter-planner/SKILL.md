@@ -418,7 +418,7 @@ order:
      CHANGED).
    - `[P]` = a priced event — the beat's result re-prices (a spend,
      a growth, a decision executed, a verdict rendered, a cost
-     landed — same definition the scorer counts in SI-6).
+     landed).
    - `[T]` = texture — interiority, description, rest, procession,
      talk that doesn't re-price. **Every `[T]` names its live pull** —
      and since the Pull Pass (2026-11-11), that pull is a **named
@@ -464,7 +464,7 @@ order:
    enumeration-frame, panel-read, mutter-loop). A third same-class
    beat must change what the beat *carries* — a face, a body-cost, a
    returned word — or fold into a neighbor. ~250 words of same-class
-   beats is the flat band the scorer keeps filing (ch-1's scan-middle,
+   beats is the recurring flat band (ch-1's scan-middle,
    ch-2's frame-enumeration); fix it in the chain, at plan price.
 
 **Relational planning:** every talk/react beat between named characters
@@ -859,7 +859,7 @@ After the spine + pull pass + bundles are derived:
      declared P-count ÷ target words × 1000 must land inside the
      target dial's density band (pacing-and-tempo.md §pace-budget),
      and the T-run between P-events must not exceed ~1.5 beats
-     (≈400w — the scorer's dead-band). **Plus (same date, research-
+     (≈400w — the dead-band cap). **Plus (same date, research-
      grounded):** the **delta rule** — ≥1 `[P+]` irreversible
      exists and is named; **the pull audit** — every `[T]` beat
      names its live pull — a **loop-ledger row it carries, or a
@@ -870,7 +870,7 @@ After the spine + pull pass + bundles are derived:
      the declared profile visits ≥3 NT/ST settings. A chain that
      can't produce its declared dial = plan-gap: add event-supply,
      lower the declared dial, or split — fix it in the chain, at
-     plan price, not in the scorer's report.
+     plan price, not after the chapter ships.
    - **Engine completeness (added 2026-10-08):** every scene-unit's
      engine card is honestly filled — measurable want, ≥2 named
      friction-axes (load-bearing scenes), a raise before the turn, a

@@ -6,8 +6,8 @@ webnovel serial, warm-baseline
 
 **Provenance:** The shipped `everyone-cultivates-blind-i-have-a-system`
 configuration as it stood at ch-007 — style.md + checker-config.md +
-checks.conf + tics.conf + meta.md, proven under 7 gated chapters
-(ch-007: 93/100). Rebuilt 2026-10-11 with a *thorough* register card —
+checks.conf + tics.conf + meta.md, proven under 7 gated chapters.
+Rebuilt 2026-10-11 with a *thorough* register card —
 the first version of this template carried the config but a thin card.
 
 **What it carries:**
@@ -32,7 +32,7 @@ the first version of this template carried the config but a thin card.
   or re-derive for a new book.
 - **Known trap this pack documents:** register drift to aphorism-
   compression + metonymy-organ narration ("the lanes priced it").
-  ch-007's score.md D2 block is the evidence.
+  ch-007's register-drift findings are the evidence.
 
 **Use (adopt-by-name, 2026-10-11 model):**
 1. Set `**Template:** kingdom-building-rop` in the novel's `story-bible/meta.md`.

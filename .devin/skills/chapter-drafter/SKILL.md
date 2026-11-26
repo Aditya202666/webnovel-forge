@@ -72,7 +72,7 @@ Canonical list: `.devin/skills/_shared/load-index.md` §`chapter-drafter`
 - **The last chapter's `reader-probe.md` + pull findings** — the
   engagement repeat-offender watch: which probe-classes fired last
   chapter (empty ledgers, unpriced stakes, postcard scenes) get named
-  counters in `REPEAT-OFFENDERS:` alongside the audit/score rows.
+  counters in `REPEAT-OFFENDERS:` alongside the audit/window rows.
 - **The spec's pull manifest + `## Withhold`** — the declared pull-plan
   the draft renders; a spec without one doesn't block — the drafter
   builds the loop-ledger from scratch at Step 0.9 and says so.
@@ -310,7 +310,8 @@ sandbagged.
 
 **Posture (unchanged law):** the probe verifies preconditions — open
 loops, quotable prices, awaited continuations — never grades quality.
-The metric of record stays AUTHOR-SCORE downstream; the probe is the
+The metric of record stays the author's own grade downstream
+(AUTHOR-GRADE — optional forever, never asked for); the probe is the
 draft-price tripwire that makes the gate boring, not the mechanism that
 creates pull. Pull was created at Steps 0.9–4 or it wasn't.
 

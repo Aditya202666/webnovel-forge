@@ -89,12 +89,13 @@ Standing prompt contract (state all of it):
   **closed-set (hedge-pins — `optional`/`if any`/`may cut`/`if
   rendered`/`as needed` are banned; every element is in, out, or
   deferred-with-reason — a maybe can't be membership-diffed)**,
-  **design-cost (added 2026-10-11 — the scorer's hunt run at plan
+  **design-cost (added 2026-10-11 — the felt-cost hunt run at plan
   price): name the plan's top-2 most conservative elected
   constraints — the at-range frame, the withheld decision, the
-  texture-only slot — and price each in scorer-dims: which dimension
-  loses points if this choice is wrong, and how many? A constraint
-  that could cost ≥2 dims needs a written reason, not a vibe
+  texture-only slot — and price each against the reader-side
+  fronts: which front (pull · pace · bond · want-visibility) pays
+  if this choice is wrong, and how hard? A constraint
+  that could cost ≥2 fronts needs a written reason, not a vibe
   (learned from ch-004: a 4-round gate-clean plan scored 82 —
   ~10 of 18 lost points itemized as plan-level structural debt no
   hunt asked about))**,

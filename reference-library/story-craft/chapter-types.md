@@ -60,8 +60,8 @@ structure for the quiet types.
 
 ## The best/worst rubric (how the director scores directions)
 
-Score each candidate direction on five axes; the brief's BEST is the
-highest scorer, the WORST is the direction that violates the most
+Rate each candidate direction on five axes; the brief's BEST is the
+highest-rated, the WORST is the direction that violates the most
 high-pressure row:
 
 1. **Pressure satisfaction** — does it pay or progress a deadline-

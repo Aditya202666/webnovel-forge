@@ -130,8 +130,7 @@ marks). Canonical text: `.devin/skills/chapter-drafter/writer-contract.md` (Step
 | **Special modules** | Where a scene type fired (death/flashback/reveal/opening/bridge/system) its module conventions were followed |
 | **Step 4.5 re-reads** | writer-runlog.md carries `Self-revision: 4 re-reads` (R1/R2/R4/R6 — numbering kept from the six-pass layout) |
 | **Step 4.7 earned-page** | The audit ran; violations fixed or dispositioned |
-| **Step 5 self-audit** | The check-output block exists — the writer-verifiable rows all verdicted (engines/canon/plan/clock/surface/emotion/kicker/score) |
-| **Satisfaction score** | `READER SATISFACTION — ch.NN: XX/100` block sits in writer-runlog.md with per-dimension evidence cites |
+| **Step 5 self-audit** | The check-output block exists — the writer-verifiable rows all verdicted (engines/canon/plan/clock/surface/emotion/kicker) |
 | **Sync stamp** | One line per tracker in writer-runlog.md; `unchanged (why)` rows plausible (pipeline-integrity re-derives them) |
 | **Manifest** | Every artifact on the writer's Chapter Output list exists in `work/chapters/ch-NNN/` |
 
@@ -325,7 +324,7 @@ line per gate, machine-auditable:
 checks: revision=3r | reader-xp=PASS | dialogue=PASS | nitpick=Xf/Yfl |
 hard-gates=PASS | consistency=PASS | scene-clock=PASS | resources=PASS |
 emotion=PASS | story-health=<verdict | n/a — no trigger> |
-bible-audit=<filed | n/a — phase open> | satisfaction=NN/100
+bible-audit=<filed | n/a — phase open>
 ```
 No line = the check didn't run; a missing line blocks delivery.
 Boundary-gated checks (story-health, bible-audit, refiner) carry their

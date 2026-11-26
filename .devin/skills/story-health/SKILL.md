@@ -69,7 +69,7 @@ Read `story-bible/emotional-map.md` and `story-bible/chapter-summaries/`:
 - **Tension curve** — is tension rising and falling appropriately? Or is it flat/exhausting?
 - **Rest points** — are there enough breathing room chapters? (default: no more than 3 consecutive high-tension chapters — the novel's contract/pace band re-pins)
 - **Hook density** — does every chapter end with a hook per the novel's ending rules? (a register that ends flat intentionally is exempt) Are there chapters that end flat against the pinned rule?
-- **Pacing variety** — do chapters vary in speed? (not all fast, not all slow) — read the pace dial: pull `PACE: N/10` from the last ~5 score files vs the novel's contract band — consecutive ≥band+1s or any ≥band+2 = drifted out of band
+- **Pacing variety** — do chapters vary in speed? (not all fast, not all slow) — read the pace dial: pull the declared `**PACE:**` dial from the last ~5 chapter-specs + the prose-window's dead-band/sameness rows vs the novel's contract band — consecutive ≥band+1s or any ≥band+2 = drifted out of band
 - **Arc pacing** — is the current arc moving at the right speed? (not dragging, not rushing)
 
 **Red flags:**
@@ -241,7 +241,7 @@ delivered in chat.
 
 ## Overall Health: [Excellent / Good / Fair / Poor / Critical]
 
-## Pacing: [score]/10
+## Pacing: [verdict — Excellent / Good / Fair / Poor / Critical]
 - Tension curve: [assessment]
 - Rest points: [assessment]
 - Hook density: [assessment]
@@ -250,7 +250,7 @@ delivered in chat.
 - Issues: [list]
 - Recommendations: [list]
 
-## Characters: [score]/10
+## Characters: [verdict — Excellent / Good / Fair / Poor / Critical]
 - Screen time: [assessment]
 - Development: [assessment]
 - Consistency: [assessment]
@@ -258,7 +258,7 @@ delivered in chat.
 - Issues: [list]
 - Recommendations: [list]
 
-## Threads: [score]/10
+## Threads: [verdict — Excellent / Good / Fair / Poor / Critical]
 - Open threads: [N] — [healthy / too many]
 - Overdue threads: [N] — [healthy / concerning]
 - Forgotten threads: [N] — [healthy / concerning]
@@ -266,7 +266,7 @@ delivered in chat.
 - Issues: [list]
 - Recommendations: [list]
 
-## Reader Engagement: [score]/10
+## Reader Engagement: [verdict — Excellent / Good / Fair / Poor / Critical]
 - Emotional variety: [assessment]
 - Memorable moments: [assessment]
 - Cliffhanger strength: [assessment]
@@ -274,7 +274,7 @@ delivered in chat.
 - Issues: [list]
 - Recommendations: [list]
 
-## Structure: [score]/10
+## Structure: [verdict — Excellent / Good / Fair / Poor / Critical]
 - Arc structure: [assessment]
 - Arc transitions: [assessment]
 - Timeline: [assessment]
@@ -283,7 +283,7 @@ delivered in chat.
 - Issues: [list]
 - Recommendations: [list]
 
-## Theme: [score]/10
+## Theme: [verdict — Excellent / Good / Fair / Poor / Critical]
 - Theme presence: [assessment]
 - Theme consistency: [assessment]
 - Theme evolution: [assessment]

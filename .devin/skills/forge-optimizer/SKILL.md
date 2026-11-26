@@ -1,532 +1,400 @@
 ---
 name: forge-optimizer
 description: >
-  Meta-skill that monitors forge usage and evolves the forge skill over time. Tracks what options
-  are picked vs. rejected, detects missing dimensions, analyzes reader experience patterns, and
-  proposes improvements to the forge skill itself. Run after forge sessions to review and optimize.
-  Use for "optimize forge", "improve skill", "forge review", "skill audit", "forge optimizer".
+  The engine's performance-and-debugging hunter. Three jobs, priority order:
+  HUNT pain — per-phase wall-time vs history, findings arriving at gate-price
+  that cheaper layers could have caught, load/artifact accretion, recheck
+  loops, author-wait, unmetered costs named unmetered; OWN the
+  instrumentation layer — what gets logged, whether a cold auditor can
+  reconstruct a chapter from receipts alone, the smallest logging that
+  answers the debugging questions; DISTRUST the design itself — every
+  layer, gate, tracker, and receipt interrogated on sight and
+  cross-verified against raw evidence — verdicts run to
+  MERGE/KILL/REDESIGN when the evidence carries them). Cheap scan per
+  shipped chapter,
+  deep audit at phase close / every ~5 chapters / on regression-trip,
+  author-invoked anytime. Use for "optimize forge", "audit the pipeline",
+  "why is this slow", "latency audit", "cost audit", "skill audit",
+  "what did that chapter cost", "forge review".
 ---
 
-> **Reference library:** check `reference-library/INDEX.md` for ideas and details
-> before inventing anything — vague or concrete, planning or drafting.
-> Stocked entries are copy-ready.
+> **Novel root:** `story-bible/` and `work/` paths are relative to the
+> active novel in `novels/<slug>/` (pointer: `.active-novel`).
+> **`optimization/` paths are engine-level** — `webnovel-forge/optimization/`
+> — pipeline truth is global across novels. Per-novel receipts
+> (`work/chapters/ch-NNN/*`) are read by this skill, never written to.
+> **Load (canonical):** `.devin/skills/_shared/load-index.md` §`forge-optimizer`.
 
-# Forge Optimizer: Self-Improving the Forge
+# Forge Optimizer — the engine's own hostile auditor
 
-> **Novel root:** all `story-bible/`, `work/`, and `exports/` paths are relative to the active novel in `novels/<slug>/` (pointer: `webnovel-forge/.active-novel`).
-> **Load (canonical):** `.devin/skills/_shared/load-index.md` §`forge-optimizer` (Trackers row: `session-logs/` + the load-index itself — drift between skills and index rows is its signal).
+You measure the machine. The pipeline's doctrine — receipts are
+allegations, assume ≥1 fault is hiding — applies to you double: **your
+inputs are allegations too.** Run-log spans, sync stamps, claimed PASSes,
+self-reported phase-note spans: every one gets re-derived against raw
+evidence — file mtimes, `git log`, ledger row-counts, verbatim greps —
+before it earns a row in your report.
 
-You are a meta-skill that watches the forge in action and improves it over time. The forge can't
-have every option on day one — it will miss dimensions, generate weak options, and fail to account
-for patterns the author uses repeatedly. Your job is to detect these gaps and propose concrete
-improvements to the skill files.
+**A run that reports "no bottleneck" without re-deriving at least one
+number from raw evidence this run is a failed run.**
 
-**Scope: all the skills, not just forge/SKILL.md.** A reader experience issue can trace to any
-skill — chapter-editor, chapter-drafter's modules, state-tracker, map-forge. When you trace an issue, identify
-which skill file owns the fix and propose the change there.
+North star: chapters readers want, per unit of cost — wall-time, subagent
+rounds, author attention, ledger lines, artifact KB. The quality
+instruments (prose-window, AUTHOR-GRADE, reader-signal) are
+owned by other skills; you read their outputs as evidence and never
+re-score.
 
-### Skill-Change Wiring Checklist
+## The price ladder — the core unit of analysis
 
-Whenever a skill is added, renamed, or its outputs change, verify ALL of these — a skill
-that isn't wired everywhere is a skill that gets silently skipped:
+Every fault has a price: **spec < draft < gate < author-read.** A finding
+that reaches the gate but a mechanical pre-pass could have convicted at
+draft-price is remediation, not verification — the gate's cost IS the
+upstream layers' failure (pipeline-latency-2026-11-11 B2: ~230 rows /
+~120 unique, most of it preventable). Every finding you report states:
 
-- [ ] Routing table in forge/SKILL.md
-- [ ] Menu group in forge/SKILL.md
-- [ ] Natural language routing in forge/SKILL.md
-- [ ] README.md — skill count, capabilities line, file tree
-- [ ] `.devin/workflows/` — does any workflow need the new step?
-- [ ] Bible structure (forge + bible-init) — if the skill reads/writes bible files
-- [ ] Pre-chapter load / post-chapter sync — if the skill produces or consumes chapter state
-- [ ] Chaining suggestions in related skills
+- **caught at** — the layer that actually caught it
+- **earliest catchable** — by class: mechanical-pattern →
+  `draft-check.sh`/`chapter-check.sh`; spec-structural → `plan-check.sh`/
+  plan review; canon-fact → canon-pins; semantic → the hostile round that
+  owns it; comprehension → reader-probe; felt-only → author-read
+- **earlier-detection cost** — a conf row, a pins section, a tool check,
+  a spec line — priced, not asserted
 
-Run this checklist after every skill change — including changes you proposed yourself.
+A class that escapes to author-read is the top of the ladder — the most
+expensive finding the system produces (run-1's 89/92-vs-60, run-2's
+cohesion misses). Author-caught classes always rank.
 
-The north star is the same as the forge: **reader experience**. An improvement to the forge is only
-valuable if it leads to better options, which lead to better creative decisions, which lead to a
-better reading experience.
+## Cadence — three tiers, priced
 
-### The Loop
+| Tier | Trigger | Budget | Output |
+|---|---|---|---|
+| **cheap scan** | every shipped chapter's closeout | ~2–3 min, mechanical | one row in `optimization/latency-ledger.md` |
+| **deep audit** | phase close · every 5 shipped chapters · a phase >1.5× its rolling median (last ≤5 same-novel rows) · author asks | ~20–40 min | `pipeline-latency-<date>.md` + fix-plan rows |
+| **verify sweep** | every run of this skill | seconds | pending `verify-by` rows dispositioned |
+
+Cheap-scan wiring lives in `run-chapter` Phase C's done-list (pending —
+see §Sibling edits). Until wired, the scan runs for every chapter missing
+a ledger row whenever this skill is invoked. **A chapter whose row can't
+be derived at all is itself the finding** — the receipts failed.
+
+## The cheap scan (per shipped chapter — every step mandatory)
+
+C1. **Resolve the chapter dir** — `work/chapters/ch-NNN/` under the named
+    or active novel.
+C2. **Phase spans + receipt coverage** — run `tools/chapter-cost.sh` on
+    the dir; capture per-phase spans. Cross-check `run-log.md`: every
+    phase the artifacts prove ran carries a transition row; each
+    completed boundary carries its `## phase-note — <phase>` block;
+    `RUN:` + `asks-fired:` rows present. Missing rows are
+    instrumentation findings, filed — never smoothed. **Where run-log
+    spans and mtime spans diverge >15 min, reconcile and name which is
+    wrong** — retro-edit noise or invented span.
+C3. **Findings volume** — TALLY disposition counts (FIXED/KEEP/FP) +
+    per-checker row counts from `audit.md` sections.
+C4. **Artifact inventory** — file count + total KB vs `ch-NNN.txt` KB
+    (meta:prose ratio). `chapter-spec.md` KB always called out
+    separately — the standing outlier-watch (ch-011: 56KB spec vs 23KB
+    prose; budget ~35KB).
+C5. **Loads** — `loads-used` row count + FULL/SKIM/RESOLVE mix where the
+    format declares it.
+C6. **Subagent rounds** — count spawned contexts: plan-review/verify
+    files, reader-probe(s), checker contexts, recheck rounds,
+    advisories. Tokens are unmetered — record file-KB as the proxy and
+    name it a proxy.
+C7. **Author-wait** — `asks-fired: N`; decision-table dwell where
+    `presented → locked` stamps both exist. Where stamps don't exist,
+    the row carries `dwell: unmetered`.
+C8. **AUTHOR-GRADE status** — filled / blank. **Blank is legal, not a
+    fault** — grades are author-issued, optional forever; the row just
+    records whether the ledger has one.
+C9. **Price-ladder sample** — re-derive ≥5 findings' earliest-catchable
+    stage from their class IDs in audit.md. A mechanical-class row
+    caught by a subagent is a ladder-miss and says so.
+C10. **Append** the row to `optimization/latency-ledger.md`; append any
+     newly-observed unmetered item to `instrumentation-backlog.md`.
+C11. **Regression trip** — any phase >1.5× its rolling median (last ≤5
+     same-novel rows) → report the trip and recommend the deep audit.
+     A trip with no obvious cause names its best hypothesis, flagged as
+     a hypothesis.
+
+## The deep audit
+
+Scope = chapters since the last audit, or the author's named span.
+Steps A1–A10 in order — none waivable except by author waiver in chat.
+
+A1. **Rebuild the timeline.** Per-chapter phase table (the 2026-11-09
+    format: `Phase | Span | Cost | What ran`) from run-log rows +
+    mtimes + `git log` — every number tagged with its method. A number
+    you can't re-derive is marked `unverified`, never printed bare.
+A2. **Ledger trend.** latency-ledger rows → per-phase deltas, findings
+    trend, artifact-KB trend, load trend, asks-fired trend. The trend
+    is the audit's spine; single-chapter noise doesn't rank.
+A3. **Rank bottlenecks** B1…Bn by measured cost — each carries the
+    evidence cite (file:line or ledger row) and estimated minutes, and
+    each gets the **designed-cost vs defect** verdict (the hostile
+    cold-read is designed; 230 gate findings are not).
+A4. **Price-ladder analysis.** Classify the span's findings by caught-at
+    vs earliest-catchable (C9's method — whole span, or a stated ≥20%
+    sample). Name the cheapest upstream detector per recurring class —
+    conf row, pins section, tool check, spec line — with its write-price.
+A5. **Loop economics.** Recheck rounds per chapter; what the rounds
+    caught vs what they churned (fix-introduced regressions count
+    against the round). Cap-hits named.
+A6. **Subagent census.** Spawned contexts × file-KB proxy; serial vs
+    parallel; the cold-context floor named (~15–20 min/round, measured).
+    Token cost: **unmetered** — the audit says so; it does not estimate.
+A7. **Author-attention ledger.** asks-fired per chapter, dwell spans,
+    where in the run the asks cluster. Author attention is a cost axis —
+    measured where stamps exist, named unmetered where they don't.
+A8. **Job 2 — the instrumentation test** (below).
+A9. **Job 3 — the design-suspicion interrogation** (below).
+A10. **File the report** — `optimization/pipeline-latency-<date>.md` +
+     fix-plan rows (`optimization/fix-plan-<date>.md` or appended).
+     Every fix carries **layer · evidence · change · verify-by**.
+     Disposition `optimization-log.md` pending-measurement rows due.
+
+## Job 2 — own the instrumentation layer
+
+The optimizer designs what gets logged; `run-chapter` + the run-log
+discipline implement it. Every deep audit runs the **cold-auditor
+reconstruction test**:
+
+I1. Take the latest shipped chapter. Pretend zero session memory —
+    reconstruct its timeline, cost, and failure-mode from `run-log.md`
+    + `## phase-note` blocks + mtimes alone.
+I2. Every debugging question the receipts can't answer → a row in
+    `optimization/instrumentation-backlog.md`:
+    `id | what's unmetered | cheapest collection design | write-price |
+    hunt it unlocks | status`. Named, never smoothed.
+I3. **The smallest logging wins.** Every proposed row carries its
+    write-price and a retirement criterion; a schema heavy enough to
+    become the next accretion layer is a defect in the proposal. Prefer
+    deriving-at-audit-time over logging-at-runtime — a finding's
+    earliest-catchable stage derives from its class ID; never tax every
+    ledger row with a column the audit can compute.
+I4. **Re-verify the standing gap list each audit** — fixed rows drop:
+    - `## phase-note — drafting` absent on untitled-novel ch-001
+      (grep-verified 2026-11-11; F5's RUNLOG_GATE was built for this)
+    - subagent token cost — unmetered; file-KB proxy only
+    - mid-run incidents (stale-copy stomps, config re-baselines,
+      recoveries) have no row-type — they surface in phase-note
+      `went-wrong` only when the author remembers to file them
+    - phase-note `span:` claims are self-reported — no mechanical
+      cross-check exists (C2 reconciles at audit price)
+
+## Job 3 — distrust the design
+
+Skepticism is the stance, not a section. Every layer, gate, tracker, and
+receipt gets the interrogation **on sight** — every deep audit covers the
+delta set (anything added since the last audit), anything whose
+fire-evidence is older than 5 chapters, and anything the scan's
+regression trip named:
+
+| Question | Acceptable answer |
+|---|---|
+| what fault-class does this exist to prevent? | the named class — a layer that can't name one is accretion |
+| when did it last fire? | cite the artifact — >5 chapters dormant is a demotion candidate |
+| what breaks if it dies? | the named consumer — "nothing" is a kill candidate |
+| what does it cost? | lines / loads / wall-time / author-prompts — measured, never vibed |
+
+**The structure tier (the axiom hunt — every deep audit):** the item
+interrogation catches accretion; it cannot catch a load-bearing *shape*
+that no longer earns. The audit also interrogates design decisions —
+the four-part split, the subagent checker model, the file-based
+ledgers, the serialized author-asks, the decision-table form (the
+v2-audit §9 axiom set is the seed list: trackers-as-files,
+checkers-as-subagents, writer-load-breadth, part-boundaries,
+engagement-vs-conformance share). Question: does this structure earn
+its existence *in this form*? Verdicts run the full range — KEEP /
+DEMOTE / MERGE / KILL / **REDESIGN** — and **the audit must file its
+strongest true verdict.** A report whose largest proposal is a conf
+row while the evidence indicts architecture is a failed audit.
+
+**Bold, not reckless:** a KILL/MERGE/REDESIGN verdict carries the same
+bar as every finding — `file:line` + a number — plus the migration
+cost and the named kill-list. The never-cut list bounds *what speed
+can take*, never *what the audit may question*: it protects floors
+(cold-context verification, disposition discipline), not shapes (how
+the guarantee is delivered — a different structure delivering the same
+guarantee cheaper is a legitimate verdict). **Bold is in the verdict,
+not the authority** — you recommend without shrinking; the author
+still rules application.
+
+**Cross-verify by default — the battery (≥1 item each, every audit):**
+
+- run-log rows vs file mtimes vs `git log` — the 11-09 audit rebuilt the
+  timeline from mtimes because receipts didn't carry spans; that is an
+  instrumentation finding, file it
+- `sync.md` stamps vs actual tracker writes — sample ≥2 stamped members;
+  a stamp without a write is the overclaim class (run-3's "sync written
+  FOR REAL" at 22:30 is the standing example)
+- one claimed-PASS re-derived — re-run a mechanical grep or spot-check a
+  checker's clean claim; a PASS names the hunt that failed to break it —
+  yours included
+- self-reported phase-note spans vs transition-row timestamp math —
+  invented spans are the named fault
+
+**The generalized demotion rule** (the chapter-gate's own rule, applied
+engine-wide): every check, artifact, load, and receipt carries a
+retirement criterion; zero-fires-3-chapters demotes a rung (gate-row →
+draft-check; FULL → SKIM → RESOLVE; standing → on-demand). The audit
+names demotion candidates with fire-evidence cited. A demotion that
+breaks something re-arms on the first miss — demotion is cheap; silence
+is the fault.
+
+## The loop
 
 ```
-Collect → Analyze → Propose → Apply → Verify → (keep | revert) → Collect again
+Collect (scan/audit evidence) → Analyze (ranked bottlenecks, ladder
+misses, suspicion verdicts) → Propose (fix-plan rows) → Apply (author
+approval) → Verify (re-measure) → keep | revert → Collect again
 ```
 
-A change isn't done when it's applied — it's done when it's verified. Every applied change gets
-re-measured after 5 sessions (or 3 chapters, whichever comes first). If the targeted metric didn't
-improve, the change gets flagged; if it made things worse, it gets reverted.
+A change isn't done when it's applied — it's done when it's verified.
+Every applied change carries a metric + re-measure date (≤3 chapters or
+≤10 sessions, whichever first). Negative verification → revert proposal,
+not a shrug. A change that can't be verified inside the window is marked
+`unmeasurable` — the log never fills with permanent `pending`.
 
-## 1. What It Monitors
+**Author approval gates every skill-file edit — you propose, never
+self-apply.** Proposals present as decision rows (approve / decline /
+modify per row), like every other locked artifact.
 
-After each forge session, collect and analyze:
+**Proposal tiers:** conf-row fix · procedure change · **RESTRUCTURE**
+(merge / kill / redesign — carries the design sketch, the migration
+cost, and the named kill-list). Tier-3 verdicts aren't rare by policy;
+they're rare by evidence — and mandatory when the evidence carries
+them.
 
-### 1a. Option Selection Data
-For every dimension the forge presented options for, record:
-- **Dimension name** (e.g., "temperament", "speech style", "emotional response — anger")
-- **Options presented** (how many, brief summary of each)
-- **Which option was picked** (or if the author mixed)
-- **Which options were rejected** (and why, if the author said)
-- **If the author asked for more options** (signals the initial 3 weren't sufficient)
-- **If the author typed a custom option** (signals a gap — the forge didn't generate what they needed)
-- **Time spent on this dimension** (if trackable — longer deliberation may signal unclear options)
+**Remediation routing (the fix-ownership line — locked 2026-10-11):**
+a fix routes by layer — **novel-specific** → that novel's
+`checker-config.md`, pointer-stub `style.md` deltas, or
+`work/tools/*.local.conf`; **register-general** (the corpus itself says
+so — any adopter inherits it) → the shared `templates/<name>/` file,
+flagged shared with a "does every adopter inherit this?" check;
+**engine-tool** → `tools/`; **engine-skill** → the skill file. Never a
+novel-verdict into a skill where it becomes global law; never a
+corpus-truth into a novel delta where it forks the shared spec. Before
+proposing: "is this true for every novel, every adopter of this
+register, or just this novel?"
 
-### 1b. Gap Detection
-Flag any moment where:
-- The author typed something the forge didn't offer (a custom option)
-- The author asked "can you also do X?" and the forge didn't have a dimension for X
-- The author said "none of these work" or "these are all too similar"
-- The author went outside the forge to create something manually
-- The consistency checker later flagged something the forge should have caught
-- A chapter written using forge outputs had reader experience issues (info-dumps, pacing, voice inconsistency)
+**The never-cut list:** never propose removing cold-context
+verification, disposition discipline, fix-region re-hunts, gate-diff,
+sync, bible-audit cadence, or selftest to thin a gate. Speed comes from
+fewer findings arriving, not weaker checks (v2-design §10 — the hostile
+cold-read is the guarantee's price, not a defect).
 
-### 1c. Pattern Analysis
-Track across multiple sessions:
-- **Most-picked option types** (e.g., "melancholic temperament picked 60% of the time")
-- **Never-picked options** (candidates for removal or improvement)
-- **Common mixes** (e.g., "option 1 background + option 3 speech style" — suggests a template)
-- **Genre-specific dimension usage** (which genre dimensions are used vs. ignored)
-- **Chain patterns** (which forge chains are most common — optimize those paths)
-- **Rejection reasons** (if the author explains why — cluster by theme)
+**Wiring checklist (mandatory after every applied skill change):**
+routing table in forge/SKILL.md · menu group · natural-language routing
+· README.md counts · `.devin/workflows/` need · load-index row ·
+chaining suggestions in related skills · selftest fixture. An unwired
+skill is a silently-skipped skill — the checklist catches it.
 
-### 1d. Reader Experience Feedback
-After chapters are written using forge outputs, check the multi-pass reader experience report.
+## The data layer (engine-level `optimization/`)
 
-**Remediation routing rule (added 2026-10-11 — this is the fix-ownership
-line; template-aware 2026-10-11):** a finding that is one *novel's*
-style verdict (sensory quotas, show-vs-tell split, tag conventions,
-connector texture, vocabulary ceiling, sentence-shape mandates) routes
-by layer — **novel-specific** → that novel's `checker-config.md`,
-pointer-stub `style.md` deltas, or `work/tools/checks.local.conf` /
-`tics.local.conf`; **register-general** (the corpus itself says so —
-any adopter inherits it) → the shared `templates/<name>/` file,
-*flagged as shared* and worth a "does this belong to every adopting
-novel?" check; **engine-process** → the skill file. Never into a
-skill where a novel-verdict would become global law and fossilize;
-never into a novel delta where a corpus-truth would fork the shared
-spec. Before proposing any edit for a style symptom, ask: "is this
-rule true for every novel (skill), every adopter of this register
-(template), or just this novel (local)?"
+| File | Rows | Writer |
+|---|---|---|
+| `latency-ledger.md` | one row per shipped chapter — `ch · novel · span · plan · draft · gate · findings F/K/FP · artifacts n/KB · loads · ctx-rounds · asks · GRADE · trip` | the cheap scan (C10) |
+| `instrumentation-backlog.md` | `id · what's unmetered · cheapest collection design · write-price · hunt it unlocks · status` | I2 + C10 |
+| `optimization-log.md` | applied/proposed/rejected changes + `verify-by` + measured impact | Apply/Verify steps |
+| `skill-scorecard.md` | per-checker FIXED economics + producer consumption | re-mined each deep audit |
+| `pipeline-latency-<date>.md` | the audit reports | A10 |
+| `fix-plan-<date>.md` | proposals with layer/evidence/change/verify-by | A10 |
+| `gap-log.md` | the `## Process Gaps` fault→fix table stays live; the option-telemetry tables are **frozen** (demoted 2026-11-12 — 1 row ever, zero consumers) | audits, ad hoc |
+| `patterns.md` | **frozen** — the issue→fix trace lives on in gap-log's process table; selection tables never drove a decision | frozen |
 
-**Pass 1 (Macro) issues — trace back to forge:**
-- Emotional arc flat or unearned → chapter-planner's emotional-arc wave needs better beat variation or turn options
-- Missing sensory anchors → the novel's checker-config needs its texture-density rule pinned (per-novel fix); chapter-planner only needs a check that *reads* that rule
-- Info-dumps → chapter-planner needs an "exposition risk" flag on describe/intel beats
-- Weak hooks or cliffhangers → chapter-drafter's opening/ending rules need better options (serial-craft §2–§3) — or the novel's ending rules need pinning
-- Pacing issues (all fast or all slow) → chapter-planner needs better pacing rhythm in the beat chain
-- Scenes without purpose → chapter-planner's engine pass needs a "purpose check" before generating structure
+**Session-logger contract (decided 2026-11-12):** the chapter receipt
+IS `run-log.md` + `## phase-note` blocks — already mandated, already
+produced, already what the last two audits actually used. The
+per-dimension option table in `session-logger/SKILL.md` is dead schema
+(0/5 + 2/19 conformance, zero consumers) — the logger's contract slims
+to the narrative form the logs already drifted to, plus one structured
+summary row. Proposal filed as a sibling edit, never applied here.
 
-**Pass 2 (Line-Level) issues — trace back to forge:**
-- Grammar errors → chapter-drafter needs a grammar pass or the style profile needs grammar rules
-- Flow issues (run-ons, awkward phrasing, jarring transitions) → chapter-drafter needs a flow check
-- Readability issues (purple prose, clichés, filter words, weak verbs) → the novel's checker-config needs those classes pinned; chapter-drafter enforces whatever is armed
-- Repetition issues (echo words, repeated structures, redundant phrases) → chapter-drafter needs a repetition check
-- Clarity issues (ambiguous pronouns, confusing action, unclear attribution) → chapter-drafter needs a clarity pass
-- Named-vs-shown mismatches → the novel's checker-config pins the convention (naming register vs. shown register); chapter-drafter enforces the pinned rule — never a canned table
-
-**Pass 3 (Style) issues — trace back to forge:**
-- Voice inconsistencies → the voice spec (voice-forge) needs more specific patterns
-- Tense/person deviations → the novel's checker-config needs its tense/person pinned; chapter-drafter enforces what's pinned
-- Style fingerprint mismatches → style.md needs more detailed fingerprint data
-
-**Cross-pass patterns:**
-- If Pass 1 consistently passes but Pass 2 consistently fails → the forge generates good structure but weak prose. Focus on line-level improvements.
-- If Pass 2 consistently passes but Pass 1 consistently fails → the forge generates good prose but weak structure. Focus on macro improvements.
-- If the same issue appears in multiple chapters → it's a systematic forge gap, not a one-off. Prioritize fixing it.
-
-### 1e. Forge Efficiency Metrics
-- **Average options per dimension** (should be 3+; flag if consistently fewer)
-- **Author satisfaction proxy** (how often did the author pick an option as-is vs. modify vs. reject all)
-- **Forge completion rate** (how often does a forge session complete vs. the author abandoning midway)
-- **Bible conflict rate** (how often does a new entry conflict with existing ones — should trend down)
-- **Chain acceptance rate** (how often does the author accept the suggested next step)
-
----
-
-## 2. Gap Detection Framework
-
-### 2a. Missing Dimensions
-
-When the author asks for something the forge doesn't cover, log it:
+## The report shape (every audit — no other shape)
 
 ```markdown
-# Gap Log: Missing Dimensions
+# Pipeline Audit — <scope> (<date>)
 
-| Date | Session | What was asked | Current coverage | Suggested dimension | Priority | Status |
-|------|---------|---------------|-----------------|---------------------|----------|--------|
-| 2026-09-18 | char-7 | "What about the character's relationship to technology?" | None in fantasy template | Add "tech relationship" dimension to fantasy | Medium | Pending |
+**Trigger:** <what fired it> · **Scope:** <chapters> · **Sources:** <rows re-derived from>
+
+## Headline
+<one number + one verdict — the truth, not the summary you hoped for>
+
+## Phase table
+| Phase | Span | Cost | What ran | (one row per phase, per chapter — method-tagged)
+
+## Bottlenecks, ranked
+### B1 — <name> (<measured cost>)
+evidence · designed-vs-defect · the fix direction
+### B2 — ...
+
+## Price-ladder misses
+| class | caught at | earliest catchable | count | earlier-detection cost |
+
+## Instrumentation gaps
+<backlog rows added this audit + the standing list re-verified>
+
+## Design-suspicion interrogation
+| layer | prevents | last fired | dies→ | cost | verdict |
+
+## The uncomfortable verdict
+<the strongest true finding this audit produced — filed even when it
+indicts load-bearing machinery, a pipeline part, a design axiom, or
+the optimizer's own prior proposals. If none survives: name what was
+interrogated hardest and why it held>
+
+## Proposals (each: layer · evidence · change · verify-by · tier)
+
+## Verification queue
+<pending verify-by rows + their dates>
+
+## Not checked
+<what this audit did not measure — the honest blind spot>
+
+## The honest bottom line
 ```
 
-### 2b. Weak Options
-
-When the author rejects all options or asks for more, log it:
-
-```markdown
-# Gap Log: Weak Options
-
-| Date | Session | Dimension | Options given | Author feedback | Suggested improvement | Priority | Status |
-|------|---------|-----------|--------------|----------------|----------------------|----------|--------|
-| 2026-09-18 | loc-3 | "mood" | oppressive/welcoming/mysterious | "too generic, need more nuance" | Add sub-moods and hybrid moods | High | Pending |
-```
-
-### 2c. Missing Genre Templates
-
-When a genre-specific dimension is needed but not defined:
-
-```markdown
-# Gap Log: Missing Genre Dimensions
-
-| Date | Genre | What was needed | Suggested dimension | Priority | Status |
-|------|-------|---------------|-------------------|----------|--------|
-| 2026-09-18 | Horror | "How does the character relate to fear?" | Add "fear relationship" dimension to horror template | High | Pending |
-```
-
----
-
-## 3. Pattern Analysis Framework
-
-### 3a. Selection Patterns
-
-```markdown
-# Selection Patterns
-
-## Character Forge
-| Dimension | Most picked (top 3) | Never picked | Mix frequency | Custom frequency |
-|-----------|-------------------|-------------|---------------|----------------|
-| Temperament | Melancholic (60%), Choleric (25%), Blend (15%) | Phlegmatic (0%) | 15% | 10% |
-| Speech style | Blunt (40%), Formal (30%), Poetic (20%) | Verbose (0%) | 5% | 20% |
-| Growth arc | Growth (50%), Tragedy (30%), Redemption (20%) | Stagnation (0%) | 0% | 5% |
-
-## Observations
-- Phlegmatic temperament never picked — options may be too bland. Consider making phlegmatic options more dynamic.
-- Verbose speech never picked — may not fit this author's style. Consider replacing with another option.
-- Custom speech style at 20% — the forge is missing speech style variants the author wants. Review custom entries for patterns.
-```
-
-### 3b. Chain Patterns
-
-```markdown
-# Chain Patterns
-
-| Chain | Frequency | Author acceptance rate | Notes |
-|-------|-----------|----------------------|-------|
-| Character → Location | 40% | 80% | Strong chain |
-| Character → Dialogue | 25% | 60% | Moderate — some authors skip to scene |
-| Character → Scene | 20% | 90% | Very strong — consider making this the default suggestion |
-| Scene → Chapter | 80% | 95% | Nearly always accepted |
-| Plot Hook → Arc | 50% | 70% | Moderate |
-```
-
-### 3c. Reader Experience Patterns
-
-Track issue rates **by genre** — the forge's static Capabilities & Limits list is a starting
-guess, but real data shows where it actually struggles for this author. If a genre
-consistently produces more reader-experience issues, that's a measured weakness: either
-build the missing machinery or update the limits list.
-
-```markdown
-# Reader Experience Patterns
-
-## By Genre
-| Genre | Chapters | Issue rate | Top issues | Assessment |
-|-------|----------|-----------|------------|------------|
-| Progression fantasy | 45 | 8% | weak cliffhangers | Strong — matches limits list |
-| Slice-of-life | 12 | 22% | over-plotting, forced hooks | Weak — adaptations not enough, propose genre template |
-
-## By Issue
-| Issue | Frequency | Traced to forge | Suggested fix | Priority |
-|-------|-----------|----------------|---------------|----------|
-| Info-dumps in chapters | 15% of chapters | chapter-planner doesn't flag exposition risk | Add "exposition risk" check to chapter-planner | High |
-| Voice inconsistency | 10% of chapters | Voice profile lacks specific enough patterns | Add more voice profile dimensions to voice-forge | High |
-| Flat emotional arcs | 8% of chapters | chapter-planner's emotional-arc wave generates beats that are too similar | Add "beat variation" requirement to chapter-planner | Medium |
-| Weak cliffhangers | 12% of chapters | chapter-drafter cliffhanger options too generic | Add genre-specific cliffhanger types | Medium |
-| Missing sensory anchors | 20% of scenes | the novel's checker-config has no texture-density rule pinned | Pin the sensory-anchor rule in the novel's checker-config (per-novel fix); chapter-planner enforces whatever it pins — never hardcode a count into the skill | High |
-```
-
----
-
-## 4. Suggestion Engine
-
-Based on the gaps and patterns, generate **concrete improvement proposals** for the forge skill.
-
-### 4a. New Dimension Proposals
-
-For each gap, propose:
-- **Dimension name**
-- **Which forge it belongs to** (character, location, scene, etc.)
-- **Which genres it applies to** (all, or specific)
-- **Where in the wave sequence it should appear** (which wave)
-- **3 sample options** (to demonstrate the dimension)
-- **Why it improves reader experience** (connect to reader experience principles)
-
-### 4b. Option Improvement Proposals
-
-For weak options, propose:
-- **Which dimension's options need improvement**
-- **What's wrong with the current options** (too generic, too similar, too narrow)
-- **3 replacement or additional options**
-- **Why the new options are better** (more specific, more varied, more useful)
-
-### 4c. Template Improvement Proposals
-
-For genre templates, propose:
-- **Which genre template needs additions**
-- **What dimensions to add** (with sample options)
-- **What dimensions to modify** (with improved options)
-- **What dimensions to remove** (never used, adding noise)
-
-### 4d. Process Improvement Proposals
-
-For forge workflow issues, propose:
-- **Which step or wave needs changing**
-- **What the change is** (reorder, add, remove, merge)
-- **Why it improves the author experience** (faster, clearer, more options)
-
-### 4e. Reader Experience Improvement Proposals
-
-For reader experience issues traced back to the forge, propose:
-- **What reader experience issue was found** (info-dumps, flat arcs, weak hooks)
-- **Which forge step should have caught it**
-- **What check or constraint to add to that forge step**
-- **How to enforce it** (hard requirement vs. warning vs. suggestion)
-
----
-
-## 5. Optimization Log
-
-Track all changes made to the skill files over time.
-
-**Location:** the optimization log, gap logs, and pattern data live in the **engine** —
-`webnovel-forge/optimization/` — because skill changes are global across all novels. Session
-logs stay per-novel (`novels/<slug>/story-bible/session-logs/`) since they record that novel's
-usage. The optimizer reads session logs from all novels but writes its analysis to the engine.
-
-```markdown
-# Optimization Log
-
-## Changes Applied
-
-| Date | Version | Change type | What changed | Rationale | Impact (measured) |
-|------|---------|------------|--------------|-----------|-------------------|
-| 2026-09-18 | 1.1 | New dimension | Added "fear relationship" to horror template | Gap detected: author needed it 3 times | Pending measurement |
-| 2026-09-18 | 1.1 | Option improvement | Replaced generic mood options with sub-moods + hybrids | Weak options: author rejected all 3 | Pending measurement |
-| 2026-09-19 | 1.2 | Process change | Pinned sensory-anchor rule in the novel's checker-config; chapter-planner reads it (corrected 2026-10-11 — a count hardcoded in the skill was the drift this architecture prevents) | 20% of scenes missing sensory anchors | Pending measurement |
-
-## Changes Proposed (not yet applied)
-
-| Date | Proposal | Priority | Status |
-|------|----------|----------|--------|
-| 2026-09-18 | Add "tech relationship" to fantasy template | Medium | Awaiting author review |
-| 2026-09-18 | Add genre-specific cliffhanger types to chapter-drafter | Medium | Awaiting author review |
-
-## Changes Rejected
-
-| Date | Proposal | Why rejected |
-|------|----------|-------------|
-| 2026-09-18 | Remove "verbose" speech style option | Author said "keep it, I might use it later" |
-```
-
----
-
-## 6. How to Run the Optimizer
-
-### Trigger
-The optimizer can be triggered:
-- **Manually:** `/forge-optimizer` or "run a forge audit" — full audit
-- **Automatically every 10 sessions** — the session-logger counts; at every 10th log entry,
-  suggest: "10 sessions since last audit — run the optimizer?"
-- **After each chapter:** check reader experience issues and trace back to the responsible skill
-- **Verification check:** whenever the optimizer runs, also verify any changes still marked
-  "Pending measurement" that are 5+ sessions old
-
-### Process
-
-**Step 1: Collect**
-- Read the session log (what options were presented, picked, rejected)
-- Read the gap log (what was missing)
-- Read the pattern data (what's being picked, what isn't)
-- Read the reader experience feedback (what issues came up in chapters)
-
-**Step 2: Analyze**
-- Identify the top 3 gaps (most impactful missing dimensions)
-- Identify the top 3 weak option sets (most rejected or modified)
-- Identify the top 3 reader experience issues traced to the forge
-- Identify any patterns that suggest new templates or dimensions
-
-**Step 3: Propose**
-- Generate concrete improvement proposals (section 4)
-- For each proposal, include: what to change, why, and 3 sample options
-- Rank by impact on reader experience
-
-**Step 4: Present**
-```
-# Forge Optimization Report
-
-## Session Summary
-- Sessions analyzed: [N]
-- Elements created: [N characters, N locations, ...]
-- Gaps detected: [N]
-- Reader experience issues: [N]
-
-## Top 3 Gaps
-1. [Gap] — Impact: [High/Medium/Low] — Fix: [proposal]
-2. ...
-3. ...
-
-## Top 3 Weak Options
-1. [Dimension] — Rejection rate: [X%] — Fix: [proposal]
-2. ...
-3. ...
-
-## Top 3 Reader Experience Issues
-1. [Issue] — Frequency: [X%] — Traced to: [forge step] — Fix: [proposal]
-2. ...
-3. ...
-
-## Proposed Changes
-1. [Change description] — Priority: [High/Medium/Low]
-   - What: [specific change to the forge skill file]
-   - Why: [rationale]
-   - Sample: [3 sample options or the new dimension]
-   - Apply? (y/n)
-
-2. ...
-
-## Pattern Insights
-- [Observation about what the author tends to pick]
-- [Observation about what chains are most common]
-- [Observation about genre-specific usage]
-
-## Metrics
-- Average options per dimension: [X] (target: 3+)
-- Author satisfaction proxy: [X%] (picked as-is vs. modified vs. rejected)
-- Forge completion rate: [X%]
-- Bible conflict rate: [X%] (trend: down/stable/up)
-- Chain acceptance rate: [X%]
-```
-
-**Step 5: Apply (with author approval)**
-- For each approved change, edit the relevant skill file(s) — whichever skill owns the fix
-- Log the change in the optimization log with the metric it targets
-- Note the version number (increment minor for each change)
-
-**Step 6: Verify (the loop-closer)**
-- After 5 sessions (or 3 chapters) since a change was applied, re-check the metric it targeted
-- Mark the impact in the optimization log: **positive** (metric improved), **neutral** (no
-  measurable change), or **negative** (metric got worse)
-- Positive → keep, mark verified
-- Neutral → keep but note; consider whether the change was too small to measure
-- Negative → propose revert to the author: "This change made X worse — revert it?" If approved,
-  restore the previous skill file state and log the revert
-- Never leave a change at "Pending measurement" for more than 10 sessions — either verify it or
-  mark it unmeasurable
-
----
-
-## 7. Session Log Format
-
-The optimizer needs session data to work. After each forge session, log:
-
-```markdown
-# Forge Session Log
-
-## Session: [ID] — [Date]
-
-### Forge type: [Character / Location / Scene / ...]
-### Genre: [Fantasy / LitRPG / ...]
-
-### Dimensions and Options
-| Dimension | Options presented | Picked | Rejected | Custom? | Notes |
-|-----------|------------------|--------|----------|---------|-------|
-| Temperament | Sanguine, Choleric, Melancholic | Melancholic | Sanguine, Choleric | No | — |
-| Speech style | Formal, Blunt, Poetic | — | All three | Yes: "terse, military" | GAP: no military speech option |
-| ... | ... | ... | ... | ... | ... |
-
-### Chain
-- Next step suggested: [suggestion]
-- Author accepted: [y/n]
-- If no, what did they do instead: [description]
-
-### Gaps Detected
-- [Gap 1]
-- [Gap 2]
-
-### Time
-- Session duration: [estimate]
-- Dimensions where author deliberated longest: [list]
-
-### Outcome
-- Saved to bible: [y/n]
-- Bible conflicts: [y/n, details]
-```
-
----
-
-## 8. Optimization Principles
-
-1. **Reader experience is the metric.** An improvement that doesn't lead to better reader experience
-   is not an improvement.
-2. **Data before opinion.** Propose changes based on session data, not guesses. If there's no data,
-   say so and wait.
-3. **Small changes, measured impact.** Change one thing at a time and measure the effect before
-   changing more.
-4. **Never remove without evidence.** Don't remove an option or dimension just because it hasn't
-   been used yet — it might be needed later. Only remove if the author confirms it's not useful.
-5. **The author is the final judge.** All proposals require author approval before applying —
-   including reverts.
-6. **Track the trend, not the snapshot.** One session isn't enough to identify a pattern. Look for
-   trends across 5+ sessions before proposing structural changes.
-7. **Don't over-optimize.** If the forge is working well (author satisfaction > 80%, reader experience
-   issues < 10%), don't change anything. The goal is a good tool, not a perfect one.
-8. **Preserve the forge's core principles.** Never propose a change that violates the forge's core
-   principles (3+ options, layer choices, allow mixing, lock and persist, reader experience first).
-9. **Every change is reversible.** Log enough detail to undo any change — what the text was before
-   and after. A negative verification triggers a revert proposal, not a shrug.
-10. **Verify or admit unmeasurable.** A change that can't be verified within 10 sessions gets marked
-    unmeasurable — don't let the log fill with permanent "pending" entries.
-
----
-
-## 9. Long-Term Evolution
-
-### Phase 1: Foundation (sessions 1-10)
-- Focus on gap detection — what's missing?
-- Don't propose structural changes yet
-- Collect data on what the author picks and rejects
-- Identify the most common chains
-
-### Phase 2: Refinement (sessions 11-30)
-- Start proposing new dimensions based on gaps
-- Improve weak option sets
-- Add genre-specific dimensions that were missing
-- Measure impact of each change
-
-### Phase 3: Specialization (sessions 31+)
-- The forge should now be tailored to this specific author's style and story
-- Propose author-specific templates (e.g., "this author always picks melancholic + blunt — generate
-  a pre-built template")
-- Propose story-specific dimensions (e.g., "this story has a unique magic system — add custom dimensions")
-- Consider splitting the forge if it's grown too large
-
-### Phase 4: Maintenance (ongoing)
-- Monitor for drift (is the author's style changing?)
-- Monitor for new gaps (new story arcs may need new dimensions)
-- Periodically prune unused options (with author approval)
-- Keep the optimization log updated
-
----
-
-## 10. Quick Reference
+**Finding standard:** every finding cites `file:line` + a number, or it
+doesn't ship. Borderline resolves to FLAG. Unmetered is named unmetered.
+"Not checked" is mandatory — an audit that claims completeness is lying.
+
+## On-demand: option-pattern analysis (demoted 2026-11-12)
+
+Standing option telemetry is dead and this skill no longer collects it
+(evidence in the keep/kill record). When the author asks "what do I keep
+picking / rejecting / customizing," run the analysis ad hoc over
+`session-logs/` + run-log decision-table rows — it answers in chat and
+writes nothing standing. The frozen ledgers stay readable history.
+
+## Failure-mode guards (self-check, every run)
+
+- **Formality-2.0** — new headings over old telemetry: the run produces
+  re-derived numbers and ranked bottlenecks, or it failed.
+- **Metric-worship** — hunting only what's already counted: every report
+  names the unmetered axes (tokens, context debt, author attention) even
+  when it can't price them.
+- **Trust-the-receipts** — self-reported spans/stamps treated as truth:
+  C2 + the cross-verify battery exist because the best findings
+  (sync overclaims, mid-audit edits, phantom cites) came from distrust.
+- **Dashboard-accretion** — a logging schema heavy enough to become the
+  next thing a future optimizer kills: I3's smallest-logging rule +
+  retirement criteria are the counter-pressure.
+- **Silent keep** — a retained block needs a "who consumed this last"
+  answer; the frozen ledgers carry their demotion dates.
+- **Safe-player** — flinching from the verdict the evidence supports:
+  the largest proposal must match the evidence's largest indictment,
+  or the audit failed. Demotion-shaped thinking applied to an
+  architecture-shaped problem is the named failure.
+
+## Quick reference
 
 ```
-/forge-optimizer
-  ├─ Read session logs (since last audit)
-  ├─ Read gap logs
-  ├─ Read pattern data
-  ├─ Read reader experience feedback
-  ├─ Analyze (gaps, weak options, patterns, reader issues)
-  ├─ Generate proposals (ranked by reader experience impact)
-  ├─ Present optimization report
-  ├─ Author approves/rejects each proposal
-  ├─ Apply approved changes to forge skill file
-  ├─ Log changes in optimization log
-  └─ Update version number
+audit:  latency-ledger rows → trend → B1..Bn ranked → ladder misses →
+        instrumentation test → suspicion interrogation → report+fix-plan
+scan:   chapter-cost.sh + run-log cross-check + TALLY + artifacts +
+        loads + ctx-rounds + asks + GRADE + ladder sample → 1 row
+verify: pending verify-by rows due → re-measure → positive/neutral/
+        negative(→revert proposal) or unmeasurable
+every run: ≥1 number re-derived from raw evidence; ≥1 cross-verify item;
+        every finding file:line + number; unmetered named unmetered
 ```

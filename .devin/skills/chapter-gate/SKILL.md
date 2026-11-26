@@ -148,7 +148,7 @@ gate-runner's suspicions or other checkers' output):
 | Checker | Finds-file | Hunts |
 |---------|-----------|-------|
 | consistency-check | `audit/consistency.md` | bible/tracker/claims-vs-page, clocks, quantities, registry-name leaks, knowledge limits, corpus register drift — **re-derive, don't trust**: open the corpus itself and set ≥3 draft lines beside it; the writer's register-diff.md is an allegation to spot-check, not evidence (CE-1/2/3/7/12/14 engine-fidelity — prose vs chapter-spec.md); **edge-state legality when a named edge-event runs** (RT-§ — bond promoted without credit, repaired edge missing its scar/flag, a betrayal species firing outside its preconditions) |
-| prose-integrity | `audit/nitpick.md` + `audit/dialogue.md` + `audit/emotion.md` + `audit/cohesion.md` | ONE hostile close-reader running the nitpicker → dialogue-check → emotion-check → cohesion passes in order (`.devin/skills/prose-integrity/SKILL.md`; the three checker SKILL.mds + `_shared/cohesion-classes.md` remain the canonical hunt specs): line-level faults + CE-4/6/9/10/11/13/16 + LC/PC/SC/CM hunts · voice fingerprints/never-words/subtext/agenda-collision/unsaid/delivery/humor-lane · depth/goal/age/POV-register/variety/restraint axes + intensity floor + body-channel sourcing + CE-5/8/15 landing + edge-event landing rules + **cohesion (Pass D, added 2026-11-11):** C-1…C-12 against the reader's accumulated model — use-before-intro, premise-withheld, dangled speech-acts, unattached narration, cold topic-cuts, smuggled position-changes; the marked-withhold rule adjudicates (unmarked gap = finding, marked gap = mystery) — plus declared-vs-rendered diff vs `## introductions`/`## skeletons` + **pull-manifest delivery (v2.0):** every `## Pull manifest` row in the spec → landed / cut-dispositioned — a pull declared-but-not-landed is a finding (conformance to the pull-plan; felt-success stays with the scorer/window/author, never this row). **Report-only in gate mode** — files all four ledgers (merged 2026-11-09: 53 combined FIXEDs in 7 chapters prove the hunts; three contexts did not add protection — checker independence vs the *writer* is what matters) |
+| prose-integrity | `audit/nitpick.md` + `audit/dialogue.md` + `audit/emotion.md` + `audit/cohesion.md` | ONE hostile close-reader running the nitpicker → dialogue-check → emotion-check → cohesion passes in order (`.devin/skills/prose-integrity/SKILL.md`; the three checker SKILL.mds + `_shared/cohesion-classes.md` remain the canonical hunt specs): line-level faults + CE-4/6/9/10/11/13/16 + LC/PC/SC/CM hunts · voice fingerprints/never-words/subtext/agenda-collision/unsaid/delivery/humor-lane · depth/goal/age/POV-register/variety/restraint axes + intensity floor + body-channel sourcing + CE-5/8/15 landing + edge-event landing rules + **cohesion (Pass D, added 2026-11-11):** C-1…C-12 against the reader's accumulated model — use-before-intro, premise-withheld, dangled speech-acts, unattached narration, cold topic-cuts, smuggled position-changes; the marked-withhold rule adjudicates (unmarked gap = finding, marked gap = mystery) — plus declared-vs-rendered diff vs `## introductions`/`## skeletons` + **pull-manifest delivery (v2.0):** every `## Pull manifest` row in the spec → landed / cut-dispositioned — a pull declared-but-not-landed is a finding (conformance to the pull-plan; felt-success stays with the prose-window/author, never this row). **Report-only in gate mode** — files all four ledgers (merged 2026-11-09: 53 combined FIXEDs in 7 chapters prove the hunts; three contexts did not add protection — checker independence vs the *writer* is what matters) |
 | pipeline-integrity | `audit/pipeline.md` | procedure: `.devin/skills/pipeline-integrity/SKILL.md` — loads-used vs claimed loads (incl. **corpus rows — a REGISTER LOAD claim with no corpus file in loads-used = the load never ran**; **director-brief + PLAN line present**), writer-runlog.md completeness (every mechanical history-claim row present, every quote verbatim-real — C-10's phantom-quote fault), `## beats` receipt existence, **chapter-spec.md presence + MANIFEST coverage + CONSTANTS block declared, register-diff.md presence + ≥3 verdict pairs**, sync-stamp rows actually in trackers, **audit completeness (every mandatory checker has a `## <c>` section in audit.md or an audit/<c>.md file — H7), battery-status of every entity card the chapter touches** |
 
 Conditional subagents:
@@ -236,14 +236,6 @@ echo/tic/naming-drift no diff-window catches (ch-010's L114 doubled-
 subject shipped exactly this way). A fix that fails draft-check gets
 re-fixed here — it does not reach the recheck.
 
-**Scorer concurrency (v2.0, 2026-11-11):** when the post-fix sweep
-returns clean, spawn the story-scorer **concurrently** with the
-recheck — it reads the fixed text while the re-hunt runs; its wall-time
-hides inside the recheck's instead of stacking after it. Recheck edits
-beyond fix-regions (the >30% rule) → re-score; edits inside them →
-score.md carries `score-basis: ±N lines` (the scored text predates the
-local fix by that window — honest basis, not a re-run).
-
 ## Step 5 — Recheck loop (mandatory, non-negotiable)
 
 **Findings-proportional depth (v2.0, 2026-11-11):** when the tally
@@ -317,53 +309,27 @@ classified in the TALLY and appended as a named hunt to the skill or
 checker-config that owns it. A gate that doesn't learn from its escapes
 keeps re-missing the same axis.
 
-## Step 7 — Handoff (auto, locked 2026-10-08; scorer inserted 2026-10-08)
+## Step 7 — Handoff (auto, locked 2026-10-08; simplified 2026-11-12)
 
 When the chapter counts as done (clean recheck), the chain completes —
-the scorer already spawned at fix-clean (Step 4's v2.0 concurrency):
+**the chapter is shipped on the gate verdict** (SHIPS /
+SHIPS-WITH-RESIDUE): there is no approval step, no rating ask, nothing
+parked waiting on the author.
 
-1. **story-scorer** (`.devin/skills/story-scorer/SKILL.md`) — the
-   concurrent subagent files
-   `work/chapters/ch-NNN/score.md` (the /100 judgement + weakest-3);
-   at a phase close it also runs phase mode
-   (`story-bible/scores/phase-NN.md`). The gate asked "is it broken" —
-   the scorer asks "how good is it." **After the scorer files, the
-   gate-runner appends** the chapter's row to
-   `story-bible/scores/first-pass-log.md` — plus `score-basis: ±N
-   lines` on score.md when the recheck edited text after the
-   scorer's read (v2.0).
-2. **story-director** (`.devin/skills/story-director/SKILL.md`) —
-   reads the score file into its State read, dispositions the weak
+1. **story-director** (`.devin/skills/story-director/SKILL.md`) —
+   reads the audit TALLY + prose-window + `grades.md` (when it has
+   rows) into its State read, dispositions the weak
    fronts in the brief, updates its private `director-notes.md`
    playbook, and files `story-bible/director-brief.md` for the next
    chapter, which chapter-planner requires before Wave 0.
 
-A chapter isn't fully shipped until its score and its successor's
-brief exist — and the gate **verifies both files before declaring the
-chain complete**: `work/chapters/ch-NNN/score.md` non-empty with the
-weakest-3 named, and `story-bible/director-brief.md` re-filed with a
-date/scope covering ch.N+1. And
-`story-bible/scores/first-pass-log.md` must carry this chapter's row
-(the survivorship ledger — a missing row is a dropped step, same
-class as a missing sync-stamp). A missing score, ledger row, or a
-stale brief = the chain didn't run — fire it, don't hand off without
-it. A score.md carrying an `EDGE` stamp rides to the author as-is —
-no second-verdict file is owed (edge governance simplified
-2026-11-11).
-
-**The author's own read (added 2026-11-09 — the metric of record;
-enforced v2.0, 2026-11-11):** with the score filed, the chain asks the
-author for their own 1–10 — it fills the score file's `AUTHOR-SCORE:`
-row, the only rating that isn't self-assessment. **Chain-completion
-requires the row filled OR an explicit `author-deferred: <return-by
-ch.N>` stamp** — an unfilled placeholder is a dropped step, same class
-as a missing score (10 chapters shipped with the row blank — the
-metric of record was dark). Left blank, the /100 stays an engine's
-tripwire; the author's number is the floor. The ask rides the same
-breath as the next-part handoff — one question, not a new part.
+The gate **verifies the brief before declaring the chain complete**:
+`story-bible/director-brief.md` re-filed with a date/scope covering
+ch.N+1 — a stale brief = the chain didn't run — fire it, don't hand
+off without it.
 
 **The chain ends at the filed brief (author-locked 2026-10-14 —
-pipeline parts):** gate → scorer → director is ONE automatic part
+pipeline parts):** gate → director is ONE automatic part
 (Closeout); what follows it — chapter-planner — is a *new* part that
 runs only on the author's go. The director's own ask-first handoff
 (Presenting step 5) owns that ask; the gate never chains past the

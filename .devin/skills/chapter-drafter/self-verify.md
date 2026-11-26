@@ -73,9 +73,6 @@ nitpicker/consistency/prose-integrity.)*
   honored, and every probe confusion-row dispositioned — the
   row-level contract lives in `post-draft.md` (the drafter file;
   `_shared/cohesion-classes.md` is the doctrine).
-- [ ] **Reader-satisfaction floor** — the mandatory score block below
-  is filed; <80 revises before delivery.
-
 ## Check Output
 
 After the self-audit, generate a report:
@@ -91,7 +88,6 @@ After the self-audit, generate a report:
 - [ ] Surface compliance: [pass/fail — DRAFT-BOUNDARY walked]
 - [ ] Emotional phrasing: [pass/fail — named-interior N vs floor M]
 - [ ] The kicker: [pass/fail]
-- [ ] Reader satisfaction: [see the mandatory block — /100]
 
 ## Gate-owned hunts (not re-run here)
 - Line-level polish, restraint, register density, naming, canon
@@ -104,45 +100,13 @@ After the self-audit, generate a report:
 - Issues flagged for author review: [N]
 ```
 
-## Reader Satisfaction Score (author-locked 2026-09-27 — MANDATORY; self-estimate only — amended 2026-10-08)
+## Honest-read note (optional — retired 2026-11-12)
 
-**This is a self-check, not the verdict** — the authoritative score is
-filed post-gate by story-scorer (a fresh-eyes subagent, into
-`work/chapters/ch-NNN/score.md`). Write this estimate anyway: the
-scorer's calibration tail reads the divergence — a self-score that
-runs hot vs the independent read is itself diagnostic signal.
-
-Every chapter delivery ends with a scored report — **out of 100** —
-built from validated reading psychology, not vibes:
-
-| Dimension | Pts | Grounded in |
-|---|---|---|
-| **Transportation** — sensory anchoring, scene presence | /10 | Green & Brock: narrative immersion predicts enjoyment |
-| **Curiosity gap** — a priced need-to-know | /10 | Loewenstein's information-gap theory |
-| **Emotional impact** — the spike at felt size | /10 | affect intensity + embodiment |
-| **Emotional contrast** — peaks on a floor, not monotone | /10 | affective pacing / hedonic contrast |
-| **Character bond** — recognizability + interiority | /10 | parasocial attachment / identification |
-| **Payoff delivery** — mid-chapter reward + hook | /10 | reward anticipation (the serial dopamine loop) |
-| **Peak-end** — the peak lands + the last line lingers | /10 | Kahneman's peak-end rule |
-| **Direction felt** — the POV's striving is legible | /10 | self-determination (agency/competence read) |
-| **Tension pacing** — varied pressure, no sag | /10 | excitation-transfer / suspense pacing |
-| **Prose fluency** — zero-friction reading | /10 | processing fluency → liking |
-
-Scoring rules: each dimension scored with a one-line evidence cite —
-never "fine." A 7 is competent; 8+ is memorable. **<80 = revise before
-delivery is final.** Report format:
-
-```
-READER SATISFACTION — ch.NN: XX/100
-<dimension>: <score> — <one-line evidence>
-...
-```
-
-The scored block is written into writer-runlog.md's `## notes` at delivery — a chapter
-whose `## notes` lacks the `READER SATISFACTION` block has a dropped
-mandatory step (ch-002 shipped without it; the scorer's calibration
-caught the absence). Tooling recommendation: the mechanical gate can
-grep writer-runlog.md for the block header.
+The mandated writer self-score existed to feed a calibration tail that
+no longer exists — the requirement is deleted. The writer may leave a
+private honest-read note in writer-runlog.md's `## notes` (what felt
+strong, what felt thin — **no number**; the engine assigns no quality
+score, and a self-score is still self-assessment).
 
 ## Sync stamp (mandatory — author-locked 2026-09-27)
 The post-chapter sync isn't done until `ch-NNN/writer-runlog.md`'s `## notes` carries the
@@ -249,7 +213,7 @@ the report. The gate is the *next part*, not the next step: **ask
 2026-10-09, learned from ch-002's escape set)
 
 The gate covers the draft it was shown. **Any text changed after the
-gate's last full pass — a score-redo edit, an author tweak, a
+gate's last full pass — a gate-fix edit, an author tweak, a
 post-refiner touch — re-enters through this rule**, because fixes and
 revisions breed their own faults and stale evidence (ch-002: the
 CS-18 fix added a corpus-banned line no check re-ran; the 83→92
@@ -290,7 +254,7 @@ protocol violation — not just a re-hunt trigger.
    chapter's planner never inherits pre-revision state. **A revision
    that changes the chapter's close, its on-page numbers, or who did
    what is never allowed to leave the old record standing.**
-4. **Plan-delta honesty** — a post-score revision that departs from
+4. **Plan-delta honesty** — a post-gate revision that departs from
    the locked plan (a scene added, a close changed, a constant
    renumbered) logs the departure in the plan's `## Deviations vs
    brief` / a `## Post-gate revisions` note — the plan stays the

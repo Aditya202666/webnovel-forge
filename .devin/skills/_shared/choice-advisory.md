@@ -75,7 +75,7 @@ step).
   power-system/world/theme/blurb/backstory/personality/voice/
   relationship).
 - **Individual, unbatched:** every author-escalation (`NEEDS AUTHOR
-  RULING`, plan-gap stops, image-test waivers, EDGE-stamped scores,
+  RULING`, plan-gap stops, image-test waivers,
   design-gate verdicts) — these stay one-advisory-per-decision; an
   escalation is a decision, not a wave.
 - **Removed (2026-11-10):** the four pipeline-part asks no longer

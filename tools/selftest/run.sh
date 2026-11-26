@@ -134,14 +134,20 @@ out=$(gate_ch3); rc=$?
 { [ $rc -ne 0 ] && echo "$out" | grep -q 'cites no ch'; } && ok "cite-less window FAILs" || bad "window with no ch cites passed"
 printf '# window\n## Verdict: PROGRESSING\ncovers ch.2 — cites 2:1.\n' > "$nov/story-bible/prose-window.md"
 
-# 12. chain gate — previous chapter with no sidecar dir FAILs; artifacts pass
+# 12. chain gate — previous chapter with no sidecar dir FAILs; audit.md +
+#     a director-brief covering ch.N pass; a stale brief FAILs
 printf 'CHAIN_GATE=1\n' >> "$nov/work/tools/checks.local.conf"
 out=$(gate_ch3); rc=$?
 { [ $rc -ne 0 ] && echo "$out" | grep -q 'sidecar dir'; } && ok "missing prev-chapter sidecar dir FAILs" || bad "chain gate passed with no prev artifacts"
 mkdir -p "$nov/work/chapters/ch-002/audit"
-printf '# score\n**TOTAL: 90/100 ±4**\n**AUTHOR-SCORE:** 9\n' > "$nov/work/chapters/ch-002/score.md"; touch "$nov/work/chapters/ch-002/audit/TALLY.md"
+touch "$nov/work/chapters/ch-002/audit/TALLY.md"
+printf '# Director Brief — for ch.3 (filed 2026-11-12, after ch.2 gate)\n' > "$nov/story-bible/director-brief.md"
 out=$(gate_ch3); rc=$?
-[ $rc -eq 0 ] && ok "chain gate passes with score+audit" || { bad "chain gate still FAILs with artifacts"; echo "$out" | tail -6 | sed 's/^/       /'; }
+[ $rc -eq 0 ] && ok "chain gate passes with audit+brief" || { bad "chain gate still FAILs with artifacts"; echo "$out" | tail -6 | sed 's/^/       /'; }
+printf '# Director Brief — for ch.2 (filed 2026-11-11, after ch.1 gate)\n' > "$nov/story-bible/director-brief.md"
+out=$(gate_ch3); rc=$?
+{ [ $rc -ne 0 ] && echo "$out" | grep -qi 'brief'; } && ok "stale brief FAILs the chain gate" || bad "stale brief passed the chain gate"
+printf '# Director Brief — for ch.3 (filed 2026-11-12, after ch.2 gate)\n' > "$nov/story-bible/director-brief.md"
 
 # 13. POV fence parity — an unclosed *** X's POV *** open FAILs
 printf 'line one. The wall was cold again.\n*** Ivo'"'"'s POV ***\nsecond line, never closed.\n' > "$chap"
@@ -264,7 +270,7 @@ out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/chapter-spec.md" 
 { echo "$out" | grep -q 'risk-register'; } \
   && ok "plan-check catches missing risk-register" \
   || { bad "missing risk-register passed"; echo "$out" | sed 's/^/       /'; }
-printf '# plan\n**PRE-LOAD:** contract.md state-board.md direction-ledger.md pending-ledger.md established-facts.md lookahead.md calendar.md timeline.md director-brief.md narration-names.md chapter-spec.md canon-pins.md checker-config.md style.md chapter-shapes.md audit.md score.md relationship-map.md progression-log.md reveal-plan.md chapter-pipeline.md character-arcs.md habits-and-tells.md pov-map.md emotional-map.md foreshadowing.md b-plots.md callbacks.md org-board.md glossary.md ledger.md materials-ledger.md chapter-summaries\nCQUESTION: will he keep the room?\nPULL-CURVE: temp ladder\nLOOP-SEED: the niche\nOPENING-PULL: the door\nEXIT-STATE: contest open\nREADER-ENTRY: knows the wake\nK-MODE: dramatic irony\n## Pull manifest\n| pull | due-by | price | mode |\n| loop | ch.1 | memory | K |\n## Risk register\n- rows\npending-#61 paid.\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
+printf '# plan\n**PRE-LOAD:** contract.md state-board.md direction-ledger.md pending-ledger.md established-facts.md lookahead.md calendar.md timeline.md director-brief.md narration-names.md chapter-spec.md canon-pins.md checker-config.md style.md chapter-shapes.md audit.md prose-window.md grades.md relationship-map.md progression-log.md reveal-plan.md chapter-pipeline.md character-arcs.md habits-and-tells.md pov-map.md emotional-map.md foreshadowing.md b-plots.md callbacks.md org-board.md glossary.md ledger.md materials-ledger.md chapter-summaries\nCQUESTION: will he keep the room?\nPULL-CURVE: temp ladder\nLOOP-SEED: the niche\nOPENING-PULL: the door\nEXIT-STATE: contest open\nREADER-ENTRY: knows the wake\nK-MODE: dramatic irony\n## Pull manifest\n| pull | due-by | price | mode |\n| loop | ch.1 | memory | K |\n## Risk register\n- rows\npending-#61 paid.\n' > "$nov/work/chapters/ch-003/chapter-spec.md"
 out=$(bash "$here/../plan-check.sh" "$nov/work/chapters/ch-003/chapter-spec.md" 2>&1); rc=$?
 { [ $rc -eq 0 ] && echo "$out" | grep -q 'PLAN-CHECK: clean'; } \
   && ok "plan-check passes a complete plan" \

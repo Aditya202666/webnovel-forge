@@ -18,9 +18,9 @@ golden-three, hook rotation, binge-vs-drip). 4-agent sweep synthesized
 
 Use pattern: **director** loads §P-3's prescription column (+ this file
 via pacing-and-tempo.md) · **planner** loads §P-4 every run · **writer**
-loads §P-5 via the PACE declaration · **scorer** measures per SI-6
-(this file is SI-6's design-side mirror — the counting grammar stays
-canonical there).
+loads §P-5 via the PACE declaration · nothing measures the dial
+numerically post-hoc — the prose-window's dead-band/sameness rows are
+the delivered read, and the counting grammar lives in this file.
 
 **Config sovereignty (added 2026-10-11):** the pace *physics*
 (perceived pace formula, tension floors, dead zones, tempo math) is
@@ -181,7 +181,7 @@ the dynamic.
 
 ## P-3. The crosswalk — who owns which lever
 
-| term | director (prescribes) | planner (designs) | writer (renders) | scorer/gate (verifies) |
+| term | director (prescribes) | planner (designs) | writer (renders) | gate/window (verifies) |
 |---|---|---|---|---|
 | OSCILLATION | arc turn-shape + peak spacing + the next dial | declares dial + budget | — | measured dial vs declared vs band |
 | MOTION | currency drought ledger; commissions P-events | `[P]`/`[P+]` marks + delta rule + material check | delivers the re-pricing at felt cost | stakes-weighted density; delta named |
@@ -251,12 +251,12 @@ without a live pull is a dead zone the draft built; check the page-test
 - **The text-only ceiling is real:** surface features predict ~64% of
   elapsed-time variance (Underwood's r≈.64 is the realistic bar); the
   rest is reader-state. The dial is an argued composite, not a
-  measurement — treat it like the score: evidence-bound, ±uncertain.
+  measurement — treat it like a verdict: evidence-bound, ±uncertain.
 - **The dial's known misses:** boring-action (density without
   magnitude — mitigated by stakes-weighting, not eliminated); tense-
   slow (mitigated by PRESSURE); working-rest vs dead-band (mitigated
-  by location+pull rules). Residual misses are why DECISION-EDGE
-  second-scorers exist.
+  by location+pull rules). Residual misses are why edge calls get a
+  second read.
 - **The real criterion is behavioral:** "where did you stop / where
   did you skim" — reader-reported drop points, not holistic ratings.
   The instrument approximates that ground truth; it never replaces it.

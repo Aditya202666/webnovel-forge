@@ -58,8 +58,8 @@
   understanding the director prescribes toward, the planner waves
   toward, and the writer renders where it earns — it is NOT a quota,
   a per-chapter mandate, or a gate a chapter fails by missing. A
-  quiet chapter is fine; a quiet *book* isn't. The scorer's
-  contract-dose flag is the canary, not the law.
+  quiet chapter is fine; a quiet *book* isn't. The prose-
+  window's dose read is the canary, not the law.
 
 ## The experiment / novelty
 

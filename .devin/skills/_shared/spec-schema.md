@@ -14,7 +14,8 @@ after pick-deltas + dispositions + verify land clean)*
 was built against — post-dated rules read as not-yet-required, never violations)*
 **PRE-LOAD:** <literal file list the planner actually opened — director-brief,
 prose-window, contract.md, the writer Step-0 stack, the phase plan, the
-touched cards, the last chapter's audit.md + score.md weakest-3
+touched cards, the last chapter's audit.md TALLY + prose-window.md
+flags + grades.md (when it has rows)
 (the repeat-offender watch — plan-level recurrences get named: "pool-math
 recycled dusk value last chapter → dawn sim re-derived from ledger rate,
 not copied")>. An undeclared load is an unproven one — the plan-gate
@@ -29,7 +30,7 @@ reviewer checks this list against the plan's claims.
 **LOOP-SEED:** <loops inherited open from the last chapter — each named with due-state: fresh / owing / souring → disposition: resolve / progress-pay / re-declare hold; or "none — <reason>">  *(added 2026-11-11 — derived from the prior spec's pull manifest + last `## pulls` + promise-board + pending-ledger; a loop the plan doesn't mention is a dropped thread)*
 **OPENING-PULL:** <the first priced question the reader holds + the line/¶ it lands by> · READER-GROUND: <what the reader can state by ¶3 — the POV's condition + one live question; premise-critical facts scheduled ≤~500 words, stated plainly>  *(added 2026-11-11 — every chapter, not just hook-phase; the T-1 comprehension fault is a plan decision)*
 **PAYS:** <the `contract.md` rows this chapter delivers — which tag(s)/promise it pays on-page; a plan paying zero contract rows fails the plan-gate>  *(contract-mapped, author-ruled 2026-10-10)*
-**PACE:** dial <N> · `band: <quoted verbatim> @<contract changelog date>` · budget: <P-events ~X (≈X/1k at ~Y target words, of which ≥1 `[P+]`: <the irreversible named>) · T-share ~Z% · pressure ~P pulls/1k · elapsed ~H story-hrs · tempo-profile <movement sequence — summary/scene/stretch/pause/iterative, 3–4 settings> · hook-type <question/stake/reveal/status-change — rotated from last 2> · dead-band cap 400w> · material: <~M P-events supplied by owed beats — covered / PACE-THIN (fix carried: lowered dial / pulled <thread> / split / pay <droughted currency>) / PACE-STUFFED (deferred <material>)>  *(author-ruled 2026-10-11 — designed per pacing-and-tempo.md §pace-budget + pace-craft.md §P-4; the scorer measures delivery against this; a dial with no counted budget is a vibe)*
+**PACE:** dial <N> · `band: <quoted verbatim> @<contract changelog date>` · budget: <P-events ~X (≈X/1k at ~Y target words, of which ≥1 `[P+]`: <the irreversible named>) · T-share ~Z% · pressure ~P pulls/1k · elapsed ~H story-hrs · tempo-profile <movement sequence — summary/scene/stretch/pause/iterative, 3–4 settings> · hook-type <question/stake/reveal/status-change — rotated from last 2> · dead-band cap 400w> · material: <~M P-events supplied by owed beats — covered / PACE-THIN (fix carried: lowered dial / pulled <thread> / split / pay <droughted currency>) / PACE-STUFFED (deferred <material>)>  *(author-ruled 2026-10-11 — designed per pacing-and-tempo.md §pace-budget + pace-craft.md §P-4; a dial with no counted budget is a vibe)*
 **GROWTH:** <lane(s) evidenced — knowledge/emotion/character-direction — or "none (marked hold)">  *(max 2 consecutive holds)*
 
 ## Anchor
@@ -132,7 +133,7 @@ from the QUESTION fields + payoff rows + withhold map, NOT new design:
 Each open-question raised, each payment promised, the [P+] delta, the
 hook owed. The gate diffs declared-vs-rendered: a pull declared but not
 landed is a finding (conformance to the pull-plan — felt-success stays
-with the scorer/window/author, never the gate).
+with the window/author, never the gate).
 Amended 2026-11-11 (the pull rebuild): the manifest is written FROM
 the Pull Pass's scene pull-cards — required columns:
 | # | what the reader holds | mode | opens | pays | due-by | price |

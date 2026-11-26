@@ -66,5 +66,5 @@ rotating pairs, bleeds red when cut" passes.
 - **chapter-drafter / chapter-planner:** on-page description must
   carry the spec; plans must name the image-beats owed.
 - **story-director:** prescribes the spec; flags below-bar drafts.
-- **story-scorer / checkers / nitpicker:** below-bar description
-  is a scored/gated fault-class.
+- **checkers / nitpicker:** below-bar description
+  is a gated fault-class.

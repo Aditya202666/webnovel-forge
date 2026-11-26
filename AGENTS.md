@@ -52,7 +52,8 @@ fingerprints). **Register output off → flesh out the template, never fork it.*
   mechanics-ledger — resolve through the pins; open them only for sync-write
   or a thin pin.**
 - **director-brief.md** (never waivable), **checker-config.md**, **style.md**,
-  **chapter-shapes.md**, the last chapter's **`audit.md` + `score.md`**
+  **chapter-shapes.md**, the last chapter's **`audit.md` TALLY** +
+  **`prose-window.md` flags** + **`grades.md`** (when it has rows)
   (the `REPEAT-OFFENDERS:` watch-list).
 - SKIM at row-depth per `load-index.md`: relationships, progression, arcs,
   habits-and-tells, pov/emotional maps, foreshadow/b-plots/callbacks, org-board,
@@ -108,13 +109,15 @@ finding resolves FIXED / KEEP-with-reason / FALSE-POSITIVE-with-evidence —
 **"minor" is not a disposition** — and a recheck pass by an agent that did not
 do the fixing must return zero new findings + zero regressions.
 
-**After the gate, the chain runs story-scorer → story-director:** the scorer
-files `work/chapters/ch-NNN/score.md` (/100 + weakest-3; phase close also files
-`scores/phase-NN.md`). **Author-locked 2026-10-09 — the 88 floor:** <88 does
-not ship — revise against the score file, re-verify, re-score to **≥90**.
-**Honesty note (2026-11-09):** the /100 is the engine scoring its own output —
-a regression tripwire, not proof of quality. The metric of record is
-`AUTHOR-SCORE:` and, once publishing, reader signal. The director then files
+**After the gate, the chain runs straight to story-director:** a chapter
+ships the moment its gate verdict lands (SHIPS / SHIPS-WITH-RESIDUE) —
+no approval step, no parked state, no engine-side quality score
+(2026-11-12). The only quality mark a chapter can carry is an
+**AUTHOR-GRADE** the author files by chat (`grade ch.N <F…SSS>` → append
+a row to `story-bible/grades.md`, confirm) — optional forever, never
+asked for, never blocking. **Honesty note (2026-11-12):** there is no
+engine-side quality score — AUTHOR-GRADE (when given) and, once
+publishing, reader signal are the only truth. The director then files
 `story-bible/director-brief.md` (next chapter's direction, tempo, cast clock,
 progression budget, MC-growth prescription — growth is a director-owned lane
 steered by `arcs/growth-trajectory.md`) which chapter-planner loads before
@@ -138,8 +141,8 @@ four parts, no part auto-invokes the next:
    derived at the Pull Pass, 2026-11-11) → asks *"Write the chapter?"*
 3. **Drafting** — chapter-drafter drafts, self-revises, syncs → asks
    *"Run the chapter-gate?"*
-4. **Closeout** — gate (scorer concurrent at fix-clean) → scorer files →
-   director, automatic → ends at the filed brief (Part 1's ask again).
+4. **Closeout** — gate → director, automatic → ends at the filed brief
+   (the chapter is shipped on the gate verdict; Part 1's ask again).
 
 A "yes" invokes the next part; anything else **stops and reports state** with
 the resume line ("plan ch.N" / "write ch.N" / "gate ch.N"). A
@@ -149,8 +152,8 @@ asking; the same ask-rule binds the director's other zoom tiers (phase review
 → phase-planner, arc compass → arc-planner).
 
 **Pre-authorization (v2.0, 2026-11-11 — documented opt-in):** the author may
-say *"run ch.N through"* — plan→draft→gate execute unattended and the run
-stops at the ship checkpoint (gate verdict + score + `AUTHOR-SCORE:` ask)
+say *"run ch.N through"* — plan→draft→gate→director execute unattended and
+the run stops at the shipped report (gate verdict + brief filed)
 with state filed; the plan still presents its decision-table when reached —
 an unattended run waits there, it never self-picks. Same waiver discipline as
 `PLAN: none` — the ask moves the *when*, never the *whether*.
@@ -160,14 +163,18 @@ session appends a timestamped row to `work/chapters/ch-NNN/run-log.md` at
 each phase transition — `RUN: <run-through | attended>` · `plan: presented
 HH:MM → locked HH:MM` · `hostile-review: spawned → arrived` · `draft: start
 → filed` · `gate: mechanical → fan-out → last-ledger` · `recheck:
-<in-context (N rows) | cold-spawn>` · `score: landed HH:MM` ·
-`ship-checkpoint: HH:MM` · `asks-fired: N`. The receipt is how chapter-cost
-and audits measure the pipeline — a skipped row is unmeasured time, and the
-gate advisories on its absence.
+<in-context (N rows) | cold-spawn>` · `shipped: HH:MM (gate <verdict>)` ·
+`asks-fired: N` · `incident: <mid-run event>`
+for non-transition events (stale-copy stomps, config re-baselines,
+recoveries). The receipt is how chapter-cost and audits measure the
+pipeline — a skipped row is unmeasured time, and the gate advisories on
+its absence. Closeout also appends the chapter's row to
+`optimization/latency-ledger.md` (the forge-optimizer cheap scan —
+engine-level, per-chapter).
 
 **Phase-note (2026-11-11 — self-report, not evidence):** at each phase
 boundary the session appends a `## phase-note — <planning|drafting|gate>`
-block — five terse rows, no prose: `span: <real minutes, cited from the
+block — **one per completed boundary, no silent drops** — five terse rows, no prose: `span: <real minutes, cited from the
 timestamp rows / mtimes — never invented>` · `went-wrong: <what failed or
 needed recovery>` · `hard/confusing: <which instruction, artifact, or load
 was ambiguous or slow to resolve>` · `easier-if: <what the agent believes
@@ -284,7 +291,7 @@ a `warrant:` line + waivers.md row.
   once, never inside individual skills — a skill disagreeing with its row is a
   drift bug.
 - **`story-bible/contract.md`** — locked tags + reader contract + pacing +
-  spine; plans carry `PAYS:` rows, score.md files a Contract table.
+  spine; plans carry `PAYS:` rows.
 - **`story-bible/index/`** — the card registry; "every card X touches"
   resolves THROUGH it; rows carry `status` (canon-pending vs LOCKED).
 - **Merged ledgers (2026-11-10):** trackers live in five ledgers — the map
@@ -320,7 +327,7 @@ Every described entity must be granular enough that **every reader pictures
 the same image** — signature visual + exact spec + quality-tells. Below-bar =
 FAIL at any gate. **No silent waivers** — the skill MUST stop and re-ask
 explicitly. Criteria: `.devin/skills/_shared/image-test.md` — binds all
-creation skills, writer/planner, director, scorer, checkers.
+creation skills, writer/planner, director, checkers.
 
 ## The Freshness Rule & Universal Directives
 
@@ -345,8 +352,9 @@ owns the audit**; **standing waivers expire** at each phase close.
 
 ## Session Logging
 
-After each forge session, write `story-bible/session-logs/` — what was
-created, chosen, rejected, learned. Feeds the forge-optimizer.
+After each non-chapter forge session, write `story-bible/session-logs/` —
+what ran, created, picked, pending (chapters log to `run-log.md` instead).
+The optimizer's feed is the run-log + `latency-ledger.md`, not these.
 
 ## Lookahead Ledger (mandatory phase-boundary check)
 
@@ -373,7 +381,7 @@ NOT a silent guarantee.
 | Calendar date-row per chapter | `CALENDAR_GATE` |
 | `post-ch.N` header currency | `CAL_HEADER_GATE` |
 | Every sync-set member dispositioned | `SYNC_GATE` + `sync-set.conf` |
-| Prev chapter's chain artifacts (score.md + gate ledger) | `CHAIN_GATE` |
+| Prev chapter's chain artifacts (audit.md + brief covering ch.N) | `CHAIN_GATE` |
 | Render pack present or cited waiver | `PACK_GATE` + `WAIVER_GATE` |
 | `author-waived` claims cite a live W-NN row | `WAIVER_GATE` + `waivers.md` |
 | Declared loads resolve on disk (novel+engine only) | `LOADS_PATH_GATE` |

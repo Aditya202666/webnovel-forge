@@ -95,16 +95,14 @@ recommend the starved register as a *modifier* on the next chapter
 
 ## The pace budget — the dial run forward (design-side grammar, author-ruled 2026-10-11; deepened 2026-10-11)
 
-The scorer's SI-6 measures pace as a composite (motion / tempo /
+Pace reads as a composite (motion / tempo /
 pressure / mode / grain) — this is the **forward form of the same
 grammar**: what a plan must supply to *hit* a dial. The counting
-definitions are canonical in `design/scoring-instrument.md` SI-6;
-the full doctrine — seven terms, per-zoom grammars, diagnosis
-playbook, honest limits — lives in **`story-craft/pace-craft.md`**
+grammar lives in **`story-craft/pace-craft.md`**
 (deep shelf; the planner's §P-4 and writer's §P-5 execute it).
 Never re-derive a third grammar here; this table only inverts.
 
-**The plan-side classes (same atoms the scorer counts):**
+**The plan-side classes (the counted atoms):**
 - **`[P]` priced event** — the beat's result re-prices: a spend, a
   growth, a decision executed, a verdict rendered, a cost landed.
 - **`[P+]` irreversible** — a P-event that can't be undone (a no
@@ -160,7 +158,7 @@ edge-event type, not "more interaction."
 ## Reading the tempo log
 
 The director always works from the log, never from memory. Rows
-carry the scorer's pinned dial + evidence mix (added 2026-10-11) —
+carry the declared dial + the window's evidence mix (added 2026-10-11) —
 and the **Rx column** (added 2026-10-11): the dial the director
 *prescribed* for that chapter, so prescribed-vs-delivered shows at
 a glance across the whole run (the prescription audit's raw view):

@@ -28,13 +28,15 @@ which phase is next.
 - `next` (default) — run only the phase the tracker says is next, then
   stop and report.
 - `complete` — run every remaining phase; the run still ends at the
-  ship checkpoint.
+  shipped report.
 
 Bare `run-chapter` = `normal + next` on the open chapter.
 
 ## The tracker — `work/pipeline-state.md`
 
-One row per chapter; stages: `planned → drafted → gated → shipped`.
+One row per chapter; stages: `planned → drafted → shipped` (`gated`
+may appear as a transitional state while the gate runs, but nothing
+parks there — a gate PASS marks the chapter `shipped` immediately).
 The skill owns this file — creates it if missing, updates it at every
 phase boundary:
 
@@ -83,23 +85,26 @@ No safety-stop is waived in any mode.
 `register-diff.md` · `reader-probe.md` · `sync.md` ·
 run-log rows + `## phase-note — drafting`. → tracker `drafted`.
 
-## Phase C — Closeout (→ `gated`)
+## Phase C — Closeout (→ `shipped`)
 
 Follow `.devin/skills/chapter-gate/SKILL.md` in full: mechanical →
 check-bundle → hostile checkers → fixes → findings-proportional
-recheck → scorer → director.
+recheck → director.
 
 **Done when all exist:** `check-bundle.md` · `audit.md` (with `## TALLY`)
-· `score.md` · updated `director-brief.md` · run-log rows +
-`## phase-note — gate`.
-→ tracker `gated`, then present the ship checkpoint (below).
+· updated `director-brief.md` · run-log rows +
+`## phase-note — gate` · `optimization/latency-ledger.md` row appended
+(the forge-optimizer cheap scan — `.devin/skills/forge-optimizer/SKILL.md`
+§C1–C11).
+→ tracker `shipped`, then present the shipped report (below).
 
-## The ship checkpoint
+## The shipped report
 
-Present: gate verdict · score · the `AUTHOR-SCORE:` ask. **Always stops
-here** — only the author ships a chapter; the agent never fills
-`AUTHOR-SCORE:` itself. (The ship/score protocol is being defined
-separately — until then this is the end of every run.)
+The chapter ships the moment its gate verdict lands (SHIPS /
+SHIPS-WITH-RESIDUE) — there is no approval step and nothing waits on a
+rating. Present: gate verdict · brief filed · one passive line —
+"grade it any time: `grade ch.N <F…SSS>`" (a statement, never an ask).
+This is the end of every run.
 
 ## Rules that never bend
 
@@ -107,9 +112,12 @@ separately — until then this is the end of every run.)
    undefined mechanism, image-test silent-waiver → STOP and report.
 2. A phase is not done until every artifact on its list exists on disk.
 3. `run-log.md` gets a timestamped row at every transition, plus
-   `RUN: <authority>+<length>` and `asks-fired: N` — and one
-   `## phase-note — <planning|drafting|gate>` block per boundary
-   (the five-row friction report; RUNLOG_GATE advises its absence).
+   `RUN: <authority>+<length>` and `asks-fired: N` — `incident:` rows
+   for mid-run events that aren't transitions (stale-copy stomps,
+   config re-baselines, recoveries) — and one
+   `## phase-note — <planning|drafting|gate>` block per completed
+   boundary (the five-row friction report; RUNLOG_GATE advises its
+   absence).
 4. In `normal`, any answer that is not "yes" = stop, report state, give
    the resume line.
 5. A failed gate → stop and report. No mode ships a failed gate.
@@ -120,5 +128,5 @@ separately — until then this is the end of every run.)
 DONE: <phase> — ch-NNN (<authority>+<length>)
 Files: <the artifacts that landed>
 State: <one line — what is true now>
-Next: run-chapter <…> / (at gated: the ship checkpoint block)
+Next: run-chapter <…> / (at shipped: the run is done)
 ```

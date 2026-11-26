@@ -69,7 +69,6 @@ Receipt block in `writer-runlog.md ## rereads`.
 - [ ] Emotional phrasing: [pass/fail — named-interior N vs floor M]
 - [ ] The kicker: [pass/fail]
 - [ ] Probe findings: [N findings → N fixed / N dispositioned]
-- [ ] Reader satisfaction: [diagnostic — /100]
 
 ## Gate-owned hunts (not re-run here)
 Line-level polish, register density, canon semantics → chapter-gate.
@@ -79,13 +78,13 @@ Line-level polish, register density, canon semantics → chapter-gate.
 - Issues fixed: [N] · flagged for author: [N]
 ```
 
-## Reader Satisfaction Score (diagnostic — unchanged contract)
+## Honest-read note (optional — retired 2026-11-12)
 
-File the /100 block per `self-verify.md` — **self-
-estimate only, never the verdict**: its value is the divergence signal
-against scorer + probe + AUTHOR-SCORE. A hot self-score on a draft
-whose probe ledger is empty is itself a finding (self-preference is
-measured, not hypothetical). <80 → revise before delivery.
+The numbered diagnostic died with the calibration tail it fed — no
+engine-side score is produced. A private honest-read note may stay in
+writer-runlog.md's `## notes` (no number); the probe's empty-ledger
+verdict and the author-grade-when-given are the check on a hot
+self-read.
 
 ## Sync stamp (unchanged)
 

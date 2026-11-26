@@ -55,7 +55,7 @@ show the depth used:
 
 | Tier | What it means | `used-at` semantics |
 |---|---|---|
-| **FULL** | read completely before the run — canon that binds every line (state-board, direction-ledger, mechanics-ledger, contract, plan/brief/window, the touched cards, TALLY+score weakest-3, narration-names, the corpus REGISTER files) | the rows applied |
+| **FULL** | read completely before the run — canon that binds every line (state-board, direction-ledger, mechanics-ledger, contract, plan/brief/window, the touched cards, TALLY + window flags, narration-names, the corpus REGISTER files) | the rows applied |
 | **SKIM** | read structure + the rows matching this run's cast/domains (relationship-map rows for on-page pairs, org-board rows for featured orgs, habits-and-tells rows for speakers, summaries for ending-skeleton variety, materials-ledger rows for surfaced entities) | `skim — <rows used or "no match">` |
 | **RESOLVE** | opened only when the named trigger fires (reference-library entries via INDEX, lane/craft/society files when the chapter surfaces them, domain rows in the checker config) | `resolve — <trigger>` or `not fired — <why>` |
 
@@ -136,7 +136,8 @@ character-arcs, relationship-map — move to
 RESOLVE: opened at sync-write or when a pin proves thin, never
 pre-loaded whole**) ·
 `checker-config.md` · `style.md` · `chapter-shapes.md` ·
-**`work/chapters/ch-<N-1>/audit.md` + `work/chapters/ch-<N-1>/score.md`**
+**`work/chapters/ch-<N-1>/audit.md` TALLY + `prose-window.md` flags +
+`grades.md` (when it has rows)**
 (the repeat-offender watch-list — last chapter's top finding-classes
 are this draft's named counters; declared in PRE-LOAD as
 `REPEAT-OFFENDERS:`)
@@ -234,7 +235,7 @@ conformance, not experience).
 
 ALWAYS — **FULL**: `prose-window.md` (the fresh-eyes prose read — Step 0.5 refreshes it BEFORE the load completes; missing/stale blocks the engines) · `director-state.md` (tempo log + cast clock + promise board) · `director-notes.md` (the private playbook — load, learn, update) · `meta.md` + `blurb.md` (the reader contract) · `story-bible/index/INDEX.md` (span manifests resolve through it) · `reference-library/story-craft/*` (all nine) · `reference-library/design/editorial-diagnosis.md` (every run)
 
-ALWAYS — **SKIM**: `state-board.md` · `chapter-summaries/` last ~5 · `pending-ledger.md` · `lookahead.md` · `direction-ledger.md` · `growth-ledger.md` · `character-arcs.md` · `arcs/<arc>/character-growth.md` · `arcs/trajectory.md` + `arcs/growth-trajectory.md` (the ladders — plot & person; arc-tier runs verify the rung) · `reveal-plan.md` · `emotional-map.md` · `relationship-map.md` · `chapter-shapes.md` · `calendar.md` + `timeline.md` · `progression-log.md` · `foreshadowing.md` · `materials-ledger.md` · `world-threads.md` · `reference-library/narrative/serial-craft.md` §5–§7 · the latest `work/chapters/*/score.md` + `story-bible/scores/phase-*.md` at phase boundaries
+ALWAYS — **SKIM**: `state-board.md` · `chapter-summaries/` last ~5 · `pending-ledger.md` · `lookahead.md` · `direction-ledger.md` · `growth-ledger.md` · `character-arcs.md` · `arcs/<arc>/character-growth.md` · `arcs/trajectory.md` + `arcs/growth-trajectory.md` (the ladders — plot & person; arc-tier runs verify the rung) · `reveal-plan.md` · `emotional-map.md` · `relationship-map.md` · `chapter-shapes.md` · `calendar.md` + `timeline.md` · `progression-log.md` · `foreshadowing.md` · `materials-ledger.md` · `world-threads.md` · `reference-library/narrative/serial-craft.md` §5–§7 · the latest `work/chapters/*/audit.md` TALLY + `story-bible/grades.md` (when it has rows)
 
 CONDITIONAL `SPAN` (arc/phase runs — author-flagged 2026-10-08): every span card the tier touches, resolved through `index/` · `card-audit.md` / `foundation-audit.md` / `design-gate.md` (the filed audits + the premise gate's fix-orders — director-owned work-orders) · `reader-signal.md` when present (external gradient — an open confusion row >2 chapters is clarity debt) · `reference-library/design/*` per entity-class touched
 
@@ -251,7 +252,7 @@ blocks the waves**) · `materials-ledger.md` · `arcs/<arc>/arc-outline.md`
 rows at FULL — the cross-chapter loop-ledger that feeds LOOP-SEED
 due-bys**, 2026-11-11) · `themes.md`
 (theme-touch is a planner wave) ·
-`chapter-summaries/` last ~3 · the latest `work/chapters/*/score.md` ·
+`chapter-summaries/` last ~3 · the latest `work/chapters/*/audit.md` TALLY + `grades.md` (when it has rows) ·
 **`.devin/skills/_shared/reader-model.md` (FULL — the pull grammar the
 Pull Pass writes in; load adjacent to Wave 2.4, not mid-stack —
 the position law, added 2026-11-11)** ·
@@ -271,7 +272,7 @@ CONDITIONAL `SPAN`: every entity card the chapter will touch (via
 `index/`)
 
 **The planner inherits the writer's repeat-offender watch:** the last
-chapter's `audit.md` + `score.md` weakest-3 are in the writer
+chapter's `audit.md` TALLY + `prose-window.md` flags are in the writer
 stack it mirrors — plan-level recurrences (wrong constants, stale
 premises, unpinned mechanisms) get named in the plan's PRE-LOAD row.
 
@@ -337,23 +338,6 @@ adds: `_shared/cohesion-classes.md` (**FULL — the canonical hunt spec**)
 declared-vs-rendered diff material) · the armed `INTRO_WINDOW` /
 `DANGLE_WINDOW` / `EVAL_RUN` keys from `checks.conf` (the class
 thresholds are config-owned)
-
-### `story-scorer` — the verdict load
-
-ALWAYS (cold): `work/chapters/ch-NNN.txt` · `contract.md` (the
-reader contract it scores delivery against) ·
-`reference-library/design/scoring-instrument.md` ·
-`style.md` · `_register-card.md` + corpus where cited
-(`CORPUS` — D2's sit-test corpus) · `meta.md` + `blurb.md` ·
-CONTEXT-CARD facts · cards of
-every on-page character (`index/characters.md`) · `relationship-map.md`
-
-Calibration tail only: `chapter-spec.md`
-(when present — declared-vs-delivered surfaces) · gate TALLY · prior
-scores · `writer-runlog.md` · `reader-probe.md` (the draft-price
-reader-sim — its continuation ledger vs the scorer's CONTINUE verdict
-files a converged/diverged line) · `story-bible/reader-signal.md` (if exists —
-calibration context only: what real readers reward; never a score input)
 
 ### `refiner`
 
@@ -579,7 +563,9 @@ complete without it.
 `foreshadowing.md` (its rules check the
 ledger) + **writes `story-bible/reader-signal.md`** (the durable
 product — the external signal every downstream role loads) ·
-consumes `work/feedback/` batches · `forge-optimizer` → `session-logs/` + this index
+consumes `work/feedback/` batches · `forge-optimizer` →
+`work/chapters/*/run-log.md` + `optimization/latency-ledger.md` +
+this index
 
 `design-gate` (added 2026-10-16) → `meta.md` + `blurb.md` + `contract.md`
 + `themes.md` + `world/overview.md` + `characters/<mc>.md` +

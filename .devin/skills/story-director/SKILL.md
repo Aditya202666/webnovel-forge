@@ -188,9 +188,9 @@ LOADED: state-board.md · chapter-summaries (last ~5) ·
   (its own per-span entity-depth inventory) · world-threads.md ·
   story-bible/index/INDEX.md (the card registry — span manifests
   resolve through it) · arc/phase plan ·
-  the latest work/chapters/*/score.md (the scorer's verdict —
-  feeds the brief's score line) + story-bible/scores/phase-*.md
-  at phase boundaries · director-notes.md (the private playbook —
+  the latest work/chapters/*/audit.md TALLY +
+  story-bible/grades.md (when it has rows — feeds the brief's
+  grade line) · director-notes.md (the private playbook —
   load it, learn from it, update it) · card-audit.md /
   foundation-audit.md / design-gate.md (SPAN-conditional — its own
   filed audits + the premise gate's verdict; its fix-orders are
@@ -231,7 +231,7 @@ fresh-eyes subagent's read of the ACTUAL PROSE of the recent window.
 It reads `work/chapters/ch-*.txt` for the window — the **last 5
 shipped chapters minimum, up to 10** (early novel: all shipped
 chapters; an in-flight draft is excluded) — and NOTHING else before
-forming its verdict: no trackers, no summaries, no score files, no
+forming its verdict: no trackers, no summaries, no
 prior window read. The text is the evidence; disagreement with the
 ledgers is signal, not error. After the verdict is formed it may read
 the existing file solely to carry its `## History` forward.
@@ -325,8 +325,8 @@ paraphrase unquoted. `WINDOW_GATE` fails a chapter check when the
 window is missing, stale (coverage or timestamp), or verdict-less;
 `BRIEF_GATE` fails when `director-brief.md` is absent or its `for
 ch.N` target lags the chapter under check; pipeline-integrity H10
-re-derives the brief's provenance claims (scorer concordance, TALLY
-counts, tracker rows) and the window's verdict-vs-evidence fit.
+re-derives the brief's provenance claims (TALLY counts, tracker
+rows, window verdicts) and the window's verdict-vs-evidence fit.
 Filing evidence that can't be re-derived = filing fiction.
 
 ## The engines (run all nine, in order)
@@ -336,19 +336,20 @@ Filing evidence that can't be re-derived = filing fiction.
 three-in-row, spike-spike, hook cadence, cooldown-metabolism.
 Emit flags (FLATLINE / NUMB / DRIFT / etc.).
 
-**Pace dial (author-ruled 2026-10-10; hardened 2026-10-11):** read
-each shipped chapter's `score.md` pinned `PACE: N/10` verdict —
-**dial + evidence mix (P/1k · tex% · hrs/1k)** — into the tempo log
-beside its type tag (the log row carries all three; a dial without
-its mix is an assertion, not a reading). The dial (1–3 fast ·
+**Pace dial (author-ruled 2026-10-10; re-sourced 2026-11-12):** read
+each shipped chapter's declared `**PACE:**` dial (from its
+chapter-spec — a declaration; nothing measures it numerically
+post-hoc) beside the prose-window's evidence (dead bands, sameness)
+— into the tempo log
+beside its type tag. The dial (1–3 fast ·
 4–6 webnovel · 7–9 slow burn · 10 slice-of-life) reads against
 `contract.md`'s band (the band lives in the novel's contract —
 never hardcode it here). A **band+1** read is rare-case only
 (declared emotional chapter) — an undeclared band+1 = watch-flag
 the brief carries a tempo-correction note; **two consecutive ≥
 band+1 or any ≥ band+2 = PACE-FLAG** — the next brief's pace
-prescription MUST name the up-tempo correction **in the scorer's
-own units** (raise density to ≥X/1k · cut T-share below Y% · a
+prescription MUST name the up-tempo correction **in measured-mix
+units** (raise density to ≥X/1k · cut T-share below Y% · a
 moved-up deadline as the event-supply, not a mood) the same way a
 starved-tag streak forces a paying chapter; ≥ band+3 adds a
 critical drop-flag. Under-band is informational; a streak of
@@ -509,9 +510,9 @@ on top, `## History` below (one compact row per past brief).
 ## State read
 <one paragraph: where the story actually is — arc position, tempo
 streak, pressure posture, the reader's last meal> — plus the
-**score line**: last chapter's story-scorer total + weakest front
-(e.g. "ch.4 scored 81 — weakest: Character/22, Bond 3/5 — want
-landed late"), which the direction options must disposition — plus
+**grade line**: `last author grade: B (ch.6)` or `ungraded` — the
+only quality mark a chapter can carry, author-issued and optional
+forever — plus
 the **window trend** (v2.0): the last ≥2 prose-window verdicts cited
 (e.g. "window: PROGRESSING → STALLING") — the streak is the
 engagement time-series, owed-beats evidence, not a footnote.
@@ -576,7 +577,7 @@ irreversible: <named> · material supply ~M P-events (E2+E3+E6+E8+E9
 lower the dial / pull <thread> forward / split the chapter / pay
 <droughted currency>) **/ PACE-STUFFED** (defer <material> or split).
 If a PACE-FLAG is armed, the correction names its lever in
-scorer-units — supply lever (more P-events) / pressure lever (a
+measured-mix units — supply lever (more P-events) / pressure lever (a
 clock, a withheld verdict) / tempo lever (compression of a segment)
 / mode lever (compressed sequels) — "raise density to ≥X/1k" is a
 prescription; "make it faster" is not.>
@@ -665,11 +666,15 @@ The director does NOT dump the brief silently. In chat:
    filed arc compass asks before arc-planner plans the next arc. The
    director prescribes and files — the author invokes.
 
-## The score line + director-notes.md + the sub-90 protocol
+## The grade line + director-notes.md + the grade response
 
-*Procedure lives at `story-director/modes/score-response.md` — extracted
-2026-11-10 (the learning-loop + score-floor response runs when a score
-files or dips under the floor, not on every brief).*
+*Procedure lives at `story-director/modes/grade-response.md` — the
+scorer died 2026-11-12; what remains is a thin acknowledgement loop:
+when the author files a grade the director notes it in the next
+brief's provenance, and a grade ≤ C or a ≥2-letter drop earns one
+honest "why it landed there" note in director-notes. **No grade ever
+triggers rework, re-gates, or redo loops** — the author rules their
+own book.*
 
 ## Artifact-audit mode (the sufficiency lens)
 

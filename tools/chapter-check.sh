@@ -71,7 +71,7 @@ SPEAKER_NAMES_FILE=''      # names legal in speaker tags (defaults to WHITELIST_
 SELF_TALK_PATTERN=''       # banned markup regex, e.g. \*'[^']*'\* (empty = off)
 DUP_WORD_AUDIT=0           # adjacent duplicated words/bigrams (advisory)
 DOUBLE_TAG_AUDIT=0         # POV-owner self-attribution inside own *** block (advisory)
-CHAIN_GATE=0               # previous chapter must carry score.md + audit/ (the scorer→director chain)
+CHAIN_GATE=0               # previous chapter must carry audit.md + a brief covering ch.N (the gate→director chain)
 # --- ch.7 author-notes family (2026-10-06): tension-matched prose -------
 ANTITHESIS_CAP=1           # "not X but Y" contrast family per chapter (0 = off)
 ANTITHESIS_HARD=0          # 1 = over-cap antithesis FAILs the chapter
@@ -337,7 +337,7 @@ fi
 # Doctrine: every quoted span inside an evidence artifact is an allegation —
 # it must resolve verbatim (punctuation/whitespace-normalized) against the
 # live draft or the canon pool; every declared load path must exist on disk.
-# This is the mechanical first-pass of what pipeline-integrity re-derives
+# This is the mechanical pre-pass of what pipeline-integrity re-derives
 # hostile; it makes fabricated or stale citations impossible to ship unseen.
 if [ "${CITE_GATE:-0}" -eq 1 ] || [ "${LOADS_PATH_GATE:-0}" -eq 1 ] || [ "${NAMING_GATE:-0}" -eq 1 ]; then
   ROOT=$(cd "$tools_dir/../.." && pwd)
@@ -1973,7 +1973,7 @@ if [ "${RUNLOG_GATE:-0}" -eq 1 ] && [ -n "$chnum" ]; then
     { [ -f "${f%.txt}/writer-runlog.md" ] || [ -f "${f%.txt}/runlog.md" ]; } && \
       ! grep -qE 'draft:' "$runlog" && echo "   ! advisory: draft artifacts exist but run-log.md carries no 'draft:' transition row"
     [ -f "${f%.txt}/audit.md" ] && ! grep -qE 'gate:' "$runlog" && echo "   ! advisory: gate ledger exists but run-log.md carries no 'gate:' transition row"
-    [ -f "${f%.txt}/score.md" ] && ! grep -qE 'score:' "$runlog" && echo "   ! advisory: score exists but run-log.md carries no 'score:' transition row"
+    [ -f "${f%.txt}/audit.md" ] && ! grep -qE 'shipped:' "$runlog" && echo "   ! advisory: gate ledger exists but run-log.md carries no 'shipped:' transition row"
   fi
 fi
 
@@ -1990,16 +1990,14 @@ if [ -f "$tools_dir/TRACKER_MAP" ]; then
   done
 fi
 
-# chain-completeness gate — the previous chapter must carry its score.md +
-# audit/ dir (the scorer→director chain can't be silently skipped). Runs one
-# chapter late by design: gating ch.N verifies ch.N-1 shipped complete.
+# chain-completeness gate — the previous chapter must carry its audit.md +
+# a director-brief re-filed covering this chapter (the gate→director chain
+# can't be silently skipped). Runs one chapter late by design: gating ch.N
+# verifies ch.N-1 shipped complete.
 if [ "${CHAIN_GATE:-0}" -eq 1 ] && [ -n "$chnum" ] && [ "$chnum" -gt 1 ]; then
   prevd=$(printf "%s/ch-%03d" "$(dirname "$f")" "$((chnum - 1))")
   [ -d "$prevd" ] || prevd=$(printf "%s/ch-%d" "$(dirname "$f")" "$((chnum - 1))")
   if [ -d "$prevd" ]; then
-    [ -f "$prevd/score.md" ] || { echo "FAIL: ch.$((chnum-1)) has no score.md — the scorer link of the post-gate chain never ran"; fail=1; }
-    # (BLIND: verdict check retired 2026-11-11 — the sit-test instrument
-    # was removed from the scorer; score.md no longer carries the row)
     # consolidated audit.md (post-collapse) or the audit/ dir (pre-collapse)
     { [ -f "$prevd/audit.md" ] || [ -f "$prevd/audit/TALLY.md" ]; } || { echo "FAIL: ch.$((chnum-1)) has no gate ledger (audit.md or audit/TALLY.md)"; fail=1; }
     for c in consistency dialogue emotion nitpick pipeline; do
@@ -2010,24 +2008,15 @@ if [ "${CHAIN_GATE:-0}" -eq 1 ] && [ -n "$chnum" ] && [ "$chnum" -gt 1 ]; then
         { [ -z "$cf" ] || [ ! -s "$cf" ]; } && echo "   ! advisory: ch.$((chnum-1)) audit/$c*.md missing or empty (checker dropped from fan-out)"
       fi
     done
-    if [ -f "$prevd/score.md" ]; then
-      # score arithmetic — the dim table's raws must sum to the filed TOTAL
-      # (pipeline-integrity H10 owns verdict-vs-content; the sum is arithmetic)
-      dimsum=$(awk -F'|' '/^\|[[:space:]]*[A-E][0-9]+[[:space:]]*\|/ {v=$3; gsub(/[^0-9]/,"",v); t+=v} END{print t+0}' "$prevd/score.md" 2>/dev/null)
-      filedtot=$(grep -oE 'TOTAL: *[0-9]+' "$prevd/score.md" | grep -oE '[0-9]+' | head -1)
-      [ -n "$filedtot" ] && [ "${dimsum:-0}" -gt 0 ] && [ "$dimsum" != "$filedtot" ] && \
-        echo "   ! advisory: ch.$((chnum-1)) score.md dim-table sums to $dimsum but files TOTAL $filedtot — the verdict doesn't carry its own arithmetic"
-      # AUTHOR-SCORE — the metric of record must be filled, not templated or absent
-      if ! grep -q 'AUTHOR-SCORE' "$prevd/score.md"; then
-        echo "   ! advisory: ch.$((chnum-1)) score.md carries no AUTHOR-SCORE row — the metric of record is absent"
-      elif grep -qE 'AUTHOR-SCORE:\*\*[[:space:]]*<' "$prevd/score.md"; then
-        echo "   ! advisory: ch.$((chnum-1)) score.md AUTHOR-SCORE still carries the unfilled placeholder — the author's number never landed"
-      fi
+    # director-brief re-filed covering ch.N — the chain's terminal artifact
+    brief="$tools_dir/../../story-bible/director-brief.md"
+    if [ ! -f "$brief" ]; then
+      echo "FAIL: no director-brief.md — the gate→director chain never ran after ch.$((chnum-1))"
+      fail=1
+    elif ! grep -qiE "for ch\.?[[:space:]]*0*$chnum([^0-9]|$)" "$brief"; then
+      echo "FAIL: director-brief.md doesn't cover ch.$chnum — the brief went stale after ch.$((chnum-1))"
+      fail=1
     fi
-    # first-pass-log row — the survivorship ledger must carry the prev chapter
-    fpl="$tools_dir/../../story-bible/scores/first-pass-log.md"
-    [ -f "$fpl" ] && ! grep -qE "^[[:space:]]*\|?[[:space:]]*[0-9-]+[[:space:]]*\|[[:space:]]*0*$((chnum-1))[[:space:]]*\|" "$fpl" && \
-      echo "   ! advisory: ch.$((chnum-1)) absent from first-pass-log.md — the survivorship ledger dropped a row"
   else
     echo "FAIL: ch.$((chnum-1)) has no sidecar dir (work/chapters/ch-$(printf '%03d' $((chnum-1)))/) — the post-gate chain left no artifacts"
     fail=1
@@ -2057,8 +2046,8 @@ if [ -n "$chnum" ]; then
     echo "   ! advisory: ch.$chnum is a 4th-chapter — the refiner standing-sample trigger fires (chapter-gate conditional fan-out)"
 fi
 
-# (blind-pairs presence advisory retired 2026-11-11 — the SI-10 sit-test
-# was removed from the scorer; the gate no longer writes blind-pairs.md)
+# (blind-pairs presence advisory retired 2026-11-11 — the gate no longer
+# writes blind-pairs.md)
 
 # INDEX audit — the card registry is data, not prose: every index row's
 # file cell must resolve, and every card file under an indexed dir must

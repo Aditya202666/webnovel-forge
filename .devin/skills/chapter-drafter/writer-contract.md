@@ -98,7 +98,8 @@ PRE-LOAD: contract, chapter-spec.md, canon-pins.md (FULL — the pins
           verdict + material-audit + growth prescription bind the
           draft; if no brief exists for this chapter, run
           story-director first, then load it), checker-config, style,
-          chapter-shapes, last chapter's audit.md + score.md,
+          chapter-shapes, last chapter's audit.md TALLY +
+          prose-window.md flags + grades.md (when it has rows),
           SKIM rows per load-index (relationship-map, progression-log,
           character-arcs, habits-and-tells, pov/emotional maps,
           foreshadow/b-plots/callbacks, org-board, glossary, ledgers,
@@ -136,15 +137,14 @@ PACE: <target dial 1–10 vs the contract's band — inherited from
        pressure, hook-type) AND the render spec per beat-class —
        `[P+]` full scene at felt size · `[P]` tight grain · `[T]`
        languid license + live pull · summary/transition compressed
-       (pace-craft.md §P-5). Declared render so the scorer
-       measures delivered-vs-declared pace>
+       (pace-craft.md §P-5). Declared render>
 GROWTH: <lane(s) evidenced this chapter — knowledge/emotion/
         character-direction — or "none (marked hold)">
         CADENCE RULE (author-locked 2026-10-06): max 2 consecutive
         holds — every 3rd chapter MUST evidence a lane (the MC
         struggles and evolves a little, never stalls silent)
 REPEAT-OFFENDERS: <the last chapter's top finding-classes from its
-        audit.md + score.md weakest-3, each with the counter
+        audit.md TALLY + prose-window.md flags, each with the counter
         this draft applies — e.g. "semantic antithesis (×5 last
         chapter): zero — narration renders what the thing IS;
         name-registry leak (×3): every spoken/narrated term checked

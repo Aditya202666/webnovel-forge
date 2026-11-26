@@ -181,9 +181,8 @@ Rules for the tracker:
 
 - **`story-bible/reader-signal.md` is a loaded input** — the
   story-director's State read and chapter-planner's Wave 0 carry it
-  (per `_shared/load-index.md`); the scorer reads it as calibration
-  context only — reader signal anchors what audiences reward, it never
-  scores the chapter.
+  (per `_shared/load-index.md`) — reader signal anchors what audiences
+  reward; it is the only outside voice the director reads.
 - Feed insights into the **arc planner** (adjust pacing based on reader feedback)
 - Feed insights into the **chapter-drafter** (strengthen what readers love, address what confuses them)
 - Feed insights into the **chapter-planner** (emotional-arc wave — adjust emotional beats based on what resonated)

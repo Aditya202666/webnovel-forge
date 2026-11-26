@@ -197,7 +197,6 @@ Each option maps to a procedure. All forges live in sibling skill files
 | Death scene | chapter-drafter/writer-contract.md §Special Scene Modules (death module) |
 | Reveal scene | chapter-planner §Reveals wave + chapter-drafter/writer-contract.md §reveal module (merged — reveal-scene-forge retired) |
 | Chapter gate | `.devin/skills/chapter-gate/SKILL.md` |
-| Chapter/phase score (post-gate judgement — fresh-eyes full read, /100 rubric, feeds the director) | `.devin/skills/story-scorer/SKILL.md` |
 | Consistency | `.devin/skills/consistency-check/SKILL.md` |
 | Dialogue check | `.devin/skills/dialogue-check/SKILL.md` |
 | Emotion check | `.devin/skills/emotion-check/SKILL.md` |
@@ -228,6 +227,7 @@ Each option maps to a procedure. All forges live in sibling skill files
 | Character arcs | `.devin/skills/character-arc-tracker/SKILL.md` |
 | Map | `.devin/skills/map-forge/SKILL.md` |
 | Nitpick | `.devin/skills/nitpicker/SKILL.md` |
+| Grade a chapter (`grade ch.N <F…SSS>` — author-issued only; append a row to `story-bible/grades.md` and confirm — the entire interaction; the engine never assigns, never asks, never blocks on one) | `story-bible/grades.md` |
 | Switch novel | Section 2 (this file) |
 | Getting started | `.devin/skills/onboarding/SKILL.md` |
 
@@ -596,16 +596,17 @@ After each forge completes, suggest the next logical step. Present 2-3 options a
 **Pipeline parts (author-locked 2026-10-14):** the chapter pipeline runs in
 four parts — Direction (story-director) → Planning (chapter-planner) →
 Drafting (chapter-drafter + post-sync) →
-Closeout (chapter-gate → story-scorer → story-director). No part
+Closeout (chapter-gate → story-director). No part
 auto-invokes the next: Direction, Planning, and Drafting
 each end by *asking* the author ("Plan the chapter?" /
 "Write the chapter?" / "Run the chapter-gate?"); only Closeout
-chains internally (gate → scorer → director) and it ends at the filed
+chains internally (gate → director) and it ends at the filed
 brief — which is the Direction part's ask again. A declined handoff stops
 the run and reports state + the resume line; the ask moves the *when*,
 never the *whether* (an ungated chapter is undelivered, not shipped).
 **Pre-authorization (v2.0, 2026-11-11):** *"run ch.N through"* executes
-plan→draft→gate unattended, stopping at the ship checkpoint — the plan's
+plan→draft→gate→director unattended, stopping at the shipped report —
+the plan's
 decision-table still presents and waits; an unattended run never
 self-picks.
 
@@ -636,7 +637,7 @@ self-picks.
 | chapter-planner | item-forge | "Create an item the plan's New Elements flagged?" |
 | chapter-planner | chapter-drafter | "Write the chapter?" — ask-first (pipeline parts); decline → stop, report state + `write ch.N` |
 | chapter-drafter | chapter-gate | "Run the chapter-gate?" — ask-first (pipeline parts); the gate stays mandatory before the chapter counts as delivered — decline → stop, report state + `gate ch.N` |
-| chapter-gate | story-scorer → story-director | auto inside the Closeout part (score.md → next brief) — the chain ends at the filed brief; the planner is the next ask, not the next step |
+| chapter-gate | story-director | auto — closeout ends at the filed brief; the chapter is shipped on the gate verdict; the planner is the next ask, not the next step |
 | chapter-editor | chapter-gate | "Re-run the gate after edits?" (mandatory) |
 | chapter-editor | chapter-summarizer | "Update the chapter summary?" |
 | antagonist-forge | chapter-planner | "Plan a chapter where the antagonist presses?" |
@@ -676,7 +677,7 @@ self-picks.
 | publish-prep | feedback-analyzer | "Analyze reader feedback on published chapters?" |
 | feedback-analyzer | arc-planner | "Adjust pacing based on feedback?" |
 | feedback-analyzer | chapter-planner | "Strengthen what readers love in the next plan?" |
-| session-logger | forge-optimizer | "Run the optimizer on recent sessions?" |
+| session-logger | forge-optimizer | "Audit what the pipeline cost?" |
 | forge-optimizer | (any forge) | "Apply the proposed improvements?" |
 
 ### Chain Prompt Format
@@ -712,10 +713,10 @@ they never type another command.
 8. **Always run the writer self-audit** after a chapter is written (chapter-drafter post-draft).
 9. **Always run the style consistency check** after a chapter is written.
 10. **Never proceed if required inputs are missing** — ask for them first.
-11. **Always log the session** after any forge procedure completes — write a session log to
-    `story-bible/session-logs/` following the session-logger format. This is automatic; the
-    optimizer needs this data to improve the forge. Log what options were presented, picked,
-    rejected, customized, and any gaps detected.
+11. **Always log the session** after any non-chapter forge procedure completes — write a
+    session log to `story-bible/session-logs/` following the session-logger format (summary
+    row + narrative; chapters log to `work/chapters/ch-NNN/run-log.md` instead). This is
+    automatic; later sessions need the receipt.
 12. **Always run the post-chapter sync** after a chapter is written or
     edited — the update-set is `_shared/load-index.md` §`post-chapter-
     sync` (the five ledgers on merged novels; the flat per-tracker

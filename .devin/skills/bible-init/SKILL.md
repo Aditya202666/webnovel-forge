@@ -103,13 +103,15 @@ novels/<slug>/
     chapter-pipeline.md  — what upcoming chapters owe: planned beats, open threads, standing rules
     contract.md          — THE SHARED STEERING LAYER (author-ruled): locked
                            tags + reader contract + pacing sensibility + spine —
-                           every role loads it; plans/briefs/scores carry a
-                           PAYS/contract-delivery field measured against it
+                           every role loads it; plans/briefs carry a
+                           PAYS field declared against it
     narration-names.md   — POV vocabulary registry (what the page calls things)
     materials-ledger.md  — entity-depth manifest per planning span (director-owned)
     characters/habits-and-tells.md — per-character recurring habits/tells + reasons
     director-state.md    — tempo log · cast clock · promise board (director bootstrap)
-    scores/              — chapter + phase score files (story-scorer)
+    grades.md            — the author-issued grade ledger (append-only;
+                           F…SSS ladder; the engine never assigns, never
+                           asks, never blocks — empty is legal)
     lookahead.md         — far-horizon radar: what later chapters need, seeds due now, decision deadlines
     pending-ledger.md    — opened debts awaiting payoff: promised beats, items, threads
     established-facts.md — on-page asserted facts (habits, prior uses, claims) later chapters must honor
@@ -125,7 +127,7 @@ novels/<slug>/
                            AGENTS.md; WAIVER_GATE enforces cites)
     reader-signal.md     — the external-signal tracker (feedback-analyzer owns it):
                            rolling loves/complaints/confusions/predictions with
-                           counts + trends — consumed by director/planner/scorer
+                           counts + trends — consumed by director/planner
     design-gate.md       — created by design-gate at foundation lock + volume
                            boundaries (the premise verdict, append-history)
     archive/             — compacted tracker history (rolling window keeps last 30 ch live;
@@ -200,8 +202,7 @@ Then scaffold the mechanical gate:
 5. Seed `story-bible/contract.md` — the shared steering layer every
    role loads (locked tags + reader contract + pacing sensibility +
    spine). Fill the bracketed cells from the meta.md interview; the
-   PAYS/contract-delivery fields in plans/briefs/scores measure
-   against it. Skeleton:
+   PAYS fields in plans/briefs measure against it. Skeleton:
 
    ```markdown
    # Story Contract — <novel title>
@@ -226,15 +227,15 @@ Then scaffold the mechanical gate:
    - <register: the tone contract>
    - <tempo band: quiet inside a chapter, cresting across the arc>
 
-   ## The pace dial (author-ruled — measurable pacing)
-   1–10 dial the scorer reads per chapter (higher = slower):
+   ## The pace dial (author-ruled — declared pacing)
+   1–10 dial declared per chapter's plan (higher = slower):
    1–3 fast · 4–6 webnovel · 7–9 slow burn · 10 slice-of-life.
    **This novel's band: <N–M>** — band+1 = rare-case only
    (declared emotional chapter, never two consecutive); ≥ band+2
    or ×2 consecutive band+1 = PACE-FLAG (structural — the next
    plan carries an up-tempo mechanism); ≥ band+3 adds a critical
-   drop-flag. Measured by re-pricing density / texture share /
-   time-covered / dead-bands — never vibes.
+   drop-flag. Evidenced by the prose-window's dead-band/sameness
+   rows — never vibes.
 
    ## What decides what (role → how it steers)
    | Role | Steers by this contract how |
@@ -243,7 +244,6 @@ Then scaffold the mechanical gate:
    | story-director | prescribes direction that PAYS it |
    | chapter-planner | waves inside it; plan carries **PAYS:** rows |
    | chapter-drafter | renders it; PRE-LOAD re-declares PAYS |
-   | story-scorer | scores delivery (C3 + contract table) |
    | checkers/refiner | police the register half |
    | arc/phase planners | hold the cadence |
    ```
@@ -264,6 +264,17 @@ Then scaffold the mechanical gate:
    ## The ledger
    | Mechanic | Displays | Never says | True mechanism | Public model | POV's model | Status | Discovery plan |
    |---|---|---|---|---|---|---|---|
+   ```
+
+7. Seed `story-bible/grades.md` — the author-issued grade ledger
+   (append-only; the engine never assigns, never asks, never blocks):
+
+   ```markdown
+   # Grades — author-issued only
+   # Ladder (low→high): F · D · C · B · A · S · SS · SSS
+   # The engine never grades, never asks, never requires a row.
+   | ch | grade | date | note |
+   |----|-------|------|------|
    ```
 
 ## 3. meta.md Template
