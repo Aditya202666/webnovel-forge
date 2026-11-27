@@ -1,0 +1,50 @@
+# TRACKER_MAP — logical tracker → ledger section (v1's 24 trackers
+# resolved into the new ledger set; load rows name the logical
+# tracker, the physical row lives in the section below)
+
+logical tracker             file              section
+──────────────────────────  ────────────────  ─────────────────────
+state-board.md              state.md          ## entities ## dormant
+progression-log.md          progression.md    (whole file) + log.md deltas
+materials-ledger.md         bible/index/      INDEX.md rows (card registry)
+ledger.md (session)         run-state.md      ## flags + receipt rows
+mechanics-ledger.md         mechanics.md      ## rulings ## costs ## precedents
+calendar.md                 state.md +        ## time (clock) +
+                            bible/world/      calendar.md (the system)
+timeline.md                 log.md            (event history)
+relationship-map.md         people.md         ## dyads
+emotional-map.md            people.md         ## dyads (feelings/unsaid)
+character-arcs.md           people.md         ## arc-stages + growth.md
+growth-ledger.md            growth.md         ## current + log rows
+pov-map.md                  people.md         ## dyads rows (POV notes)
+habits-and-tells.md         cards (voice spec) + people.md texture
+chapter-pipeline.md         run-state.md      ## pipeline
+pending-ledger.md           plot.md           ## foreshadow ## callbacks
+reveal-plan.md              plot.md           ## reveal-schedule
+foreshadowing.md            plot.md           ## foreshadow
+direction-ledger.md         direction-brief.md ## owed beats ## must-nots
+lookahead.md                arc.md            ## lookahead
+b-plots.md                  plot.md           ## b-plots
+world-threads.md            plot.md           ## world-threads
+callbacks.md                plot.md           ## callbacks
+established-facts.md        state.md          ## canon (rules-class) +
+                            canon-archive.md   (texture, migrated)
+narration-names.md          bible/index/names.md (the naming registry)
+glossary.md                 bible/index/names.md + world/ docs
+chapter-shapes.md           bible/chapter-shapes.md (doc)
+chapter-summaries/          log.md            (rows) — summaries = log rows
+director-brief.md           direction-brief.md  (root)
+director-state.md           direction-brief.md  (tempo/cast-clock/promise rows)
+director-notes.md           direction-brief.md  (private playbook = brief rows)
+reader-signal.md            reader-signal.md    (root, when it exists)
+reader-probe.md             work/ch-NNN/read-report.md
+confusion-ledger            read-report.md    ## confusion-ledger
+sync-set.conf               handoff.md        (the digest IS the sync set)
+org-board.md                bible/orgs/*.md   (org cards hold state rows)
+powers cards                bible/powers/ abilities/
+prose-window.md             prose-window.md   (root, audit-owned)
+grades.md                   grades.md         (root, optional)
+waivers.md                  waivers.md        (root, numbered rows)
+contract.md                 contract.md       (root — PAYS/tags/pace)
+checker-config.md           bible/checker-config.md (novel-local)
+style.md                    bible/style.md    (template-resolved or local)

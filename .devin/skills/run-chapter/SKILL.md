@@ -1,132 +1,95 @@
 ---
 name: run-chapter
-description: Run one chapter through the pipeline — the right phase, the
-  right stops, with a per-novel state tracker that always knows what is
-  next. Use for "run ch.N", "run the chapter", "next phase", "continue
-  the chapter", "run through", "chapter run".
+description: >
+  Routes the next step in a serialized novel's pipeline — reads the
+  novel's run-state ledger (direction → plan → draft → verify → sync
+  → shipped per chapter), reports where the story stands, and names
+  which skill to invoke next. Stamps each completed stage so the
+  ledger is always right — marks flip only on artifact existence.
+  Use for "run ch.N", "continue the novel", "where are we", "what's
+  next", "resume the pipeline". NOT for doing the work itself — it
+  routes to planner / chapter-planner / chapter-drafter / audit /
+  architect / entity-forge; it never writes prose, plans, or state.
 ---
 
-# run-chapter
+# run-chapter — the ledger decides, not the memory
 
-Runs a chapter through the pipeline without you re-naming the chapter or
-phase each time. Two switches decide how it runs; a tracker file decides
-which phase is next.
-
-## The two switches
-
-**Authority — who makes the chapter's choices:**
-
-- `normal` (default) — the decision-table presents and waits for the
-  author to pick; part-boundary asks wait too.
-- `auto` — take each decision-table row's **marked recommendation**;
-  part-boundary asks are answered yes. A row with no marked
-  recommendation, or one whose recommendation contradicts the brief or
-  canon → **STOP and report that row. Never guess.**
-
-**Length — how much to do:**
-
-- `next` (default) — run only the phase the tracker says is next, then
-  stop and report.
-- `complete` — run every remaining phase; the run still ends at the
-  shipped report.
-
-Bare `run-chapter` = `normal + next` on the open chapter.
-
-## The tracker — `work/pipeline-state.md`
-
-One row per chapter; stages: `planned → drafted → shipped` (`gated`
-may appear as a transitional state while the gate runs, but nothing
-parks there — a gate PASS marks the chapter `shipped` immediately).
-The skill owns this file — creates it if missing, updates it at every
-phase boundary:
+## The Iron Law
 
 ```
-| ch     | stage   | note                              | updated           |
-| ch-001 | drafted | sync clean, 0 conventions flags   | 2026-11-11 10:42 |
+A STAGE MARK EXISTS ONLY WHEN THE ARTIFACT EXISTS
 ```
 
-The tracker is a hint — **the disk is truth.** If a row disagrees with
-the artifacts (row says `drafted` but `ch-NNN.txt` is missing), trust
-the disk, correct the row, report the drift.
+A stamp without its file is the SYNC_GATE class — the proven v1
+fault (11 `stamped` claims, 0 writes). `tools/check.sh` verifies
+marks against disk; the runner's job is to never create the
+condition where it fires.
 
-## Step 0 — Preflight (every run)
+## The run
 
-1. **Novel:** the one the user named, else `.active-novel`. Ambiguous or
-   missing → ask.
-2. **Chapter:** the open row in `work/pipeline-state.md` (last row not
-   `shipped`). No open row → ask which chapter (default offer: the
-   director-brief's next chapter).
-3. **Brief:** `story-bible/director-brief.md` must exist for this
-   chapter — missing → run story-director first or stop.
-4. **Pre-v2 spec check:** a locked `chapter-spec.md` with no `STATUS:`/
-   `PULL` rows is a pre-v2 artifact → report and ask re-plan or proceed.
-5. Report where the run resumes, then go.
+1. **Locate the novel.** `novels/<slug>/` (or the dir the user
+   names). Missing root files → `tools/novel-init.sh` (mechanics
+   when `meta.md` says so) or the onboarding path (`premise-forge`
+   → `system-forge` → `architect` → `planner` — see
+   `references/onboarding.md`).
+2. **Read `run-state.md`** — the pipeline ledger
+   (`canon/schemas/run-state.md`).
+3. **Report position.** Chapter · stage · the open cell. Plus:
+   - `## flags` — overdue `needs-spec` rows surface here, BEFORE
+     the next draft (a spec due next chapter announced at next
+     chapter is the REGRESSION class).
+   - Boundary signals — phase/arc close in `arc.md` → the
+     planner's boundary checks own them; the runner routes, the
+     planner rules.
+4. **Route one next invocation** — name the skill + the call:
 
-## Phase A — Planning (→ `planned`)
+   | open stage | route |
+   |---|---|
+   | direction | `planner` — "file the direction brief for ch.N" |
+   | plan | `chapter-planner` — "plan ch.N" |
+   | draft | `chapter-drafter` — "write ch.N" |
+   | verify | `chapter-drafter` — "verify ch.N" (battery + 2 probes) |
+   | sync | `planner` — "sync ch.N" |
+   | shipped | done — brief for ch.N+1 on ask |
 
-Follow `.devin/skills/chapter-planner/SKILL.md` in full — its waves,
-engine-cards, plan-gate, and hostile review are the procedure.
+   Route-don't-do: the runner never drafts, plans, or syncs. A
+   runner that starts writing is out of lane.
 
-Mode rules: `normal` → the decision-table presents and waits; `auto` →
-pick the marked recommendation per row (the never-guess rule above).
+5. **Stamp** — only when the artifact exists on disk, per the
+   stage→artifact map in the schema. Non-pipeline sessions
+   (forge runs, audits) stamp `## flags` as incident rows, not
+   pipeline cells.
 
-**Done when all exist:** `chapter-spec.md` (`STATUS: locked` + PULL
-manifest + scene-card PAINT rows) · `canon-pins.md` · `plan-notes.md` ·
-`plan-review-R*.md` (+ verify file if a verify round fired) · run-log
-rows + `## phase-note — planning`. → tracker `planned`.
+## Anti-rationalization
 
-## Phase B — Drafting (→ `drafted`)
+| You think | Reality |
+|---|---|
+| "The draft exists somewhere" | The ledger marks artifacts, not intentions — find the file or the stage is open. |
+| "I'll just write the missing piece" | Out of lane. Route it; a runner doing work is how state and prose drift. |
+| "A quick partial sync counts" | A delta un-dispositioned is a flag, not a stamp. |
+| "The user knows where we are" | Report the ledger's truth — memory lies, the ledger doesn't (that's the whole point of it). |
 
-Follow `.devin/skills/chapter-drafter/SKILL.md` in full.
-No safety-stop is waived in any mode.
+## Red flags — stop and fix the ledger, not the prose
 
-**Done when all exist:** `ch-NNN.txt` · `loads-used` ·
-`writer-runlog.md` (with `## conventions` + `## pulls` + `## skeletons`) ·
-`register-diff.md` · `reader-probe.md` · `sync.md` ·
-run-log rows + `## phase-note — drafting`. → tracker `drafted`.
+- A pipeline cell marked with no artifact → `SYNC_GATE` —
+  unmark it and name it in the report.
+- `needs-spec` past deadline → escalate in the report before
+  routing draft.
+- Missing ledger → init it (`novel-init.sh`); a missing tracker
+  is a gap, not an exemption.
+- The novel dir's `meta.md` absent → ask which novel.
 
-## Phase C — Closeout (→ `shipped`)
+## Boundaries
 
-Follow `.devin/skills/chapter-gate/SKILL.md` in full: mechanical →
-check-bundle → hostile checkers → fixes → findings-proportional
-recheck → director.
+- Routing only — `planner` owns state+direction, `chapter-planner`
+  owns specs, `chapter-drafter` owns prose+verify, `audit` owns
+  hostile reads, `architect` owns spans, the forges own design.
+- run-state writes are stamps + flags rows — ledger edits beyond
+  that are the planner's lane.
 
-**Done when all exist:** `check-bundle.md` · `audit.md` (with `## TALLY`)
-· updated `director-brief.md` · run-log rows +
-`## phase-note — gate` · `optimization/latency-ledger.md` row appended
-(the forge-optimizer cheap scan — `.devin/skills/forge-optimizer/SKILL.md`
-§C1–C11).
-→ tracker `shipped`, then present the shipped report (below).
+## The close — plain language
 
-## The shipped report
-
-The chapter ships the moment its gate verdict lands (SHIPS /
-SHIPS-WITH-RESIDUE) — there is no approval step and nothing waits on a
-rating. Present: gate verdict · brief filed · one passive line —
-"grade it any time: `grade ch.N <F…SSS>`" (a statement, never an ask).
-This is the end of every run.
-
-## Rules that never bend
-
-1. Safety-stops apply in every mode: canon conflict, missing brief,
-   undefined mechanism, image-test silent-waiver → STOP and report.
-2. A phase is not done until every artifact on its list exists on disk.
-3. `run-log.md` gets a timestamped row at every transition, plus
-   `RUN: <authority>+<length>` and `asks-fired: N` — `incident:` rows
-   for mid-run events that aren't transitions (stale-copy stomps,
-   config re-baselines, recoveries) — and one
-   `## phase-note — <planning|drafting|gate>` block per completed
-   boundary (the five-row friction report; RUNLOG_GATE advises its
-   absence).
-4. In `normal`, any answer that is not "yes" = stop, report state, give
-   the resume line.
-5. A failed gate → stop and report. No mode ships a failed gate.
-
-## Stop/report format
-
-```
-DONE: <phase> — ch-NNN (<authority>+<length>)
-Files: <the artifacts that landed>
-State: <one line — what is true now>
-Next: run-chapter <…> / (at shipped: the run is done)
-```
+Report in plain words: where the story is, what's open, which
+skill runs next with what call. No jargon the user has to decode —
+"ch.6 is drafted and verified; next step is `planner` — 'sync
+ch.6'" is the whole message.
