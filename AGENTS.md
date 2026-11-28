@@ -2,8 +2,7 @@
 
 A skill-based fiction engine for detailed, systemic, world-rich
 fantasy/RPG serials. These rules bind every session and every
-novel-related request. The pre-2026-11-26 engine is archived at
-`archive/2026-11-26-engine-rebuild/`.
+novel-related request.
 
 ## Routing
 

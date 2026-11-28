@@ -68,4 +68,3 @@ verification is mechanical + cold-read; findings disposition.
 Quality marks are the author's (`grades.md`) or the readers' —
 never the engine's self-report.
 
-The pre-2026-11-26 engine is preserved at `archive/`.

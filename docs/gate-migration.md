@@ -2,7 +2,7 @@
 
 Where each archived gate class lives in the rebuilt engine.
 "Candidate" = a tool emits flags; "hard" = ships blocked.
-Archived bodies: `archive/2026-11-26-engine-rebuild/`.
+Archived bodies removed 2026-11-27 (see git history).
 
 | v1 gate | v1.5 home | severity |
 |---|---|---|
