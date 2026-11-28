@@ -98,6 +98,22 @@ else
 fi
 rm -rf "$tmp"
 
+# ---------- wave protocol + world inventory (doc-rule removal guards) ----------
+root="$here/../.."
+out=$(cat "$root/forge-specs/world-setting.md" 2>/dev/null)
+expect "world-spec: element inventory wave" "[Ee]lement inventory" "$out"
+expect "world-spec: enough-close sweep" "enough" "$out"
+out=$(cat "$root/canon/creation/wave-protocol.md" 2>/dev/null)
+expect "canon: wave-protocol enough rule" "until the author" "$out"
+expect "canon: shallow-wave defined" "shallow wave" "$out"
+expect "canon: brainstorm provisional picks" "provisional" "$out"
+expect "canon: design-log compile rule" "design-log" "$out"
+out=$(cat "$root/canon/schemas/novel-layout.md" 2>/dev/null)
+expect "layout: design-log homed" "design-log.md" "$out"
+out=$(cat "$root/AGENTS.md" 2>/dev/null)
+expect "AGENTS: waves-stay-open gate" "Waves stay open" "$out"
+expect "AGENTS: design-log gate" "design-log" "$out"
+
 # ---------- check.sh (fixture battery) ----------
 out=$("$T/check.sh" "$FX/work/ch-008/draft.txt" 2>&1 || true)
 expect "battery: runs" "battery done" "$out"

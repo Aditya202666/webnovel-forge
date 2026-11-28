@@ -34,6 +34,9 @@ the cadence is a scheduled row, not a vibe.
 `canon/craft/arc-and-phase.md` — the span grammar: slot legality,
 the escalation law, promise economics, rotation ·
 `canon/craft/systems-fantasy.md` §3 — advancement economics ·
+`canon/creation/wave-protocol.md` — map design is discussion-format:
+picks provisional, ratified points land in `work/design-log.md`,
+maps compile from it where the log exists ·
 `tools/legality.py` — the mechanical slot/promise checks.
 
 ## The run — three tiers

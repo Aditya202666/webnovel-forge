@@ -66,7 +66,10 @@ guesses around a thin pack.
    `work/ch-NNN/spec.md` (`canon/schemas/chapter-spec.md`).
 4. **ONE decision-table** — the spine + dimension bundles as rows,
    each: options · the planner's marked recommendation · the fault
-   it avoids. A row unbundles on author demand.
+   it avoids. A row unbundles on author demand. The table opens
+   the discussion, not closes it — flagged rows get their probes
+   and the spec locks only when the author calls it
+   (`canon/creation/wave-protocol.md`).
    **Concurrent cold plan-review** spawns at presentation (fresh
    context, plan + pack + ledgers, `canon/creation/choice-advisory
    .md` protocol — the ONE hostile read at plan price):

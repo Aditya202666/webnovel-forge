@@ -47,6 +47,10 @@ novels/<slug>/
     chapter-shapes.md — legal opening/macro/closing forms
     premise-gate.md  — the filed premise verdict (LOCKS/MEND/RETHINK)
   plans/            docs — book.md · arc.md · phase-NN.md (architect)
+  work/design-log.md  artifact — the book-start design record:
+                      every ratified point + options weighed +
+                      rejects + open threads (wave-protocol
+                      §design-log; docs compile from it)
   work/ch-NNN/      artifacts — spec.md · pack.md · plan-review.md ·
                     draft.txt · read-report.md · verify-report.md ·
                     receipt.md · handoff.md  (~8 files + chapters/)
@@ -62,8 +66,8 @@ novels/<slug>/
   line + a cite — detail lives in `bible/` cards. A ledger that
   starts carrying paragraphs has become a card-in-disguise (flag).
 - **Root = tracking; bible/ = canon+depth; plans/ = designed spans;
-  work/ = per-chapter.** New files get a kind and a home or they're
-  scope-creep.
+  work/ = per-chapter + design-session artifacts.** New files get a
+  kind and a home or they're scope-creep.
 - **`[MECHANICS]` files exist when the novel has a systems layer**
   (the genre default) — `system.md`+`mechanics.md`+`progression.md`
   arm together; a no-systems novel skips all three with zero tax.

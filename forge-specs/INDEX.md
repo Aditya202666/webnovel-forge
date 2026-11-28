@@ -16,7 +16,7 @@ procedure logic promotes to its own skill — with evidence.
 | ability | `ability.md` | system-fit seed → mechanics → cost+limits → counterplay → sensory signature → progression → discovery → numeric registration | character.md (users) · place.md (powered places) |
 | dyad | `dyad.md` | pair+shape → attachment → power-balance → history → bid/repair/conflict → unsaid map → arc shape → ledger rows | character.md (the pair exists first) |
 | place | `place.md` | world-setting → settlement → scene location → map row | world-setting.md (node 1) |
-| world-setting | `world-setting.md` | seed (node 0 → premise.md) → central pressure → scope → geography → power structure → economy → history → daily texture → factions → protagonist position | premise.md (node 0) · city/org/creature via INDEX |
+| world-setting | `world-setting.md` | seed (node 0 → premise.md) → element inventory (open sweep → `canon/creation/wave-protocol.md`) → central pressure → scope → geography → power structure → economy → history → daily texture → factions → protagonist position | premise.md (node 0) · inventory rows → owning specs · city/org/creature via INDEX |
 
 ## Flat specs (single-pass creation)
 

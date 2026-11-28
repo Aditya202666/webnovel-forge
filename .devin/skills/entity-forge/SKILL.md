@@ -42,7 +42,10 @@ gates; a card that skipped them isn't locked, it's parked.
    3-5 divergent riffs in one wave, the author's picks converge it.
 3. **Waves** — the spec's derivation chain, ONE dimension per
    message, 3–5 options + a marked recommendation each; evidence
-   waves derive, don't option. Every wave's pick lands `[picked]`;
+   waves derive, don't option. Elicitation per
+   `canon/creation/wave-protocol.md` — every wave asks the
+   author's own material, and the chain stays open until the
+   author calls enough. Every wave's pick lands `[picked]`;
    `[assumed]` rows park in `## open`.
    **The wave-advisory:** the assembled whole gets ONE cold
    ADVISORY row before lock (`canon/creation/choice-advisory.md`).

@@ -60,7 +60,8 @@ mechanism).
   author-ruled exclusion — "the world also has X" discovered
   mid-draft is a census failure. **When in doubt, card it.**
 
-### The waves (one per message; options + marked rec; author decides)
+### The waves (one per message; options + marked rec; author decides —
+### elicitation per `canon/creation/wave-protocol.md`, open until "enough")
 
 The authoritative chain is `forge-specs/system.md` — run it. The
 shape: metaphor → source → currency+economy → advancement

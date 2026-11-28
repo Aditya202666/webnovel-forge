@@ -89,6 +89,13 @@ tracker names → ledger sections.
   debut (`forge-specs/dyad.md`).
 - **Breadth contract** — a system isn't locked until its
   instance manifest is filed (`forge-specs/system.md`).
+- **Waves stay open** — creation + chapter-design elicitation
+  runs until the author calls enough; click-only picks are
+  shallow waves (`canon/creation/wave-protocol.md`).
+- **The design log** — book-start brainstorm (premise, world,
+  trajectories) treats picks as provisional; every ratified
+  point lands in `work/design-log.md` at the time, and docs
+  compile from the file — never from chat memory.
 - **Re-run rules** — every new gate/rule needs a selftest
   fixture that fires it, an enforcement mechanism, and a
   removal condition (`tools/selftest/run.sh` is the engine's

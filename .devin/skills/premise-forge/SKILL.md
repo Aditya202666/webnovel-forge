@@ -30,13 +30,21 @@ the gate's entire purpose.
 ## Canon
 
 `canon/craft/premise-design.md` — the gate axes + verdict model +
-options-as-elicitation · `forge-specs/premise.md` — the seed DAG
+options-as-elicitation · `canon/creation/wave-protocol.md` —
+elicitation stays open until the author calls enough ·
+`forge-specs/premise.md` — the seed DAG
 (entry → seed-scatter → reaction-read → seed → engine → promise →
 MC seat) · `forge-specs/world-setting.md` — node 0 of the macro
 frame · `canon/craft/systems-fantasy.md` §6-7 — the subgenre rows
 + differentiation shelf.
 
 ## The run
+
+**Book-start brainstorm discipline** (`wave-protocol.md`
+§brainstorm + §design-log): this whole run is a discussion —
+picks are provisional, interrogated until ratified; every
+ratified point lands in `work/design-log.md` at the time, and
+the contract below compiles from the file, not from memory.
 
 1. **The seed** — bare idea → seed-scatter (reaction-read
    protocol: divergent riffs, the author's picks converge).
@@ -58,6 +66,8 @@ frame · `canon/craft/systems-fantasy.md` §6-7 — the subgenre rows
    - **differentiation** — what this promises the comp shelf
      doesn't (§8 — "like X but" is a starting row)
    - `## open` rows for `[assumed]` fields awaiting picks.
+   - Every contract field resolves against the design-log:
+     ratified rows land or are listed `dropped: <reason>`.
 3. **The seeds (spec-depth, ~half-page each)** — MC
    (`forge-specs/character.md` chain at full), the opposition's
    face (`antagonist.md`), the world (`world-setting.md` node 0

@@ -40,6 +40,7 @@ fiction corpus; lineage: `corpus/fiction-craft/`)
 | file | covers |
 |---|---|
 | creation-gates.md | canon-pending → audit flips LOCKED; index rows; Blueprint + Excellence bars; freshness |
+| wave-protocol.md | elicitation stays open until the author calls enough — waves, sweeps, design tables |
 | choice-advisory.md | ONE ADVISORY block per locked artifact — the lock-review protocol |
 | span-gate.md | book/arc/phase lock rules |
 | hostile-posture.md | cold contexts stay cold; receipts are allegations; never trust the writer's claim |
