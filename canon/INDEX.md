@@ -20,6 +20,7 @@ fiction corpus; lineage: `corpus/fiction-craft/`)
 | line-coherence.md | sentence-level topical coherence — center-shifts, unmarked moves |
 | reader-measurement.md | situation models, info-gap, discourse ordering — what probes measure |
 | systems-fantasy.md | **the genre canon** — reader contract, advancement economics, render discipline, failure taxonomy, subgenre rows, comp shelf |
+| anchor-method.md | the god-chapter pipeline — ingest/derive/excerpts/consume/echo-gate/refresh for register exemplars (`bible/anchor/` + `anchor_check.py`) |
 
 ## hunts/ — what the cold contexts hunt (the audit specs)
 

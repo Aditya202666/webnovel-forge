@@ -46,6 +46,10 @@ novels/<slug>/
                            convention pins, waived/inverted rows)
     chapter-shapes.md — legal opening/macro/closing forms
     premise-gate.md  — the filed premise verdict (LOCKS/MEND/RETHINK)
+    anchor/         ledger+source — the register exemplar: manifest.md
+                    (provenance+status) · source/*.txt (never drafted
+                    from) · excerpts/<tag>.txt · fingerprint.md
+                    (canon/craft/anchor-method.md)
   plans/            docs — book.md · arc.md · phase-NN.md (architect)
   work/design-log.md  artifact — the book-start design record:
                       every ratified point + options weighed +

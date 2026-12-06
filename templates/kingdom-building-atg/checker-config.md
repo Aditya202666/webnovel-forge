@@ -615,3 +615,16 @@ undiscovered mechanism asserted as fact = epistemic leakage = FLAG),
 `relationships/` (Voice Specs + unsaid edges for dialogue-check),
 `characters/` `## Personality Spec` blocks (emotion/POV register),
 `character-arcs.md` (register drift).
+
+## Anchor (optional machinery — canon/craft/anchor-method.md)
+
+- **Anchors:** `bible/anchor/manifest.md` — per-anchor id ·
+  provenance · status (external|own|archive). No anchor dir → inert.
+- **Fingerprint:** `bible/anchor/fingerprint.md` — derived rows
+  (`anchor_check.py --derive`); the quantified layer.
+- **Register card:** `_register-card.md` in this template — the
+  40-chapter qualitative fingerprint; cite it, never copy.
+- **Echo class:** FAIL while any anchor `external`; FLAG once all
+  `own`.
+- **Conventions own markup** — anchors carry bands/densities, never
+  quote-style/POV/tense.

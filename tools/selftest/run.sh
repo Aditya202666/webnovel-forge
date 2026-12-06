@@ -108,17 +108,44 @@ expect "canon: wave-protocol enough rule" "until the author" "$out"
 expect "canon: shallow-wave defined" "shallow wave" "$out"
 expect "canon: brainstorm provisional picks" "provisional" "$out"
 expect "canon: design-log compile rule" "design-log" "$out"
+expect "canon: meta sweep present" "meta sweep" "$out"
+expect "canon: suggestion shape" "what works" "$out"
 out=$(cat "$root/canon/schemas/novel-layout.md" 2>/dev/null)
 expect "layout: design-log homed" "design-log.md" "$out"
 out=$(cat "$root/AGENTS.md" 2>/dev/null)
 expect "AGENTS: waves-stay-open gate" "Waves stay open" "$out"
 expect "AGENTS: design-log gate" "design-log" "$out"
+expect "AGENTS: meta-suggestion gate" "Meta suggestions" "$out"
 
 # ---------- check.sh (fixture battery) ----------
 out=$("$T/check.sh" "$FX/work/ch-008/draft.txt" 2>&1 || true)
 expect "battery: runs" "battery done" "$out"
 expect "battery: PLAN-HOSTILE fires" "PLAN-HOSTILE" "$out"
 expect "battery: PIN-COVERAGE fires" "PIN-COVERAGE" "$out"
+
+# ---------- anchor_check (derive + echo) ----------
+out=$(python3 "$T/anchor_check.py" --derive "$FX/bible/anchor" 2>&1)
+expect "anchor: derive measures" "sentence mean" "$out"
+expect "anchor: derive cites source" "anchor:gold-001.txt" "$out"
+tmpa=$(mktemp -d)
+out=$(python3 "$T/anchor_check.py" --derive "$tmpa" 2>&1)
+expect "anchor: PIN-ANCHOR on empty source" "PIN-ANCHOR" "$out"
+rm -rf "$tmpa"
+out=$(python3 "$T/anchor_check.py" --echo "$FX/work/ch-008/draft.txt" \
+      --anchor "$FX/bible/anchor" 2>&1)
+expect "anchor: ECHO-FAIL planted lift" "ECHO-FAIL" "$out"
+expect "anchor: echo count fires" "anchor-echo: [1-9]" "$out"
+out=$(python3 "$T/anchor_check.py" --echo "$FX/clean/draft.txt" \
+      --anchor "$FX/bible/anchor" 2>&1)
+expect "anchor: clean draft zero hits" "anchor-echo: 0" "$out"
+out=$(python3 "$T/anchor_check.py" --echo "$FX/work/ch-008/draft.txt" \
+      --anchor "$FX/anchor-own" 2>&1)
+expect "anchor: own-status flips to FLAG" "ECHO-FLAG" "$out"
+# battery integration — ECHO_ANCHOR_GATE armed in fixture conf
+out=$("$T/check.sh" "$FX/work/ch-008/draft.txt" 2>&1 || true)
+expect "battery: ECHO-ANCHOR fires" "anchor-echo" "$out"
+expect "battery: TIC ::: row fires" "TIC 'candlelight'" "$out"
+expect_absent "battery: no tic-format spam" "command not found" "$out"
 
 echo ""
 echo "selftest: $pass passed · $fail failed"

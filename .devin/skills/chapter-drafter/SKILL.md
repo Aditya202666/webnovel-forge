@@ -38,10 +38,15 @@ guess) · `bible/style.md` (register spec) · `bible/checker-config.md`
 · `prose-window.md` flags · the last chapter's `read-report.md` +
 `verify-report.md` findings (the repeat-offender watch) ·
 `canon/hunts/draft-rules.md` + `canon/hunts/reader-model.md` +
-`canon/craft/easy-language.md` (the formula card's canon).
+`canon/craft/easy-language.md` (the formula card's canon) ·
+**the anchor layer** when `bible/anchor/` exists
+(`canon/craft/anchor-method.md`): `fingerprint.md` (or the cited
+register card) + ONE excerpt matched to the spec's dominant need —
+under a features-not-phrases fence; `source/` never loads.
 
 Declare literally: `PACK:` entities resolved · `SHAPE:` the
-spec's skeleton · `REPEAT-OFFENDERS:` the prior findings countered.
+spec's skeleton · `REPEAT-OFFENDERS:` the prior findings countered ·
+`ANCHOR:` fingerprint/card + excerpt tag loaded (or `none`).
 
 ### 2. Draft
 - **Skeleton** — the spec's beat chain as scene headers; SPIKE
@@ -64,8 +69,9 @@ spec's skeleton · `REPEAT-OFFENDERS:` the prior findings countered.
 ### 3. Verify — the audit stack
 - **Mechanical**: `tools/check.sh draft.txt` (the battery — tics,
   density, DOB, SYNC, WAIVER, PIN-COVERAGE, NAMING, DISPLAYS,
-  BRIEF/WINDOW, PLAN-HOSTILE, DATE) · `tools/counts.py draft.txt
-  --rich` (formula numbers) · `tools/mechanics_check.py draft.txt
+  BRIEF/WINDOW, PLAN-HOSTILE, DATE, ECHO-ANCHOR when armed) ·
+  `tools/counts.py draft.txt --rich` (formula numbers) ·
+  `tools/mechanics_check.py draft.txt
   --system ../../system.md --mech ../../mechanics.md
   --prog ../../progression.md` [MECHANICS].
 - **READ probe** (cold, draft-only context →
@@ -87,7 +93,8 @@ spec's skeleton · `REPEAT-OFFENDERS:` the prior findings countered.
   per `canon/schemas/handoff.md` (every delta the page made).
 - `work/ch-NNN/receipt.md` — tool-derived rows only: spans
   (timestamps), checks run + outputs, probe verdicts, findings ×
-  class, dispositions, pack compile hash. Self-reported rows are
+  class, dispositions, pack compile hash, `anchor: <excerpt-tag|none>`
+  + `anchor-echo: N hits, class` when armed. Self-reported rows are
   allegations; the receipt is build data.
 - Move `draft.txt` → `chapters/ch-NNN.txt` on ship verdict
   (battery clean + probes clean + dispositions complete).

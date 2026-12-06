@@ -60,6 +60,31 @@ the axis outright. A pick treated as done on arrival is the
 generator quietly winning — the author's idea gets the same
 hostile-friendly examination as any option on the table.
 
+## The meta sweep — outside signal in brainstorm waves
+
+During book-start brainstorm, each wave owes a **signal pass**
+before its options land:
+
+1. **Web check, where the tool exists** — one focused query per
+   axis (platform/genre meta, comparable titles, reader-
+   expectation shifts, factual grounding for an exotic element),
+   not a research project; the wave names what it checked and
+   what's stale by nature. No web access → the wave names that
+   and proceeds from `reference-library/` alone.
+2. **The suggestion shape** — a suggestion enters the wave only
+   in full meta form: **what works** (the pattern, cited —
+   `reference-library/marketing/` · `story-craft/` · the live
+   check) · **how** (the mechanism — hook economics, promise
+   cadence, retention scheduling, the escalation floor) ·
+   **why** (the reader psychology or platform economics that
+   pay it). A suggestion with no how/why is a vibe; vibes
+   don't enter the wave.
+3. **Signal is input, never the pick** — meta informs the
+   author's ruling, it doesn't make it. A trend the author
+   adopts gets the same provisional-pick interrogation as any
+   option — "the genre does it" is evidence to weigh, not a
+   probe-skip.
+
 ## The design log — `work/design-log.md`
 
 Chat is not a store. During book-start design, **every ratified
@@ -112,7 +137,8 @@ a confirmed pick-set. An explicit close is sovereign and instant
 - **Book-start brainstorm** — premise-forge's contract, the
   world-setting chain, architect's book/arc trajectory maps:
   the brainstorm rule (picks provisional) + `work/design-log.md`
-  (ratified points persisted in depth).
+  (ratified points persisted in depth) + the meta sweep
+  (outside signal; suggestions in what/how/why form).
 - **Chapter design** — chapter-planner's decision-table: the
   table opens the discussion; rows unbundle and flagged rows get
   their probes until the author calls the spec locked.
@@ -129,3 +155,7 @@ a confirmed pick-set. An explicit close is sovereign and instant
   a standing "keep it lean" preference in a novel's `meta.md`
   narrows probing for that novel only. Engine-wide removal =
   delete this file + the AGENTS row + the fixture, as one act.
+- The meta sweep removes by the same act: its section here +
+  its AGENTS row + its selftest asserts go together — a wave
+  that can't name its signal source is a wave running on
+  generator taste.

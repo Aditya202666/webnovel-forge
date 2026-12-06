@@ -28,6 +28,7 @@ name the engine (`canon/`, `forge-specs/`, `tools/`,
 | "audit the bible" · "fresh-eyes the prose" · "lock this card" | `audit` — bible-audit · prose-window · card audits |
 | "cost of the pipeline" · "optimize" | `optimize` — the self-measurement loop |
 | "publish/export" | `publish` — platform formatting + launch package |
+| "set/change the voice anchor" · "use this chapter as reference" | `canon/craft/anchor-method.md` — the ingest→derive→excerpt→echo→refresh procedure (not a skill; the procedure doc IS the owner) |
 
 ## The pipeline (one chapter)
 

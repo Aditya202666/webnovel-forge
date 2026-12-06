@@ -33,7 +33,11 @@ TICS_LOCAL="$CONF_DIR/tics.local.conf"
 TMPL=$(grep -oE '\*\*Template:\*\*[[:space:]]*[A-Za-z0-9_-]+' \
        "$ROOT/meta.md" 2>/dev/null | sed -E 's/.*Template:\**[[:space:]]*//' || true)
 if [ -n "${TMPL:-}" ] && [ "$TMPL" != "none" ]; then
-  TDIR="$ER/templates/$TMPL"
+  # engine-level packs — resolved by name, never copied. The marker
+  # (tools/.engine-root, written by sync-tools.sh) points back.
+  ENG="$ER"
+  [ -f "$ROOT/tools/.engine-root" ] && ENG="$(cat "$ROOT/tools/.engine-root")"
+  TDIR="$ENG/templates/$TMPL"
   [ -f "$TDIR/checks.conf" ] || { echo "FAIL: meta.md names Template:$TMPL but $TDIR/checks.conf is missing — every gate would run disarmed"; exit 1; }
   CONF="$TDIR/checks.conf"
   [ -f "$TDIR/tics.conf" ] && TICS="$TDIR/tics.conf"
@@ -58,12 +62,22 @@ BRIEF_GATE=1
 WINDOW_GATE=0
 PLAN_HOSTILE_GATE=1
 ABSTRACTION_BAN=0          # the named-emotion/aphorism classes
+ECHO_ANCHOR_GATE=0         # draft-vs-anchor n-gram echo (bible/anchor/)
+ECHO_ANCHOR_MIN=7          # shared word-run length that counts as lifted
 CH="$(basename "$f" | grep -oE '[0-9]+' | head -1 || true)"
 
 # ---- load confs (local overlays base) ----
+# engine_root: template confs may reference it in inert vars
+# (v1 gates this battery doesn't implement) — define so sourcing
+# can't hit `unbound variable` under set -u.
+engine_root="${engine_root:-$ER}"
 [ -f "$CONF" ] && . "$CONF"
-[ -f "$TICS" ] && . "$TICS"
-[ -f "$TICS_LOCAL" ] && . "$TICS_LOCAL"
+# tics files use `label ::: regex ::: cap` rows — parsed in the TIC
+# gate, never sourced (sourcing runs rows as commands). KEY=VAL-only
+# tics files still source for back-compat.
+for tf in "$TICS" "$TICS_LOCAL"; do
+  [ -f "$tf" ] && ! grep -q ':::' "$tf" && . "$tf"
+done
 [ -f "$LOCAL" ] && . "$LOCAL"
 
 CHDIR="$(dirname "$f")"
@@ -104,6 +118,19 @@ if [ "${ABSTRACTION_BAN:-0}" -eq 1 ]; then
   n=$(grep -oiE '\b(felt|felt like|a sense of|something like|the shape of|the weight of|an echo of)\b' "$f" | wc -l | tr -d ' ')
   [ "$n" -gt 0 ] && echo "   (GATE: ABSTRACTION ×$n — named-emotion/interiority class)"
 fi
+# tics.conf `label ::: regex ::: cap` rows — measured caps per register
+for tf in "$TICS" "$TICS_LOCAL"; do
+  [ -f "$tf" ] || continue
+  while IFS= read -r line; do
+    case "$line" in *" ::: "*) ;; *) continue;; esac
+    label="${line%% ::: *}"; rest="${line#* ::: }"
+    re="${rest%% ::: *}"; cap="${rest##* ::: }"
+    cap="${cap#<=}"; cap="${cap#<}"; cap="${cap//[[:space:]]/}"
+    case "$cap" in (''|*[!0-9]*) continue;; esac
+    n=$(grep -oiE "$re" "$f" | wc -l | tr -d ' ')
+    [ "$n" -gt "$cap" ] && echo "   (GATE: TIC '$label' ×$n > cap $cap)"
+  done < "$tf"
+done
 
 # ---- 3. word floor ----
 [ "$WORDS" -lt "$WORD_FLOOR" ] && echo "   (GATE: WORD-FLOOR $WORDS < $WORD_FLOOR)"
@@ -249,6 +276,12 @@ if tsec:
         if years and m.group(1) not in years:
             print(f"   (GATE: DATE-DRIFT '{m.group(0)}' vs time rows {sorted(years)[:3]})")
 PY
+fi
+
+# ---- 14. ECHO-ANCHOR — draft borrows the anchor's own phrasing ----
+if [ "${ECHO_ANCHOR_GATE:-0}" -eq 1 ] && [ -d "$ROOT/bible/anchor" ]; then
+  python3 "$ER/tools/anchor_check.py" --echo "$f" \
+    --anchor "$ROOT/bible/anchor" --min "${ECHO_ANCHOR_MIN:-7}"
 fi
 
 echo "== battery done =="

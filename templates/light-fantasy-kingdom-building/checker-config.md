@@ -110,3 +110,16 @@ mechanics render as anomaly, never as fact),
 `relationships/` (Voice Specs + unsaid edges for dialogue-check),
 `characters/` `## Personality Spec` blocks (emotion/POV register),
 `character-arcs.md` (register drift).
+
+## Anchor (optional machinery — canon/craft/anchor-method.md)
+
+- **Anchors:** `bible/anchor/manifest.md` — per-anchor id ·
+  provenance · status (external|own|archive). No anchor dir → inert.
+- **Fingerprint:** `bible/anchor/fingerprint.md` — derived rows
+  (`anchor_check.py --derive`); the quantified layer.
+- **Register card:** none shipped with this template — a novel may
+  cite one; else fingerprint-only.
+- **Echo class:** FAIL while any anchor `external`; FLAG once all
+  `own`.
+- **Conventions own markup** — anchors carry bands/densities, never
+  quote-style/POV/tense.

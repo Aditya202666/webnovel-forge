@@ -96,6 +96,10 @@ tracker names → ledger sections.
   trajectories) treats picks as provisional; every ratified
   point lands in `work/design-log.md` at the time, and docs
   compile from the file — never from chat memory.
+- **Meta suggestions** — brainstorm waves run the signal pass:
+  a web check where the tool exists + every suggestion lands
+  what/how/why-cited; a vibe doesn't enter the wave
+  (`canon/creation/wave-protocol.md`).
 - **Re-run rules** — every new gate/rule needs a selftest
   fixture that fires it, an enforcement mechanism, and a
   removal condition (`tools/selftest/run.sh` is the engine's
