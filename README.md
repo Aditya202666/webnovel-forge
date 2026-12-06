@@ -1,70 +1,166 @@
 # webnovel-forge
 
-A skill-based engine for writing detailed, systemic, world-rich
-fantasy/RPG webnovels — LitRPG, progression, cultivation,
-kingdom-builder, dungeon-core, and the heavy-fantasy lanes where
-the world runs on rules.
+A toolkit for writing long, serialized fantasy webnovels — LitRPG,
+progression fantasy, cultivation, kingdom-builder, dungeon-core —
+using an AI writing assistant.
 
-The engine keeps a novel's entire memory in bounded, cited
-ledgers; compiles each chapter's working set into a pack;
-designs entities at spec depth through wave-based gates; and
-verifies drafts with a mechanical battery plus cold reader
-contexts that never saw the plan.
+## What this is
 
-## Quick start
+This repo is not a program you run. It is a collection of
+instruction files (called **skills**) plus reference material
+that teaches an AI coding assistant how to write a novel one
+chapter at a time — the way serial fiction is actually published,
+chapter by chapter on sites like Royal Road — without losing the
+plot along the way.
 
-Open this repo in an AI coding environment — `AGENTS.md` loads
-automatically and routes novel work through `/forge`.
+The problem it solves: AI assistants are unreliable on very long
+projects. By chapter 80 they forget what happened in chapter 12,
+contradict the magic system, or give every character the same
+voice. This engine fixes that by giving the assistant four things:
 
-**New novel:** `/forge` → "start a novel" — `tools/novel-init.sh`
-builds the tree; `premise-forge` → `system-forge` → `entity-forge`
-→ `architect` → `planner` set it up, then the chapter loop runs.
+- **A memory system.** Every novel keeps its facts in small
+  plain-text files, and every fact records which chapter it came
+  from. Nothing is invented, and nothing can silently contradict
+  an earlier chapter.
+- **Fixed procedures.** Step-by-step instructions for designing
+  the story, planning each chapter, writing it, and checking it —
+  the same way every time, so quality doesn't depend on mood.
+- **A detail library.** 240+ reference files covering everything
+  from city layouts and sword types to potion recipes and
+  emotional beats, so descriptions are grounded in concrete,
+  consistent detail instead of improvisation.
+- **Automated checks.** Scripts that verify measurable rules —
+  chapter length, formatting, citation requirements, continuity
+  markers — after every draft.
 
-**Existing novel:** `/forge` → "run ch.N" / "continue" —
-`run-chapter` reads the run-state ledger and routes the next
-stage.
+## How you use it
 
-## The skills
+1. Open this folder in an AI coding assistant that reads
+   `AGENTS.md` and skill folders — Devin, Windsurf, or similar.
+2. Ask for what you want in plain English. `AGENTS.md` routes
+   your request to the right skill automatically; you never need
+   to know the skill names.
 
-| skill | owns |
+Things you can ask for:
+
+| you say | what happens |
 |---|---|
-| `forge` | routing — the entry point |
-| `run-chapter` | the run-state ledger + next-skill routing |
-| `planner` | continuity state, sync, direction briefs, boundaries |
-| `chapter-planner` | chapter spec + decision-table + plan-review |
-| `chapter-drafter` | prose + verify + handoff + receipt |
-| `premise-forge` | book contract + MC/opposition/world seeds + gate |
-| `system-forge` | the power-system rulebook (`system.md`) + breadth |
-| `entity-forge` | any entity at spec depth (ONE procedure + spec DAGs) |
-| `architect` | book/arc/phase span maps |
-| `audit` | periodic hostile reads (bible-audit, prose-window, cards) |
-| `optimize` | the engine's cost/finding measurement loop |
-| `publish` | platform export + launch package |
+| "start a new novel" | creates the novel's folder and its own git repo, then guides you through premise → world → power system → characters → first arc |
+| "design a character / creature / place / spell" | builds that one thing out to full detail, with your approval at each step |
+| "plan chapter 5" | produces a detailed chapter plan for you to approve or adjust |
+| "write chapter 5" | drafts the chapter, runs all checks, and records what changed |
+| "sync chapter 5" | updates the tracking files after a chapter is written |
+| "audit the bible" | a fresh-eyes review of the story's reference material for errors and drift |
+| "export for Royal Road" | formats finished chapters for publishing |
 
-## The shelves
+## How a chapter gets written
 
-- `canon/` — doctrine: `craft/` (how chapters work), `hunts/`
-  (what cold contexts hunt), `creation/` (how things lock),
-  `schemas/` (what files look like). `INDEX.md` is the lookup.
-- `forge-specs/` — per-type entity derivation DAGs (the depth,
-  as data).
-- `reference-library/` — 233-file stocked detail bank; check it
-  before inventing anything.
-- `templates/` — register packs adopted by name.
-- `tools/` — the arithmetic layer (`check.sh`, `pack.py`,
-  `mechanics_check.py`, `sync_check.py`, `progress_check.py`,
-  `counts.py`, `legality.py`, `validate_spec.py`, `cite_check.py`,
-  `novel-init.sh`, `TRACKER_MAP`, `selftest/`).
+Every chapter moves through four stages, and **you approve between
+each one** — the assistant never runs ahead on its own:
 
-## The model, in one paragraph
+1. **Direction** — a short brief on what this chapter is for and
+   what it must accomplish.
+2. **Plan** — a detailed plan: what happens, in what order, and
+   what each scene must achieve. You approve or adjust it.
+3. **Draft and check** — before writing, the assistant assembles
+   a briefing of everything relevant to that chapter (who's
+   present, what rules apply, what threads are open). It drafts
+   the prose, then checks it twice: once with automated scripts,
+   and once with two "fresh eyes" reviewers that have *not* seen
+   the plan — one judges how the chapter reads, the other checks
+   it against the story's established facts.
+4. **Sync** — everything that changed (new characters, spent
+   resources, opened or closed plot threads) is written back into
+   the tracking files, so the next chapter starts from correct
+   information.
 
-A novel lives in `novels/<slug>/` — ledgers at root
-(`state.md`, `people.md`, `plot.md`, `mechanics.md`,
-`progression.md`, `arc.md`, `log.md` + the cold shelves), cards in
-`bible/`, plans in `plans/`, chapter work in `work/ch-NNN/`,
-shipped prose in `chapters/`. Every ledger row carries a cite;
-bounds have named cold paths; the pack compiles from state;
-verification is mechanical + cold-read; findings disposition.
-Quality marks are the author's (`grades.md`) or the readers' —
-never the engine's self-report.
+If you say "run chapter 5 through", it does all four stages
+without stopping — but it still pauses and asks you if it hits a
+real decision or a problem it can't resolve alone.
 
+## Starting a new novel
+
+The typical order:
+
+1. `tools/novel-init.sh` creates the novel's folder — and its own
+   git repository, so every story is versioned from day one.
+2. You pick a **template** — a ready-made style and voice pack.
+   Six ship with the repo, built from real published webnovels
+   and proven on finished drafts (light and dark progression
+   fantasy, kingdom-building in several author styles).
+3. The **premise** is designed and stress-tested: what the book
+   is about, what the reader keeps coming back for, and whether
+   the idea actually holds together.
+4. The **power system** is written down as a rulebook — what
+   magic costs, how characters advance, what can go wrong.
+5. **Characters, places, factions, and items** are designed one
+   at a time to full detail.
+6. **The story shape** is mapped: the whole book's arc, then the
+   current stretch of roughly ten chapters.
+7. The chapter loop begins.
+
+## What's inside
+
+| folder | what's in it |
+|---|---|
+| `.devin/skills/` | the 12 skills — the actual instructions the assistant follows |
+| `canon/` | the rulebooks: how chapters should work, what reviewers look for, how facts get locked in, and what every file should look like |
+| `forge-specs/` | step-by-step design procedures for each kind of story element — what to decide, in what order, and what "done" looks like |
+| `reference-library/` | 240+ files of concrete worldbuilding detail to draw from |
+| `templates/` | six ready-made style packs for different genres and voices |
+| `tools/` | novel setup, the per-chapter briefing compiler, the check battery, and the engine's self-tests — Python and bash, standard library only |
+| `docs/` | engine notes and migration docs |
+
+The skills at a glance:
+
+| skill | what it does |
+|---|---|
+| `forge` | the router — sends your request to the right skill |
+| `premise-forge` | designs and stress-tests the book's core idea |
+| `system-forge` | writes the magic/progression rulebook |
+| `entity-forge` | designs one character, place, or thing at a time |
+| `architect` | maps the story's big shape: book → arc → ~10-chapter stretch |
+| `planner` | keeps the continuity files current and writes the next-chapter brief |
+| `chapter-planner` | turns the brief into a locked chapter plan |
+| `chapter-drafter` | writes the prose and runs the checks |
+| `run-chapter` | tracks which stage each chapter is at and what's next |
+| `audit` | periodic fresh-eyes reviews of the story's files and prose |
+| `publish` | formats finished chapters for posting sites |
+| `optimize` | measures whether the process itself is efficient |
+
+## A note on `novels/`
+
+The engine is versioned in this repo; your novels are not — but
+they don't need to be. `novels/` is gitignored because each novel
+gets **its own git repository**: `tools/novel-init.sh` runs
+`git init` inside the novel folder, so every story is versioned
+independently of the engine and of other novels. (`work/` and
+`tests/` are local-only too.)
+
+## Requirements
+
+- An AI coding assistant that reads `AGENTS.md` and `.devin/skills/`
+  (Devin, Windsurf, or similar)
+- Python 3 and bash, for the helper scripts — no third-party
+  packages, no build step, no server
+- That's it. Everything else is plain markdown.
+
+## Where to read more
+
+- `AGENTS.md` — the always-on rules the assistant follows
+- `.devin/skills/forge/SKILL.md` — the map of every skill and when
+  each one fires
+- `canon/INDEX.md` — the full rulebook index
+- `templates/INDEX.md` — the style packs and how to adopt one
+- `reference-library/INDEX.md` — what's stocked in the detail
+  library
+- `tools/selftest/run.sh` — the engine's own verification: planted
+  mistakes must be caught, clean text must pass
+
+## Honest expectations
+
+The checks catch mechanical problems — inconsistencies, broken
+rules, continuity errors, readability issues. They cannot judge
+whether a chapter is *good*. That call belongs to you (there's an
+optional `grades.md` for your own scores) and, ultimately, to
+your readers after publishing.
